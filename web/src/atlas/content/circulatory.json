@@ -1,0 +1,1086 @@
+{
+  "format": 1,
+  "id": "circulatory",
+  "version": "2026-11-12.2",
+  "name": "Circulatory system",
+  "summary": "The heart, the blood vessels and the blood: how oxygen and food reach every cell and wastes are carried away.",
+  "guide": {
+    "sections": [
+      {
+        "id": "double-circulation",
+        "title": "Why blood goes through the heart twice",
+        "cards": [
+          {
+            "title": "Blood passes through the heart twice",
+            "text": "Humans have a double circulation: blood passes through the heart twice in one complete circuit of the body. The heart is two pumps side by side, kept apart by the septum, and each sends blood round a circuit of its own.",
+            "links": [
+              {
+                "words": "septum",
+                "part": "septum"
+              }
+            ]
+          },
+          {
+            "title": "The right side serves the lungs, the left the body",
+            "text": "The right side of the heart pumps deoxygenated blood to the lungs: this is the pulmonary circulation. The left side of the heart pumps the oxygenated blood that comes back from the lungs round the rest of the body: this is the systemic circulation.",
+            "links": [
+              {
+                "words": "right side of the heart",
+                "part": "dc-right-heart"
+              },
+              {
+                "words": "lungs",
+                "part": "dc-lungs"
+              },
+              {
+                "words": "left side of the heart",
+                "part": "dc-left-heart"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "A drawing of the heart shows it as you face the person, so its left side is on the right of the page. Find the thick ventricle wall before you label the sides."
+            }
+          },
+          {
+            "title": "A fish’s blood goes round once",
+            "text": "A fish has a single circulation: its blood passes through the heart once in each circuit. The blood loses much of its pressure in the capillaries of the gills, so it flows on slowly to the rest of the body."
+          },
+          {
+            "title": "What the second pumping gains",
+            "text": "The advantage of the double circulation is that blood returns to the heart from the lungs to be pumped again. So it reaches the body at high pressure and quickly, and active cells get their oxygen and food fast."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Where does the right side of the heart pump blood?",
+            "options": [
+              "To the rest of the body",
+              "To the lungs",
+              "To the liver",
+              "To the kidneys"
+            ],
+            "answer": 1,
+            "why": "The right side pumps deoxygenated blood to the lungs, the pulmonary circulation; the left side pumps it round the body."
+          },
+          {
+            "ask": "What is the advantage of a double circulation over the single circulation of a fish?",
+            "options": [
+              "The heart beats less often",
+              "Blood passes through the lungs twice",
+              "Blood reaches the body at high pressure and quickly",
+              "Blood never loses its oxygen"
+            ],
+            "answer": 2,
+            "why": "Blood comes back to the heart from the lungs and is pumped again, so it reaches the body at high pressure and quickly."
+          }
+        ]
+      },
+      {
+        "id": "heart",
+        "title": "How blood moves through the heart",
+        "cards": [
+          {
+            "title": "The way through the right side",
+            "text": "Deoxygenated blood from the body enters the right atrium through the superior vena cava and the inferior vena cava. It passes through the tricuspid valve into the right ventricle, which pumps it through the pulmonary semilunar valve into the pulmonary artery and on to the lungs.",
+            "links": [
+              {
+                "words": "right atrium",
+                "part": "right-atrium"
+              },
+              {
+                "words": "superior vena cava",
+                "part": "superior-vena-cava"
+              },
+              {
+                "words": "inferior vena cava",
+                "part": "inferior-vena-cava"
+              },
+              {
+                "words": "tricuspid valve",
+                "part": "tricuspid-valve"
+              },
+              {
+                "words": "right ventricle",
+                "part": "right-ventricle"
+              },
+              {
+                "words": "pulmonary semilunar valve",
+                "part": "pulmonary-valve"
+              },
+              {
+                "words": "pulmonary artery",
+                "part": "pulmonary-artery"
+              }
+            ]
+          },
+          {
+            "title": "The way through the left side",
+            "text": "Oxygenated blood from the lungs enters the left atrium through the pulmonary veins. It passes through the bicuspid (mitral) valve into the left ventricle, which pumps it through the aortic semilunar valve into the aorta, the largest artery, and so to the whole body.",
+            "links": [
+              {
+                "words": "left atrium",
+                "part": "left-atrium"
+              },
+              {
+                "words": "pulmonary veins",
+                "part": "pulmonary-veins"
+              },
+              {
+                "words": "bicuspid",
+                "part": "bicuspid-valve"
+              },
+              {
+                "words": "left ventricle",
+                "part": "left-ventricle"
+              },
+              {
+                "words": "aortic semilunar valve",
+                "part": "aortic-valve"
+              },
+              {
+                "words": "aorta",
+                "part": "aorta"
+              }
+            ]
+          },
+          {
+            "title": "Valves keep the blood moving one way",
+            "text": "When the ventricles contract, the valves between the atria and the ventricles are pushed shut: the first heart sound, lub. When the ventricles relax, the semilunar valves in the arteries snap shut: the second sound, dup. Tendons (heart strings) hold the flaps of the valves between atria and ventricles, so they are not turned inside out.",
+            "links": [
+              {
+                "words": "tendons",
+                "part": "heart-strings"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The heart sounds are made by valves closing, not by the muscle beating. Lub is the tricuspid and bicuspid valves shutting; dup is the semilunar valves."
+            }
+          },
+          {
+            "title": "Why the left ventricle is thickest",
+            "text": "The left ventricle has a much thicker, more muscular wall than the right. It must pump blood at high pressure through the whole body, a long way and against great resistance. The right ventricle only pumps blood to the lungs, which are close by and whose thin capillaries high pressure would damage.",
+            "links": [
+              {
+                "words": "left ventricle",
+                "part": "left-ventricle"
+              },
+              {
+                "words": "right ventricle",
+                "part": "right-ventricle"
+              }
+            ]
+          },
+          {
+            "title": "Why the atria have the thinnest walls",
+            "text": "The atria have the thinnest walls, since they only pass blood down to the ventricles. Every chamber’s wall is cardiac muscle, which contracts all through life without tiring.",
+            "links": [
+              {
+                "words": "cardiac muscle",
+                "part": "heart-wall"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why is the wall of the left ventricle thicker than that of the right ventricle?",
+            "options": [
+              "It receives blood from the lungs",
+              "It pumps blood through the whole body against great resistance",
+              "It holds more blood",
+              "It pumps deoxygenated blood"
+            ],
+            "answer": 1,
+            "why": "The left ventricle pumps blood at high pressure a long way round the whole body; the right only pumps to the lungs nearby."
+          },
+          {
+            "ask": "Which heart sound is made when the semilunar valves snap shut?",
+            "options": [
+              "Lub, the first sound",
+              "The pulse",
+              "Dup, the second sound"
+            ],
+            "answer": 2,
+            "why": "When the ventricles relax, the semilunar valves in the arteries snap shut: dup. Lub is the valves between atria and ventricles shutting as the ventricles contract."
+          }
+        ]
+      },
+      {
+        "id": "vessels",
+        "title": "Arteries, veins and capillaries",
+        "cards": [
+          {
+            "title": "Arteries leave the heart; veins return to it",
+            "text": "Arteries carry blood away from the heart and veins carry it towards the heart. So the pulmonary artery is the one artery that carries deoxygenated blood, and the pulmonary veins are the only veins that carry oxygenated blood.",
+            "links": [
+              {
+                "words": "pulmonary artery",
+                "part": "dc-pulmonary-artery"
+              },
+              {
+                "words": "pulmonary veins",
+                "part": "dc-pulmonary-vein"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Do not define arteries as vessels that carry oxygenated blood: the pulmonary artery carries deoxygenated blood. Define them by direction, away from the heart."
+            }
+          },
+          {
+            "title": "Thick, elastic arteries take the surges",
+            "text": "Arteries have thick, muscular and elastic walls and a narrow lumen, because blood leaves the heart at high pressure and in surges. Each surge stretches the wall and it springs back, felt as the pulse where an artery passes over a bone, as at the wrist. A tough outer coat holds the wall together.",
+            "links": [
+              {
+                "words": "muscular",
+                "part": "vessel-artery-muscle"
+              },
+              {
+                "words": "narrow lumen",
+                "part": "vessel-artery-lumen"
+              },
+              {
+                "words": "outer coat",
+                "part": "vessel-artery-coat"
+              }
+            ]
+          },
+          {
+            "title": "Veins have a wide lumen and valves",
+            "text": "Veins carry blood at low pressure, so their walls are thinner and the lumen wider. They have valves that stop the blood flowing backwards, and the muscles of the body, squeezing the veins as they contract, help to push it on.",
+            "links": [
+              {
+                "words": "thinner",
+                "part": "vessel-vein-muscle"
+              },
+              {
+                "words": "lumen wider",
+                "part": "vessel-vein-lumen"
+              },
+              {
+                "words": "valves",
+                "part": "vessel-vein-valve"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Asked how blood from the legs gets back to the heart, give both: the valves in the veins, and the leg muscles squeezing the veins."
+            }
+          },
+          {
+            "title": "Capillaries are where exchange happens",
+            "text": "Capillaries join the smallest arteries (arterioles) to the smallest veins (venules). Their walls are one cell thick, a single layer of endothelium, and it is only through them that substances pass between the blood and the cells. Red blood cells pass along them in single file.",
+            "links": [
+              {
+                "words": "one cell thick",
+                "part": "vessel-capillary-wall"
+              },
+              {
+                "words": "endothelium",
+                "part": "vessel-endothelium"
+              },
+              {
+                "words": "red blood cells",
+                "part": "vessel-red-cell"
+              },
+              {
+                "words": "single file",
+                "part": "vessel-capillary-lumen"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which blood vessel carries deoxygenated blood away from the heart?",
+            "options": [
+              "Aorta",
+              "Pulmonary vein",
+              "Pulmonary artery",
+              "Hepatic vein"
+            ],
+            "answer": 2,
+            "why": "Arteries carry blood away from the heart; the pulmonary artery is the one artery whose blood is deoxygenated, on its way to the lungs."
+          },
+          {
+            "ask": "Why do veins have valves but arteries do not?",
+            "options": [
+              "Blood in veins is at low pressure and could flow backwards",
+              "Veins carry more oxygen",
+              "Valves make the pulse",
+              "Substances pass out through the valves"
+            ],
+            "answer": 0,
+            "why": "Blood in veins is at low pressure; the valves stop it flowing backwards while the body’s muscles push it on."
+          }
+        ]
+      },
+      {
+        "id": "blood-route",
+        "title": "How the blood changes on its way round",
+        "cards": [
+          {
+            "title": "Vessels are known by the blood they carry",
+            "text": "Blood changes as it passes through each organ, and the vessels are known by it. The pulmonary vein has the most oxygen and the pulmonary artery the least. Blood from the rest of the body comes back to the heart in the vena cava.",
+            "links": [
+              {
+                "words": "pulmonary vein",
+                "part": "dc-pulmonary-vein"
+              },
+              {
+                "words": "pulmonary artery",
+                "part": "dc-pulmonary-artery"
+              },
+              {
+                "words": "vena cava",
+                "part": "dc-vena-cava"
+              }
+            ]
+          },
+          {
+            "title": "Digested food goes to the liver first",
+            "text": "The mesenteric artery takes blood to the small intestine, and the hepatic portal vein carries it from there to the liver. So the hepatic portal vein has the most digested food after a meal. The liver also gets oxygenated blood from the aorta, through the hepatic artery.",
+            "links": [
+              {
+                "words": "mesenteric artery",
+                "part": "dc-mesenteric-artery"
+              },
+              {
+                "words": "small intestine",
+                "part": "dc-gut"
+              },
+              {
+                "words": "hepatic portal vein",
+                "part": "dc-portal-vein"
+              },
+              {
+                "words": "liver",
+                "part": "dc-liver"
+              },
+              {
+                "words": "aorta",
+                "part": "dc-aorta"
+              },
+              {
+                "words": "hepatic artery",
+                "part": "dc-hepatic-artery"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "The hepatic portal vein runs from one capillary bed, in the gut, to another, in the liver: it does not go to the heart."
+            }
+          },
+          {
+            "title": "Most urea in the hepatic vein, least in the renal",
+            "text": "The hepatic vein has the most urea, because the liver makes urea, and the renal vein has the least, because the kidneys remove it. Blood reaches the kidneys from the aorta in the renal artery.",
+            "links": [
+              {
+                "words": "hepatic vein",
+                "part": "dc-hepatic-vein"
+              },
+              {
+                "words": "renal vein",
+                "part": "dc-renal-vein"
+              },
+              {
+                "words": "kidneys",
+                "part": "dc-kidneys"
+              },
+              {
+                "words": "renal artery",
+                "part": "dc-renal-artery"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which blood vessel carries blood with the least urea?",
+            "options": [
+              "Hepatic vein",
+              "Renal artery",
+              "Renal vein",
+              "Hepatic portal vein"
+            ],
+            "answer": 2,
+            "why": "The kidneys remove urea, so the blood leaving them in the renal vein has the least; the hepatic vein has the most, since the liver makes urea."
+          },
+          {
+            "ask": "After a meal, which vessel carries blood with the most digested food?",
+            "options": [
+              "Hepatic portal vein",
+              "Hepatic artery",
+              "Pulmonary vein",
+              "Renal vein"
+            ],
+            "answer": 0,
+            "why": "Digested food is absorbed in the small intestine and carried straight to the liver in the hepatic portal vein."
+          }
+        ]
+      },
+      {
+        "id": "blood",
+        "title": "What blood is made of",
+        "cards": [
+          {
+            "title": "Blood is a liquid tissue",
+            "text": "Blood is a liquid tissue: cells floating in plasma. Plasma is mostly water and carries dissolved food, mineral salts, urea, carbon dioxide, hormones, plasma proteins and heat.",
+            "links": [
+              {
+                "words": "plasma",
+                "part": "blood-plasma"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Most carbon dioxide travels in the plasma, as hydrogencarbonate ions, not in the red blood cells."
+            }
+          },
+          {
+            "title": "Red cells carry oxygen",
+            "text": "Red blood cells (erythrocytes) carry oxygen as oxyhaemoglobin. Each is a biconcave disc with no nucleus, which leaves more room for haemoglobin and gives a large surface for oxygen to pass through.",
+            "links": [
+              {
+                "words": "red blood cells",
+                "part": "blood-red-cell"
+              },
+              {
+                "words": "biconcave disc",
+                "part": "blood-red-side"
+              }
+            ]
+          },
+          {
+            "title": "White cells defend the body",
+            "text": "White blood cells (leucocytes) defend the body. Phagocytes, with a lobed nucleus, engulf germs, and lymphocytes, with a large round nucleus, make antibodies.",
+            "links": [
+              {
+                "words": "phagocytes",
+                "part": "blood-phagocyte"
+              },
+              {
+                "words": "lobed nucleus",
+                "part": "blood-phagocyte-nucleus"
+              },
+              {
+                "words": "lymphocytes",
+                "part": "blood-lymphocyte"
+              },
+              {
+                "words": "large round nucleus",
+                "part": "blood-lymphocyte-nucleus"
+              }
+            ]
+          },
+          {
+            "title": "Platelets start the clotting",
+            "text": "Platelets (thrombocytes) start the clotting of blood. They are tiny fragments of cells with no nucleus.",
+            "links": [
+              {
+                "words": "platelets",
+                "part": "blood-platelets"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which blood cells make antibodies?",
+            "options": [
+              "Phagocytes",
+              "Lymphocytes",
+              "Red blood cells",
+              "Platelets"
+            ],
+            "answer": 1,
+            "why": "Lymphocytes, with their large round nucleus, make antibodies; phagocytes engulf germs."
+          },
+          {
+            "ask": "In what form do red blood cells carry oxygen?",
+            "options": [
+              "As hydrogencarbonate ions",
+              "Dissolved in the plasma",
+              "As oxyhaemoglobin"
+            ],
+            "answer": 2,
+            "why": "Haemoglobin in the red blood cells joins with oxygen in the lungs to form oxyhaemoglobin, which gives the oxygen up in the tissues."
+          }
+        ]
+      },
+      {
+        "id": "clotting",
+        "title": "How a cut seals itself",
+        "cards": [
+          {
+            "title": "A cut sets the clotting going",
+            "text": "When a vessel is cut, the platelets and the damaged tissue release an enzyme, thrombokinase (thromboplastin). With calcium ions it changes prothrombin into thrombin.",
+            "links": [
+              {
+                "words": "platelets",
+                "part": "blood-platelets"
+              }
+            ]
+          },
+          {
+            "title": "Prothrombin needs vitamin K",
+            "text": "Prothrombin is a plasma protein made in the liver with the help of vitamin K. So both vitamin K and calcium ions are needed for blood to clot.",
+            "links": [
+              {
+                "words": "liver",
+                "part": "dc-liver"
+              }
+            ]
+          },
+          {
+            "title": "Fibrin threads make the clot",
+            "text": "Thrombin changes soluble fibrinogen into threads of insoluble fibrin. The threads trap blood cells and form the clot, which stops the bleeding and keeps germs out.",
+            "callout": {
+              "kind": "tip",
+              "text": "Give the steps in order: thrombokinase, then prothrombin to thrombin, then fibrinogen to fibrin."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which substance forms the threads of a blood clot?",
+            "options": [
+              "Fibrinogen",
+              "Fibrin",
+              "Thrombin",
+              "Prothrombin"
+            ],
+            "answer": 1,
+            "why": "Thrombin changes soluble fibrinogen into insoluble fibrin, whose threads trap blood cells to form the clot."
+          },
+          {
+            "ask": "Which vitamin does the liver need to make prothrombin?",
+            "options": [
+              "Vitamin A",
+              "Vitamin C",
+              "Vitamin D",
+              "Vitamin K"
+            ],
+            "answer": 3,
+            "why": "Prothrombin, a plasma protein, is made in the liver with the help of vitamin K."
+          }
+        ]
+      },
+      {
+        "id": "tissue-fluid",
+        "title": "Tissue fluid and lymph",
+        "cards": [
+          {
+            "title": "Tissue fluid is pressed out of the capillaries",
+            "text": "At the artery end of a capillary bed the pressure of the blood forces plasma, without its large proteins, out between the cells as tissue fluid. Red blood cells are too big to leave with it.",
+            "links": [
+              {
+                "words": "plasma",
+                "part": "blood-plasma"
+              }
+            ]
+          },
+          {
+            "title": "Every exchange goes through tissue fluid",
+            "text": "Tissue fluid bathes the cells, and every exchange between blood and cells goes through it. Oxygen and food pass from the blood through it to the cells, and carbon dioxide and other wastes pass back the other way."
+          },
+          {
+            "title": "Lymph is tissue fluid that drains away",
+            "text": "Most tissue fluid returns to the capillaries; the rest drains into lymph vessels as lymph. Lymph passes through lymph nodes, where lymphocytes are made and germs are filtered out, and returns to the blood in the veins near the heart.",
+            "links": [
+              {
+                "words": "lymphocytes",
+                "part": "blood-lymphocyte"
+              }
+            ]
+          },
+          {
+            "title": "Lymph carries fats from the gut",
+            "text": "Lymph also carries the fats absorbed by the lacteals of the small intestine. The fats reach the blood with the rest of the lymph, in the veins near the heart.",
+            "links": [
+              {
+                "words": "small intestine",
+                "part": "dc-gut"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "What is tissue fluid?",
+            "options": [
+              "Lymph inside the lacteals",
+              "Plasma without its large proteins, forced out of the capillaries",
+              "Blood that has lost its red cells in the liver",
+              "Water made by respiring cells"
+            ],
+            "answer": 1,
+            "why": "At the artery end of a capillary bed the blood’s pressure forces plasma, without its large proteins, out between the cells as tissue fluid."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "double circulation",
+        "means": "A circulation in which blood passes through the heart twice in one complete circuit of the body: once on its way to the lungs and once on its way round the rest of the body."
+      },
+      {
+        "term": "pulmonary circulation",
+        "means": "The circuit from the right ventricle to the lungs and back to the left atrium."
+      },
+      {
+        "term": "systemic circulation",
+        "means": "The circuit from the left ventricle round the body and back to the right atrium."
+      },
+      {
+        "term": "oxygenated",
+        "means": "Of blood: rich in oxygen, carried in the red blood cells as oxyhaemoglobin."
+      },
+      {
+        "term": "deoxygenated",
+        "means": "Of blood: carrying little oxygen, having given most of it up to the cells."
+      },
+      {
+        "term": "pulse",
+        "means": "The surge of blood felt in an artery at each beat of the heart, as the artery wall stretches and springs back."
+      },
+      {
+        "term": "arteriole",
+        "means": "A small branch of an artery that carries blood into a capillary bed."
+      },
+      {
+        "term": "venule",
+        "means": "A small vein that collects blood from a capillary bed and carries it on to a larger vein."
+      },
+      {
+        "term": "capillary bed",
+        "means": "A network of capillaries in a tissue, between an arteriole and a venule."
+      },
+      {
+        "term": "oxyhaemoglobin",
+        "means": "Haemoglobin joined loosely to oxygen. It forms in the lungs, where oxygen is plentiful, and gives the oxygen up in the tissues."
+      },
+      {
+        "term": "antibodies",
+        "means": "Proteins made by lymphocytes that attack particular germs or the poisons they make."
+      },
+      {
+        "term": "thrombokinase",
+        "means": "The enzyme released by platelets and damaged tissue at a cut, which with calcium ions changes prothrombin into thrombin. It is also called thromboplastin."
+      },
+      {
+        "term": "fibrinogen",
+        "means": "A soluble plasma protein, which thrombin changes into threads of insoluble fibrin at a cut."
+      },
+      {
+        "term": "clot",
+        "means": "A plug of fibrin threads with blood cells trapped in it, which seals a cut vessel."
+      },
+      {
+        "term": "tissue fluid",
+        "means": "Plasma without its large proteins, forced out of the capillaries, which bathes the cells of a tissue."
+      },
+      {
+        "term": "lymph",
+        "means": "Tissue fluid that has drained into lymph vessels; it returns to the blood in veins near the heart."
+      },
+      {
+        "term": "lymph node",
+        "means": "A swelling on a lymph vessel where lymphocytes are made and germs are filtered out of the lymph."
+      },
+      {
+        "term": "lacteal",
+        "means": "The lymph vessel in each villus of the small intestine, which absorbs digested fats."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "heart-section",
+      "name": "The heart, in section",
+      "caption": "A section through the heart seen from the front, so the right side of the heart is on the left of the picture. Blue is deoxygenated blood, red is oxygenated.",
+      "size": [500, 560],
+      "labels": {"left": 220, "right": 740, "offset": 230},
+      "layers": [
+        {"id": "wall", "name": "Heart muscle"},
+        {"id": "chambers", "name": "Chambers"},
+        {"id": "vessels", "name": "Blood vessels"},
+        {"id": "valves", "name": "Valves"},
+        {"id": "flow", "name": "Blood flow", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "wall", "part": "heart-wall", "fill": "muscle", "d": "M 112 228 C 96 262, 100 330, 138 398 C 178 462, 240 508, 288 520 C 336 502, 402 438, 420 356 C 432 300, 426 250, 404 222 C 392 208, 300 200, 262 200 C 220 200, 126 206, 112 228 Z"},
+        {"layer": "wall", "fill": "cavity", "d": "M 136 226 C 150 212, 216 212, 232 226 L 234 284 C 214 293, 160 293, 134 284 C 124 264, 126 242, 136 226 Z"},
+        {"layer": "wall", "fill": "cavity", "d": "M 294 226 C 312 212, 374 212, 390 226 C 400 244, 400 266, 392 284 C 362 293, 318 293, 294 284 Z"},
+        {"layer": "wall", "fill": "cavity", "d": "M 126 306 C 160 299, 230 299, 262 306 L 262 330 C 258 334, 256 340, 258 350 C 264 400, 270 450, 270 486 C 230 468, 172 414, 148 362 C 134 338, 126 320, 126 306 Z"},
+        {"layer": "wall", "fill": "cavity", "d": "M 268 306 C 300 299, 360 299, 388 306 C 398 340, 386 402, 354 446 C 334 472, 314 488, 298 492 C 300 440, 296 384, 290 344 C 284 336, 272 330, 268 326 Z"},
+        {"layer": "wall", "fill": "cavity", "edge": false, "d": "M 154 280 L 228 280 L 228 310 L 154 310 Z"},
+        {"layer": "wall", "fill": "cavity", "edge": false, "d": "M 306 280 L 380 280 L 380 310 L 306 310 Z"},
+        {"layer": "wall", "part": "septum", "fill": "muscle-deep", "d": "M 264 329 C 258 336, 257 344, 258 352 C 264 400, 270 450, 270 486 L 285 502 L 298 492 C 300 440, 296 384, 290 344 C 284 336, 274 331, 267 327 Z"},
+        {"layer": "chambers", "part": "right-atrium", "fill": "deoxygenated", "d": "M 136 226 C 150 212, 216 212, 232 226 L 234 284 C 214 293, 160 293, 134 284 C 124 264, 126 242, 136 226 Z"},
+        {"layer": "chambers", "part": "left-atrium", "fill": "oxygenated", "d": "M 294 226 C 312 212, 374 212, 390 226 C 400 244, 400 266, 392 284 C 362 293, 318 293, 294 284 Z"},
+        {"layer": "chambers", "part": "right-ventricle", "fill": "deoxygenated", "d": "M 126 306 C 160 299, 230 299, 262 306 L 262 330 C 258 334, 256 340, 258 350 C 264 400, 270 450, 270 486 C 230 468, 172 414, 148 362 C 134 338, 126 320, 126 306 Z"},
+        {"layer": "chambers", "part": "left-ventricle", "fill": "oxygenated", "d": "M 268 306 C 300 299, 360 299, 388 306 C 398 340, 386 402, 354 446 C 334 472, 314 488, 298 492 C 300 440, 296 384, 290 344 C 284 336, 272 330, 268 326 Z"},
+        {"layer": "chambers", "fill": "deoxygenated", "edge": false, "d": "M 154 280 L 228 280 L 228 310 L 154 310 Z"},
+        {"layer": "chambers", "fill": "oxygenated", "edge": false, "d": "M 306 280 L 380 280 L 380 310 L 306 310 Z"},
+        {"layer": "vessels", "part": "pulmonary-artery", "fill": "deoxygenated", "tube": 22, "d": "M 249 308 L 249 192 C 249 170, 235 160, 213 160 L 46 160 M 249 200 C 249 172, 262 160, 287 160 L 464 160"},
+        {"layer": "vessels", "part": "aorta", "fill": "oxygenated", "tube": 12, "d": "M 318 92 L 312 50"},
+        {"layer": "vessels", "part": "aorta", "fill": "oxygenated", "tube": 12, "d": "M 348 88 L 348 46"},
+        {"layer": "vessels", "part": "aorta", "fill": "oxygenated", "tube": 12, "d": "M 378 90 L 386 50"},
+        {"layer": "vessels", "part": "aorta", "fill": "oxygenated", "tube": 24, "d": "M 279 308 L 279 142 C 279 98, 322 84, 366 88 C 404 91, 436 98, 466 100"},
+        {"layer": "vessels", "part": "superior-vena-cava", "fill": "deoxygenated", "tube": 26, "d": "M 166 56 L 166 219"},
+        {"layer": "vessels", "part": "inferior-vena-cava", "fill": "deoxygenated", "tube": 24, "d": "M 80 516 L 80 318 C 80 282, 100 266, 136 266"},
+        {"layer": "vessels", "part": "pulmonary-veins", "fill": "oxygenated", "tube": 15, "d": "M 468 230 L 390 238"},
+        {"layer": "vessels", "part": "pulmonary-veins", "fill": "oxygenated", "tube": 15, "d": "M 468 268 L 391 264"},
+        {"layer": "valves", "part": "tricuspid-valve", "line": 3.5, "d": "M 154 297 L 178 324 L 191 302 L 204 324 L 228 297"},
+        {"layer": "valves", "part": "heart-strings", "line": 1.2, "d": "M 178 324 L 166 378 M 178 324 L 190 392 M 204 324 L 216 400 M 204 324 L 232 386"},
+        {"layer": "valves", "part": "bicuspid-valve", "line": 3.5, "d": "M 306 297 L 330 324 L 343 302 L 356 324 L 380 297"},
+        {"layer": "valves", "part": "heart-strings", "line": 1.2, "d": "M 330 324 L 318 392 M 330 324 L 338 404 M 356 324 L 352 400 M 356 324 L 372 380"},
+        {"layer": "valves", "part": "pulmonary-valve", "line": 3, "d": "M 239 268 Q 244 282 249 268 Q 254 282 259 268"},
+        {"layer": "valves", "part": "aortic-valve", "line": 3, "d": "M 268 268 Q 273.5 282 279 268 Q 284.5 282 290 268"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 166 70 L 166 236 C 168 262, 190 268, 191 296 L 191 344 C 196 376, 240 372, 247 338 L 249 196 C 249 170, 235 160, 213 160 L 62 160"},
+        {"layer": "flow", "d": "M 80 500 L 80 318 C 80 284, 100 266, 150 262"},
+        {"layer": "flow", "d": "M 252 186 C 254 168, 266 160, 290 160 L 450 160"},
+        {"layer": "flow", "d": "M 462 249 L 356 250 C 344 260, 343 280, 343 298 L 343 350 C 336 384, 292 376, 282 340 L 279 142 C 279 98, 322 84, 366 88 C 404 91, 430 97, 452 99"}
+      ],
+      "parts": [
+        {"id": "superior-vena-cava", "name": "Superior vena cava", "layer": "vessels", "at": [166, 120], "side": "left", "y": 96,
+          "note": "The large vein that brings deoxygenated blood from the head, neck and arms into the right atrium.",
+          "ask": "Which vein returns blood from the head and arms to the heart?"},
+        {"id": "pulmonary-artery", "name": "Pulmonary artery", "layer": "vessels", "at": [84, 160], "side": "left", "y": 146,
+          "note": "Carries deoxygenated blood from the right ventricle to the lungs. It is the only artery that carries deoxygenated blood.",
+          "ask": "Which artery carries deoxygenated blood?"},
+        {"id": "right-atrium", "name": "Right atrium", "layer": "chambers", "at": [172, 250], "side": "left", "y": 204,
+          "note": "The upper right chamber. It receives deoxygenated blood from the body through the venae cavae and passes it down to the right ventricle.",
+          "ask": "Which chamber receives deoxygenated blood from the body?"},
+        {"id": "pulmonary-valve", "name": "Pulmonary semilunar valve", "layer": "valves", "at": [246, 273], "side": "left", "y": 252,
+          "note": "A half-moon shaped valve at the start of the pulmonary artery. It stops blood flowing back into the right ventricle when the ventricle relaxes.",
+          "ask": "Which valve stops blood flowing back from the pulmonary artery into the right ventricle?"},
+        {"id": "tricuspid-valve", "name": "Tricuspid valve", "layer": "valves", "at": [166, 308], "side": "left", "y": 300,
+          "note": "The valve with three flaps between the right atrium and the right ventricle. It closes when the ventricle contracts, so blood cannot go back into the atrium.",
+          "ask": "Which valve lies between the right atrium and the right ventricle?"},
+        {"id": "heart-strings", "name": "Tendons (heart strings)", "layer": "valves", "at": [186, 372], "side": "left", "y": 348,
+          "note": "Tough cords (chordae tendineae) that hold the flaps of the tricuspid and bicuspid valves, so that the valves are not turned inside out when the ventricles contract.",
+          "ask": "What stops the valve flaps being pushed back into the atria?"},
+        {"id": "right-ventricle", "name": "Right ventricle", "layer": "chambers", "at": [214, 430], "side": "left", "y": 410,
+          "note": "The lower right chamber. It pumps deoxygenated blood through the pulmonary artery to the lungs. Its wall is thinner than the left ventricle's because the lungs are close by.",
+          "ask": "Which chamber pumps blood to the lungs?"},
+        {"id": "inferior-vena-cava", "name": "Inferior vena cava", "layer": "vessels", "at": [80, 460], "side": "left", "y": 478,
+          "note": "The large vein that brings deoxygenated blood from the trunk and legs into the right atrium.",
+          "ask": "Which vein returns blood from the lower body to the heart?"},
+        {"id": "aorta", "name": "Aorta", "layer": "vessels", "at": [410, 94], "side": "right", "y": 82,
+          "note": "The largest artery. It carries oxygenated blood at high pressure from the left ventricle to the whole body; its first branches supply the head and arms.",
+          "ask": "Which is the largest artery in the body?"},
+        {"id": "pulmonary-veins", "name": "Pulmonary veins", "layer": "vessels", "at": [440, 233], "side": "right", "y": 200,
+          "note": "Bring oxygenated blood from the lungs to the left atrium. They are the only veins that carry oxygenated blood.",
+          "ask": "Which veins carry oxygenated blood?"},
+        {"id": "left-atrium", "name": "Left atrium", "layer": "chambers", "at": [360, 256], "side": "right", "y": 246,
+          "note": "The upper left chamber. It receives oxygenated blood from the lungs through the pulmonary veins and passes it down to the left ventricle.",
+          "ask": "Which chamber receives oxygenated blood from the lungs?"},
+        {"id": "aortic-valve", "name": "Aortic semilunar valve", "layer": "valves", "at": [283, 273], "side": "right", "y": 290,
+          "note": "A half-moon shaped valve at the start of the aorta. It stops blood flowing back into the left ventricle when the ventricle relaxes.",
+          "ask": "Which valve stops blood flowing back from the aorta into the left ventricle?"},
+        {"id": "bicuspid-valve", "name": "Bicuspid (mitral) valve", "layer": "valves", "at": [368, 308], "side": "right", "y": 332,
+          "note": "The valve with two flaps between the left atrium and the left ventricle. It closes when the ventricle contracts, so blood cannot go back into the atrium.",
+          "ask": "Which valve lies between the left atrium and the left ventricle?"},
+        {"id": "left-ventricle", "name": "Left ventricle", "layer": "chambers", "at": [350, 380], "side": "right", "y": 376,
+          "note": "The lower left chamber. It pumps oxygenated blood into the aorta and round the whole body, so it has the thickest, most muscular wall of the four chambers.",
+          "ask": "Which chamber has the thickest wall?"},
+        {"id": "septum", "name": "Septum", "layer": "wall", "at": [280, 430], "side": "right", "y": 430,
+          "note": "The wall of muscle that divides the right side of the heart from the left, so that deoxygenated and oxygenated blood never mix.",
+          "ask": "What keeps oxygenated and deoxygenated blood apart in the heart?"},
+        {"id": "heart-wall", "name": "Cardiac muscle", "layer": "wall", "at": [392, 400], "side": "right", "y": 480,
+          "note": "The wall of the heart is cardiac muscle. It contracts and relaxes by itself, without tiring, throughout life; its own blood supply comes through the coronary arteries.",
+          "ask": "Which muscle contracts all through life without tiring?"}
+      ]
+    },
+    {
+      "id": "double-circulation",
+      "name": "The double circulation",
+      "caption": "A plan of the circulation, not a picture of it: the organs and vessels are set out so that each can be followed, with the right side of the heart on the left as in the heart's own drawing. Blue is deoxygenated blood, red is oxygenated.",
+      "size": [500, 650],
+      "labels": {"left": 250, "right": 770, "offset": 260},
+      "layers": [
+        {"id": "heart", "name": "Heart"},
+        {"id": "pulmonary", "name": "Pulmonary circulation"},
+        {"id": "systemic", "name": "Systemic circulation"},
+        {"id": "flow", "name": "Blood flow", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "systemic", "part": "dc-aorta", "fill": "oxygenated", "tube": 13, "d": "M 322 296 C 322 340, 438 316, 438 366 L 438 592 C 438 610, 424 610, 404 610 L 338 610"},
+        {"layer": "systemic", "part": "dc-hepatic-artery", "fill": "oxygenated", "tube": 13, "d": "M 433 380 L 290 380"},
+        {"layer": "systemic", "part": "dc-mesenteric-artery", "fill": "oxygenated", "tube": 13, "d": "M 433 466 L 366 466"},
+        {"layer": "systemic", "part": "dc-renal-artery", "fill": "oxygenated", "tube": 13, "d": "M 433 540 L 250 540"},
+        {"layer": "systemic", "part": "dc-vena-cava", "fill": "deoxygenated", "tube": 13, "d": "M 162 610 L 96 610 C 76 610, 62 606, 62 588 L 62 232 C 62 212, 76 204, 96 204 L 158 204"},
+        {"layer": "systemic", "part": "dc-hepatic-vein", "fill": "deoxygenated", "tube": 13, "d": "M 152 380 L 67 380"},
+        {"layer": "systemic", "part": "dc-renal-vein", "fill": "deoxygenated", "tube": 13, "d": "M 250 540 L 67 540"},
+        {"layer": "systemic", "part": "dc-portal-vein", "fill": "deoxygenated", "tube": 13, "d": "M 240 466 C 200 466, 196 440, 196 404"},
+        {"layer": "pulmonary", "part": "dc-pulmonary-vein", "fill": "oxygenated", "tube": 13, "d": "M 320 100 C 320 140, 306 150, 306 186"},
+        {"layer": "heart", "fill": "muscle", "d": "M 136 192 C 136 164, 364 164, 364 192 L 366 284 C 360 318, 292 330, 250 338 C 208 330, 144 318, 138 284 Z"},
+        {"layer": "heart", "part": "dc-right-heart", "fill": "deoxygenated", "d": "M 160 182 L 202 182 Q 212 182 212 192 L 212 216 Q 212 226 202 226 L 160 226 Q 150 226 150 216 L 150 192 Q 150 182 160 182 Z"},
+        {"layer": "heart", "part": "dc-right-heart", "fill": "deoxygenated", "d": "M 162 240 L 226 240 Q 238 240 238 252 L 238 290 Q 238 302 226 302 L 162 302 Q 150 302 150 290 L 150 252 Q 150 240 162 240 Z"},
+        {"layer": "heart", "fill": "deoxygenated", "edge": false, "d": "M 166 222 L 196 222 L 196 244 L 166 244 Z"},
+        {"layer": "heart", "part": "dc-left-heart", "fill": "oxygenated", "d": "M 298 182 L 340 182 Q 350 182 350 192 L 350 216 Q 350 226 340 226 L 298 226 Q 288 226 288 216 L 288 192 Q 288 182 298 182 Z"},
+        {"layer": "heart", "part": "dc-left-heart", "fill": "oxygenated", "d": "M 280 240 L 332 240 Q 344 240 344 252 L 344 286 Q 344 298 332 298 L 280 298 Q 268 298 268 286 L 268 252 Q 268 240 280 240 Z"},
+        {"layer": "heart", "fill": "oxygenated", "edge": false, "d": "M 304 222 L 334 222 L 334 244 L 304 244 Z"},
+        {"layer": "pulmonary", "part": "dc-pulmonary-artery", "fill": "deoxygenated", "tube": 13, "d": "M 226 242 L 226 160 C 226 130, 180 140, 180 100"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "tissue", "d": "M 152 24 L 348 24 Q 390 24 390 66 L 390 68 Q 390 110 348 110 L 152 110 Q 110 110 110 68 L 110 66 Q 110 24 152 24 Z"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "deoxygenated", "tube": 4, "d": "M 176 104 C 176 44, 206 44, 250 44"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "oxygenated", "tube": 4, "d": "M 250 44 C 294 44, 324 44, 324 104"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "deoxygenated", "tube": 4, "d": "M 185 104 C 185 58, 215 58, 250 58"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "oxygenated", "tube": 4, "d": "M 250 58 C 285 58, 315 58, 315 104"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "deoxygenated", "tube": 4, "d": "M 194 104 C 194 72, 224 72, 250 72"},
+        {"layer": "pulmonary", "part": "dc-lungs", "fill": "oxygenated", "tube": 4, "d": "M 250 72 C 276 72, 306 72, 306 104"},
+        {"layer": "systemic", "part": "dc-liver", "fill": "liver", "d": "M 150 384 C 146 356, 190 348, 236 352 C 270 354, 298 360, 298 378 C 298 396, 262 404, 226 408 C 190 412, 154 408, 150 384 Z"},
+        {"layer": "systemic", "part": "dc-gut", "fill": "lining", "d": "M 260 440 L 346 440 Q 370 440 370 464 L 370 468 Q 370 492 346 492 L 260 492 Q 236 492 236 468 L 236 464 Q 236 440 260 440 Z"},
+        {"layer": "systemic", "part": "dc-gut", "fill": "tissue-deep", "line": 5, "d": "M 256 456 C 266 446, 276 486, 290 466 C 300 452, 308 486, 322 466 C 332 452, 340 484, 352 470"},
+        {"layer": "systemic", "part": "dc-kidneys", "fill": "tissue-deep", "d": "M 212 516 C 190 516, 184 564, 212 564 C 226 564, 228 550, 218 540 C 228 530, 226 516, 212 516 Z"},
+        {"layer": "systemic", "part": "dc-kidneys", "fill": "tissue-deep", "d": "M 288 516 C 310 516, 316 564, 288 564 C 274 564, 272 550, 282 540 C 272 530, 274 516, 288 516 Z"},
+        {"layer": "systemic", "part": "dc-body", "fill": "tissue", "d": "M 176 582 L 324 582 Q 350 582 350 608 L 350 612 Q 350 638 324 638 L 176 638 Q 150 638 150 612 L 150 608 Q 150 582 176 582 Z"},
+        {"layer": "systemic", "part": "dc-body", "fill": "oxygenated", "tube": 4, "d": "M 338 610 C 320 596, 280 596, 250 596"},
+        {"layer": "systemic", "part": "dc-body", "fill": "deoxygenated", "tube": 4, "d": "M 250 596 C 220 596, 180 596, 162 610"},
+        {"layer": "systemic", "part": "dc-body", "fill": "oxygenated", "tube": 4, "d": "M 338 610 C 320 606, 280 606, 250 606"},
+        {"layer": "systemic", "part": "dc-body", "fill": "deoxygenated", "tube": 4, "d": "M 250 606 C 220 606, 180 606, 162 610"},
+        {"layer": "systemic", "part": "dc-body", "fill": "oxygenated", "tube": 4, "d": "M 338 610 C 320 616, 280 616, 250 616"},
+        {"layer": "systemic", "part": "dc-body", "fill": "deoxygenated", "tube": 4, "d": "M 250 616 C 220 616, 180 616, 162 610"},
+        {"layer": "systemic", "part": "dc-body", "fill": "oxygenated", "tube": 4, "d": "M 338 610 C 320 626, 280 626, 250 626"},
+        {"layer": "systemic", "part": "dc-body", "fill": "deoxygenated", "tube": 4, "d": "M 250 626 C 220 626, 180 626, 162 610"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 226 236 L 226 160 C 226 132, 184 140, 181 114"},
+        {"layer": "flow", "d": "M 320 112 C 320 140, 306 150, 306 178"},
+        {"layer": "flow", "d": "M 330 318 C 350 332, 438 322, 438 366 L 438 592 C 438 610, 424 610, 404 610 L 352 610"},
+        {"layer": "flow", "d": "M 148 610 L 96 610 C 76 610, 62 606, 62 588 L 62 232 C 62 212, 76 204, 96 204 L 146 204"},
+        {"layer": "flow", "d": "M 426 380 L 304 380"},
+        {"layer": "flow", "d": "M 146 380 L 76 380"},
+        {"layer": "flow", "d": "M 426 466 L 376 466"},
+        {"layer": "flow", "d": "M 234 466 C 200 466, 196 440, 196 414"},
+        {"layer": "flow", "d": "M 426 540 L 312 540"},
+        {"layer": "flow", "d": "M 186 540 L 76 540"}
+      ],
+      "parts": [
+        {"id": "dc-lungs", "name": "Lungs", "layer": "pulmonary", "at": [150, 60], "side": "left", "y": 44,
+          "note": "In the capillaries round the air sacs the blood takes up oxygen and gives up carbon dioxide, so it arrives deoxygenated and leaves oxygenated.",
+          "ask": "In which organ does deoxygenated blood become oxygenated?"},
+        {"id": "dc-pulmonary-artery", "name": "Pulmonary artery", "layer": "pulmonary", "at": [226, 172], "side": "left", "y": 124,
+          "note": "Takes deoxygenated blood from the right ventricle to the lungs. Of all the vessels it carries the blood with the least oxygen and the most carbon dioxide.",
+          "ask": "Which vessel takes blood from the heart to the lungs?"},
+        {"id": "dc-right-heart", "name": "Right side of the heart", "layer": "heart", "at": [180, 204], "side": "left", "y": 190,
+          "note": "The right atrium receives deoxygenated blood from the body and the right ventricle pumps it to the lungs: the pulmonary circulation, a short circuit at low pressure.",
+          "ask": "Which side of the heart pumps blood round the pulmonary circulation?"},
+        {"id": "dc-vena-cava", "name": "Vena cava", "layer": "systemic", "at": [62, 300], "side": "left", "y": 290,
+          "note": "The main vein. It collects deoxygenated blood from the veins of every organ except the lungs and returns it to the right atrium.",
+          "ask": "Which main vein returns blood from the body to the heart?"},
+        {"id": "dc-hepatic-vein", "name": "Hepatic vein", "layer": "systemic", "at": [106, 380], "side": "left", "y": 366,
+          "note": "Carries blood from the liver to the vena cava. The liver makes urea, so this vein carries the blood with the most urea; its sugar content is kept steady by the liver.",
+          "ask": "Which vessel carries blood away from the liver?"},
+        {"id": "dc-liver", "name": "Liver", "layer": "systemic", "at": [186, 394], "side": "left", "y": 410,
+          "note": "Receives blood from two vessels: oxygenated blood by the hepatic artery, and blood rich in digested food by the hepatic portal vein. It stores excess glucose as glycogen, removes the amino group from excess amino acids (deamination) to make urea, and makes poisons harmless.",
+          "ask": "Which organ receives blood from both an artery and a portal vein?"},
+        {"id": "dc-portal-vein", "name": "Hepatic portal vein", "layer": "systemic", "at": [203, 440], "side": "left", "y": 452,
+          "note": "Carries blood rich in digested food (glucose and amino acids) from the small intestine straight to the liver. It is unusual in that it begins in capillaries and ends in capillaries.",
+          "ask": "Which vessel carries digested food from the small intestine to the liver?"},
+        {"id": "dc-renal-vein", "name": "Renal vein", "layer": "systemic", "at": [130, 540], "side": "left", "y": 530,
+          "note": "Carries blood from the kidneys to the vena cava. The kidneys have taken out urea and excess salts and water, so this vein carries the blood with the least urea.",
+          "ask": "Which vessel carries the blood with the least urea?"},
+        {"id": "dc-body", "name": "Capillaries of the body", "layer": "systemic", "at": [214, 610], "side": "left", "y": 612,
+          "note": "In the capillaries of the tissues, oxygen and food pass out of the blood to the cells and carbon dioxide and other wastes pass in. The blood arrives oxygenated and leaves deoxygenated.",
+          "ask": "Where does oxygenated blood give up its oxygen and become deoxygenated?"},
+        {"id": "dc-pulmonary-vein", "name": "Pulmonary vein", "layer": "pulmonary", "at": [316, 142], "side": "right", "y": 124,
+          "note": "Returns oxygenated blood from the lungs to the left atrium. Of all the vessels it carries the blood with the most oxygen and the least carbon dioxide.",
+          "ask": "Which vessel carries the blood with the most oxygen?"},
+        {"id": "dc-left-heart", "name": "Left side of the heart", "layer": "heart", "at": [319, 204], "side": "right", "y": 190,
+          "note": "The left atrium receives oxygenated blood from the lungs and the left ventricle pumps it to the whole body: the systemic circulation, a long circuit at high pressure.",
+          "ask": "Which side of the heart pumps blood round the systemic circulation?"},
+        {"id": "dc-aorta", "name": "Aorta", "layer": "systemic", "at": [436, 336], "side": "right", "y": 300,
+          "note": "The main artery. It carries oxygenated blood from the left ventricle at high pressure, and branches into an artery for each organ.",
+          "ask": "Which main artery do the arteries to the organs branch from?"},
+        {"id": "dc-hepatic-artery", "name": "Hepatic artery", "layer": "systemic", "at": [366, 380], "side": "right", "y": 366,
+          "note": "A branch of the aorta that carries oxygenated blood to the liver.",
+          "ask": "Which vessel supplies the liver with oxygenated blood?"},
+        {"id": "dc-gut", "name": "Small intestine", "layer": "systemic", "at": [300, 456], "side": "right", "y": 430,
+          "note": "Digested food is absorbed into the blood capillaries of its villi. That blood does not go straight back to the heart: it goes to the liver first, by the hepatic portal vein.",
+          "ask": "From which organ does blood carry absorbed food to the liver?"},
+        {"id": "dc-mesenteric-artery", "name": "Mesenteric artery", "layer": "systemic", "at": [402, 466], "side": "right", "y": 468,
+          "note": "A branch of the aorta that carries oxygenated blood to the small intestine.",
+          "ask": "Which artery supplies the small intestine?"},
+        {"id": "dc-kidneys", "name": "Kidneys", "layer": "systemic", "at": [296, 548], "side": "right", "y": 556,
+          "note": "Filter the blood: they remove urea, excess salts and excess water as urine, and so keep the composition of the blood steady (osmoregulation).",
+          "ask": "Which organs remove urea from the blood?"},
+        {"id": "dc-renal-artery", "name": "Renal artery", "layer": "systemic", "at": [372, 540], "side": "right", "y": 520,
+          "note": "A branch of the aorta that carries oxygenated blood, with the urea to be removed, to the kidneys.",
+          "ask": "Which vessel carries blood with urea to the kidneys?"}
+      ]
+    },
+    {
+      "id": "blood-vessels",
+      "name": "Artery, vein and capillary",
+      "caption": "Above, an artery (left) and a vein (right) cut across, to the same scale. Below, a capillary cut across, drawn very much larger than its true size (it is about as wide as one red blood cell), and a vein cut along its length, twice: on the right its valve is open, pushed flat against the wall by blood flowing towards the heart (up); on the left the blood has started to flow back, fills the pockets and shuts the valve.",
+      "size": [500, 560],
+      "labels": {"left": 250, "right": 770, "offset": 260},
+      "layers": [
+        {"id": "artery", "name": "Artery"},
+        {"id": "vein", "name": "Vein"},
+        {"id": "capillary", "name": "Capillary"},
+        {"id": "flow", "name": "Blood flow", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "artery", "part": "vessel-artery-coat", "fill": "lining", "d": "M 34 140 A 96 96 0 1 0 226 140 A 96 96 0 1 0 34 140 Z"},
+        {"layer": "artery", "part": "vessel-artery-muscle", "fill": "muscle", "d": "M 48 140 A 82 82 0 1 0 212 140 A 82 82 0 1 0 48 140 Z"},
+        {"layer": "artery", "part": "vessel-endothelium", "fill": "cell", "d": "M 85 140 A 45 45 0 1 0 175 140 A 45 45 0 1 0 85 140 Z"},
+        {"layer": "artery", "part": "vessel-artery-lumen", "fill": "oxygenated", "d": "M 91 140 A 39 39 0 1 0 169 140 A 39 39 0 1 0 91 140 Z"},
+        {"layer": "vein", "part": "vessel-vein-coat", "fill": "lining", "d": "M 270 140 A 100 88 0 1 0 470 140 A 100 88 0 1 0 270 140 Z"},
+        {"layer": "vein", "part": "vessel-vein-muscle", "fill": "muscle", "d": "M 283 140 A 87 75 0 1 0 457 140 A 87 75 0 1 0 283 140 Z"},
+        {"layer": "vein", "fill": "cell", "d": "M 297 140 A 73 61 0 1 0 443 140 A 73 61 0 1 0 297 140 Z"},
+        {"layer": "vein", "part": "vessel-vein-lumen", "fill": "deoxygenated", "d": "M 302 140 A 68 56 0 1 0 438 140 A 68 56 0 1 0 302 140 Z"},
+        {"layer": "vein", "fill": "lining", "d": "M 238 300 L 322 300 L 322 540 L 238 540 Z M 386 300 L 470 300 L 470 540 L 386 540 Z"},
+        {"layer": "vein", "fill": "muscle", "d": "M 244 300 L 316 300 L 316 540 L 244 540 Z M 392 300 L 464 300 L 464 540 L 392 540 Z"},
+        {"layer": "vein", "fill": "deoxygenated", "d": "M 253 300 L 307 300 L 307 540 L 253 540 Z M 401 300 L 455 300 L 455 540 L 401 540 Z"},
+        {"layer": "vein", "part": "vessel-vein-valve", "line": 3.5, "d": "M 253 456 C 255 428, 265 410, 278 402 M 401 456 C 404 438, 407 418, 408 398"},
+        {"layer": "vein", "part": "vessel-vein-valve", "line": 3.5, "d": "M 307 456 C 305 428, 295 410, 282 402 M 455 456 C 452 438, 449 418, 448 398"},
+        {"layer": "capillary", "part": "vessel-capillary-wall", "fill": "cell", "d": "M 46 425 A 84 84 0 1 0 214 425 A 84 84 0 1 0 46 425 Z"},
+        {"layer": "capillary", "part": "vessel-capillary-lumen", "fill": "plasma", "d": "M 66 425 A 64 64 0 1 0 194 425 A 64 64 0 1 0 66 425 Z"},
+        {"layer": "capillary", "part": "vessel-capillary-wall", "fill": "nucleus", "d": "M 202 384 C 214 396, 216 428, 206 448 C 198 432, 196 402, 202 384 Z"},
+        {"layer": "capillary", "part": "vessel-capillary-wall", "fill": "tissue-deep", "line": 1.6, "d": "M 124.4 361.2 L 122.7 341.3"},
+        {"layer": "capillary", "part": "vessel-capillary-wall", "fill": "tissue-deep", "line": 1.6, "d": "M 74.6 457 L 57.3 467"},
+        {"layer": "capillary", "part": "vessel-capillary-wall", "fill": "tissue-deep", "line": 1.6, "d": "M 162 480.4 L 172 497.7"},
+        {"layer": "capillary", "part": "vessel-red-cell", "fill": "oxygenated", "d": "M 80 425 A 50 50 0 1 0 180 425 A 50 50 0 1 0 80 425 Z"},
+        {"layer": "capillary", "part": "vessel-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 109 425 A 21 21 0 1 0 151 425 A 21 21 0 1 0 109 425 Z"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 428 530 L 428 318"}, {"layer": "flow", "d": "M 280 312 L 280 384"}
+      ],
+      "words": [{"layer": "vein", "at": [280, 556], "text": "closed"}, {"layer": "vein", "at": [428, 556], "text": "open"}],
+      "parts": [
+        {"id": "vessel-artery-coat", "name": "Outer coat of the artery", "layer": "artery", "at": [130, 51], "side": "left", "y": 40,
+          "note": "A tough coat of fibres that protects the artery and stops it bursting under the high pressure of the blood from the heart.",
+          "ask": "Which layer stops an artery bursting under high pressure?"},
+        {"id": "vessel-artery-muscle", "name": "Muscle layer of the artery", "layer": "artery", "at": [68, 140], "side": "left", "y": 104,
+          "note": "A thick layer of muscle and elastic fibres. It stretches as each surge of blood arrives and springs back afterwards, which is felt as the pulse and keeps the blood moving between heartbeats.",
+          "ask": "Which thick layer stretches and springs back with each heartbeat, giving the pulse?"},
+        {"id": "vessel-artery-lumen", "name": "Lumen of the artery", "layer": "artery", "at": [130, 150], "side": "left", "y": 160,
+          "note": "The space the blood flows through. It is narrow and round compared with the thickness of the wall, which helps to keep the blood at high pressure.",
+          "ask": "Which space is narrow and round, keeping the blood in it at high pressure?"},
+        {"id": "vessel-endothelium", "name": "Endothelium", "layer": "artery", "at": [160, 170], "side": "left", "y": 208,
+          "note": "The smooth lining, one cell thick, found in every blood vessel. It lets blood flow with little friction. A capillary's wall is this layer and nothing else.",
+          "ask": "What is the smooth, one-cell-thick lining of every blood vessel called?"},
+        {"id": "vessel-capillary-wall", "name": "Wall of the capillary", "layer": "capillary", "at": [56, 425], "side": "left", "y": 380,
+          "note": "Only one cell thick, and leaky. Oxygen, food and water pass through it out of the blood to the cells, and carbon dioxide and other wastes pass in. Exchange between blood and tissues happens only in capillaries.",
+          "ask": "Which wall is one cell thick so that substances can pass between the blood and the cells?"},
+        {"id": "vessel-red-cell", "name": "Red blood cell", "layer": "capillary", "at": [130, 425], "side": "left", "y": 430,
+          "note": "A capillary is so narrow that red blood cells pass through it in single file, slowly and close to the wall, which gives time and a short distance for oxygen to diffuse out.",
+          "ask": "What passes through a capillary in single file?"},
+        {"id": "vessel-capillary-lumen", "name": "Lumen of the capillary", "layer": "capillary", "at": [130, 482], "side": "left", "y": 490,
+          "note": "Very narrow, about the width of one red blood cell. There are so many capillaries that their total cross-section is huge, so blood flows through them slowly and at low pressure.",
+          "ask": "Which space is only about as wide as one red blood cell?"},
+        {"id": "vessel-vein-coat", "name": "Outer coat of the vein", "layer": "vein", "at": [370, 58], "side": "right", "y": 40,
+          "note": "A coat of fibres, as in an artery. A vein's whole wall is much thinner than an artery's of the same size, because the blood in it is at low pressure.",
+          "ask": "Which vessel has a fibrous coat but a thin wall, because its blood is at low pressure?"},
+        {"id": "vessel-vein-muscle", "name": "Muscle layer of the vein", "layer": "vein", "at": [450, 140], "side": "right", "y": 104,
+          "note": "A thin layer with little muscle and few elastic fibres. Blood in a vein flows smoothly, with no pulse, so the wall need not stretch and recoil.",
+          "ask": "Which thin layer has little muscle and few elastic fibres?"},
+        {"id": "vessel-vein-lumen", "name": "Lumen of the vein", "layer": "vein", "at": [370, 150], "side": "right", "y": 160,
+          "note": "Wide, and often not quite round, so that blood at low pressure flows back to the heart with little resistance.",
+          "ask": "Which space is wide so that blood at low pressure meets little resistance?"},
+        {"id": "vessel-vein-valve", "name": "Valve in the vein", "layer": "vein", "at": [452, 424], "side": "right", "y": 410,
+          "note": "Pocket-shaped flaps. Blood flowing towards the heart pushes them open; if it starts to flow back it fills the pockets and closes them. Arteries have no valves, except where they leave the heart.",
+          "ask": "What stops blood at low pressure flowing backwards, away from the heart?"}
+      ]
+    },
+    {
+      "id": "blood-cells",
+      "name": "Blood under the microscope",
+      "caption": "A thin film of human blood as it is seen under a microscope, stained so that the nuclei show. In real blood there are about 700 red cells to every white cell; the white cells are drawn here so that both kinds can be seen.",
+      "size": [500, 520],
+      "labels": {"left": 250, "right": 770, "offset": 260},
+      "layers": [
+        {"id": "plasma", "name": "Plasma"},
+        {"id": "red", "name": "Red blood cells"},
+        {"id": "white", "name": "White blood cells"},
+        {"id": "platelets", "name": "Platelets"}
+      ],
+      "shapes": [
+        {"layer": "plasma", "part": "blood-plasma", "fill": "plasma", "d": "M 12 260 A 238 238 0 1 0 488 260 A 238 238 0 1 0 12 260 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 226 70 A 24 24 0 1 0 274 70 A 24 24 0 1 0 226 70 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 240 70 A 10 10 0 1 0 260 70 A 10 10 0 1 0 240 70 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 308 88 A 24 24 0 1 0 356 88 A 24 24 0 1 0 308 88 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 322 88 A 10 10 0 1 0 342 88 A 10 10 0 1 0 322 88 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 88 150 A 24 24 0 1 0 136 150 A 24 24 0 1 0 88 150 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 102 150 A 10 10 0 1 0 122 150 A 10 10 0 1 0 102 150 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 72 252 A 24 24 0 1 0 120 252 A 24 24 0 1 0 72 252 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 86 252 A 10 10 0 1 0 106 252 A 10 10 0 1 0 86 252 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 396 200 A 24 24 0 1 0 444 200 A 24 24 0 1 0 396 200 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 410 200 A 10 10 0 1 0 430 200 A 10 10 0 1 0 410 200 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 378 122 A 24 24 0 1 0 426 122 A 24 24 0 1 0 378 122 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 392 122 A 10 10 0 1 0 412 122 A 10 10 0 1 0 392 122 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 226 272 A 24 24 0 1 0 274 272 A 24 24 0 1 0 226 272 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 240 272 A 10 10 0 1 0 260 272 A 10 10 0 1 0 240 272 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 234 202 A 24 24 0 1 0 282 202 A 24 24 0 1 0 234 202 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 248 202 A 10 10 0 1 0 268 202 A 10 10 0 1 0 248 202 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 156 402 A 24 24 0 1 0 204 402 A 24 24 0 1 0 156 402 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 170 402 A 10 10 0 1 0 190 402 A 10 10 0 1 0 170 402 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 238 384 A 24 24 0 1 0 286 384 A 24 24 0 1 0 238 384 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 252 384 A 10 10 0 1 0 272 384 A 10 10 0 1 0 252 384 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 306 432 A 24 24 0 1 0 354 432 A 24 24 0 1 0 306 432 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 320 432 A 10 10 0 1 0 340 432 A 10 10 0 1 0 320 432 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 400 330 A 24 24 0 1 0 448 330 A 24 24 0 1 0 400 330 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 414 330 A 10 10 0 1 0 434 330 A 10 10 0 1 0 414 330 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 420 262 A 24 24 0 1 0 468 262 A 24 24 0 1 0 420 262 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 434 262 A 10 10 0 1 0 454 262 A 10 10 0 1 0 434 262 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 68 334 A 24 24 0 1 0 116 334 A 24 24 0 1 0 68 334 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 82 334 A 10 10 0 1 0 102 334 A 10 10 0 1 0 82 334 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 362 398 A 24 24 0 1 0 410 398 A 24 24 0 1 0 362 398 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 376 398 A 10 10 0 1 0 396 398 A 10 10 0 1 0 376 398 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "oxygenated", "d": "M 146 96 A 24 24 0 1 0 194 96 A 24 24 0 1 0 146 96 Z"},
+        {"layer": "red", "part": "blood-red-cell", "fill": "tissue-deep", "edge": false, "d": "M 160 96 A 10 10 0 1 0 180 96 A 10 10 0 1 0 160 96 Z"},
+        {"layer": "red", "part": "blood-red-side", "fill": "oxygenated", "d": "M 152.1 311.4 C 149.2 301.8, 159.7 298.6, 166.9 301.6 C 171.8 300.6, 177.5 298.8, 182.2 296.9 C 186.4 290.3, 196.9 287.1, 199.9 296.6 C 202.8 306.2, 192.3 309.4, 185.1 306.4 C 180.2 307.4, 174.5 309.2, 169.8 311.1 C 165.6 317.7, 155.1 320.9, 152.1 311.4 Z"},
+        {"layer": "white", "part": "blood-phagocyte", "fill": "cell", "d": "M 221.1 191.1 C 218.8 201, 208.3 210.9, 199.2 217 C 190.1 223.2, 176.5 229.9, 166.7 228.1 C 156.8 226.2, 146.1 215, 140.2 205.8 C 134.2 196.6, 128.7 182.5, 130.9 172.9 C 133.1 163.2, 144.3 153.7, 153.3 147.8 C 162.4 142, 175.1 136.3, 184.9 137.9 C 194.8 139.5, 206.6 148.8, 212.7 157.7 C 218.7 166.6, 223.3 181.3, 221.1 191.1 Z"},
+        {"layer": "white", "part": "blood-phagocyte-nucleus", "fill": "nucleus", "d": "M 149 176 A 13 13 0 1 0 175 176 A 13 13 0 1 0 149 176 Z"},
+        {"layer": "white", "part": "blood-phagocyte-nucleus", "fill": "nucleus", "d": "M 169 165 A 13 13 0 1 0 195 165 A 13 13 0 1 0 169 165 Z"},
+        {"layer": "white", "part": "blood-phagocyte-nucleus", "fill": "nucleus", "d": "M 183 184 A 12 12 0 1 0 207 184 A 12 12 0 1 0 183 184 Z"},
+        {"layer": "white", "part": "blood-lymphocyte", "fill": "cell", "d": "M 306 330 A 34 34 0 1 0 374 330 A 34 34 0 1 0 306 330 Z"},
+        {"layer": "white", "part": "blood-lymphocyte-nucleus", "fill": "nucleus", "d": "M 312 330 A 24 24 0 1 0 360 330 A 24 24 0 1 0 312 330 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 324 166 C 323.9 167.6, 321.2 169.3, 319.3 170 C 317.4 170.6, 313.5 171, 312.7 169.9 C 311.8 168.8, 313.2 164.9, 314.4 163.4 C 315.5 161.8, 318.2 160.1, 319.8 160.6 C 321.4 161, 324.1 164.4, 324 166 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 333.7 157.2 C 332.6 157.9, 330.1 156.7, 328.8 155.7 C 327.5 154.7, 325.5 152.1, 325.9 151 C 326.3 149.9, 329.6 149.1, 331.2 149.3 C 332.8 149.4, 335.2 150.5, 335.6 151.8 C 336 153.1, 334.8 156.6, 333.7 157.2 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 322.7 186 C 321.4 185.3, 321 182.4, 321.2 180.6 C 321.4 178.7, 322.6 175.3, 323.8 175.1 C 325 174.8, 327.8 177.4, 328.6 179 C 329.4 180.6, 329.8 183.4, 328.8 184.5 C 327.9 185.7, 324 186.7, 322.7 186 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 333.5 170.6 C 333.4 169.5, 335.3 167.9, 336.6 167.2 C 337.9 166.5, 340.8 165.8, 341.6 166.6 C 342.3 167.3, 341.7 170.3, 341 171.6 C 340.3 172.9, 338.5 174.4, 337.3 174.2 C 336 174.1, 333.7 171.8, 333.5 170.6 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 207 466.6 C 205.7 467.3, 203 466.1, 201.6 465 C 200.1 463.8, 197.9 461, 198.4 459.8 C 198.8 458.6, 202.5 457.7, 204.2 457.9 C 206 458, 208.6 459.2, 209.1 460.7 C 209.5 462.1, 208.2 465.9, 207 466.6 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 213.9 476.5 C 212.8 475.9, 212.4 473.3, 212.5 471.6 C 212.7 469.9, 213.8 466.8, 214.9 466.6 C 216 466.4, 218.5 468.7, 219.3 470.2 C 220 471.6, 220.4 474.2, 219.5 475.2 C 218.6 476.3, 215.1 477.1, 213.9 476.5 Z"},
+        {"layer": "platelets", "part": "blood-platelets", "fill": "mixed", "d": "M 123 204 C 122.9 205.3, 120.7 206.8, 119.1 207.3 C 117.5 207.9, 114.2 208.2, 113.6 207.2 C 112.9 206.3, 114 203.1, 115 201.8 C 116 200.5, 118.1 199.1, 119.5 199.5 C 120.8 199.8, 123.1 202.7, 123 204 Z"}
+      ],
+      "flows": [],
+      "parts": [
+        {"id": "blood-phagocyte-nucleus", "name": "Lobed nucleus", "layer": "white", "at": [186, 166], "side": "left", "y": 140,
+          "note": "A phagocyte's nucleus is in several lobes joined by threads. The shape lets the cell squeeze out through the walls of capillaries to reach germs in the tissues.",
+          "ask": "What shape of nucleus tells a phagocyte from a lymphocyte?"},
+        {"id": "blood-phagocyte", "name": "Phagocyte", "layer": "white", "at": [152, 208], "side": "left", "y": 214,
+          "note": "A white blood cell (leucocyte) with a lobed nucleus and granular cytoplasm, made in the red bone marrow. It engulfs and digests bacteria and dead cells (phagocytosis). White cells are larger than red cells and far fewer.",
+          "ask": "Which white blood cell engulfs and digests bacteria?"},
+        {"id": "blood-red-side", "name": "Red blood cell, side view", "layer": "red", "at": [176, 304], "side": "left", "y": 304,
+          "note": "Seen edge-on, a red cell is a biconcave disc: thinner in the middle than at the rim. The shape gives a large surface area for its volume, so oxygen diffuses in and out quickly.",
+          "ask": "What shape, seen edge-on, gives a red blood cell a large surface area?"},
+        {"id": "blood-plasma", "name": "Plasma", "layer": "plasma", "at": [250, 138], "side": "right", "y": 96,
+          "note": "The pale yellow liquid part of blood, about 55% of its volume and mostly water. It carries blood cells, dissolved food, mineral salts, urea, carbon dioxide (as hydrogencarbonate ions), hormones, plasma proteins such as fibrinogen and antibodies, and heat.",
+          "ask": "Which part of the blood carries dissolved food, urea, hormones and heat?"},
+        {"id": "blood-platelets", "name": "Platelets", "layer": "platelets", "at": [325, 167], "side": "right", "y": 150,
+          "note": "Tiny fragments of cells (thrombocytes) made in the red bone marrow, with no nucleus. Where a vessel is damaged they release an enzyme that starts the clotting of blood.",
+          "ask": "Which fragments of cells start the clotting of blood?"},
+        {"id": "blood-red-cell", "name": "Red blood cell", "layer": "red", "at": [420, 200], "side": "right", "y": 210,
+          "note": "An erythrocyte: a small biconcave disc with no nucleus, full of the red pigment haemoglobin, which contains iron. Haemoglobin combines with oxygen in the lungs to form oxyhaemoglobin and gives it up in the tissues. Red cells are made in the red bone marrow, live about 120 days and are broken down in the liver and spleen.",
+          "ask": "Which blood cell has no nucleus and carries oxygen?"},
+        {"id": "blood-lymphocyte", "name": "Lymphocyte", "layer": "white", "at": [369, 332], "side": "right", "y": 320,
+          "note": "A white blood cell with a large round nucleus and only a thin rim of clear cytoplasm, made in the red bone marrow and multiplying in the lymph nodes and the spleen. Lymphocytes make antibodies, which destroy germs or make their poisons harmless.",
+          "ask": "Which white blood cell makes antibodies?"},
+        {"id": "blood-lymphocyte-nucleus", "name": "Large round nucleus", "layer": "white", "at": [328, 332], "side": "right", "y": 356,
+          "note": "A lymphocyte's nucleus is round and nearly fills the cell. A red blood cell has no nucleus at all, which leaves more room for haemoglobin.",
+          "ask": "What nearly fills a lymphocyte, leaving only a thin rim of cytoplasm?"}
+      ]
+    }
+  ],
+  "credits": []
+}

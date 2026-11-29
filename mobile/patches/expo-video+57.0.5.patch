@@ -1,0 +1,63 @@
+diff --git a/node_modules/expo-video/android/src/main/java/expo/modules/video/utils/SubtitleUtils.kt b/node_modules/expo-video/android/src/main/java/expo/modules/video/utils/SubtitleUtils.kt
+--- a/node_modules/expo-video/android/src/main/java/expo/modules/video/utils/SubtitleUtils.kt
++++ b/node_modules/expo-video/android/src/main/java/expo/modules/video/utils/SubtitleUtils.kt
+@@ -3,8 +3,10 @@
+ import android.content.Context
+ import android.util.TypedValue
+ import android.view.accessibility.CaptioningManager
++import android.view.View
+ import androidx.media3.ui.CaptionStyleCompat
+ import androidx.media3.ui.PlayerView
++import androidx.media3.ui.SubtitleView
+ 
+ object SubtitleUtils {
+   /**
+@@ -30,6 +32,48 @@
+         setFixedTextSize(TypedValue.COMPLEX_UNIT_SP, baseFontSize * fontScale)
+       }
+     }
++    liftAboveControls(playerView)
++  }
++
++  // danitex patch (patches/expo-video+57.0.5.patch). Media3's SubtitleView
++  // draws captions a fixed fraction (8%) above the bottom of the picture
++  // whether or not the controller is showing, so with the controls up the
++  // caption sat under the time bar and the CC/settings/full-screen row (Prep
++  // APK test 2026-11-17: inline and in full screen). While the controller
++  // is visible the captions are lifted to just above the time bar, measured
++  // from the controller's own layout (the bar is a different share of an
++  // inline 16:9 picture and of a full screen); when it hides they drop back
++  // to Media3's default. configureSubtitleView runs for the inline view and
++  // for the full-screen activity, so both get it; setting the listener again
++  // only replaces it.
++  private fun liftAboveControls(playerView: PlayerView) {
++    playerView.setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { visibility ->
++      val subtitles = playerView.subtitleView ?: return@ControllerVisibilityListener
++      if (visibility != View.VISIBLE) {
++        subtitles.setBottomPaddingFraction(SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION)
++        return@ControllerVisibilityListener
++      }
++      // After layout, so the time bar's position is known.
++      playerView.post { subtitles.setBottomPaddingFraction(controlsFraction(playerView)) }
++    })
++  }
++
++  // The share of the player's height from the top of the time bar (or the
++  // bottom bar, whichever is higher) to the bottom, plus a small gap, so the
++  // caption's last line clears it. Falls back to Media3's default when the
++  // layout is not measured yet or has no such bars (a custom controller).
++  private fun controlsFraction(playerView: PlayerView): Float {
++    val height = playerView.height
++    if (height <= 0) return SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION
++    val origin = IntArray(2).also { playerView.getLocationInWindow(it) }
++    val tops = listOf(androidx.media3.ui.R.id.exo_progress, androidx.media3.ui.R.id.exo_bottom_bar).mapNotNull { id ->
++      playerView.findViewById<View>(id)?.takeIf { it.isShown && it.height > 0 }?.let { v ->
++        IntArray(2).also { v.getLocationInWindow(it) }[1] - origin[1]
++      }
++    }
++    val top = tops.minOrNull() ?: return SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION
++    val gap = 4f * playerView.resources.displayMetrics.density
++    return ((height - top + gap) / height).coerceIn(SubtitleView.DEFAULT_BOTTOM_PADDING_FRACTION, 0.5f)
+   }
+ 
+   /**

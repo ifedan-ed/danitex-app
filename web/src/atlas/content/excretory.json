@@ -1,0 +1,855 @@
+{
+  "format": 1,
+  "id": "excretory",
+  "version": "2026-11-12.2",
+  "name": "Excretory system",
+  "summary": "The kidneys, the skin and the other organs that remove the wastes of metabolism and keep the water and salts of the body in balance.",
+  "guide": {
+    "sections": [
+      {
+        "id": "what-excretion-is",
+        "title": "Excretion: getting rid of the cells’ own wastes",
+        "cards": [
+          {
+            "title": "Excretion removes the wastes of metabolism",
+            "text": "Excretion is the removal from the body of the waste products of metabolism, the chemical reactions that go on inside its cells. These wastes, such as carbon dioxide and urea, are made by the cells themselves. Many are poisonous if they build up, so they must be removed."
+          },
+          {
+            "title": "Passing out faeces is egestion, not excretion",
+            "text": "Egestion is the passing out of undigested food as faeces. That food was never part of the cells and was not made by metabolism, so getting rid of it is not excretion.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Calling the passing out of faeces excretion loses the mark: it is egestion. Only the bile pigments carried out in the faeces have been excreted."
+            }
+          },
+          {
+            "title": "Secretion gives out useful substances",
+            "text": "Secretion is the release of useful substances, such as enzymes and hormones, that cells make for the body to use. Excretion gets rid of what the body cannot use; secretion gives out what it needs."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these is excretion?",
+            "options": [
+              "Passing out faeces",
+              "Breathing out carbon dioxide",
+              "Releasing insulin into the blood",
+              "Releasing saliva into the mouth"
+            ],
+            "answer": 1,
+            "why": "Carbon dioxide is a waste made by respiration in the cells. Faeces are egested, and insulin and saliva are secreted."
+          }
+        ]
+      },
+      {
+        "id": "excretory-organs",
+        "title": "Four organs share the work",
+        "cards": [
+          {
+            "title": "The kidneys remove urea, water and salts",
+            "text": "A mammal has four excretory organs: the kidneys, the lungs, the skin and the liver. The kidneys remove urea, excess water and excess mineral salts as urine."
+          },
+          {
+            "title": "The lungs breathe out carbon dioxide",
+            "text": "The lungs remove carbon dioxide and water vapour. Both are made in the cells by respiration and leave the body in the air breathed out.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Breathing is not respiration. Respiration releases energy from food in every cell and makes the carbon dioxide; breathing only moves air in and out of the lungs."
+            }
+          },
+          {
+            "title": "The skin loses water, salts and urea in sweat",
+            "text": "The skin removes water, mineral salts and a little urea as sweat, made by its sweat glands. Excretion is the smaller part of its work: sweating is mainly for keeping the body cool.",
+            "links": [
+              {
+                "words": "sweat glands",
+                "part": "skin-sweat-gland"
+              }
+            ]
+          },
+          {
+            "title": "The liver makes urea and removes bile pigments",
+            "text": "The liver makes urea from excess amino acids (deamination), which the blood carries to the kidneys. It also removes the bile pigments formed when worn-out red blood cells are broken down. These pigments pass in the bile to the gut and leave the body in the faeces.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Urea is made in the liver, not in the kidneys. The kidneys only remove it from the blood."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which organ makes urea?",
+            "options": [
+              "Kidney",
+              "Skin",
+              "Liver",
+              "Lungs"
+            ],
+            "answer": 2,
+            "why": "The liver makes urea by deamination of excess amino acids; the kidneys and the skin only remove it."
+          },
+          {
+            "ask": "Which waste do the lungs excrete?",
+            "options": [
+              "Carbon dioxide",
+              "Urea",
+              "Bile pigments",
+              "Uric acid"
+            ],
+            "answer": 0,
+            "why": "The lungs remove carbon dioxide and water vapour, both made by respiration in the cells."
+          }
+        ]
+      },
+      {
+        "id": "inside-the-kidney",
+        "title": "Inside a kidney",
+        "cards": [
+          {
+            "title": "A tough capsule over two regions",
+            "text": "Each kidney is covered by a thin, tough capsule of fibrous tissue that protects it. Under it lies the cortex, the outer region, where the blood is filtered. Inside that is the medulla, made of cone-shaped pyramids, which looks striped.",
+            "links": [
+              {
+                "words": "capsule",
+                "part": "kidney-capsule"
+              },
+              {
+                "words": "cortex",
+                "part": "kidney-cortex"
+              },
+              {
+                "words": "medulla",
+                "part": "kidney-medulla"
+              },
+              {
+                "words": "pyramids",
+                "part": "kidney-pyramid"
+              }
+            ]
+          },
+          {
+            "title": "About a million nephrons do the work",
+            "text": "The nephron, or urinary tubule, is the working unit of the kidney: it filters the blood and forms urine. Each kidney has about a million, too small to see with the eye. Its Bowman’s capsule lies in the cortex, and its loop of Henle and collecting duct run down into the medulla.",
+            "links": [
+              {
+                "words": "nephron",
+                "part": "kidney-nephron"
+              },
+              {
+                "words": "Bowman’s capsule",
+                "part": "nephron-bowmans-capsule"
+              },
+              {
+                "words": "loop of Henle",
+                "part": "nephron-loop-of-henle"
+              },
+              {
+                "words": "collecting duct",
+                "part": "nephron-collecting-duct"
+              },
+              {
+                "words": "cortex",
+                "part": "nephron-cortex"
+              },
+              {
+                "words": "medulla",
+                "part": "nephron-medulla"
+              }
+            ]
+          },
+          {
+            "title": "Blood in by the renal artery, out by the renal vein",
+            "text": "The renal artery, a branch of the aorta, brings oxygenated blood carrying urea into the kidney at high pressure. The renal vein takes the cleaned blood to the inferior vena cava. Most of its urea has been removed, so blood in the renal vein has less urea than the blood in any other vessel.",
+            "links": [
+              {
+                "words": "renal artery",
+                "part": "kidney-renal-artery"
+              },
+              {
+                "words": "renal vein",
+                "part": "kidney-renal-vein"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "In which region of the kidney is the blood filtered?",
+            "options": [
+              "Pelvis",
+              "Medulla",
+              "Cortex",
+              "Ureter"
+            ],
+            "answer": 2,
+            "why": "The glomeruli and Bowman’s capsules, where ultrafiltration happens, lie in the cortex."
+          },
+          {
+            "ask": "Which blood vessel carries blood with the least urea?",
+            "options": [
+              "Renal vein",
+              "Renal artery",
+              "Hepatic portal vein",
+              "Aorta"
+            ],
+            "answer": 0,
+            "why": "The kidney has just removed most of the urea from the blood that leaves it in the renal vein."
+          }
+        ]
+      },
+      {
+        "id": "making-urine",
+        "title": "How a nephron makes urine",
+        "cards": [
+          {
+            "title": "Urine is made in two steps",
+            "text": "Urine is formed in the nephrons in two steps: ultrafiltration in Bowman’s capsule, then selective reabsorption along the tubule. The first takes much out of the blood; the second gives back what the body needs.",
+            "links": [
+              {
+                "words": "Bowman’s capsule",
+                "part": "nephron-bowmans-capsule"
+              }
+            ]
+          },
+          {
+            "title": "Why the blood in the glomerulus is under pressure",
+            "text": "Blood reaches the glomerulus, a knot of capillaries, under high pressure. This is because the afferent arteriole that brings it is wider than the efferent arteriole that takes it away, so blood is held back and its pressure rises.",
+            "links": [
+              {
+                "words": "glomerulus",
+                "part": "nephron-glomerulus"
+              },
+              {
+                "words": "afferent arteriole",
+                "part": "nephron-afferent-arteriole"
+              },
+              {
+                "words": "efferent arteriole",
+                "part": "nephron-efferent-arteriole"
+              }
+            ]
+          },
+          {
+            "title": "Ultrafiltration: pressure forces small molecules out",
+            "text": "The pressure forces water, glucose, amino acids, mineral salts and urea out of the blood, through the thin capillary walls, into Bowman’s capsule. Blood cells and plasma proteins are too large to pass, and stay in the blood. The fluid collected is the glomerular filtrate.",
+            "links": [
+              {
+                "words": "Bowman’s capsule",
+                "part": "nephron-bowmans-capsule"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Glucose in the glomerular filtrate is normal; glucose in the urine is not, because healthy tubules take all of it back."
+            }
+          },
+          {
+            "title": "Selective reabsorption takes back what is needed",
+            "text": "As the glomerular filtrate moves along the tubule, all of its glucose and amino acids, most of its water and the salts the body needs are taken back into the blood capillaries round the tubule. Most of this happens in the proximal convoluted tubule, by active transport, with water following by osmosis. What is left is urine.",
+            "links": [
+              {
+                "words": "blood capillaries",
+                "part": "nephron-capillaries"
+              },
+              {
+                "words": "proximal convoluted tubule",
+                "part": "nephron-proximal-tubule"
+              }
+            ]
+          },
+          {
+            "title": "The loop of Henle keeps the medulla salty",
+            "text": "Salts are pumped out of the ascending limb of the loop of Henle into the tissue of the medulla, and water leaves its descending limb by osmosis. The salty medulla then draws water out of the collecting duct by osmosis.",
+            "links": [
+              {
+                "words": "loop of Henle",
+                "part": "nephron-loop-of-henle"
+              },
+              {
+                "words": "medulla",
+                "part": "nephron-medulla"
+              },
+              {
+                "words": "collecting duct",
+                "part": "nephron-collecting-duct"
+              }
+            ]
+          },
+          {
+            "title": "The distal tubule fine-tunes the salts",
+            "text": "In the distal convoluted tubule more salts and water are reabsorbed, as much as the body needs at the time. This helps to control the salt content and the pH of the blood.",
+            "links": [
+              {
+                "words": "distal convoluted tubule",
+                "part": "nephron-distal-tubule"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why is the blood in the glomerulus under high pressure?",
+            "options": [
+              "The efferent arteriole is wider than the afferent arteriole",
+              "The afferent arteriole is wider than the efferent arteriole",
+              "The renal vein is narrower than the renal artery",
+              "The glomerulus has thick, muscular walls"
+            ],
+            "answer": 1,
+            "why": "The wide afferent arteriole brings blood in faster than the narrower efferent arteriole can take it away, so the pressure rises."
+          },
+          {
+            "ask": "Which substance is in the glomerular filtrate but not in the urine of a healthy person?",
+            "options": [
+              "Plasma proteins",
+              "Urea",
+              "Mineral salts",
+              "Glucose"
+            ],
+            "answer": 3,
+            "why": "Glucose is filtered out but all of it is taken back by selective reabsorption. Plasma proteins are too large to be filtered at all."
+          }
+        ]
+      },
+      {
+        "id": "osmoregulation",
+        "title": "Keeping the blood’s water and salt steady",
+        "cards": [
+          {
+            "title": "The kidneys are the organs of osmoregulation",
+            "text": "The kidneys are also the organs of osmoregulation: they keep the water and salt content of the blood constant. They do it by changing how much water is taken back from the collecting ducts, under the control of a hormone.",
+            "links": [
+              {
+                "words": "collecting ducts",
+                "part": "nephron-collecting-duct"
+              }
+            ]
+          },
+          {
+            "title": "Too little water: more ADH, concentrated urine",
+            "text": "When the blood has too little water, as after heavy sweating or a salty meal, the pituitary gland releases more antidiuretic hormone (ADH). ADH makes the walls of the collecting ducts more permeable to water, so more water is reabsorbed. A small volume of concentrated urine is passed.",
+            "links": [
+              {
+                "words": "collecting ducts",
+                "part": "nephron-collecting-duct"
+              }
+            ]
+          },
+          {
+            "title": "Too much water: less ADH, dilute urine",
+            "text": "When the blood has too much water, as after drinking a lot, less ADH is released. Less water is reabsorbed, and a large volume of dilute urine is passed.",
+            "callout": {
+              "kind": "tip",
+              "text": "More ADH means less urine, and more concentrated urine: ADH saves water."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "What happens after a salty meal?",
+            "options": [
+              "More ADH is released and a small volume of concentrated urine is passed",
+              "Less ADH is released and a large volume of dilute urine is passed",
+              "More ADH is released and a large volume of dilute urine is passed",
+              "Less ADH is released and a small volume of concentrated urine is passed"
+            ],
+            "answer": 0,
+            "why": "Salt leaves the blood with too little water for it, so the pituitary gland releases more ADH and the collecting ducts take back more water."
+          }
+        ]
+      },
+      {
+        "id": "urine-and-health",
+        "title": "Where urine goes, and what it shows",
+        "cards": [
+          {
+            "title": "From the kidney to the bladder and out",
+            "text": "Urine drains from the collecting ducts and drips from the tips of the pyramids into the pelvis of the kidney. The pelvis narrows into the ureter, a muscular tube that carries it down to the urinary bladder, where it is stored. It leaves the body through the urethra.",
+            "links": [
+              {
+                "words": "collecting ducts",
+                "part": "nephron-collecting-duct"
+              },
+              {
+                "words": "pyramids",
+                "part": "kidney-pyramid"
+              },
+              {
+                "words": "pelvis",
+                "part": "kidney-pelvis"
+              },
+              {
+                "words": "ureter",
+                "part": "kidney-ureter"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The ureter takes urine from the kidney to the bladder; the urethra takes it from the bladder out of the body. Mixing up the two is a common slip."
+            }
+          },
+          {
+            "title": "What healthy urine contains",
+            "text": "The urine of a healthy person is water with urea, mineral salts and a little uric acid dissolved in it. It has no glucose and no protein: all the glucose is reabsorbed, and protein is too large to pass out of the glomerulus.",
+            "links": [
+              {
+                "words": "glomerulus",
+                "part": "nephron-glomerulus"
+              }
+            ]
+          },
+          {
+            "title": "Glucose or protein in urine is a sign of disease",
+            "text": "Glucose in the urine is a sign of diabetes mellitus: the blood holds more glucose than the tubules can take back. Protein in the urine shows that the glomeruli are damaged, as in nephritis."
+          }
+        ],
+        "check": [
+          {
+            "ask": "What does protein in a person’s urine show?",
+            "options": [
+              "Diabetes mellitus",
+              "Too much ADH",
+              "A salty meal",
+              "Damaged glomeruli, as in nephritis"
+            ],
+            "answer": 3,
+            "why": "Healthy glomeruli hold back the plasma proteins; protein gets into the urine only when they are damaged."
+          }
+        ]
+      },
+      {
+        "id": "skin-and-temperature",
+        "title": "The skin: sweat and a steady temperature",
+        "cards": [
+          {
+            "title": "The layers of the skin",
+            "text": "The outer epidermis has a cornified layer of dead, waterproof cells, a granular layer, and the Malpighian layer, whose cells divide to replace those worn away. Below it is the dermis, which holds the sweat glands, hair follicles, blood capillaries and nerve endings. Under the dermis is the subcutaneous fat.",
+            "links": [
+              {
+                "words": "cornified layer",
+                "part": "skin-cornified-layer"
+              },
+              {
+                "words": "granular layer",
+                "part": "skin-granular-layer"
+              },
+              {
+                "words": "Malpighian layer",
+                "part": "skin-malpighian-layer"
+              },
+              {
+                "words": "dermis",
+                "part": "skin-dermis"
+              },
+              {
+                "words": "sweat glands",
+                "part": "skin-sweat-gland"
+              },
+              {
+                "words": "hair follicles",
+                "part": "skin-hair-follicle"
+              },
+              {
+                "words": "blood capillaries",
+                "part": "skin-capillaries"
+              },
+              {
+                "words": "subcutaneous fat",
+                "part": "skin-fat"
+              }
+            ]
+          },
+          {
+            "title": "Sweat cools the body as it evaporates",
+            "text": "The skin is an excretory organ because of its sweat, but its greater work is to keep the body temperature steady. When the body is too hot, the sweat glands make more sweat, which comes out at the sweat pores. Its evaporation takes heat from the skin.",
+            "links": [
+              {
+                "words": "sweat glands",
+                "part": "skin-sweat-gland"
+              },
+              {
+                "words": "sweat pores",
+                "part": "skin-sweat-pore"
+              }
+            ]
+          },
+          {
+            "title": "Vasodilation: more blood flows near the surface",
+            "text": "When the body is too hot, the arterioles that supply the capillaries near the surface widen (vasodilation). More blood flows near the surface, and more heat is lost from it.",
+            "callout": {
+              "kind": "mistake",
+              "text": "The capillaries do not move up to the surface, and they do not widen. It is the arterioles that feed them that widen or narrow."
+            }
+          },
+          {
+            "title": "Hairs lie flat in the heat and stand up in the cold",
+            "text": "When the body is too hot, the hair erector muscles relax, so the hairs lie flat. When it is too cold, the erector muscles contract and raise the hairs, which in a furry mammal traps a thicker layer of air as insulation. In humans this only raises goose pimples.",
+            "links": [
+              {
+                "words": "hair erector muscles",
+                "part": "skin-erector-muscle"
+              },
+              {
+                "words": "hairs",
+                "part": "skin-hair"
+              }
+            ]
+          },
+          {
+            "title": "Keeping heat in when the body is cold",
+            "text": "When the body is too cold, little sweat is made, and the arterioles narrow (vasoconstriction), so less blood flows near the surface and less heat is lost. Shivering, quick contractions of the muscles, releases more heat. The subcutaneous fat is an insulator that cuts down the loss of heat.",
+            "links": [
+              {
+                "words": "subcutaneous fat",
+                "part": "skin-fat"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which change in the skin helps to cool the body on a hot day?",
+            "options": [
+              "The arterioles near the surface narrow",
+              "The hair erector muscles contract",
+              "The arterioles near the surface widen",
+              "The sweat glands make less sweat"
+            ],
+            "answer": 2,
+            "why": "Wider arterioles (vasodilation) send more blood near the surface, where it loses heat."
+          },
+          {
+            "ask": "Why is the skin counted as an excretory organ?",
+            "options": [
+              "It makes sebum",
+              "Its sweat removes water, mineral salts and a little urea",
+              "Its Malpighian layer holds melanin",
+              "It detects heat and cold"
+            ],
+            "answer": 1,
+            "why": "Excretion is the removal of wastes of metabolism, and sweat carries urea and excess salts and water out of the body."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "metabolism",
+        "means": "All the chemical reactions that go on inside the cells of a living thing."
+      },
+      {
+        "term": "egestion",
+        "means": "The passing out of undigested food, as faeces, through the anus."
+      },
+      {
+        "term": "secretion",
+        "means": "The release by cells of useful substances that they have made, such as enzymes, hormones and mucus."
+      },
+      {
+        "term": "deamination",
+        "means": "The removal, in the liver, of the nitrogen-containing amino group from excess amino acids; the amino group is turned into urea and the rest is used for energy or stored."
+      },
+      {
+        "term": "ultrafiltration",
+        "means": "Filtration under high pressure: in the glomerulus, small molecules are forced out of the blood into Bowman’s capsule, while blood cells and plasma proteins stay behind."
+      },
+      {
+        "term": "selective reabsorption",
+        "means": "The taking back into the blood, from the filtrate in the tubule, of the substances the body needs, such as glucose, amino acids, most of the water and some salts."
+      },
+      {
+        "term": "glomerular filtrate",
+        "means": "The fluid forced out of the glomerulus into Bowman’s capsule: blood plasma without its proteins."
+      },
+      {
+        "term": "osmosis",
+        "means": "The movement of water molecules from a dilute solution to a more concentrated one through a selectively permeable membrane."
+      },
+      {
+        "term": "active transport",
+        "means": "The movement of a substance across a cell membrane against its concentration gradient, using energy from respiration."
+      },
+      {
+        "term": "osmoregulation",
+        "means": "The control of the water and salt content of the blood and body fluids, so that it stays constant."
+      },
+      {
+        "term": "antidiuretic hormone",
+        "means": "ADH, a hormone released by the pituitary gland that makes the collecting ducts more permeable to water, so that more water is reabsorbed and less urine is passed."
+      },
+      {
+        "term": "uric acid",
+        "means": "A nitrogen-containing waste, much less soluble than urea, of which human urine holds a little."
+      },
+      {
+        "term": "diabetes mellitus",
+        "means": "A disease in which the pancreas makes too little insulin, or the body does not respond to it, so the blood glucose level is too high and glucose appears in the urine."
+      },
+      {
+        "term": "nephritis",
+        "means": "Inflammation of the kidneys, which damages the glomeruli so that protein leaks into the urine."
+      },
+      {
+        "term": "epidermis",
+        "means": "The outer layer of the skin, which has no blood vessels; it is made of the cornified, granular and Malpighian layers."
+      },
+      {
+        "term": "vasodilation",
+        "means": "The widening of the arterioles that supply the capillaries near the skin’s surface, so that more blood flows there and more heat is lost."
+      },
+      {
+        "term": "vasoconstriction",
+        "means": "The narrowing of the arterioles that supply the capillaries near the skin’s surface, so that less blood flows there and heat is kept in."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "kidney-section",
+      "name": "The kidney, in section",
+      "caption": "A kidney cut lengthways. Blood comes in by the renal artery (red) and leaves by the renal vein (blue); the urine made from it (yellow) collects in the pelvis and leaves by the ureter.",
+      "size": [500, 560],
+      "labels": {"left": 240, "right": 760, "offset": 250},
+      "layers": [
+        {"id": "tissue", "name": "Cortex and medulla"},
+        {"id": "urine", "name": "Pelvis and ureter"},
+        {"id": "vessels", "name": "Blood vessels"},
+        {"id": "flow", "name": "Flow of blood and urine", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "vessels", "part": "kidney-renal-artery", "fill": "oxygenated", "tube": 13, "d": "M 492 230 L 316 234 C 294 234, 278 222, 266 198 M 316 234 C 288 236, 252 232, 224 225"},
+        {"layer": "vessels", "part": "kidney-renal-vein", "fill": "deoxygenated", "tube": 15, "d": "M 492 268 L 318 266 C 282 266, 232 266, 200 266 M 318 266 C 290 268, 264 320, 224 356"},
+        {"layer": "tissue", "part": "kidney-cortex", "fill": "tissue-deep", "d": "M 230 50 C 130 40, 60 130, 60 280 C 60 430, 130 520, 230 510 C 300 504, 348 450, 340 392 C 337 372, 322 362, 300 366 C 262 374, 196 345, 198 285 C 196 225, 262 196, 300 204 C 322 208, 337 198, 340 178 C 348 110, 300 56, 230 50 Z"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "lining", "d": "M 276 98 Q 235.6 79.1 198 92 L 241 211.5 Q 248 224 253 212.5 Z"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "tissue-deep", "line": 1.1, "d": "M 260.9 102.8 L 248.5 198.3 M 245.3 101.6 L 246.7 198.1 M 229.7 100.4 L 244.9 198 M 214.1 99.2 L 243.1 197.8"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "lining", "d": "M 160 104 Q 120.4 136 102 192 L 208.7 244.5 Q 220 248.5 215.3 234.5 Z"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "tissue-deep", "line": 1.1, "d": "M 152.4 126.1 L 204.2 226.8 M 140.8 143.7 L 203.2 228.3 M 129.2 161.3 L 202.2 229.8 M 117.6 178.9 L 201.2 231.3"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "lining", "d": "M 97 238 Q 81 285 97 332 L 198 291 Q 210 285 198 279 Z"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "tissue-deep", "line": 1.1, "d": "M 103 256.8 L 184 282.3 M 103 275.6 L 184 284.1 M 103 294.4 L 184 285.9 M 103 313.2 L 184 287.7"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "lining", "d": "M 102 378 Q 120.4 434 160 466 L 215.3 335.5 Q 220 321.5 208.7 325.5 Z"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "tissue-deep", "line": 1.1, "d": "M 117.6 391.1 L 201.2 338.7 M 129.2 408.7 L 202.2 340.2 M 140.8 426.3 L 203.2 341.7 M 152.4 443.9 L 204.2 343.2"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "lining", "d": "M 198 478 Q 235.6 490.9 276 472 L 253 357.5 Q 248 346 241 358.5 Z"},
+        {"layer": "tissue", "part": "kidney-medulla", "fill": "tissue-deep", "line": 1.1, "d": "M 214.1 470.8 L 243.1 372.2 M 229.7 469.6 L 244.9 372 M 245.3 468.4 L 246.7 371.9 M 260.9 467.2 L 248.5 371.7"},
+        {"layer": "tissue", "part": "kidney-pyramid", "fill": "lining", "d": "M 276 98 Q 235.6 79.1 198 92 L 241 211.5 Q 248 224 253 212.5 Z"},
+        {"layer": "tissue", "part": "kidney-pyramid", "fill": "tissue-deep", "line": 1.1, "d": "M 260.9 102.8 L 248.5 198.3 M 245.3 101.6 L 246.7 198.1 M 229.7 100.4 L 244.9 198 M 214.1 99.2 L 243.1 197.8"},
+        {"layer": "tissue", "part": "kidney-nephron", "fill": "fluid", "d": "M 110.9 436.2 A 7.5 7.5 0 1 0 125.9 436.2 A 7.5 7.5 0 1 0 110.9 436.2 Z"},
+        {"layer": "tissue", "part": "kidney-nephron", "fill": "oxygenated", "edge": false, "d": "M 114.4 436.2 A 4 4 0 1 0 122.4 436.2 A 4 4 0 1 0 114.4 436.2 Z"},
+        {"layer": "tissue", "part": "kidney-nephron", "fill": "ink", "line": 1.8, "d": "M 124.5 432.3 Q 118.3 422.8 127.7 425.7 Q 135.7 428.8 133.8 421.8 L 172.3 378.4 Q 179.2 376.6 178.3 383.7 L 137.2 430.1 Q 133.4 437.4 138.4 439.3 Q 146.3 440.9 147.3 433.8 M 136.7 445.7 L 147.3 433.8 L 212.3 336.1"},
+        {"layer": "tissue", "part": "kidney-capsule", "fill": "bone", "tube": 5, "d": "M 230 50 C 130 40, 60 130, 60 280 C 60 430, 130 520, 230 510 C 300 504, 348 450, 340 392 C 337 372, 322 362, 300 366 C 262 374, 196 345, 198 285 C 196 225, 262 196, 300 204 C 322 208, 337 198, 340 178 C 348 110, 300 56, 230 50 Z"},
+        {"layer": "urine", "part": "kidney-ureter", "fill": "fluid", "tube": 15, "d": "M 318 302 C 362 302, 392 330, 392 384 L 392 546"},
+        {"layer": "urine", "part": "kidney-pelvis", "fill": "fluid", "d": "M 231 300.9 L 195.3 294.1 L 200.7 275.9 L 234.4 289.4 A 25 25 0 0 1 237.1 285.6 L 204.2 245 L 219.8 234 L 246.9 278.7 A 25 25 0 0 1 247.6 278.4 L 237.5 212.9 L 256.5 211.1 L 259.6 277.3 A 25 25 0 0 1 277.4 289 L 324 293.8 L 324 310.2 L 277.4 315 A 25 25 0 0 1 258.1 326.9 L 256.4 359.5 L 237.6 356.5 L 246.2 325 A 25 25 0 0 1 238.9 320.2 L 217.2 338.5 L 206.8 322.5 L 232.4 310.2 A 25 25 0 0 1 231 300.9 Z"},
+        {"layer": "urine", "part": "kidney-pelvis", "fill": "fluid", "edge": false, "d": "M 320 295 L 328 295 L 328 309 L 320 309 Z"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 486 230 L 322 234"},
+        {"layer": "flow", "d": "M 324 266 L 482 268"},
+        {"layer": "flow", "fill": "keratin", "d": "M 330 302 C 366 304, 392 332, 392 384 L 392 534"}
+      ],
+      "parts": [
+        {"id": "kidney-capsule", "name": "Capsule", "layer": "tissue", "at": [117, 94], "side": "left", "y": 80,
+          "note": "A thin, tough coat of fibrous tissue that covers the kidney and protects it.",
+          "ask": "What is the tough fibrous covering of the kidney called?"},
+        {"id": "kidney-medulla", "name": "Medulla", "layer": "tissue", "at": [140, 168], "side": "left", "y": 176,
+          "note": "The inner region of the kidney, made up of the cone-shaped pyramids. The loops of Henle and the collecting ducts of the nephrons lie here, which is why it looks striped.",
+          "ask": "Which region of the kidney contains the loops of Henle and the collecting ducts?"},
+        {"id": "kidney-cortex", "name": "Cortex", "layer": "tissue", "at": [79, 285], "side": "left", "y": 285,
+          "note": "The outer region of the kidney, under the capsule. The Bowman’s capsules, glomeruli and convoluted tubules of the nephrons lie here, so this is where the blood is filtered.",
+          "ask": "In which region of the kidney are the glomeruli found?"},
+        {"id": "kidney-nephron", "name": "Nephron (drawn enlarged)", "layer": "tissue", "at": [158, 401], "side": "left", "y": 440,
+          "note": "The working unit of the kidney, also called a urinary tubule: it filters the blood and forms urine. Each kidney has about a million, too small to see with the eye; this one is drawn very much enlarged to show how it lies, with its Bowman’s capsule in the cortex and its loop of Henle and collecting duct in the medulla.",
+          "ask": "What is the working (functional) unit of the kidney called?"},
+        {"id": "kidney-pyramid", "name": "Pyramid", "layer": "tissue", "at": [238, 150], "side": "right", "y": 120,
+          "note": "One of the cone-shaped blocks that make up the medulla. Its collecting ducts open at its tip, from which urine drips into the pelvis.",
+          "ask": "What is each cone-shaped block of the medulla called?"},
+        {"id": "kidney-renal-artery", "name": "Renal artery", "layer": "vessels", "at": [430, 231], "side": "right", "y": 200,
+          "note": "A branch of the aorta. It brings oxygenated blood, carrying urea and other wastes from the body, into the kidney at high pressure.",
+          "ask": "Which vessel brings blood carrying urea into the kidney?"},
+        {"id": "kidney-renal-vein", "name": "Renal vein", "layer": "vessels", "at": [444, 267], "side": "right", "y": 276,
+          "note": "Carries deoxygenated blood from the kidney to the inferior vena cava. The kidney has removed most of the urea, so this blood has less urea than the blood in any other vessel.",
+          "ask": "Which blood vessel carries the blood with the least urea?"},
+        {"id": "kidney-pelvis", "name": "Pelvis", "layer": "urine", "at": [258, 304], "side": "right", "y": 400,
+          "note": "The funnel-shaped space in the hollow of the kidney. Its branches collect the urine that drips from the tips of the pyramids, and it narrows to become the ureter.",
+          "ask": "Which funnel-shaped space collects urine from the pyramids?"},
+        {"id": "kidney-ureter", "name": "Ureter", "layer": "urine", "at": [392, 480], "side": "right", "y": 486,
+          "note": "A narrow tube with muscular walls that carries urine from the pelvis of the kidney to the urinary bladder, where it is stored.",
+          "ask": "Which tube carries urine from the kidney to the urinary bladder?"}
+      ]
+    },
+    {
+      "id": "nephron",
+      "name": "A nephron",
+      "caption": "One nephron (urinary tubule) with its blood supply, drawn as a diagram and very much enlarged. Red is blood arriving from the renal artery, purple is blood in the capillaries round the tubule, blue is blood leaving for the renal vein; yellow is the filtrate that becomes urine.",
+      "size": [500, 560],
+      "labels": {"left": 240, "right": 760, "offset": 250},
+      "layers": [
+        {"id": "regions", "name": "Cortex and medulla"},
+        {"id": "tubule", "name": "The tubule"},
+        {"id": "blood", "name": "Blood vessels"},
+        {"id": "flow", "name": "Flow of blood and filtrate", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "regions", "part": "nephron-cortex", "fill": "lining", "d": "M 26 22 L 474 22 Q 488 22 488 36 L 488 300 Q 488 300 488 300 L 12 300 Q 12 300 12 300 L 12 36 Q 12 22 26 22 Z"},
+        {"layer": "regions", "part": "nephron-medulla", "fill": "tissue", "d": "M 12 300 L 488 300 Q 488 300 488 300 L 488 524 Q 488 538 474 538 L 26 538 Q 12 538 12 524 L 12 300 Q 12 300 12 300 Z"},
+        {"layer": "tubule", "part": "nephron-proximal-tubule", "fill": "fluid", "tube": 13, "d": "M 166 120 C 200 120, 196 78, 222 78 C 250 78, 236 132, 262 132 C 290 132, 276 74, 302 78 C 328 82, 318 150, 298 160 C 280 170, 270 176, 270 200"},
+        {"layer": "tubule", "part": "nephron-loop-of-henle", "fill": "fluid", "tube": 9, "d": "M 270 200 L 270 450 C 270 485, 320 485, 320 450 L 320 230"},
+        {"layer": "tubule", "part": "nephron-distal-tubule", "fill": "fluid", "tube": 13, "d": "M 320 230 C 320 200, 362 208, 370 184 C 378 160, 350 150, 358 124 C 366 98, 408 100, 408 130 C 408 158, 388 168, 396 192 C 402 210, 424 216, 448 222"},
+        {"layer": "tubule", "part": "nephron-collecting-duct", "fill": "fluid", "tube": 18, "d": "M 488 108 C 466 110, 446 130, 446 170 L 446 538"},
+        {"layer": "tubule", "part": "nephron-collecting-duct", "fill": "fluid", "edge": false, "d": "M 431 215.8 L 439 215.8 L 439 228.2 L 431 228.2 Z"},
+        {"layer": "tubule", "part": "nephron-bowmans-capsule", "fill": "fluid", "d": "M 84 120 A 44 44 0 1 0 172 120 A 44 44 0 1 0 84 120 Z"},
+        {"layer": "tubule", "part": "nephron-bowmans-capsule", "fill": "fluid", "edge": false, "d": "M 168 114 L 177 114 L 177 126 L 168 126 Z"},
+        {"layer": "blood", "part": "nephron-glomerulus", "fill": "oxygenated", "tube": 8.5, "d": "M 90 100 C 114 106, 154 92, 154 108 C 154 124, 112 108, 110 120 C 108 132, 156 122, 154 136 C 152 150, 116 142, 92 146"},
+        {"layer": "blood", "part": "nephron-afferent-arteriole", "fill": "oxygenated", "tube": 13, "d": "M 12 52 C 40 58, 64 92, 90 100"},
+        {"layer": "blood", "part": "nephron-efferent-arteriole", "fill": "oxygenated", "tube": 6, "d": "M 92 146 C 62 150, 50 176, 70 190 C 100 206, 150 198, 182 178"},
+        {"layer": "blood", "part": "nephron-capillaries", "fill": "mixed", "tube": 4.5, "d": "M 182 178 C 196 162, 204 132, 222 130 C 242 128, 244 84, 262 82 C 282 80, 284 128, 304 132 C 330 138, 346 172, 324 196 C 308 214, 262 214, 252 244 C 244 272, 340 268, 344 296 C 348 324, 250 318, 246 346 C 242 374, 340 368, 344 396 C 348 424, 250 418, 246 446 C 244 466, 300 480, 300 498 C 300 512, 270 518, 250 516"},
+        {"layer": "blood", "part": "nephron-venule", "fill": "deoxygenated", "tube": 10, "d": "M 250 516 C 190 512, 130 470, 110 400 C 98 352, 60 322, 12 318"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 18 54 C 40 60, 62 90, 84 98"},
+        {"layer": "flow", "d": "M 88 147 C 62 150, 50 176, 70 190 C 100 206, 148 198, 176 181"},
+        {"layer": "flow", "d": "M 244 516 C 190 512, 130 470, 110 400 C 98 352, 60 322, 20 318"},
+        {"layer": "flow", "fill": "keratin", "d": "M 176 120 C 200 120, 196 78, 222 78 C 250 78, 236 132, 262 132 C 290 132, 276 74, 302 78 C 328 82, 318 150, 298 160 C 280 170, 270 176, 270 200 L 270 450 C 270 485, 320 485, 320 450 L 320 230 C 320 200, 362 208, 370 184 C 378 160, 350 150, 358 124 C 366 98, 408 100, 408 130 C 408 158, 388 168, 396 192 C 402 210, 424 216, 432 220"},
+        {"layer": "flow", "fill": "keratin", "d": "M 446 240 L 446 524"}
+      ],
+      "words": [
+        {"layer": "tubule", "at": [446, 554], "text": "urine"}
+      ],
+      "parts": [
+        {"id": "nephron-afferent-arteriole", "name": "Afferent arteriole", "layer": "blood", "at": [38, 65], "side": "left", "y": 44,
+          "note": "A small branch of the renal artery that brings blood to the glomerulus. It is wider than the efferent arteriole that leaves, so blood is held back in the glomerulus and its pressure rises.",
+          "ask": "Which vessel brings blood into the glomerulus?"},
+        {"id": "nephron-glomerulus", "name": "Glomerulus", "layer": "blood", "at": [133, 116], "side": "left", "y": 96,
+          "note": "A knot of blood capillaries inside Bowman’s capsule. The high pressure of the blood forces water, glucose, amino acids, mineral salts and urea out through the thin capillary walls: this is ultrafiltration. Blood cells and plasma proteins are too large to pass and stay in the blood.",
+          "ask": "What is the knot of capillaries where ultrafiltration takes place called?"},
+        {"id": "nephron-bowmans-capsule", "name": "Bowman’s capsule", "layer": "tubule", "at": [152, 152], "side": "left", "y": 148,
+          "note": "The cup-shaped start of the tubule, with a double wall, which surrounds the glomerulus and collects the glomerular filtrate. The capsule and its glomerulus together are called a Malpighian body (or corpuscle).",
+          "ask": "Which cup-shaped structure collects the filtrate forced out of the blood?"},
+        {"id": "nephron-efferent-arteriole", "name": "Efferent arteriole", "layer": "blood", "at": [64, 186], "side": "left", "y": 200,
+          "note": "Carries blood away from the glomerulus. It is narrower than the afferent arteriole, which keeps the pressure in the glomerulus high. It then divides into the capillaries round the tubule.",
+          "ask": "Which narrow vessel carries blood away from the glomerulus?"},
+        {"id": "nephron-venule", "name": "Branch of the renal vein", "layer": "blood", "at": [50, 327], "side": "left", "y": 286,
+          "note": "Collects the blood from the capillaries round the tubule. This blood has lost most of its urea and its excess water and salts, and has taken back its glucose, its amino acids and the water it needs.",
+          "ask": "Which vessel carries the filtered blood away from the nephron?"},
+        {"id": "nephron-capillaries", "name": "Blood capillaries", "layer": "blood", "at": [246, 346], "side": "left", "y": 352,
+          "note": "A network of capillaries, formed from the efferent arteriole, that lies close against the tubule. The glucose, amino acids, water and salts reabsorbed from the filtrate pass back into the blood here.",
+          "ask": "Into which vessels do the reabsorbed glucose and water pass?"},
+        {"id": "nephron-loop-of-henle", "name": "Loop of Henle", "layer": "tubule", "at": [295, 476], "side": "left", "y": 476,
+          "note": "The U-shaped part of the tubule, which dips into the medulla. Water leaves its descending limb by osmosis, and salts are pumped out of its ascending limb into the tissue of the medulla. This keeps the medulla salty, so that water can be drawn out of the collecting duct.",
+          "ask": "Which U-shaped part of the nephron dips into the medulla?"},
+        {"id": "nephron-proximal-tubule", "name": "Proximal convoluted tubule", "layer": "tubule", "at": [302, 78], "side": "right", "y": 46,
+          "note": "The first coiled part of the tubule, in the cortex. Most selective reabsorption happens here: all the glucose and amino acids and some of the salts are taken back into the blood by active transport, and most of the water follows by osmosis. Its cells have microvilli and many mitochondria for this work.",
+          "ask": "In which part of the nephron is all the glucose reabsorbed?"},
+        {"id": "nephron-distal-tubule", "name": "Distal convoluted tubule", "layer": "tubule", "at": [408, 130], "side": "right", "y": 150,
+          "note": "The second coiled part of the tubule, in the cortex. More salts and water are reabsorbed here, as much as the body needs at the time, which helps to control the salt content and the pH of the blood.",
+          "ask": "Which coiled part of the nephron leads into the collecting duct?"},
+        {"id": "nephron-cortex", "name": "Cortex", "layer": "regions", "at": [404, 266], "side": "right", "y": 266,
+          "note": "The outer region of the kidney. Bowman’s capsule, the glomerulus and both convoluted tubules of every nephron lie here.",
+          "ask": "In which region of the kidney does a Bowman’s capsule lie?"},
+        {"id": "nephron-collecting-duct", "name": "Collecting duct", "layer": "tubule", "at": [446, 380], "side": "right", "y": 380,
+          "note": "Receives the fluid from several nephrons and carries it through the medulla to the pelvis of the kidney. The hormone ADH makes its wall more permeable to water: with much ADH more water is reabsorbed and the urine is concentrated; with little ADH the urine is dilute.",
+          "ask": "On which tube does ADH act to control how much water is reabsorbed?"},
+        {"id": "nephron-medulla", "name": "Medulla", "layer": "regions", "at": [392, 505], "side": "right", "y": 505,
+          "note": "The inner region of the kidney, through which the loop of Henle and the collecting duct run. Its tissue fluid is salty, and this draws water out of the collecting duct by osmosis.",
+          "ask": "In which region of the kidney does the loop of Henle lie?"}
+      ]
+    },
+    {
+      "id": "skin-section",
+      "name": "The skin, in section",
+      "caption": "A block of mammalian skin cut straight down, very much enlarged: the epidermis in three layers at the top, the dermis under it, and the fat beneath.",
+      "size": [500, 560],
+      "labels": {"left": 240, "right": 760, "offset": 250},
+      "layers": [
+        {"id": "skin", "name": "Epidermis, dermis and fat"},
+        {"id": "hair", "name": "Hair and its muscle"},
+        {"id": "sweat", "name": "Sweat gland"},
+        {"id": "supply", "name": "Blood vessels and nerve"},
+        {"id": "flow", "name": "Blood flow", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "skin", "part": "skin-dermis", "fill": "lining", "d": "M 14 100 L 486 100 L 486 422 L 14 422 Z"},
+        {"layer": "skin", "part": "skin-fat", "fill": "plasma", "d": "M 14 418 C 37.6 418, 49.4 410, 73 410 C 96.6 410, 108.4 418, 132 418 C 155.6 418, 167.4 410, 191 410 C 214.6 410, 226.4 418, 250 418 C 273.6 418, 285.4 410, 309 410 C 332.6 410, 344.4 418, 368 418 C 391.6 418, 403.4 410, 427 410 C 450.6 410, 462.4 418, 486 418 L 486 546 L 14 546 Z"},
+        {"layer": "skin", "part": "skin-fat", "fill": "fat", "d": "M 17.5 440 A 17.5 17.5 0 1 0 52.5 440 A 17.5 17.5 0 1 0 17.5 440 Z M 56.8 440 A 17.5 17.5 0 1 0 91.8 440 A 17.5 17.5 0 1 0 56.8 440 Z M 96.1 440 A 17.5 17.5 0 1 0 131.1 440 A 17.5 17.5 0 1 0 96.1 440 Z M 135.4 440 A 17.5 17.5 0 1 0 170.4 440 A 17.5 17.5 0 1 0 135.4 440 Z M 174.7 440 A 17.5 17.5 0 1 0 209.7 440 A 17.5 17.5 0 1 0 174.7 440 Z M 214 440 A 17.5 17.5 0 1 0 249 440 A 17.5 17.5 0 1 0 214 440 Z M 253.3 440 A 17.5 17.5 0 1 0 288.3 440 A 17.5 17.5 0 1 0 253.3 440 Z M 292.6 440 A 17.5 17.5 0 1 0 327.6 440 A 17.5 17.5 0 1 0 292.6 440 Z M 331.9 440 A 17.5 17.5 0 1 0 366.9 440 A 17.5 17.5 0 1 0 331.9 440 Z M 371.2 440 A 17.5 17.5 0 1 0 406.2 440 A 17.5 17.5 0 1 0 371.2 440 Z M 410.5 440 A 17.5 17.5 0 1 0 445.5 440 A 17.5 17.5 0 1 0 410.5 440 Z M 449.8 440 A 17.5 17.5 0 1 0 484.8 440 A 17.5 17.5 0 1 0 449.8 440 Z M 37.1 474 A 17.5 17.5 0 1 0 72.1 474 A 17.5 17.5 0 1 0 37.1 474 Z M 76.4 474 A 17.5 17.5 0 1 0 111.4 474 A 17.5 17.5 0 1 0 76.4 474 Z M 115.7 474 A 17.5 17.5 0 1 0 150.7 474 A 17.5 17.5 0 1 0 115.7 474 Z M 155 474 A 17.5 17.5 0 1 0 190 474 A 17.5 17.5 0 1 0 155 474 Z M 194.3 474 A 17.5 17.5 0 1 0 229.3 474 A 17.5 17.5 0 1 0 194.3 474 Z M 233.6 474 A 17.5 17.5 0 1 0 268.6 474 A 17.5 17.5 0 1 0 233.6 474 Z M 272.9 474 A 17.5 17.5 0 1 0 307.9 474 A 17.5 17.5 0 1 0 272.9 474 Z M 312.2 474 A 17.5 17.5 0 1 0 347.2 474 A 17.5 17.5 0 1 0 312.2 474 Z M 351.5 474 A 17.5 17.5 0 1 0 386.5 474 A 17.5 17.5 0 1 0 351.5 474 Z M 390.8 474 A 17.5 17.5 0 1 0 425.8 474 A 17.5 17.5 0 1 0 390.8 474 Z M 430.1 474 A 17.5 17.5 0 1 0 465.1 474 A 17.5 17.5 0 1 0 430.1 474 Z M 17.5 508 A 17.5 17.5 0 1 0 52.5 508 A 17.5 17.5 0 1 0 17.5 508 Z M 56.8 508 A 17.5 17.5 0 1 0 91.8 508 A 17.5 17.5 0 1 0 56.8 508 Z M 96.1 508 A 17.5 17.5 0 1 0 131.1 508 A 17.5 17.5 0 1 0 96.1 508 Z M 135.4 508 A 17.5 17.5 0 1 0 170.4 508 A 17.5 17.5 0 1 0 135.4 508 Z M 174.7 508 A 17.5 17.5 0 1 0 209.7 508 A 17.5 17.5 0 1 0 174.7 508 Z M 214 508 A 17.5 17.5 0 1 0 249 508 A 17.5 17.5 0 1 0 214 508 Z M 253.3 508 A 17.5 17.5 0 1 0 288.3 508 A 17.5 17.5 0 1 0 253.3 508 Z M 292.6 508 A 17.5 17.5 0 1 0 327.6 508 A 17.5 17.5 0 1 0 292.6 508 Z M 331.9 508 A 17.5 17.5 0 1 0 366.9 508 A 17.5 17.5 0 1 0 331.9 508 Z M 371.2 508 A 17.5 17.5 0 1 0 406.2 508 A 17.5 17.5 0 1 0 371.2 508 Z M 410.5 508 A 17.5 17.5 0 1 0 445.5 508 A 17.5 17.5 0 1 0 410.5 508 Z M 449.8 508 A 17.5 17.5 0 1 0 484.8 508 A 17.5 17.5 0 1 0 449.8 508 Z"},
+        {"layer": "skin", "part": "skin-malpighian-layer", "fill": "skin-deep", "d": "M 14 102 L 486 102 L 486 136 C 474.2 136, 468.3 116, 456.5 116 C 444.7 116, 438.8 136, 427 136 C 415.2 136, 409.3 116, 397.5 116 C 385.7 116, 379.8 136, 368 136 C 356.2 136, 350.3 116, 338.5 116 C 326.7 116, 320.8 136, 309 136 C 297.2 136, 291.3 116, 279.5 116 C 267.7 116, 261.8 136, 250 136 C 238.2 136, 232.3 116, 220.5 116 C 208.7 116, 202.8 136, 191 136 C 179.2 136, 173.3 116, 161.5 116 C 149.7 116, 143.8 136, 132 136 C 120.2 136, 114.3 116, 102.5 116 C 90.7 116, 84.8 136, 73 136 C 61.2 136, 55.3 116, 43.5 116 C 31.7 116, 25.8 136, 14 136 Z"},
+        {"layer": "skin", "part": "skin-granular-layer", "fill": "skin", "d": "M 14 82 L 486 82 L 486 102 L 14 102 Z"},
+        {"layer": "skin", "part": "skin-granular-layer", "fill": "skin-deep", "edge": false, "d": "M 22.7 95 A 1.3 1.3 0 1 0 25.3 95 A 1.3 1.3 0 1 0 22.7 95 Z M 43.2 89 A 1.3 1.3 0 1 0 45.8 89 A 1.3 1.3 0 1 0 43.2 89 Z M 63.7 95 A 1.3 1.3 0 1 0 66.3 95 A 1.3 1.3 0 1 0 63.7 95 Z M 84.2 89 A 1.3 1.3 0 1 0 86.8 89 A 1.3 1.3 0 1 0 84.2 89 Z M 104.7 95 A 1.3 1.3 0 1 0 107.3 95 A 1.3 1.3 0 1 0 104.7 95 Z M 125.2 89 A 1.3 1.3 0 1 0 127.8 89 A 1.3 1.3 0 1 0 125.2 89 Z M 145.7 95 A 1.3 1.3 0 1 0 148.3 95 A 1.3 1.3 0 1 0 145.7 95 Z M 166.2 89 A 1.3 1.3 0 1 0 168.8 89 A 1.3 1.3 0 1 0 166.2 89 Z M 186.7 95 A 1.3 1.3 0 1 0 189.3 95 A 1.3 1.3 0 1 0 186.7 95 Z M 207.2 89 A 1.3 1.3 0 1 0 209.8 89 A 1.3 1.3 0 1 0 207.2 89 Z M 227.7 95 A 1.3 1.3 0 1 0 230.3 95 A 1.3 1.3 0 1 0 227.7 95 Z M 248.2 89 A 1.3 1.3 0 1 0 250.8 89 A 1.3 1.3 0 1 0 248.2 89 Z M 268.7 95 A 1.3 1.3 0 1 0 271.3 95 A 1.3 1.3 0 1 0 268.7 95 Z M 289.2 89 A 1.3 1.3 0 1 0 291.8 89 A 1.3 1.3 0 1 0 289.2 89 Z M 309.7 95 A 1.3 1.3 0 1 0 312.3 95 A 1.3 1.3 0 1 0 309.7 95 Z M 330.2 89 A 1.3 1.3 0 1 0 332.8 89 A 1.3 1.3 0 1 0 330.2 89 Z M 350.7 95 A 1.3 1.3 0 1 0 353.3 95 A 1.3 1.3 0 1 0 350.7 95 Z M 371.2 89 A 1.3 1.3 0 1 0 373.8 89 A 1.3 1.3 0 1 0 371.2 89 Z M 391.7 95 A 1.3 1.3 0 1 0 394.3 95 A 1.3 1.3 0 1 0 391.7 95 Z M 412.2 89 A 1.3 1.3 0 1 0 414.8 89 A 1.3 1.3 0 1 0 412.2 89 Z M 432.7 95 A 1.3 1.3 0 1 0 435.3 95 A 1.3 1.3 0 1 0 432.7 95 Z M 453.2 89 A 1.3 1.3 0 1 0 455.8 89 A 1.3 1.3 0 1 0 453.2 89 Z M 473.7 95 A 1.3 1.3 0 1 0 476.3 95 A 1.3 1.3 0 1 0 473.7 95 Z"},
+        {"layer": "skin", "part": "skin-cornified-layer", "fill": "bone", "d": "M 14 62.5 C 23.4 62.5, 28.2 59.5, 37.6 59.5 C 47 59.5, 51.8 62.5, 61.2 62.5 C 70.6 62.5, 75.4 59.5, 84.8 59.5 C 94.2 59.5, 99 62.5, 108.4 62.5 C 117.8 62.5, 122.6 59.5, 132 59.5 C 141.4 59.5, 146.2 62.5, 155.6 62.5 C 165 62.5, 169.8 59.5, 179.2 59.5 C 188.6 59.5, 193.4 62.5, 202.8 62.5 C 212.2 62.5, 217 59.5, 226.4 59.5 C 235.8 59.5, 240.6 62.5, 250 62.5 C 259.4 62.5, 264.2 59.5, 273.6 59.5 C 283 59.5, 287.8 62.5, 297.2 62.5 C 306.6 62.5, 311.4 59.5, 320.8 59.5 C 330.2 59.5, 335 62.5, 344.4 62.5 C 353.8 62.5, 358.6 59.5, 368 59.5 C 377.4 59.5, 382.2 62.5, 391.6 62.5 C 401 62.5, 405.8 59.5, 415.2 59.5 C 424.6 59.5, 429.4 62.5, 438.8 62.5 C 448.2 62.5, 453 59.5, 462.4 59.5 C 471.8 59.5, 476.6 62.5, 486 62.5 L 486 82 L 14 82 Z"},
+        {"layer": "skin", "part": "skin-cornified-layer", "fill": "skin-deep", "line": 0.9, "d": "M 20 68 L 96 68 M 150 68 L 250 68 M 270 70 L 356 70 M 392 68 L 480 68 M 30 75 L 100 75 M 160 75 L 300 75 M 320 76 L 400 76 M 440 75 L 474 75"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "deoxygenated", "tube": 6, "d": "M 14 400 L 486 400"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "oxygenated", "tube": 6, "d": "M 14 386 L 486 386"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "deoxygenated", "tube": 4.4, "d": "M 279.5 123 C 284.5 123, 286.5 129, 286.5 143 L 286.5 400"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "oxygenated", "tube": 4.4, "d": "M 272.5 386 L 272.5 143 C 272.5 129, 274.5 123, 279.5 123"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "deoxygenated", "tube": 4.4, "d": "M 338.5 123 C 343.5 123, 345.5 129, 345.5 143 L 345.5 400"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "oxygenated", "tube": 4.4, "d": "M 331.5 386 L 331.5 143 C 331.5 129, 333.5 123, 338.5 123"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "deoxygenated", "tube": 3.2, "d": "M 462 318 C 472 340, 470 370, 462 400"},
+        {"layer": "supply", "part": "skin-capillaries", "fill": "oxygenated", "tube": 3.2, "d": "M 392 386 C 384 360, 388 330, 398 316 C 410 298, 452 296, 462 318"},
+        {"layer": "supply", "part": "skin-nerve-ending", "fill": "nerve", "line": 3, "d": "M 372 546 C 368 480, 380 430, 378 380 C 376 330, 382 280, 388 230 C 392 200, 397 180, 397.5 154"},
+        {"layer": "supply", "part": "skin-nerve-ending", "fill": "nerve", "line": 1.8, "d": "M 389 222 C 380 196, 370 176, 368 150 C 367 138, 370 128, 368 113 M 368 150 C 374 138, 377 130, 376 118 M 368 150 C 362 140, 360 132, 361 119"},
+        {"layer": "supply", "part": "skin-nerve-ending", "fill": "nerve", "d": "M 390.5 140 A 7 13.5 0 1 0 404.5 140 A 7 13.5 0 1 0 390.5 140 Z"},
+        {"layer": "supply", "part": "skin-nerve-ending", "fill": "ink", "line": 0.9, "d": "M 392.5 133 L 402.5 133 M 391 140 L 404 140 M 392.5 147 L 402.5 147"},
+        {"layer": "sweat", "part": "skin-sweat-gland", "fill": "gland", "tube": 9, "d": "M 423 296 C 403 296, 397 314, 413 318 C 435 324, 455 310, 455 322 C 455 336, 403 324, 401 338 C 399 352, 457 340, 455 352 C 453 364, 415 358, 407 352"},
+        {"layer": "sweat", "part": "skin-sweat-duct", "fill": "gland", "tube": 5, "d": "M 423 296 C 437 268, 415 248, 425 218 C 435 190, 419 174, 425 150 C 427 140, 435 136, 427 128 C 417 120, 439 114, 427 106 C 417 100, 437 94, 427 86 C 419 80, 433 74, 427 62"},
+        {"layer": "sweat", "part": "skin-sweat-pore", "fill": "air", "d": "M 417 59 Q 427 73 437 59 Q 427 64.5 417 59 Z"},
+        {"layer": "hair", "part": "skin-erector-muscle", "fill": "muscle", "d": "M 62 132 C 92 198, 138 270, 178 328 C 148 262, 104 192, 72 133 Z"},
+        {"layer": "hair", "part": "skin-sebaceous-gland", "fill": "fat", "d": "M 147 176 C 138 162, 120 168, 121 184 C 112 194, 116 214, 130 214 C 136 226, 152 224, 154 206 Z"},
+        {"layer": "hair", "part": "skin-hair-follicle", "fill": "skin-deep", "tube": 15, "d": "M 129.3 98 L 191.3 350"},
+        {"layer": "hair", "part": "skin-hair-follicle", "fill": "skin-deep", "d": "M 180.8 356 A 13 16 0 1 0 206.8 356 A 13 16 0 1 0 180.8 356 Z"},
+        {"layer": "hair", "part": "skin-hair-follicle", "fill": "skin-deep", "edge": false, "d": "M 183.4 344 L 196.4 344 L 198.3 352 L 185.3 352 Z"},
+        {"layer": "hair", "part": "skin-hair-follicle", "fill": "tissue", "d": "M 191.8 370.5 Q 194.8 344 205.8 369 Z"},
+        {"layer": "hair", "part": "skin-hair", "fill": "keratin", "line": 5.5, "d": "M 191.8 352 L 107.2 8"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 272.5 376 L 272.5 153"},
+        {"layer": "flow", "d": "M 286.5 153 L 286.5 388"},
+        {"layer": "flow", "d": "M 331.5 376 L 331.5 153"},
+        {"layer": "flow", "d": "M 345.5 153 L 345.5 388"},
+        {"layer": "flow", "d": "M 20 386 L 262 386"},
+        {"layer": "flow", "d": "M 264 400 L 22 400"}
+      ],
+      "parts": [
+        {"id": "skin-hair", "name": "Hair", "layer": "hair", "at": [113, 30], "side": "left", "y": 26,
+          "note": "A thread of dead cells filled with the protein keratin, made by the dividing cells at the base of the follicle. Hairs hold a layer of still air against the skin, which cuts down the loss of heat, and they are sensitive to touch.",
+          "ask": "What grows from a follicle and holds a layer of still air against the skin?"},
+        {"id": "skin-cornified-layer", "name": "Cornified layer", "layer": "skin", "at": [66, 71], "side": "left", "y": 60,
+          "note": "The outermost layer of the epidermis: flat, dead cells full of keratin. It is tough and waterproof, so it cuts down the loss of water, keeps germs out and protects the living cells below from friction. It is worn away all the time and replaced from below.",
+          "ask": "Which layer of the epidermis is made of dead, flattened cells?"},
+        {"id": "skin-malpighian-layer", "name": "Malpighian layer", "layer": "skin", "at": [26, 117], "side": "left", "y": 108,
+          "note": "The innermost layer of the epidermis. Its cells divide all the time by mitosis to replace the cells worn off the surface. They also hold the dark pigment melanin, which gives the skin its colour and absorbs the harmful ultraviolet rays of the sun.",
+          "ask": "Which layer of the epidermis makes new cells and contains melanin?"},
+        {"id": "skin-erector-muscle", "name": "Hair erector muscle", "layer": "hair", "at": [91, 176], "side": "left", "y": 160,
+          "note": "A small muscle that joins the hair follicle to the base of the epidermis. In the cold it contracts and pulls the hair upright, so that the fur holds a thicker layer of air (in humans this only raises goose pimples). In the heat it relaxes and the hair lies flat.",
+          "ask": "Which muscle pulls a hair upright when the body is cold?"},
+        {"id": "skin-sebaceous-gland", "name": "Sebaceous gland", "layer": "hair", "at": [134, 196], "side": "left", "y": 212,
+          "note": "A gland that opens into the hair follicle. It secretes sebum, an oily substance that keeps the hair and the skin supple and waterproof and slows the growth of bacteria.",
+          "ask": "Which gland secretes the oil that keeps hair and skin supple and waterproof?"},
+        {"id": "skin-dermis", "name": "Dermis", "layer": "skin", "at": [48, 276], "side": "left", "y": 268,
+          "note": "The thick inner layer of the skin, of connective tissue with elastic fibres. The blood capillaries, sweat glands, hair follicles, sebaceous glands and sensory nerve endings all lie in it.",
+          "ask": "Which layer of the skin holds the sweat glands, hair follicles and blood vessels?"},
+        {"id": "skin-hair-follicle", "name": "Hair follicle", "layer": "hair", "at": [187, 334], "side": "left", "y": 334,
+          "note": "A deep pit, lined with cells of the Malpighian layer, in which a hair grows. The cells at its base, fed by blood capillaries in the papilla, divide to make the hair.",
+          "ask": "What is the pit in the skin from which a hair grows called?"},
+        {"id": "skin-fat", "name": "Subcutaneous fat", "layer": "skin", "at": [92, 474], "side": "left", "y": 474,
+          "note": "A layer of fat-storing cells (adipose tissue) under the dermis. It is an insulator, so it cuts down the loss of heat; it is a store of energy; and it cushions the body against knocks.",
+          "ask": "Which layer under the dermis insulates the body and stores energy?"},
+        {"id": "skin-sweat-pore", "name": "Sweat pore", "layer": "sweat", "at": [427, 61], "side": "right", "y": 26,
+          "note": "The opening of a sweat duct on the surface of the skin. Sweat comes out here and evaporates, taking heat from the body.",
+          "ask": "What is the opening through which sweat reaches the surface of the skin called?"},
+        {"id": "skin-granular-layer", "name": "Granular layer", "layer": "skin", "at": [468, 92], "side": "right", "y": 74,
+          "note": "The middle layer of the epidermis. Its living cells, pushed up from the Malpighian layer, slowly fill with granules of keratin, flatten and die, and so become the cornified layer.",
+          "ask": "In which layer of the epidermis do the living cells fill with keratin and die?"},
+        {"id": "skin-nerve-ending", "name": "Sensory nerve ending", "layer": "supply", "at": [398, 140], "side": "right", "y": 124,
+          "note": "Receptors in the skin that detect touch, pressure, pain, heat and cold, and send impulses along nerve fibres to the brain. Some lie in the dermis; the bare endings that detect pain reach into the epidermis. They make the skin a sense organ.",
+          "ask": "What in the skin detects touch, pain and temperature?"},
+        {"id": "skin-capillaries", "name": "Blood capillaries", "layer": "supply", "at": [346, 196], "side": "right", "y": 180,
+          "note": "Bring food and oxygen to the skin, and the water, salts and urea from which sweat is made. When the body is hot the arterioles that feed the capillaries near the surface widen (vasodilation), so more blood flows near the surface and more heat is lost; in the cold they narrow (vasoconstriction) and heat is kept in.",
+          "ask": "Which vessels carry more blood close to the surface of the skin when the body is hot?"},
+        {"id": "skin-sweat-duct", "name": "Sweat duct", "layer": "sweat", "at": [426, 258], "side": "right", "y": 240,
+          "note": "The narrow tube that carries sweat from the sweat gland up through the dermis and the epidermis to the sweat pore.",
+          "ask": "Which tube carries sweat from the gland up to the surface of the skin?"},
+        {"id": "skin-sweat-gland", "name": "Sweat gland", "layer": "sweat", "at": [428, 331], "side": "right", "y": 340,
+          "note": "A coiled tube deep in the dermis, with blood capillaries round it. It takes water, mineral salts and a little urea from the blood and passes them out as sweat, so the skin is an excretory organ. When the body is hot it makes more sweat, and the evaporation of the sweat cools the body.",
+          "ask": "Which coiled gland takes water, salts and a little urea out of the blood?"}
+      ]
+    }
+  ],
+  "credits": []
+}

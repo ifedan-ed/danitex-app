@@ -1,0 +1,1087 @@
+{
+  "format": 1,
+  "id": "immune",
+  "version": "2026-11-13.1",
+  "name": "Lymphatic and immune system",
+  "summary": "How the body keeps pathogens out and destroys those that get in: tissue fluid and lymph, the lymph nodes, the phagocytes and the antibodies, immunity, vaccination, and what happens when the defences fail.",
+  "guide": {
+    "sections": [
+      {
+        "id": "first-defences",
+        "title": "Germs and the body's first defences",
+        "cards": [
+          {
+            "title": "A pathogen is an organism that causes disease",
+            "text": "A pathogen is an organism that causes disease: a virus, a bacterium, a fungus or a protozoan. A disease passed from one person to another is a transmissible disease. Pathogens spread by direct contact, in droplets in the air, in dirty water and food, and by vectors such as the mosquito that carries malaria."
+          },
+          {
+            "title": "Unbroken skin keeps germs out",
+            "text": "Unbroken skin is a barrier that most pathogens cannot cross: its outer layer is dead, tough and dry. Where it is cut, the blood clots and seals the wound, keeping germs out while it heals."
+          },
+          {
+            "title": "Mucus, hairs, acid and tears",
+            "text": "Hairs in the nose and sticky mucus in the air passages trap dust and germs, and cilia sweep the mucus up to the throat to be swallowed. Hydrochloric acid in the stomach kills most bacteria in food and water. Tears and saliva contain an enzyme, lysozyme, that destroys some bacteria."
+          },
+          {
+            "title": "White cells deal with germs that get past",
+            "text": "Germs that get past these barriers are met by the white blood cells: phagocytes, which engulf them, and lymphocytes, which make antibodies against them. Both are made in the red bone marrow and carried in the blood and the lymph.",
+            "links": [
+              {
+                "words": "lymphocytes",
+                "part": "ab-lymphocyte"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Phagocytes engulf germs and lymphocytes make antibodies. Do not swap the two jobs."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these kills most of the bacteria swallowed with food?",
+            "options": [
+              "Hydrochloric acid in the stomach",
+              "Mucus in the trachea",
+              "Lysozyme in tears",
+              "Sweat on the skin"
+            ],
+            "answer": 0,
+            "why": "The stomach's hydrochloric acid kills most bacteria in food and water; mucus traps germs in the air passages and lysozyme acts in tears and saliva."
+          }
+        ]
+      },
+      {
+        "id": "tissue-fluid-lymph",
+        "title": "Tissue fluid and lymph",
+        "cards": [
+          {
+            "title": "Fluid is pressed out at the artery end",
+            "text": "Blood enters a blood capillary from an arteriole at high pressure, which forces plasma out through the thin capillary wall. This tissue fluid carries oxygen, glucose and amino acids to the body cells it bathes. Red blood cells and the large plasma proteins are too big to leave.",
+            "links": [
+              {
+                "words": "blood capillary",
+                "part": "tf-capillary"
+              },
+              {
+                "words": "arteriole",
+                "part": "tf-arteriole"
+              },
+              {
+                "words": "tissue fluid",
+                "part": "tf-tissue-fluid"
+              },
+              {
+                "words": "body cells",
+                "part": "tf-body-cell"
+              },
+              {
+                "words": "red blood cells",
+                "part": "tf-red-cell"
+              }
+            ]
+          },
+          {
+            "title": "Most of it returns at the vein end",
+            "text": "Towards the venule end of the capillary the pressure is lower, and most of the tissue fluid passes back into the blood, carrying carbon dioxide and other wastes. About a tenth of it is left behind among the cells.",
+            "links": [
+              {
+                "words": "venule",
+                "part": "tf-venule"
+              }
+            ]
+          },
+          {
+            "title": "The rest drains into lymph capillaries",
+            "text": "The fluid left over drains into lymph capillaries, fine tubes closed at one end, whose thin walls let fluid in but not out. Once inside them it is called lymph. Lymph is like tissue fluid, with more fat after a meal and many lymphocytes.",
+            "links": [
+              {
+                "words": "lymph capillaries",
+                "part": "tf-lymph-capillary"
+              }
+            ]
+          },
+          {
+            "title": "Lymph moves without a pump",
+            "text": "Lymph capillaries join into larger lymph vessels, which have valves like those of veins, so the lymph can flow only one way. Lymph has no heart to pump it: it is pushed along when the muscles round the vessels contract, and by the movements of breathing.",
+            "links": [
+              {
+                "words": "lymph vessels",
+                "part": "tf-lymph-vessel"
+              },
+              {
+                "words": "valves",
+                "part": "tf-valve"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Lymph is not pumped by the heart. Muscles squeeze it along, and the valves keep it flowing towards the heart."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why do red blood cells not leave the capillaries with the tissue fluid?",
+            "options": [
+              "They are too large to pass through the capillary wall",
+              "Valves hold them back",
+              "The pressure is too low at the artery end",
+              "They dissolve in the plasma"
+            ],
+            "answer": 0,
+            "why": "The capillary wall lets water and small dissolved substances through, but red cells and the large plasma proteins are too big."
+          },
+          {
+            "ask": "What keeps lymph moving along its vessels?",
+            "options": [
+              "The heart pumps it",
+              "Contracting muscles squeeze the vessels, and valves stop it flowing back",
+              "The lymph nodes pump it",
+              "It moves by diffusion alone"
+            ],
+            "answer": 1,
+            "why": "Lymph has no pump of its own: muscles and breathing squeeze the vessels, and their valves let it move only towards the heart."
+          }
+        ]
+      },
+      {
+        "id": "lymphatic-organs",
+        "title": "The lymphatic system and its organs",
+        "cards": [
+          {
+            "title": "Lymph returns to the blood near the heart",
+            "text": "Lymph vessels from all over the body pass through lymph nodes and join into two ducts. The thoracic duct, the largest, collects the lymph of the legs, the gut and the left side of the body and empties it into the left subclavian vein, at the base of the neck. The right lymphatic duct drains the right arm and the right side of the head and chest into the right subclavian vein.",
+            "links": [
+              {
+                "words": "lymph vessels",
+                "part": "lymph-vessel"
+              },
+              {
+                "words": "thoracic duct",
+                "part": "lymph-thoracic-duct"
+              },
+              {
+                "words": "left subclavian vein",
+                "part": "lymph-subclavian"
+              },
+              {
+                "words": "right lymphatic duct",
+                "part": "lymph-right-duct"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Lymph rejoins the blood in the subclavian veins, in the neck just before the heart. It does not drain into the heart itself."
+            }
+          },
+          {
+            "title": "Lymph nodes filter the lymph",
+            "text": "Lymph nodes lie in groups along the lymph vessels, most of all in the neck, the armpits and the groin. In each one, phagocytes called macrophages engulf bacteria from the lymph, and lymphocytes multiply and make antibodies. In an infection the nodes nearby swell and ache: the swollen glands of a sore throat are the nodes of the neck.",
+            "links": [
+              {
+                "words": "neck",
+                "part": "lymph-cervical-nodes"
+              },
+              {
+                "words": "armpits",
+                "part": "lymph-axillary"
+              },
+              {
+                "words": "groin",
+                "part": "lymph-inguinal"
+              },
+              {
+                "words": "macrophages",
+                "part": "ln-macrophage"
+              }
+            ]
+          },
+          {
+            "title": "Inside a node, lymph moves slowly",
+            "text": "Lymph enters a node by several afferent vessels and leaves by one efferent vessel, so it moves slowly through the sinuses, past the macrophages that line them. Follicles of lymphocytes lie in the outer part, under the capsule.",
+            "links": [
+              {
+                "words": "afferent vessels",
+                "part": "ln-afferent"
+              },
+              {
+                "words": "efferent vessel",
+                "part": "ln-efferent"
+              },
+              {
+                "words": "sinuses",
+                "part": "ln-sinus"
+              },
+              {
+                "words": "follicles",
+                "part": "ln-follicle"
+              },
+              {
+                "words": "capsule",
+                "part": "ln-capsule"
+              }
+            ]
+          },
+          {
+            "title": "The spleen, the thymus and the tonsils",
+            "text": "The spleen, in the upper left of the abdomen, filters the blood as the nodes filter lymph: it destroys worn-out red blood cells and holds many lymphocytes and phagocytes. The thymus, behind the breastbone, is largest in childhood, when one kind of lymphocyte, the T lymphocyte, matures in it. The tonsils, at the back of the throat, trap germs that are breathed in or swallowed.",
+            "links": [
+              {
+                "words": "spleen",
+                "part": "lymph-spleen"
+              },
+              {
+                "words": "thymus",
+                "part": "lymph-thymus"
+              },
+              {
+                "words": "tonsils",
+                "part": "lymph-tonsils"
+              }
+            ]
+          },
+          {
+            "title": "Lacteals carry the fats",
+            "text": "In each villus of the small intestine a lacteal absorbs the fatty acids and glycerol, which join again into fats. The fats travel in the lymph and reach the blood through the thoracic duct, not through the liver.",
+            "links": [
+              {
+                "words": "lacteal",
+                "part": "lymph-lacteals"
+              }
+            ]
+          },
+          {
+            "title": "Three jobs of the lymphatic system",
+            "text": "The lymphatic system returns tissue fluid to the blood, so the tissues do not swell; it carries fats absorbed from the gut; and it defends the body, filtering germs from the lymph and making lymphocytes. Where lymph vessels are blocked, as by the worms of elephantiasis, fluid gathers and a limb swells hugely.",
+            "callout": {
+              "kind": "tip",
+              "text": "Asked for the functions of the lymphatic system, give all three: draining tissue fluid, carrying fats and defence."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Into which blood vessel does the thoracic duct empty its lymph?",
+            "options": [
+              "The left subclavian vein",
+              "The hepatic portal vein",
+              "The pulmonary artery",
+              "The right atrium of the heart"
+            ],
+            "answer": 0,
+            "why": "The thoracic duct opens into the left subclavian vein at the base of the neck, so the lymph rejoins the blood just before it reaches the heart."
+          },
+          {
+            "ask": "Why do the lymph nodes in the neck swell during a throat infection?",
+            "options": [
+              "Lymphocytes multiply in them to fight the germs",
+              "Fat collects in them",
+              "The lymph stops flowing",
+              "They fill with red blood cells"
+            ],
+            "answer": 0,
+            "why": "Lymphocytes that fit the germ's antigens multiply in the nodes and make antibodies, and the node swells with them."
+          }
+        ]
+      },
+      {
+        "id": "phagocytes",
+        "title": "Phagocytes engulf germs",
+        "cards": [
+          {
+            "title": "Drawn towards the germs",
+            "text": "Bacteria and damaged cells release chemicals that attract phagocytes. The phagocytes squeeze out through the walls of the capillaries, their lobed nucleus helping them through, and move towards the germs as an amoeba moves.",
+            "links": [
+              {
+                "words": "lobed nucleus",
+                "part": "phago-nucleus"
+              }
+            ]
+          },
+          {
+            "title": "Engulfing: phagocytosis",
+            "text": "The phagocyte flows round a bacterium with its pseudopodia until their tips meet and enclose it in a phagocytic vacuole. Taking a solid particle into a cell in this way is phagocytosis.",
+            "links": [
+              {
+                "words": "bacterium",
+                "part": "phago-bacterium"
+              },
+              {
+                "words": "pseudopodia",
+                "part": "phago-pseudopodium"
+              },
+              {
+                "words": "phagocytic vacuole",
+                "part": "phago-vacuole"
+              }
+            ]
+          },
+          {
+            "title": "Digesting the germ",
+            "text": "Lysosomes, small sacs of digestive enzymes, fuse with the vacuole and pour their enzymes into it. Of the digested bacterium, the useful products pass into the cytoplasm and the rest is passed out of the cell.",
+            "links": [
+              {
+                "words": "lysosomes",
+                "part": "phago-lysosome"
+              },
+              {
+                "words": "digested bacterium",
+                "part": "phago-digested"
+              }
+            ]
+          },
+          {
+            "title": "Inflammation and pus",
+            "text": "Where germs enter, the small blood vessels widen and leak, so the place becomes red, warm, swollen and painful, and more phagocytes arrive: this is inflammation. Pus is a mass of dead phagocytes, dead bacteria and tissue fluid.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Pus is not the germs alone. It is mostly dead phagocytes, a sign that they have been at work."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "What do lysosomes add to a phagocytic vacuole?",
+            "options": [
+              "Antibodies",
+              "Digestive enzymes",
+              "Haemoglobin",
+              "Antigens"
+            ],
+            "answer": 1,
+            "why": "Lysosomes are sacs of digestive enzymes; they fuse with the vacuole and digest the engulfed bacterium."
+          }
+        ]
+      },
+      {
+        "id": "antibodies",
+        "title": "Lymphocytes and antibodies",
+        "cards": [
+          {
+            "title": "Antigens mark what is foreign",
+            "text": "Every cell carries molecules on its surface that mark what it is. Molecules that the body recognises as foreign, such as those on the surface of a pathogen, are antigens, and they trigger the making of antibodies.",
+            "links": [
+              {
+                "words": "antigens",
+                "part": "ab-antigen"
+              }
+            ]
+          },
+          {
+            "title": "Each antibody fits one antigen",
+            "text": "An antibody is a Y-shaped protein made by a lymphocyte. The tips of its two arms have a shape that fits one antigen only, as a key fits its lock, so each kind of pathogen needs antibodies of its own. A lymphocyte that meets its antigen divides many times, and its offspring make that antibody in large amounts.",
+            "links": [
+              {
+                "words": "antibody",
+                "part": "ab-antibody"
+              },
+              {
+                "words": "lymphocyte",
+                "part": "ab-lymphocyte"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Antibodies are proteins, not cells, and they do not engulf germs. Phagocytes engulf; lymphocytes make antibodies."
+            }
+          },
+          {
+            "title": "How antibodies disable germs",
+            "text": "Antibodies stick pathogens together in clumps (agglutination), so they cannot spread and are easily engulfed. Others coat the pathogens and mark them for the phagocytes, or make some bacteria burst. Antitoxins, a kind of antibody, combine with the toxins that bacteria release and make them harmless.",
+            "links": [
+              {
+                "words": "clumps",
+                "part": "ab-clumped"
+              },
+              {
+                "words": "pathogens",
+                "part": "ab-bacterium"
+              },
+              {
+                "words": "antitoxins",
+                "part": "ab-antitoxin"
+              },
+              {
+                "words": "toxins",
+                "part": "ab-toxin"
+              }
+            ]
+          },
+          {
+            "title": "Memory cells remember",
+            "text": "Some of the lymphocyte's offspring become memory cells, which stay in the blood and lymph for years. If the same antigen comes again they divide at once, and antibodies are made so fast that the pathogen is destroyed before it can cause the disease.",
+            "links": [
+              {
+                "words": "memory cells",
+                "part": "ab-memory"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "What is an antigen?",
+            "options": [
+              "A protein made by lymphocytes",
+              "A molecule the body recognises as foreign, which triggers the making of antibodies",
+              "A kind of white blood cell",
+              "A poison made by bacteria"
+            ],
+            "answer": 1,
+            "why": "An antigen is a foreign molecule, often on a pathogen's surface; antibodies are made against it and bind to it."
+          },
+          {
+            "ask": "What do antitoxins do?",
+            "options": [
+              "Engulf bacteria",
+              "Combine with toxins and make them harmless",
+              "Help bacteria to multiply",
+              "Carry oxygen to the tissues"
+            ],
+            "answer": 1,
+            "why": "Antitoxins are antibodies that combine with the toxins of bacteria such as those of tetanus and neutralise them."
+          }
+        ]
+      },
+      {
+        "id": "immunity",
+        "title": "Immunity and vaccination",
+        "cards": [
+          {
+            "title": "The first response is slow",
+            "text": "The first time a pathogen enters, few lymphocytes fit its antigens. After a lag period of several days the antibodies rise slowly and not very high, so the person usually falls ill before the pathogen is overcome. This is the primary response.",
+            "links": [
+              {
+                "words": "lag period",
+                "part": "resp-lag"
+              },
+              {
+                "words": "primary response",
+                "part": "resp-primary"
+              }
+            ]
+          },
+          {
+            "title": "The second response is fast",
+            "text": "When the same pathogen comes again, the memory cells respond at once. Antibodies are made faster, in far greater amounts and for longer, above the level that protects, so the pathogen is destroyed before the person feels ill. This secondary response is what being immune means.",
+            "links": [
+              {
+                "words": "memory cells",
+                "part": "resp-memory"
+              },
+              {
+                "words": "level that protects",
+                "part": "resp-protective"
+              },
+              {
+                "words": "secondary response",
+                "part": "resp-secondary"
+              }
+            ]
+          },
+          {
+            "title": "Active immunity: making your own antibodies",
+            "text": "In active immunity the body makes its own antibodies and memory cells, so the protection lasts, often for years. It is gained naturally by having the disease, or artificially by vaccination."
+          },
+          {
+            "title": "A vaccine is a harmless rehearsal",
+            "text": "A vaccine contains dead or weakened pathogens, or their antigens, or a toxin made harmless (a toxoid). It causes a primary response, with memory cells, without causing the disease, so a later infection meets a fast secondary response. Nigerian children are vaccinated against tuberculosis (BCG), polio, measles, yellow fever, diphtheria, whooping cough and tetanus, among others.",
+            "callout": {
+              "kind": "tip",
+              "text": "A vaccine gives active immunity, although it is artificial: the body makes its own antibodies. Do not call it passive."
+            }
+          },
+          {
+            "title": "Passive immunity: borrowed antibodies",
+            "text": "In passive immunity ready-made antibodies come from outside: naturally, to a baby from its mother across the placenta and in breast milk, above all the first milk, colostrum; or artificially, by an injection of antiserum, as against tetanus or snake venom. It acts at once but lasts only weeks, since the antibodies are broken down and no memory cells are made."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why does passive immunity last only a short time?",
+            "options": [
+              "The borrowed antibodies are broken down and no memory cells are made",
+              "The vaccine wears off",
+              "The pathogen changes its antigens",
+              "The placenta removes the antibodies"
+            ],
+            "answer": 0,
+            "why": "Passive immunity gives antibodies, not the lymphocytes that make them: once they are broken down nothing replaces them."
+          },
+          {
+            "ask": "Which of these gives active immunity?",
+            "options": [
+              "Antibodies in breast milk",
+              "An injection of antitetanus serum",
+              "A measles vaccine",
+              "Antibodies crossing the placenta"
+            ],
+            "answer": 2,
+            "why": "A vaccine makes the body produce its own antibodies and memory cells: active immunity, gained artificially. The other three hand over ready-made antibodies."
+          }
+        ]
+      },
+      {
+        "id": "when-defence-fails",
+        "title": "When the defences are attacked or misdirected",
+        "cards": [
+          {
+            "title": "HIV destroys the defenders",
+            "text": "The human immunodeficiency virus (HIV) infects and destroys a kind of lymphocyte that directs the others. Over years their number falls until the body cannot fight infections such as tuberculosis and pneumonia: this is AIDS. HIV spreads in blood, in semen and vaginal fluid during sex, and from mother to child."
+          },
+          {
+            "title": "Blood groups are antigens too",
+            "text": "Red blood cells carry antigen A, antigen B, both or neither, giving the blood groups A, B, AB and O, and the plasma carries antibodies against the antigens its own cells lack. If blood of the wrong group is given, these antibodies clump the donor's red cells, which block small vessels. Group O can be given to anyone, and group AB can receive from anyone.",
+            "callout": {
+              "kind": "tip",
+              "text": "Group O is the universal donor because its cells carry no A or B antigen; group AB is the universal recipient because its plasma has no anti-A or anti-B."
+            }
+          },
+          {
+            "title": "Transplants and allergies",
+            "text": "A transplanted kidney carries antigens that the receiver's lymphocytes attack, so it is rejected unless the tissues are closely matched and drugs damp down the immune response. An allergy, such as hay fever, is the immune system reacting strongly to a harmless antigen such as pollen."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which blood group can be given to a person of any ABO group?",
+            "options": [
+              "A",
+              "B",
+              "AB",
+              "O"
+            ],
+            "answer": 3,
+            "why": "Group O red cells carry neither antigen A nor antigen B, so no recipient's antibodies clump them."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "pathogen",
+        "means": "An organism that causes disease, such as a virus, a bacterium, a fungus or a protozoan."
+      },
+      {
+        "term": "transmissible disease",
+        "means": "A disease whose pathogen can pass from one person to another."
+      },
+      {
+        "term": "vector",
+        "means": "An animal, such as a mosquito or a housefly, that carries a pathogen from one person to another."
+      },
+      {
+        "term": "lysozyme",
+        "means": "An enzyme in tears and saliva that breaks down the walls of some bacteria."
+      },
+      {
+        "term": "cilia",
+        "means": "Tiny hairs on the cells lining the air passages, whose beating sweeps mucus towards the throat."
+      },
+      {
+        "term": "lymph",
+        "means": "Tissue fluid that has drained into the lymph vessels: a pale liquid with lymphocytes, and fat after a meal."
+      },
+      {
+        "term": "elephantiasis",
+        "means": "A disease in which filarial worms, spread by mosquitoes, block the lymph vessels, so a leg or another part swells hugely."
+      },
+      {
+        "term": "phagocytosis",
+        "means": "The taking in of a solid particle, such as a bacterium, by a cell that flows round it."
+      },
+      {
+        "term": "pseudopodia",
+        "means": "Arms of cytoplasm pushed out by a cell such as a phagocyte or an amoeba, to move or to engulf."
+      },
+      {
+        "term": "inflammation",
+        "means": "The redness, warmth, swelling and pain where germs or injury damage a tissue, as blood vessels widen and phagocytes gather."
+      },
+      {
+        "term": "agglutination",
+        "means": "The clumping together of cells, such as bacteria or red blood cells, by antibodies."
+      },
+      {
+        "term": "toxoid",
+        "means": "A bacterial toxin made harmless, used as a vaccine, as against tetanus and diphtheria."
+      },
+      {
+        "term": "colostrum",
+        "means": "The first milk made after a birth, rich in antibodies for the baby."
+      },
+      {
+        "term": "antiserum",
+        "means": "Serum containing ready-made antibodies, injected to give passive immunity at once."
+      },
+      {
+        "term": "AIDS",
+        "means": "Acquired immune deficiency syndrome: the illness that follows when HIV has destroyed many lymphocytes."
+      },
+      {
+        "term": "allergy",
+        "means": "A strong immune reaction to a substance that is harmless in itself, such as pollen or dust."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "lymphatic-system",
+      "name": "The lymphatic system",
+      "caption": "The main lymph vessels and nodes, seen from the front, so the person's left is on your right. Lymph from the limbs, the gut and the head passes through the lymph nodes and returns to the blood in the subclavian veins at the base of the neck.",
+      "size": [360, 630],
+      "labels": {"left": 240, "right": 620, "offset": 250},
+      "layers": [
+        {"id": "body", "name": "Body outline"},
+        {"id": "veins", "name": "Veins at the neck"},
+        {"id": "vessels", "name": "Lymph vessels and ducts"},
+        {"id": "nodes", "name": "Lymph nodes"},
+        {"id": "organs", "name": "Tonsils, thymus and spleen"},
+        {"id": "flow", "name": "Lymph flowing", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "body", "fill": "skin", "d": "M 154 126 C 145 134.7, 157.7 167, 152 178 C 146.3 189, 131 187.7, 120 192 C 109 196.3, 94.3 197.7, 86 204 C 77.7 210.3, 73.7 216, 70 230 C 66.3 244, 65.7 265, 64 288 C 62.3 311, 61 341.7, 60 368 C 59 394.3, 57.7 423.3, 58 446 C 58.3 468.7, 59 491, 62 504 C 65 517, 71.3 523, 76 524 C 80.7 525, 87.3 523, 90 510 C 92.7 497, 91 469.7, 92 446 C 93 422.3, 94.3 394.3, 96 368 C 97.7 341.7, 100 308, 102 288 C 104 268, 105.7 245, 108 248 C 110.3 251, 113.7 286.3, 116 306 C 118.3 325.7, 122 346, 122 366 C 122 386, 119 406, 116 426 C 113 446, 106.7 463.7, 104 486 C 101.3 508.3, 100 539.7, 100 560 C 100 580.3, 97.3 599, 104 608 C 110.7 617, 129 615, 140 614 C 151 613, 163.3 604.7, 170 602 C 176.7 599.3, 176.7 598, 180 598 C 183.3 598, 183.3 599.3, 190 602 C 196.7 604.7, 209 613, 220 614 C 231 615, 249.3 617, 256 608 C 262.7 599, 260 580.3, 260 560 C 260 539.7, 258.7 508.3, 256 486 C 253.3 463.7, 247 446, 244 426 C 241 406, 238 386, 238 366 C 238 346, 241.7 325.7, 244 306 C 246.3 286.3, 249.7 251, 252 248 C 254.3 245, 256 268, 258 288 C 260 308, 262.3 341.7, 264 368 C 265.7 394.3, 267 422.3, 268 446 C 269 469.7, 267.3 497, 270 510 C 272.7 523, 279.3 525, 284 524 C 288.7 523, 295 517, 298 504 C 301 491, 301.7 468.7, 302 446 C 302.3 423.3, 301 394.3, 300 368 C 299 341.7, 297.7 311, 296 288 C 294.3 265, 293.7 244, 290 230 C 286.3 216, 282.3 210.3, 274 204 C 265.7 197.7, 251 196.3, 240 192 C 229 187.7, 213.7 189, 208 178 C 202.3 167, 215 134.7, 206 126 C 197 117.3, 163 117.3, 154 126 Z"},
+        {"layer": "body", "fill": "skin", "d": "M 126 74 A 54 66 0 1 0 234 74 A 54 66 0 1 0 126 74 Z"},
+        {"layer": "body", "fill": "lining", "d": "M 132 448 C 138.8 439.2, 146.4 438.4, 160 436 C 173.6 433.6, 186.4 433.2, 200 436 C 213.6 438.8, 221.2 441.2, 228 450 C 234.8 458.8, 235.2 468.8, 234 480 C 232.8 491.2, 232.8 499.2, 222 506 C 211.2 512.8, 196.8 514, 180 514 C 163.2 514, 148.8 512.8, 138 506 C 127.2 499.2, 127.2 491.6, 126 480 C 124.8 468.4, 125.2 456.8, 132 448 Z"},
+        {"layer": "body", "fill": "tissue-deep", "line": 1.6, "d": "M 146 466 C 160 456, 176 474, 190 462 C 204 452, 214 470, 222 470 M 140 488 C 156 478, 172 498, 188 486 C 204 476, 214 494, 224 488"},
+        {"layer": "veins", "fill": "deoxygenated", "tube": 6, "d": "M 166 140 L 166 222"},
+        {"layer": "veins", "fill": "deoxygenated", "tube": 6, "d": "M 194 140 L 194 222"},
+        {"layer": "veins", "fill": "deoxygenated", "tube": 7, "d": "M 104 230 C 130 226, 150 222, 166 222 L 172 226"},
+        {"layer": "veins", "part": "lymph-subclavian", "fill": "deoxygenated", "tube": 7, "d": "M 256 230 C 230 226, 210 222, 194 222 L 176 226"},
+        {"layer": "veins", "fill": "deoxygenated", "tube": 10, "d": "M 172 222 L 172 300"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 76 512 C 78 460, 80 380, 84 320 C 88 286, 98 266, 116 262"},
+        {"layer": "vessels", "part": "lymph-vessel", "fill": "lymph", "tube": 3, "d": "M 284 512 C 282 460, 280 380, 276 320 C 272 286, 262 266, 244 262"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 124 254 C 134 238, 148 222, 160 214"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 236 254 C 226 238, 214 226, 204 216"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 152 104 C 154 130, 157 160, 158 194"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 208 104 C 206 130, 203 160, 202 194"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 122 612 C 126 598, 132 586, 138 578"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 238 612 C 234 598, 228 586, 222 578"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 142 566 C 152 530, 170 476, 182 440"},
+        {"layer": "vessels", "fill": "lymph", "tube": 3, "d": "M 218 566 C 208 530, 194 476, 190 440"},
+        {"layer": "vessels", "part": "lymph-lacteals", "fill": "lymph", "tube": 2.4, "d": "M 160 452 C 168 446, 176 440, 183 436 M 204 452 C 198 446, 194 442, 190 438 M 182 462 L 186 440"},
+        {"layer": "vessels", "fill": "lymph", "d": "M 181 436 A 6 8 0 1 0 193 436 A 6 8 0 1 0 181 436 Z"},
+        {"layer": "vessels", "part": "lymph-thoracic-duct", "fill": "lymph", "tube": 4.5, "d": "M 186 432 C 184 380, 182 330, 186 280 C 190 244, 200 214, 210 204 C 216 198, 212 212, 198 220"},
+        {"layer": "vessels", "part": "lymph-right-duct", "fill": "lymph", "tube": 4.5, "d": "M 158 194 C 158 206, 160 214, 164 220"},
+        {"layer": "nodes", "part": "lymph-cervical-nodes", "fill": "gland", "d": "M 149.5 138 A 5.5 4.2 0 1 0 160.5 138 A 5.5 4.2 0 1 0 149.5 138 Z M 151.5 156 A 5.5 4.2 0 1 0 162.5 156 A 5.5 4.2 0 1 0 151.5 156 Z M 152.5 174 A 5.5 4.2 0 1 0 163.5 174 A 5.5 4.2 0 1 0 152.5 174 Z M 199.5 138 A 5.5 4.2 0 1 0 210.5 138 A 5.5 4.2 0 1 0 199.5 138 Z M 197.5 156 A 5.5 4.2 0 1 0 208.5 156 A 5.5 4.2 0 1 0 197.5 156 Z M 196.5 174 A 5.5 4.2 0 1 0 207.5 174 A 5.5 4.2 0 1 0 196.5 174 Z"},
+        {"layer": "nodes", "part": "lymph-axillary", "fill": "gland", "d": "M 110.5 258 A 5.5 4.2 0 1 0 121.5 258 A 5.5 4.2 0 1 0 110.5 258 Z M 121.5 264 A 5.5 4.2 0 1 0 132.5 264 A 5.5 4.2 0 1 0 121.5 264 Z M 112.5 272 A 5.5 4.2 0 1 0 123.5 272 A 5.5 4.2 0 1 0 112.5 272 Z M 238.5 258 A 5.5 4.2 0 1 0 249.5 258 A 5.5 4.2 0 1 0 238.5 258 Z M 227.5 264 A 5.5 4.2 0 1 0 238.5 264 A 5.5 4.2 0 1 0 227.5 264 Z M 236.5 272 A 5.5 4.2 0 1 0 247.5 272 A 5.5 4.2 0 1 0 236.5 272 Z"},
+        {"layer": "nodes", "part": "lymph-inguinal", "fill": "gland", "d": "M 132.5 570 A 5.5 4.2 0 1 0 143.5 570 A 5.5 4.2 0 1 0 132.5 570 Z M 142.5 578 A 5.5 4.2 0 1 0 153.5 578 A 5.5 4.2 0 1 0 142.5 578 Z M 126.5 582 A 5.5 4.2 0 1 0 137.5 582 A 5.5 4.2 0 1 0 126.5 582 Z M 216.5 570 A 5.5 4.2 0 1 0 227.5 570 A 5.5 4.2 0 1 0 216.5 570 Z M 206.5 578 A 5.5 4.2 0 1 0 217.5 578 A 5.5 4.2 0 1 0 206.5 578 Z M 222.5 582 A 5.5 4.2 0 1 0 233.5 582 A 5.5 4.2 0 1 0 222.5 582 Z"},
+        {"layer": "organs", "part": "lymph-tonsils", "fill": "tissue-deep", "d": "M 161 110 A 5 8 0 1 0 171 110 A 5 8 0 1 0 161 110 Z M 189 110 A 5 8 0 1 0 199 110 A 5 8 0 1 0 189 110 Z"},
+        {"layer": "organs", "part": "lymph-thymus", "fill": "tissue", "d": "M 164.1 263.3 A 9 20 -8 1 0 181.9 260.7 A 9 20 -8 1 0 164.1 263.3 Z M 179.1 260.7 A 9 20 8 1 0 196.9 263.3 A 9 20 8 1 0 179.1 260.7 Z"},
+        {"layer": "organs", "part": "lymph-spleen", "fill": "liver", "d": "M 228.6 348.3 A 12 26 18 1 0 251.4 355.7 A 12 26 18 1 0 228.6 348.3 Z"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 76 512 C 78 460, 80 380, 84 320 C 88 286, 98 266, 116 262"},
+        {"layer": "flow", "d": "M 284 512 C 282 460, 280 380, 276 320 C 272 286, 262 266, 244 262"},
+        {"layer": "flow", "d": "M 124 254 C 134 238, 148 222, 160 214"},
+        {"layer": "flow", "d": "M 236 254 C 226 238, 214 226, 204 216"},
+        {"layer": "flow", "d": "M 152 104 C 154 130, 157 160, 158 194"},
+        {"layer": "flow", "d": "M 208 104 C 206 130, 203 160, 202 194"},
+        {"layer": "flow", "d": "M 122 612 C 126 598, 132 586, 138 578"},
+        {"layer": "flow", "d": "M 238 612 C 234 598, 228 586, 222 578"},
+        {"layer": "flow", "d": "M 142 566 C 152 530, 170 476, 182 440"},
+        {"layer": "flow", "d": "M 218 566 C 208 530, 194 476, 190 440"},
+        {"layer": "flow", "d": "M 186 432 C 184 380, 182 330, 186 280 C 190 244, 200 214, 210 204 C 216 198, 212 212, 198 220"},
+        {"layer": "flow", "d": "M 158 194 C 158 206, 160 214, 164 220"}
+      ],
+      "parts": [
+        {"id": "lymph-tonsils", "name": "Tonsils", "layer": "organs", "at": [194, 110], "side": "right", "y": 110,
+          "note": "Two masses of lymph tissue at the back of the throat, one on each side. They trap and destroy germs that are breathed in or swallowed; when they are infected themselves they swell and hurt (tonsillitis).",
+          "ask": "Which masses of lymph tissue at the back of the throat trap germs breathed in or swallowed?"},
+        {"id": "lymph-cervical-nodes", "name": "Cervical lymph nodes", "layer": "nodes", "at": [204, 156], "side": "right", "y": 156,
+          "note": "The lymph nodes of the neck, which filter lymph from the head, the mouth and the throat. They are the ones felt as swollen glands under the jaw during a sore throat.",
+          "ask": "Which lymph nodes swell under the jaw during a sore throat?"},
+        {"id": "lymph-right-duct", "name": "Right lymphatic duct", "layer": "vessels", "at": [160, 206], "side": "left", "y": 206,
+          "note": "A short duct that collects the lymph of the right arm and the right side of the head, neck and chest and empties it into the right subclavian vein. Everything else drains through the thoracic duct.",
+          "ask": "Which short duct drains the right arm and the right side of the head into the blood?"},
+        {"id": "lymph-subclavian", "name": "Left subclavian vein", "layer": "veins", "at": [236, 226], "side": "right", "y": 226,
+          "note": "The vein that brings blood from the left arm, under the collar bone. The thoracic duct opens into it where it meets the jugular vein from the head, so the lymph rejoins the blood just before it reaches the heart. The person's left is on your right.",
+          "ask": "Into which vein does the thoracic duct empty its lymph?"},
+        {"id": "lymph-thymus", "name": "Thymus", "layer": "organs", "at": [180, 262], "side": "left", "y": 250,
+          "note": "A gland in the chest behind the breastbone, largest in childhood and shrinking after puberty. One kind of lymphocyte, the T lymphocyte, matures in it; it also makes a hormone, thymosin.",
+          "ask": "In which gland behind the breastbone do T lymphocytes mature?"},
+        {"id": "lymph-axillary", "name": "Axillary lymph nodes", "layer": "nodes", "at": [118, 262], "side": "left", "y": 274,
+          "note": "The lymph nodes of the armpit, which filter the lymph coming up from the arm and the side of the chest. An infected cut on the hand can make them swell and ache.",
+          "ask": "Which lymph nodes swell in the armpit when a cut on the hand is infected?"},
+        {"id": "lymph-spleen", "name": "Spleen", "layer": "organs", "at": [240, 352], "side": "right", "y": 352,
+          "note": "The largest mass of lymph tissue, in the upper left of the abdomen behind the stomach. It filters the blood as the nodes filter lymph: it destroys worn-out red blood cells and holds many lymphocytes and phagocytes. Malaria often enlarges it.",
+          "ask": "Which organ in the upper left of the abdomen destroys worn-out red blood cells?"},
+        {"id": "lymph-thoracic-duct", "name": "Thoracic duct", "layer": "vessels", "at": [184, 340], "side": "left", "y": 340,
+          "note": "The largest lymph vessel, running up in front of the backbone from a small sac in the abdomen. It collects lymph from the legs, the gut and the left side of the body, including the fats from the lacteals, and empties it into the left subclavian vein.",
+          "ask": "Which is the largest lymph vessel, running up through the chest to the neck?"},
+        {"id": "lymph-lacteals", "name": "Lacteals (small intestine)", "layer": "vessels", "at": [166, 450], "side": "left", "y": 450,
+          "note": "The lymph vessels of the small intestine's villi, which absorb fatty acids and glycerol. Their lymph, milky with fat after a meal, joins the thoracic duct, so the fats reach the blood in the neck, not by the hepatic portal vein.",
+          "ask": "Which lymph vessels of the small intestine absorb the products of fat digestion?"},
+        {"id": "lymph-vessel", "name": "Lymph vessel", "layer": "vessels", "at": [279, 420], "side": "right", "y": 420,
+          "note": "A thin-walled tube carrying lymph towards the heart, with valves like those of veins. It is not pumped: the muscles round it squeeze it as they contract, and the valves let the lymph move one way only.",
+          "ask": "Which thin-walled tubes with valves carry lymph towards the heart?"},
+        {"id": "lymph-inguinal", "name": "Inguinal lymph nodes", "layer": "nodes", "at": [222, 570], "side": "right", "y": 570,
+          "note": "The lymph nodes of the groin, which filter the lymph coming up from the leg and the lower abdomen. An infected wound on the foot can make them swell.",
+          "ask": "Which lymph nodes, in the groin, filter the lymph from the legs?"}
+      ]
+    },
+    {
+      "id": "tissue-fluid",
+      "name": "Tissue fluid and lymph",
+      "caption": "A capillary bed among the cells of a tissue. At the artery end the blood's pressure forces fluid out between the cells; most of it returns at the vein end; the rest drains into a lymph capillary and is carried away as lymph.",
+      "size": [520, 440],
+      "labels": {"left": 240, "right": 780, "offset": 250},
+      "layers": [
+        {"id": "tissue", "name": "Cells and tissue fluid"},
+        {"id": "blood", "name": "Blood vessels"},
+        {"id": "lymph", "name": "Lymph capillary"},
+        {"id": "flow", "name": "Fluid moving", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "tissue", "part": "tf-tissue-fluid", "fill": "clear-fluid", "d": "M 10 22 L 510 22 L 510 418 L 10 418 Z"},
+        {"layer": "tissue", "part": "tf-body-cell", "fill": "cell", "d": "M 48 52 L 116 52 Q 134 52 134 70 L 134 146 Q 134 164 116 164 L 48 164 Q 30 164 30 146 L 30 70 Q 30 52 48 52 Z"},
+        {"layer": "tissue", "part": "tf-body-cell", "fill": "nucleus", "d": "M 71 108 A 11 11 0 1 0 93 108 A 11 11 0 1 0 71 108 Z"},
+        {"layer": "tissue", "fill": "cell", "d": "M 178 44 L 242 44 Q 260 44 260 62 L 260 146 Q 260 164 242 164 L 178 164 Q 160 164 160 146 L 160 62 Q 160 44 178 44 Z"},
+        {"layer": "tissue", "fill": "nucleus", "d": "M 199 104 A 11 11 0 1 0 221 104 A 11 11 0 1 0 199 104 Z"},
+        {"layer": "tissue", "fill": "cell", "d": "M 304 52 L 364 52 Q 382 52 382 70 L 382 146 Q 382 164 364 164 L 304 164 Q 286 164 286 146 L 286 70 Q 286 52 304 52 Z"},
+        {"layer": "tissue", "fill": "nucleus", "d": "M 323 108 A 11 11 0 1 0 345 108 A 11 11 0 1 0 323 108 Z"},
+        {"layer": "tissue", "fill": "cell", "d": "M 426 46 L 486 46 Q 504 46 504 64 L 504 146 Q 504 164 486 164 L 426 164 Q 408 164 408 146 L 408 64 Q 408 46 426 46 Z"},
+        {"layer": "tissue", "fill": "nucleus", "d": "M 445 105 A 11 11 0 1 0 467 105 A 11 11 0 1 0 445 105 Z"},
+        {"layer": "tissue", "fill": "cell", "d": "M 58 266 L 132 266 Q 150 266 150 284 L 150 310 Q 150 328 132 328 L 58 328 Q 40 328 40 310 L 40 284 Q 40 266 58 266 Z"},
+        {"layer": "tissue", "fill": "nucleus", "d": "M 86 297 A 9 9 0 1 0 104 297 A 9 9 0 1 0 86 297 Z"},
+        {"layer": "tissue", "fill": "cell", "d": "M 208 268 L 282 268 Q 300 268 300 286 L 300 308 Q 300 326 282 326 L 208 326 Q 190 326 190 308 L 190 286 Q 190 268 208 268 Z"},
+        {"layer": "tissue", "fill": "nucleus", "d": "M 236 297 A 9 9 0 1 0 254 297 A 9 9 0 1 0 236 297 Z"},
+        {"layer": "tissue", "fill": "cell", "d": "M 354 266 L 430 266 Q 448 266 448 284 L 448 310 Q 448 328 430 328 L 354 328 Q 336 328 336 310 L 336 284 Q 336 266 354 266 Z"},
+        {"layer": "tissue", "fill": "nucleus", "d": "M 383 297 A 9 9 0 1 0 401 297 A 9 9 0 1 0 383 297 Z"},
+        {"layer": "blood", "part": "tf-arteriole", "fill": "oxygenated", "tube": 30, "d": "M 10 230 L 112 230"},
+        {"layer": "blood", "part": "tf-venule", "fill": "deoxygenated", "tube": 30, "d": "M 408 230 L 510 230"},
+        {"layer": "blood", "part": "tf-capillary", "fill": "oxygenated", "tube": 16, "d": "M 108 230 C 150 230, 176 226, 210 226"},
+        {"layer": "blood", "part": "tf-capillary", "fill": "mixed", "tube": 16, "d": "M 208 226 C 240 226, 280 234, 312 234"},
+        {"layer": "blood", "part": "tf-capillary", "fill": "deoxygenated", "tube": 16, "d": "M 310 234 C 344 234, 372 230, 412 230"},
+        {"layer": "blood", "part": "tf-red-cell", "fill": "oxygenated", "d": "M 135.5 229 A 6.5 4.5 0 1 0 148.5 229 A 6.5 4.5 0 1 0 135.5 229 Z M 169.5 227 A 6.5 4.5 0 1 0 182.5 227 A 6.5 4.5 0 1 0 169.5 227 Z M 245.5 229 A 6.5 4.5 0 1 0 258.5 229 A 6.5 4.5 0 1 0 245.5 229 Z M 283.5 233 A 6.5 4.5 0 1 0 296.5 233 A 6.5 4.5 0 1 0 283.5 233 Z M 345.5 232 A 6.5 4.5 0 1 0 358.5 232 A 6.5 4.5 0 1 0 345.5 232 Z M 381.5 230 A 6.5 4.5 0 1 0 394.5 230 A 6.5 4.5 0 1 0 381.5 230 Z"},
+        {"layer": "lymph", "part": "tf-lymph-capillary", "fill": "lymph", "d": "M 109.3 382 A 10.7 10.7 0 1 0 130.7 382 A 10.7 10.7 0 1 0 109.3 382 Z"},
+        {"layer": "lymph", "part": "tf-lymph-capillary", "fill": "lymph", "tube": 18, "d": "M 120 382 C 200 382, 300 378, 400 370"},
+        {"layer": "lymph", "part": "tf-lymph-vessel", "fill": "lymph", "tube": 18, "d": "M 398 370 C 440 366, 480 360, 510 356"},
+        {"layer": "lymph", "part": "tf-valve", "line": 2.6, "d": "M 430 357 L 446 365 M 432 378 L 447 370"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 20 230 L 110 230 C 150 230, 176 226, 210 226 C 240 226, 280 234, 312 234 C 344 234, 372 230, 500 230"},
+        {"layer": "flow", "fill": "ink", "d": "M 150 216 L 150 186"},
+        {"layer": "flow", "fill": "ink", "d": "M 150 244 L 150 260"},
+        {"layer": "flow", "fill": "ink", "d": "M 370 184 L 370 214"},
+        {"layer": "flow", "fill": "ink", "d": "M 370 260 L 370 246"},
+        {"layer": "flow", "fill": "ink", "d": "M 176 336 L 176 366"},
+        {"layer": "flow", "fill": "ink", "d": "M 318 336 L 318 362"},
+        {"layer": "flow", "d": "M 132 382 C 200 382, 300 378, 400 370 C 440 366, 480 360, 506 356"}
+      ],
+      "words": [
+        {"layer": "tissue", "at": [150, 178], "text": "out"},
+        {"layer": "tissue", "at": [370, 178], "text": "back in"}
+      ],
+      "parts": [
+        {"id": "tf-arteriole", "name": "Arteriole", "layer": "blood", "at": [60, 230], "side": "left", "y": 226,
+          "note": "A small artery bringing oxygenated blood into the capillary bed at high pressure. The pressure is what forces fluid out through the walls of the capillaries near this end.",
+          "ask": "Which small vessel brings blood into a capillary bed at high pressure?"},
+        {"id": "tf-red-cell", "name": "Red blood cell", "layer": "blood", "at": [176, 227], "side": "left", "y": 262,
+          "note": "Red blood cells pass along a capillary in single file. They are too large to pass through its wall, so they stay in the blood; so do the large plasma proteins.",
+          "ask": "What stays inside the capillary because it is too large to pass through the wall?"},
+        {"id": "tf-capillary", "name": "Blood capillary", "layer": "blood", "at": [262, 230], "side": "right", "y": 268,
+          "note": "A vessel with a wall one cell thick, between the arteriole and the venule. Fluid is pressed out near its artery end and drawn back in near its vein end; the blood gives up its oxygen on the way, drawn red to blue.",
+          "ask": "Through the wall of what vessel, one cell thick, is fluid pressed out among the cells?"},
+        {"id": "tf-venule", "name": "Venule", "layer": "blood", "at": [466, 230], "side": "right", "y": 228,
+          "note": "A small vein taking deoxygenated blood away from the capillary bed. The pressure here is lower, so most of the tissue fluid passes back into the blood near this end, with carbon dioxide and urea.",
+          "ask": "Which small vessel carries blood away from a capillary bed?"},
+        {"id": "tf-tissue-fluid", "name": "Tissue fluid", "layer": "tissue", "at": [148, 110], "side": "left", "y": 112,
+          "note": "Plasma without its large proteins, pressed out of the capillaries. It fills the spaces between the cells and bathes them; oxygen and food pass through it to the cells, and carbon dioxide and wastes pass back.",
+          "ask": "What fluid fills the spaces between the cells and bathes them?"},
+        {"id": "tf-body-cell", "name": "Body cell", "layer": "tissue", "at": [82, 90], "side": "left", "y": 88,
+          "note": "A cell of the tissue. It takes oxygen, glucose and amino acids from the tissue fluid around it and gives its carbon dioxide and other wastes back into it; no cell touches the blood itself.",
+          "ask": "What takes its oxygen and food from the tissue fluid, never from the blood directly?"},
+        {"id": "tf-lymph-capillary", "name": "Lymph capillary", "layer": "lymph", "at": [204, 381], "side": "left", "y": 381,
+          "note": "A fine tube closed at one end, lying among the cells. Its thin wall lets the tissue fluid left over drain in but not out again; once inside, the fluid is called lymph.",
+          "ask": "Which fine tube, closed at one end, takes in the tissue fluid left over?"},
+        {"id": "tf-valve", "name": "Valve", "layer": "lymph", "at": [439, 367], "side": "right", "y": 374,
+          "note": "A pair of flaps in a lymph vessel that let lymph pass towards the heart and close if it flows back. With the squeezing of the muscles round the vessels, the valves are what keep the lymph moving.",
+          "ask": "What keeps lymph from flowing backwards in its vessels?"},
+        {"id": "tf-lymph-vessel", "name": "Lymph vessel", "layer": "lymph", "at": [492, 358], "side": "right", "y": 350,
+          "note": "Lymph capillaries join into larger lymph vessels, which carry the lymph through the lymph nodes and back to the blood in the veins at the base of the neck.",
+          "ask": "Into what do lymph capillaries join, to carry lymph through the nodes?"}
+      ]
+    },
+    {
+      "id": "lymph-node",
+      "name": "A lymph node, in section",
+      "caption": "A lymph node cut lengthways. Lymph enters by several afferent vessels, seeps through sinuses lined with phagocytes and past follicles of lymphocytes, and leaves by one efferent vessel at the hilum, where the blood vessels also enter and leave.",
+      "size": [520, 420],
+      "labels": {"left": 240, "right": 780, "offset": 250},
+      "layers": [
+        {"id": "node", "name": "Capsule and tissue"},
+        {"id": "cells", "name": "Follicles and macrophages"},
+        {"id": "vessels", "name": "Lymph and blood vessels"},
+        {"id": "flow", "name": "Lymph moving", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "node", "part": "ln-capsule", "fill": "fibrous", "d": "M 408 210 C 408 220.4, 410.4 225.8, 413.2 236 C 416 246.3, 420.1 251.5, 421.9 261.3 C 423.7 271.1, 424.6 276, 422.2 285 C 419.8 294, 416.8 298.4, 409.9 306.4 C 403.1 314.4, 397.9 318.2, 387.9 324.9 C 377.9 331.6, 371.8 334.7, 359.9 339.9 C 348 345.1, 341.4 347.4, 328.4 351 C 315.4 354.5, 308.4 355.9, 294.7 357.7 C 281.1 359.5, 273.9 360, 260 360 C 246.1 360, 239 359.5, 225.3 357.7 C 211.6 355.9, 204.7 354.5, 191.6 351 C 178.5 347.4, 172 345.1, 160 339.9 C 148 334.7, 142.1 331.6, 131.4 324.9 C 120.8 318.2, 115.7 314.4, 106.8 306.4 C 97.9 298.4, 93.7 294, 86.8 285 C 79.8 276, 76.8 271.1, 72.1 261.3 C 67.3 251.5, 65.5 246.3, 63 236 C 60.6 225.8, 60 220.4, 60 210 C 60 199.6, 60.6 194.2, 63 184 C 65.5 173.7, 67.3 168.5, 72.1 158.7 C 76.8 148.9, 79.8 144, 86.8 135 C 93.7 126, 97.9 121.6, 106.8 113.6 C 115.7 105.6, 120.8 101.8, 131.4 95.1 C 142.1 88.4, 148 85.3, 160 80.1 C 172 74.9, 178.5 72.6, 191.6 69 C 204.7 65.5, 211.6 64.1, 225.3 62.3 C 239 60.5, 246.1 60, 260 60 C 273.9 60, 281.1 60.5, 294.7 62.3 C 308.4 64.1, 315.4 65.5, 328.4 69 C 341.4 72.6, 348 74.9, 359.9 80.1 C 371.8 85.3, 377.9 88.4, 387.9 95.1 C 397.9 101.8, 403.1 105.6, 409.9 113.6 C 416.8 121.6, 419.8 126, 422.2 135 C 424.6 144, 423.7 148.9, 421.9 158.7 C 420.1 168.5, 416 173.7, 413.2 184 C 410.4 194.2, 408 199.6, 408 210 Z"},
+        {"layer": "node", "fill": "clear-fluid", "d": "M 402.9 210 C 402.9 219.8, 405.1 224.8, 407.6 234.5 C 410.1 244.1, 413.8 249, 415.4 258.2 C 416.9 267.4, 417.7 272, 415.2 280.5 C 412.8 289, 409.9 293.1, 403.3 300.6 C 396.7 308.1, 391.7 311.7, 382.1 318 C 372.6 324.3, 366.8 327.2, 355.4 332.1 C 344 337, 337.8 339.1, 325.3 342.5 C 312.9 345.8, 306.2 347.2, 293.2 348.9 C 280.1 350.6, 273.3 351, 260 351 C 246.7 351, 239.9 350.6, 226.8 348.9 C 213.8 347.2, 207.1 345.8, 194.7 342.5 C 182.2 339.1, 176 337, 164.5 332.1 C 153 327.2, 147.4 324.3, 137.2 318 C 127.1 311.7, 122.2 308.1, 113.7 300.6 C 105.2 293.1, 101.2 289, 94.6 280.5 C 88 272, 85.1 267.4, 80.5 258.2 C 76 249, 74.2 244.1, 71.9 234.5 C 69.6 224.8, 69 219.8, 69 210 C 69 200.2, 69.6 195.2, 71.9 185.5 C 74.2 175.9, 76 171, 80.5 161.8 C 85.1 152.6, 88 148, 94.6 139.5 C 101.2 131, 105.2 126.9, 113.7 119.4 C 122.2 111.9, 127.1 108.3, 137.2 102 C 147.4 95.7, 153 92.8, 164.5 87.9 C 176 83, 182.2 80.9, 194.7 77.5 C 207.1 74.2, 213.8 72.8, 226.8 71.1 C 239.9 69.4, 246.7 69, 260 69 C 273.3 69, 280.1 69.4, 293.2 71.1 C 306.2 72.8, 312.9 74.2, 325.3 77.5 C 337.8 80.9, 344 83, 355.4 87.9 C 366.8 92.8, 372.6 95.7, 382.1 102 C 391.7 108.3, 396.7 111.9, 403.3 119.4 C 409.9 126.9, 412.8 131, 415.2 139.5 C 417.7 148, 416.9 152.6, 415.4 161.8 C 413.8 171, 410.1 175.9, 407.6 185.5 C 405.1 195.2, 402.9 200.2, 402.9 210 Z"},
+        {"layer": "node", "fill": "tissue", "d": "M 398.4 210 C 398.4 219.2, 400.4 224, 402.7 233.1 C 404.9 242.2, 408.3 246.8, 409.6 255.5 C 410.9 264.2, 411.5 268.5, 409 276.5 C 406.6 284.5, 403.8 288.4, 397.4 295.5 C 391 302.6, 386.2 305.9, 377 311.9 C 367.8 317.8, 362.3 320.6, 351.4 325.2 C 340.5 329.8, 334.5 331.8, 322.6 335 C 310.7 338.1, 304.3 339.4, 291.8 341 C 279.3 342.6, 272.7 343, 260 343 C 247.3 343, 240.7 342.6, 228.2 341 C 215.7 339.4, 209.4 338.1, 197.4 335 C 185.5 331.8, 179.5 329.8, 168.5 325.2 C 157.5 320.6, 152.1 317.8, 142.4 311.9 C 132.6 305.9, 128 302.6, 119.8 295.5 C 111.6 288.4, 107.9 284.5, 101.5 276.5 C 95.2 268.5, 92.4 264.2, 88 255.5 C 83.7 246.8, 82 242.2, 79.8 233.1 C 77.6 224, 77 219.2, 77 210 C 77 200.8, 77.6 196, 79.8 186.9 C 82 177.8, 83.7 173.2, 88 164.5 C 92.4 155.8, 95.2 151.5, 101.5 143.5 C 107.9 135.5, 111.6 131.6, 119.8 124.5 C 128 117.4, 132.6 114.1, 142.4 108.1 C 152.1 102.2, 157.5 99.4, 168.5 94.8 C 179.5 90.2, 185.5 88.2, 197.4 85 C 209.4 81.9, 215.7 80.6, 228.2 79 C 240.7 77.4, 247.3 77, 260 77 C 272.7 77, 279.3 77.4, 291.8 79 C 304.3 80.6, 310.7 81.9, 322.6 85 C 334.5 88.2, 340.5 90.2, 351.4 94.8 C 362.3 99.4, 367.8 102.2, 377 108.1 C 386.2 114.1, 391 117.4, 397.4 124.5 C 403.8 131.6, 406.6 135.5, 409 143.5 C 411.5 151.5, 410.9 155.8, 409.6 164.5 C 408.3 173.2, 404.9 177.8, 402.7 186.9 C 400.4 196, 398.4 200.8, 398.4 210 Z"},
+        {"layer": "node", "fill": "clear-fluid", "tube": 9, "d": "M 150 150 C 210 170, 290 190, 392 204"},
+        {"layer": "node", "fill": "clear-fluid", "tube": 9, "d": "M 140 262 C 210 250, 290 232, 392 216"},
+        {"layer": "node", "fill": "clear-fluid", "tube": 9, "d": "M 250 100 C 280 140, 320 176, 392 200"},
+        {"layer": "node", "fill": "clear-fluid", "tube": 9, "d": "M 250 322 C 280 284, 320 246, 392 220"},
+        {"layer": "node", "part": "ln-sinus", "fill": "clear-fluid", "tube": 9, "d": "M 110 208 C 200 208, 300 210, 392 210"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 106 150 A 22 22 0 1 0 150 150 A 22 22 0 1 0 106 150 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 137.6 150 A 2.4 2.4 0 1 0 142.4 150 A 2.4 2.4 0 1 0 137.6 150 Z M 131.6 160.4 A 2.4 2.4 0 1 0 136.4 160.4 A 2.4 2.4 0 1 0 131.6 160.4 Z M 119.6 160.4 A 2.4 2.4 0 1 0 124.4 160.4 A 2.4 2.4 0 1 0 119.6 160.4 Z M 113.6 150 A 2.4 2.4 0 1 0 118.4 150 A 2.4 2.4 0 1 0 113.6 150 Z M 119.6 139.6 A 2.4 2.4 0 1 0 124.4 139.6 A 2.4 2.4 0 1 0 119.6 139.6 Z M 131.6 139.6 A 2.4 2.4 0 1 0 136.4 139.6 A 2.4 2.4 0 1 0 131.6 139.6 Z M 125.6 150 A 2.4 2.4 0 1 0 130.4 150 A 2.4 2.4 0 1 0 125.6 150 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 88 214 A 22 22 0 1 0 132 214 A 22 22 0 1 0 88 214 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 119.6 214 A 2.4 2.4 0 1 0 124.4 214 A 2.4 2.4 0 1 0 119.6 214 Z M 113.6 224.4 A 2.4 2.4 0 1 0 118.4 224.4 A 2.4 2.4 0 1 0 113.6 224.4 Z M 101.6 224.4 A 2.4 2.4 0 1 0 106.4 224.4 A 2.4 2.4 0 1 0 101.6 224.4 Z M 95.6 214 A 2.4 2.4 0 1 0 100.4 214 A 2.4 2.4 0 1 0 95.6 214 Z M 101.6 203.6 A 2.4 2.4 0 1 0 106.4 203.6 A 2.4 2.4 0 1 0 101.6 203.6 Z M 113.6 203.6 A 2.4 2.4 0 1 0 118.4 203.6 A 2.4 2.4 0 1 0 113.6 203.6 Z M 107.6 214 A 2.4 2.4 0 1 0 112.4 214 A 2.4 2.4 0 1 0 107.6 214 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 108 282 A 22 22 0 1 0 152 282 A 22 22 0 1 0 108 282 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 139.6 282 A 2.4 2.4 0 1 0 144.4 282 A 2.4 2.4 0 1 0 139.6 282 Z M 133.6 292.4 A 2.4 2.4 0 1 0 138.4 292.4 A 2.4 2.4 0 1 0 133.6 292.4 Z M 121.6 292.4 A 2.4 2.4 0 1 0 126.4 292.4 A 2.4 2.4 0 1 0 121.6 292.4 Z M 115.6 282 A 2.4 2.4 0 1 0 120.4 282 A 2.4 2.4 0 1 0 115.6 282 Z M 121.6 271.6 A 2.4 2.4 0 1 0 126.4 271.6 A 2.4 2.4 0 1 0 121.6 271.6 Z M 133.6 271.6 A 2.4 2.4 0 1 0 138.4 271.6 A 2.4 2.4 0 1 0 133.6 271.6 Z M 127.6 282 A 2.4 2.4 0 1 0 132.4 282 A 2.4 2.4 0 1 0 127.6 282 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 174 102 A 22 22 0 1 0 218 102 A 22 22 0 1 0 174 102 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 205.6 102 A 2.4 2.4 0 1 0 210.4 102 A 2.4 2.4 0 1 0 205.6 102 Z M 199.6 112.4 A 2.4 2.4 0 1 0 204.4 112.4 A 2.4 2.4 0 1 0 199.6 112.4 Z M 187.6 112.4 A 2.4 2.4 0 1 0 192.4 112.4 A 2.4 2.4 0 1 0 187.6 112.4 Z M 181.6 102 A 2.4 2.4 0 1 0 186.4 102 A 2.4 2.4 0 1 0 181.6 102 Z M 187.6 91.6 A 2.4 2.4 0 1 0 192.4 91.6 A 2.4 2.4 0 1 0 187.6 91.6 Z M 199.6 91.6 A 2.4 2.4 0 1 0 204.4 91.6 A 2.4 2.4 0 1 0 199.6 91.6 Z M 193.6 102 A 2.4 2.4 0 1 0 198.4 102 A 2.4 2.4 0 1 0 193.6 102 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 174 324 A 22 22 0 1 0 218 324 A 22 22 0 1 0 174 324 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 205.6 324 A 2.4 2.4 0 1 0 210.4 324 A 2.4 2.4 0 1 0 205.6 324 Z M 199.6 334.4 A 2.4 2.4 0 1 0 204.4 334.4 A 2.4 2.4 0 1 0 199.6 334.4 Z M 187.6 334.4 A 2.4 2.4 0 1 0 192.4 334.4 A 2.4 2.4 0 1 0 187.6 334.4 Z M 181.6 324 A 2.4 2.4 0 1 0 186.4 324 A 2.4 2.4 0 1 0 181.6 324 Z M 187.6 313.6 A 2.4 2.4 0 1 0 192.4 313.6 A 2.4 2.4 0 1 0 187.6 313.6 Z M 199.6 313.6 A 2.4 2.4 0 1 0 204.4 313.6 A 2.4 2.4 0 1 0 199.6 313.6 Z M 193.6 324 A 2.4 2.4 0 1 0 198.4 324 A 2.4 2.4 0 1 0 193.6 324 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 258 82 A 22 22 0 1 0 302 82 A 22 22 0 1 0 258 82 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 289.6 82 A 2.4 2.4 0 1 0 294.4 82 A 2.4 2.4 0 1 0 289.6 82 Z M 283.6 92.4 A 2.4 2.4 0 1 0 288.4 92.4 A 2.4 2.4 0 1 0 283.6 92.4 Z M 271.6 92.4 A 2.4 2.4 0 1 0 276.4 92.4 A 2.4 2.4 0 1 0 271.6 92.4 Z M 265.6 82 A 2.4 2.4 0 1 0 270.4 82 A 2.4 2.4 0 1 0 265.6 82 Z M 271.6 71.6 A 2.4 2.4 0 1 0 276.4 71.6 A 2.4 2.4 0 1 0 271.6 71.6 Z M 283.6 71.6 A 2.4 2.4 0 1 0 288.4 71.6 A 2.4 2.4 0 1 0 283.6 71.6 Z M 277.6 82 A 2.4 2.4 0 1 0 282.4 82 A 2.4 2.4 0 1 0 277.6 82 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "lymph", "d": "M 258 340 A 22 22 0 1 0 302 340 A 22 22 0 1 0 258 340 Z"},
+        {"layer": "cells", "part": "ln-follicle", "fill": "nucleus", "edge": false, "d": "M 289.6 340 A 2.4 2.4 0 1 0 294.4 340 A 2.4 2.4 0 1 0 289.6 340 Z M 283.6 350.4 A 2.4 2.4 0 1 0 288.4 350.4 A 2.4 2.4 0 1 0 283.6 350.4 Z M 271.6 350.4 A 2.4 2.4 0 1 0 276.4 350.4 A 2.4 2.4 0 1 0 271.6 350.4 Z M 265.6 340 A 2.4 2.4 0 1 0 270.4 340 A 2.4 2.4 0 1 0 265.6 340 Z M 271.6 329.6 A 2.4 2.4 0 1 0 276.4 329.6 A 2.4 2.4 0 1 0 271.6 329.6 Z M 283.6 329.6 A 2.4 2.4 0 1 0 288.4 329.6 A 2.4 2.4 0 1 0 283.6 329.6 Z M 277.6 340 A 2.4 2.4 0 1 0 282.4 340 A 2.4 2.4 0 1 0 277.6 340 Z"},
+        {"layer": "cells", "part": "ln-macrophage", "fill": "cell", "d": "M 292 180 C 293.9 174.4, 296.9 172.9, 303 172 C 309.1 171.1, 313.8 171.8, 318 176 C 322.2 180.2, 322.9 184.4, 321 190 C 319.1 195.6, 316.1 198.6, 310 200 C 303.9 201.4, 299.2 200.7, 295 196 C 290.8 191.3, 290.1 185.6, 292 180 Z"},
+        {"layer": "cells", "part": "ln-macrophage", "fill": "nucleus", "d": "M 301.4 186 A 4.6 4.6 0 1 0 310.6 186 A 4.6 4.6 0 1 0 301.4 186 Z"},
+        {"layer": "cells", "part": "ln-macrophage", "fill": "cell", "d": "M 326 220 C 327.9 214.4, 330.9 212.9, 337 212 C 343.1 211.1, 347.8 211.8, 352 216 C 356.2 220.2, 356.9 224.4, 355 230 C 353.1 235.6, 350.1 238.6, 344 240 C 337.9 241.4, 333.2 240.7, 329 236 C 324.8 231.3, 324.1 225.6, 326 220 Z"},
+        {"layer": "cells", "part": "ln-macrophage", "fill": "nucleus", "d": "M 335.4 226 A 4.6 4.6 0 1 0 344.6 226 A 4.6 4.6 0 1 0 335.4 226 Z"},
+        {"layer": "cells", "part": "ln-macrophage", "fill": "cell", "d": "M 222 204 C 223.9 198.4, 226.9 196.9, 233 196 C 239.1 195.1, 243.8 195.8, 248 200 C 252.2 204.2, 252.9 208.4, 251 214 C 249.1 219.6, 246.1 222.6, 240 224 C 233.9 225.4, 229.2 224.7, 225 220 C 220.8 215.3, 220.1 209.6, 222 204 Z"},
+        {"layer": "cells", "part": "ln-macrophage", "fill": "nucleus", "d": "M 231.4 210 A 4.6 4.6 0 1 0 240.6 210 A 4.6 4.6 0 1 0 231.4 210 Z"},
+        {"layer": "vessels", "fill": "lymph", "tube": 10, "d": "M 20 214 L 70 212"},
+        {"layer": "vessels", "part": "ln-afferent", "fill": "lymph", "tube": 10, "d": "M 116 30 L 168 92"},
+        {"layer": "vessels", "fill": "lymph", "tube": 10, "d": "M 116 392 L 168 330"},
+        {"layer": "vessels", "part": "ln-valve", "line": 2.2, "d": "M 32.2 219 L 40 214.4 M 31.8 208 L 40 212 M 127.8 52.5 L 136.2 55.9 M 136.2 45.5 L 138.1 54.4 M 136.2 376.5 L 138.1 367.6 M 127.8 369.5 L 136.2 366.1"},
+        {"layer": "vessels", "part": "ln-efferent", "fill": "lymph", "tube": 14, "d": "M 400 210 L 516 210"},
+        {"layer": "vessels", "part": "ln-efferent", "line": 2.6, "d": "M 470 201 L 484 210 M 470 219 L 484 211"},
+        {"layer": "vessels", "part": "ln-artery", "fill": "oxygenated", "tube": 6, "d": "M 516 176 C 470 176, 430 186, 392 196"},
+        {"layer": "vessels", "part": "ln-vein", "fill": "deoxygenated", "tube": 7, "d": "M 392 224 C 430 234, 470 244, 516 244"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 22 214 L 62 212"},
+        {"layer": "flow", "d": "M 118 32 L 164 86"},
+        {"layer": "flow", "d": "M 118 390 L 164 336"},
+        {"layer": "flow", "d": "M 112 208 C 200 208, 300 210, 392 210"},
+        {"layer": "flow", "d": "M 152 150 C 210 170, 290 190, 390 204"},
+        {"layer": "flow", "d": "M 142 262 C 210 250, 290 232, 390 216"},
+        {"layer": "flow", "d": "M 402 210 L 512 210"}
+      ],
+      "parts": [
+        {"id": "ln-capsule", "name": "Capsule", "layer": "node", "at": [260, 61], "side": "right", "y": 61,
+          "note": "A tough coat of fibrous tissue round the node. Just inside it the lymph collects in a space, the outer sinus, before it seeps through the node.",
+          "ask": "What tough fibrous coat surrounds a lymph node?"},
+        {"id": "ln-afferent", "name": "Afferent lymph vessel", "layer": "vessels", "at": [136, 53], "side": "left", "y": 53,
+          "note": "One of several lymph vessels that bring lymph into the node, entering all round its rounded side. Lymph enters by many vessels and leaves by one, so it moves slowly through the node and is well filtered.",
+          "ask": "What are the vessels that bring lymph into a node called?"},
+        {"id": "ln-valve", "name": "Valve", "layer": "vessels", "at": [36, 213], "side": "left", "y": 212,
+          "note": "Flaps in each lymph vessel that let the lymph pass only towards the node, and onwards from it towards the heart.",
+          "ask": "What makes lymph pass into a node in one direction only?"},
+        {"id": "ln-follicle", "name": "Follicle (lymphocytes)", "layer": "cells", "at": [110, 214], "side": "left", "y": 236,
+          "note": "A rounded cluster of lymphocytes in the outer part of the node, the cortex. When a germ's antigen arrives in the lymph, the lymphocytes that fit it multiply here and make antibodies; that is why a node swells in an infection.",
+          "ask": "In which clusters of the node's cortex do lymphocytes multiply during an infection?"},
+        {"id": "ln-sinus", "name": "Lymph sinus", "layer": "node", "at": [176, 208], "side": "left", "y": 188,
+          "note": "One of the channels through which the lymph seeps slowly towards the middle of the node. Its walls are lined with phagocytes, which catch germs and dead cells as the lymph passes.",
+          "ask": "Through which channels does lymph seep slowly through a node?"},
+        {"id": "ln-macrophage", "name": "Macrophage", "layer": "cells", "at": [340, 226], "side": "right", "y": 300,
+          "note": "A large phagocyte that stays in the sinuses of the node. It engulfs and digests the bacteria, viruses and dead cells in the lymph, so the lymph that leaves is clean.",
+          "ask": "Which large phagocytes in a node's sinuses engulf the germs in the lymph?"},
+        {"id": "ln-artery", "name": "Artery at the hilum", "layer": "vessels", "at": [466, 177], "side": "right", "y": 177,
+          "note": "A small artery entering at the hilum, the dent in the node's side. It brings blood, and in it new lymphocytes, to the node.",
+          "ask": "Which vessel brings blood into a lymph node at its hilum?"},
+        {"id": "ln-efferent", "name": "Efferent lymph vessel", "layer": "vessels", "at": [500, 210], "side": "right", "y": 210,
+          "note": "The single vessel that carries the filtered lymph out of the node at the hilum, with lymphocytes and antibodies added, on towards the next node and the blood.",
+          "ask": "What is the one vessel that carries filtered lymph out of a node called?"},
+        {"id": "ln-vein", "name": "Vein at the hilum", "layer": "vessels", "at": [466, 240], "side": "right", "y": 240,
+          "note": "A small vein leaving at the hilum, taking blood, and lymphocytes that have passed through the node, back towards the heart.",
+          "ask": "Which vessel takes blood away from a lymph node at its hilum?"}
+      ]
+    },
+    {
+      "id": "phagocytosis",
+      "name": "A phagocyte engulfs a bacterium",
+      "caption": "Phagocytosis in four steps. 1: the phagocyte moves towards bacteria. 2: its pseudopodia flow round one. 3: the bacterium is enclosed in a vacuole and lysosomes pour digestive enzymes into it. 4: it is digested and the products are absorbed.",
+      "size": [520, 470],
+      "labels": {"left": 240, "right": 780, "offset": 250},
+      "layers": [
+        {"id": "cell", "name": "The phagocyte"},
+        {"id": "germ", "name": "Bacteria"},
+        {"id": "move", "name": "Movement and enzymes", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "cell", "fill": "ink", "line": 1, "d": "M 260 16 L 260 454 M 16 235 L 504 235"},
+        {"layer": "cell", "fill": "cell", "d": "M 46.8 95.2 C 54.1 77.8, 59.7 65.5, 74.8 56 C 89.9 46.5, 105.6 44.8, 122.4 47.6 C 139.2 50.4, 144.2 59.4, 158.8 70 C 173.4 80.6, 185.7 89.6, 195.2 100.8 C 204.7 112, 209.2 118.2, 206.4 126 C 203.6 133.8, 191.3 132.7, 181.2 140 C 171.1 147.3, 168.9 152.9, 156 162.4 C 143.1 171.9, 134.2 184.2, 116.8 187.6 C 99.4 191, 84.9 188.2, 69.2 179.2 C 53.5 170.2, 42.9 159.6, 38.4 142.8 C 33.9 126, 39.5 112.6, 46.8 95.2 Z"},
+        {"layer": "cell", "part": "phago-nucleus", "fill": "nucleus", "d": "M 80.4 109.2 A 9.8 9.8 0 1 0 100 109.2 A 9.8 9.8 0 1 0 80.4 109.2 Z M 95.1 124.6 A 10.5 10.5 0 1 0 116.1 124.6 A 10.5 10.5 0 1 0 95.1 124.6 Z M 111.2 110.6 A 9.8 9.8 0 1 0 130.8 110.6 A 9.8 9.8 0 1 0 111.2 110.6 Z M 94.4 112 L 116.8 112 Q 119.6 112 119.6 114.8 L 119.6 116.2 Q 119.6 119 116.8 119 L 94.4 119 Q 91.6 119 91.6 116.2 L 91.6 114.8 Q 91.6 112 94.4 112 Z"},
+        {"layer": "germ", "part": "phago-bacterium", "fill": "pathogen", "d": "M 222.6 90.6 L 246.3 82 A 8.4 8.4 0 0 0 240.6 66.2 L 216.9 74.8 A 8.4 8.4 0 0 0 222.6 90.6 Z M 222.2 150.7 L 245.1 161.3 A 8.4 8.4 0 0 0 252.2 146.1 L 229.3 135.5 A 8.4 8.4 0 0 0 222.2 150.7 Z"},
+        {"layer": "cell", "fill": "cell", "d": "M 294 120.4 C 294 104.5, 296.3 84, 305.2 72.8 C 314.1 61.6, 331.8 55.1, 347.2 53.2 C 362.6 51.3, 381.7 57.9, 397.6 61.6 C 413.5 65.3, 428.4 70.5, 442.4 75.6 C 456.4 80.7, 474.1 87.3, 481.6 92.4 C 489.1 97.5, 490 104.5, 487.2 106.4 C 484.4 108.3, 474.1 105, 464.8 103.6 C 455.5 102.2, 440.5 98, 431.2 98 C 421.9 98, 413.5 99.9, 408.8 103.6 C 404.1 107.3, 403.2 114.8, 403.2 120.4 C 403.2 126, 404.1 133.5, 408.8 137.2 C 413.5 140.9, 421.9 142.8, 431.2 142.8 C 440.5 142.8, 455.5 138.6, 464.8 137.2 C 474.1 135.8, 484.4 132.5, 487.2 134.4 C 490 136.3, 489.1 143.3, 481.6 148.4 C 474.1 153.5, 456.4 160.1, 442.4 165.2 C 428.4 170.3, 413.5 175.9, 397.6 179.2 C 381.7 182.5, 362.6 186.7, 347.2 184.8 C 331.8 182.9, 314.1 178.7, 305.2 168 C 296.3 157.3, 294 136.3, 294 120.4 Z"},
+        {"layer": "cell", "part": "phago-pseudopodium", "fill": "cell", "d": "M 406 68.6 C 412.1 64.9, 429.8 71.6, 442.4 75.6 C 455 79.6, 474.1 87.3, 481.6 92.4 C 489.1 97.5, 490 104.5, 487.2 106.4 C 484.4 108.3, 474.1 105, 464.8 103.6 C 455.5 102.2, 441 98.9, 431.2 98 C 421.4 97.1, 410.2 102.9, 406 98 C 401.8 93.1, 399.9 72.3, 406 68.6 Z"},
+        {"layer": "cell", "fill": "nucleus", "d": "M 319.2 114.8 A 9.8 9.8 0 1 0 338.8 114.8 A 9.8 9.8 0 1 0 319.2 114.8 Z M 333.9 130.2 A 10.5 10.5 0 1 0 354.9 130.2 A 10.5 10.5 0 1 0 333.9 130.2 Z M 350 116.2 A 9.8 9.8 0 1 0 369.6 116.2 A 9.8 9.8 0 1 0 350 116.2 Z M 333.2 117.6 L 355.6 117.6 Q 358.4 117.6 358.4 120.4 L 358.4 121.8 Q 358.4 124.6 355.6 124.6 L 333.2 124.6 Q 330.4 124.6 330.4 121.8 L 330.4 120.4 Q 330.4 117.6 333.2 117.6 Z"},
+        {"layer": "germ", "fill": "pathogen", "d": "M 431.2 128.8 L 459.2 128.8 A 8.4 8.4 0 0 0 459.2 112 L 431.2 112 A 8.4 8.4 0 0 0 431.2 128.8 Z"},
+        {"layer": "cell", "fill": "cell", "d": "M 41.2 322 C 46.2 301.3, 53 291.2, 69.2 280 C 85.4 268.8, 100.6 266.6, 122.4 266 C 144.2 265.4, 159.4 267.1, 178.4 277.2 C 197.4 287.3, 208.6 297.9, 217.6 316.4 C 226.6 334.9, 227.7 350, 223.2 369.6 C 218.7 389.2, 212 401.5, 195.2 414.4 C 178.4 427.3, 161.6 432.3, 139.2 434 C 116.8 435.7, 102.2 432.9, 83.2 422.8 C 64.2 412.7, 52.4 403.8, 44 383.6 C 35.6 363.4, 36.2 342.7, 41.2 322 Z"},
+        {"layer": "cell", "fill": "nucleus", "d": "M 63.3 345.2 A 8.8 8.8 0 1 0 81 345.2 A 8.8 8.8 0 1 0 63.3 345.2 Z M 76.5 359.1 A 9.4 9.4 0 1 0 95.5 359.1 A 9.4 9.4 0 1 0 76.5 359.1 Z M 91 346.5 A 8.8 8.8 0 1 0 108.7 346.5 A 8.8 8.8 0 1 0 91 346.5 Z M 75.9 347.8 L 96.1 347.8 Q 98.6 347.8 98.6 350.3 L 98.6 351.5 Q 98.6 354.1 96.1 354.1 L 75.9 354.1 Q 73.4 354.1 73.4 351.5 L 73.4 350.3 Q 73.4 347.8 75.9 347.8 Z"},
+        {"layer": "cell", "part": "phago-vacuole", "fill": "clear-fluid", "d": "M 129.4 344.4 A 26.6 26.6 0 1 0 182.6 344.4 A 26.6 26.6 0 1 0 129.4 344.4 Z"},
+        {"layer": "germ", "fill": "pathogen", "d": "M 144.7 345.8 L 163.7 350.9 A 7 7 0 0 0 167.3 337.4 L 148.3 332.3 A 7 7 0 0 0 144.7 345.8 Z"},
+        {"layer": "cell", "part": "phago-lysosome", "fill": "gland", "d": "M 132.2 296.8 A 7 7 0 1 0 146.2 296.8 A 7 7 0 1 0 132.2 296.8 Z M 191 322 A 7 7 0 1 0 205 322 A 7 7 0 1 0 191 322 Z M 188.2 386.4 A 7 7 0 1 0 202.2 386.4 A 7 7 0 1 0 188.2 386.4 Z M 112.6 397.6 A 7 7 0 1 0 126.6 397.6 A 7 7 0 1 0 112.6 397.6 Z"},
+        {"layer": "cell", "fill": "cell", "d": "M 305.2 322 C 310.2 301.3, 317 291.2, 333.2 280 C 349.4 268.8, 364.6 266.6, 386.4 266 C 408.2 265.4, 423.4 267.1, 442.4 277.2 C 461.4 287.3, 472.6 297.9, 481.6 316.4 C 490.6 334.9, 491.7 350, 487.2 369.6 C 482.7 389.2, 476 401.5, 459.2 414.4 C 442.4 427.3, 425.6 432.3, 403.2 434 C 380.8 435.7, 366.2 432.9, 347.2 422.8 C 328.2 412.7, 316.4 403.8, 308 383.6 C 299.6 363.4, 300.2 342.7, 305.2 322 Z"},
+        {"layer": "cell", "fill": "nucleus", "d": "M 327.3 345.2 A 8.8 8.8 0 1 0 345 345.2 A 8.8 8.8 0 1 0 327.3 345.2 Z M 340.6 359.1 A 9.4 9.4 0 1 0 359.4 359.1 A 9.4 9.4 0 1 0 340.6 359.1 Z M 355 346.5 A 8.8 8.8 0 1 0 372.7 346.5 A 8.8 8.8 0 1 0 355 346.5 Z M 339.9 347.8 L 360.1 347.8 Q 362.6 347.8 362.6 350.3 L 362.6 351.5 Q 362.6 354.1 360.1 354.1 L 339.9 354.1 Q 337.4 354.1 337.4 351.5 L 337.4 350.3 Q 337.4 347.8 339.9 347.8 Z"},
+        {"layer": "cell", "fill": "clear-fluid", "d": "M 396.2 344.4 A 23.8 23.8 0 1 0 443.8 344.4 A 23.8 23.8 0 1 0 396.2 344.4 Z"},
+        {"layer": "germ", "part": "phago-digested", "fill": "pathogen", "d": "M 407.4 336 A 4.2 4.2 0 1 0 415.8 336 A 4.2 4.2 0 1 0 407.4 336 Z M 423.4 352.8 A 3.6 3.6 0 1 0 430.6 352.8 A 3.6 3.6 0 1 0 423.4 352.8 Z M 412.7 355.6 A 3.1 3.1 0 1 0 418.9 355.6 A 3.1 3.1 0 1 0 412.7 355.6 Z M 426.4 336 A 3.4 3.4 0 1 0 433.2 336 A 3.4 3.4 0 1 0 426.4 336 Z"}
+      ],
+      "flows": [
+        {"layer": "move", "fill": "ink", "d": "M 147.6 215.6 L 206.4 215.6"},
+        {"layer": "move", "fill": "gland", "d": "M 142 305.2 L 147.6 316.4"},
+        {"layer": "move", "fill": "gland", "d": "M 191 326.2 L 181.2 333.2"},
+        {"layer": "move", "fill": "gland", "d": "M 188.2 380.8 L 178.4 369.6"},
+        {"layer": "move", "fill": "pathogen", "d": "M 442.4 333.2 L 467.6 319.2"},
+        {"layer": "move", "fill": "pathogen", "d": "M 439.6 358.4 L 464.8 372.4"}
+      ],
+      "words": [
+        {"layer": "cell", "at": [34, 40], "text": "1"},
+        {"layer": "cell", "at": [282, 40], "text": "2"},
+        {"layer": "cell", "at": [34, 262], "text": "3"},
+        {"layer": "cell", "at": [282, 262], "text": "4"}
+      ],
+      "parts": [
+        {"id": "phago-bacterium", "name": "Bacterium", "layer": "germ", "at": [231.6, 78.4], "side": "left", "y": 36,
+          "note": "A bacterium that has entered the tissues through a cut. It, and the damaged cells round it, release chemicals that attract phagocytes, which move towards it.",
+          "ask": "What germ attracts the phagocyte in the first drawing?"},
+        {"id": "phago-nucleus", "name": "Lobed nucleus", "layer": "cell", "at": [105.6, 117.6], "side": "left", "y": 118,
+          "note": "The phagocyte's nucleus, in three lobes joined by fine threads. The shape lets the cell squeeze out between the cells of a capillary wall to reach germs in the tissues.",
+          "ask": "What shape of nucleus lets a phagocyte squeeze out through a capillary wall?"},
+        {"id": "phago-pseudopodium", "name": "Pseudopodium", "layer": "cell", "at": [453.6, 86.8], "side": "right", "y": 87,
+          "note": "An arm of cytoplasm pushed out by the phagocyte. Two of them flow round the bacterium, one above and one below, until their tips meet and fuse.",
+          "ask": "What arms of cytoplasm flow round a bacterium to enclose it?"},
+        {"id": "phago-vacuole", "name": "Phagocytic vacuole", "layer": "cell", "at": [156.0, 362.6], "side": "left", "y": 363,
+          "note": "The bacterium, now inside the cell, enclosed in a bubble of membrane with a little fluid. Taking in a solid particle in this way is phagocytosis.",
+          "ask": "In what bubble of membrane is an engulfed bacterium held inside the cell?"},
+        {"id": "phago-lysosome", "name": "Lysosome", "layer": "cell", "at": [119.6, 397.6], "side": "left", "y": 398,
+          "note": "A small sac of digestive enzymes in the cytoplasm. Lysosomes fuse with the vacuole and empty their enzymes into it.",
+          "ask": "Which sacs of enzymes fuse with the vacuole round an engulfed germ?"},
+        {"id": "phago-digested", "name": "Digested bacterium", "layer": "germ", "at": [420.0, 344.4], "side": "right", "y": 344,
+          "note": "The bacterium broken down by the enzymes. The useful products, such as amino acids, pass into the cytoplasm; what cannot be used is passed out of the cell.",
+          "ask": "What is left in the vacuole once the lysosomes' enzymes have done their work?"}
+      ]
+    },
+    {
+      "id": "antibodies",
+      "name": "How antibodies work",
+      "caption": "Left: a lymphocyte that has met its antigen makes antibodies, and some of its offspring become memory cells. Each antibody fits one antigen: here they bind a bacterium, clump bacteria together, and make a toxin harmless as antitoxins.",
+      "size": [540, 440],
+      "labels": {"left": 240, "right": 800, "offset": 250},
+      "layers": [
+        {"id": "cells", "name": "Lymphocytes"},
+        {"id": "germs", "name": "Bacteria, antigens and toxins"},
+        {"id": "antibodies", "name": "Antibodies"},
+        {"id": "made", "name": "Made and released", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "cells", "part": "ab-lymphocyte", "fill": "cell", "d": "M 48 116 A 38 38 0 1 0 124 116 A 38 38 0 1 0 48 116 Z"},
+        {"layer": "cells", "part": "ab-lymphocyte", "fill": "nucleus", "d": "M 57 116 A 29 29 0 1 0 115 116 A 29 29 0 1 0 57 116 Z"},
+        {"layer": "cells", "part": "ab-memory", "fill": "cell", "d": "M 58 340 A 28 28 0 1 0 114 340 A 28 28 0 1 0 58 340 Z"},
+        {"layer": "cells", "part": "ab-memory", "fill": "nucleus", "d": "M 65 340 A 21 21 0 1 0 107 340 A 21 21 0 1 0 65 340 Z"},
+        {"layer": "germs", "part": "ab-bacterium", "fill": "pathogen", "d": "M 283 135 L 357 135 A 23 23 0 0 0 357 89 L 283 89 A 23 23 0 0 0 283 135 Z"},
+        {"layer": "germs", "part": "ab-antigen", "fill": "antigen", "d": "M 282 87 L 276 78.6 L 270 87 Z M 280 137 L 286 145.4 L 292 137 Z M 308 87 L 302 78.6 L 296 87 Z M 306 137 L 312 145.4 L 318 137 Z M 334 87 L 328 78.6 L 322 87 Z M 332 137 L 338 145.4 L 344 137 Z M 360 87 L 354 78.6 L 348 87 Z M 358 137 L 364 145.4 L 370 137 Z M 259 106 L 250.6 112 L 259 118 Z M 381 118 L 389.4 112 L 381 106 Z"},
+        {"layer": "antibodies", "fill": "antibody", "line": 3.4, "d": "M 302 51.1 L 302 69.3 L 291.6 81 M 302 69.3 L 312.4 81 M 338 172.9 L 338 154.7 L 348.4 143 M 338 154.7 L 327.6 143 M 417.9 112 L 399.7 112 L 388 101.6 M 399.7 112 L 388 122.4"},
+        {"layer": "antibodies", "part": "ab-antibody", "fill": "antibody", "line": 3.6, "d": "M 153.6 66 L 176 66 L 190.4 78.8 M 176 66 L 190.4 53.2 M 212.7 153.4 L 232 150 L 246.4 158.8 M 232 150 L 242.5 136.8"},
+        {"layer": "germs", "part": "ab-clumped", "fill": "pathogen", "d": "M 437.6 84.9 L 458.4 96.9 A 8 8 0 0 0 466.4 83.1 L 445.6 71.1 A 8 8 0 0 0 437.6 84.9 Z M 489.9 119.8 L 508.3 104.4 A 8 8 0 0 0 498.1 92.2 L 479.7 107.6 A 8 8 0 0 0 489.9 119.8 Z M 436.5 142.8 L 459.7 136.6 A 8 8 0 0 0 455.5 121.2 L 432.3 127.4 A 8 8 0 0 0 436.5 142.8 Z M 476 155.4 L 498.5 163.6 A 8 8 0 0 0 504 148.6 L 481.5 140.4 A 8 8 0 0 0 476 155.4 Z"},
+        {"layer": "antibodies", "fill": "antibody", "line": 2.8, "d": "M 469.6 109.8 L 472 96 L 481.4 88.5 M 472 96 L 465.7 85.7 M 468 127 L 468 141 L 460 150 M 468 141 L 476 150 M 484 118 L 470 118 L 461 110 M 470 118 L 461 126"},
+        {"layer": "germs", "part": "ab-toxin", "fill": "toxin", "d": "M 250 291 L 259 300 L 250 309 L 241 300 Z M 286 321 L 295 330 L 286 339 L 277 330 Z M 244 343 L 253 352 L 244 361 L 235 352 Z M 292 371 L 301 380 L 292 389 L 283 380 Z"},
+        {"layer": "germs", "fill": "toxin", "d": "M 424 303 L 433 312 L 424 321 L 415 312 Z M 480 359 L 489 368 L 480 377 L 471 368 Z"},
+        {"layer": "antibodies", "part": "ab-antitoxin", "fill": "antibody", "line": 3.6, "d": "M 398.9 337.1 L 413.7 322.3 L 431.8 321.2 M 413.7 322.3 L 414.8 304.2 M 449.1 286.9 L 434.3 301.7 L 416.2 302.8 M 434.3 301.7 L 433.2 319.8 M 505.1 393.1 L 490.3 378.3 L 489.2 360.2 M 490.3 378.3 L 472.2 377.2 M 454.9 342.9 L 469.7 357.7 L 470.8 375.8 M 469.7 357.7 L 487.8 358.8"}
+      ],
+      "flows": [
+        {"layer": "made", "fill": "ink", "d": "M 86 162 L 86 302"},
+        {"layer": "made", "fill": "antibody", "d": "M 130 108 L 216 100"},
+        {"layer": "made", "fill": "antibody", "d": "M 130 130 L 200 152"},
+        {"layer": "made", "fill": "toxin", "d": "M 310 144 C 300 200, 286 250, 276 288"}
+      ],
+      "words": [
+        {"layer": "germs", "at": [470, 196], "text": "clumped"},
+        {"layer": "antibodies", "at": [452, 424], "text": "made harmless"}
+      ],
+      "parts": [
+        {"id": "ab-lymphocyte", "name": "Lymphocyte", "layer": "cells", "at": [70, 104], "side": "left", "y": 104,
+          "note": "A white blood cell with a large round nucleus. When one meets the antigen its antibodies fit, it divides again and again; most of its offspring pour out that antibody into the blood and lymph.",
+          "ask": "Which white blood cell divides and pours out antibodies when it meets its antigen?"},
+        {"id": "ab-memory", "name": "Memory cell", "layer": "cells", "at": [86, 340], "side": "left", "y": 340,
+          "note": "Some of the lymphocyte's offspring that do not make antibodies now, but live on for years. If the same antigen comes again they divide at once, so the antibodies are made much faster the second time.",
+          "ask": "Which long-lived cells let the body respond fast to an antigen it has met before?"},
+        {"id": "ab-antibody", "name": "Antibody", "layer": "antibodies", "at": [176, 66], "side": "left", "y": 66,
+          "note": "A Y-shaped protein made by lymphocytes and carried in the plasma. The tips of its arms, its binding sites, fit the shape of one antigen only, as a key fits a lock.",
+          "ask": "What Y-shaped protein, made by lymphocytes, fits one antigen only?"},
+        {"id": "ab-antigen", "name": "Antigen", "layer": "germs", "at": [276, 85], "side": "right", "y": 79,
+          "note": "A molecule on the surface of the pathogen (often a protein) that the body recognises as foreign. Each kind of pathogen has antigens of its own shape, and only antibodies of the matching shape bind to them.",
+          "ask": "What foreign molecule on a pathogen's surface do antibodies bind to?"},
+        {"id": "ab-bacterium", "name": "Bacterium", "layer": "germs", "at": [330, 118], "side": "right", "y": 127,
+          "note": "A pathogen in the blood or tissues, its surface covered in antigens. Antibodies that bind to it stop it from entering cells, mark it for the phagocytes, or with other proteins of the blood make it burst.",
+          "ask": "What pathogen is shown covered in antigens, with antibodies bound to some?"},
+        {"id": "ab-clumped", "name": "Clumped bacteria", "layer": "germs", "at": [494, 106], "side": "right", "y": 103,
+          "note": "Each antibody has two arms, so it can bind to two bacteria at once; many antibodies stick the bacteria together in clumps (agglutination). Clumped germs cannot spread and are easily engulfed by phagocytes.",
+          "ask": "What happens to bacteria when antibodies bind them to one another?"},
+        {"id": "ab-toxin", "name": "Toxin", "layer": "germs", "at": [250, 300], "side": "left", "y": 300,
+          "note": "A poison released by some bacteria, as by those of tetanus and diphtheria. Toxins harm the body's cells even far from the bacteria that made them.",
+          "ask": "What poison do the bacteria of tetanus and diphtheria release?"},
+        {"id": "ab-antitoxin", "name": "Antitoxin", "layer": "antibodies", "at": [441, 295], "side": "right", "y": 295,
+          "note": "An antibody that combines with a toxin and makes it harmless (neutralises it). Antitoxins can be given ready-made, as in the antitetanus serum injected after a deep, dirty wound.",
+          "ask": "Which antibody combines with a poison and makes it harmless?"}
+      ]
+    },
+    {
+      "id": "immune-response",
+      "name": "The primary and secondary responses",
+      "caption": "The antibodies in the blood after a first exposure to an antigen and a second exposure to the same antigen some weeks later. The second response is faster, larger and longer, because of the memory cells. The shapes are typical, not measurements.",
+      "size": [560, 410],
+      "labels": {"left": 240, "right": 820, "offset": 250},
+      "layers": [
+        {"id": "axes", "name": "Axes and protective level"},
+        {"id": "first", "name": "First exposure"},
+        {"id": "second", "name": "Second exposure"},
+        {"id": "memory", "name": "Memory cells"}
+      ],
+      "shapes": [
+        {"layer": "axes", "fill": "ink", "line": 1.6, "d": "M 70 350 L 526 350 M 70 350 L 70 56 M 70 350 L 70 356 M 126 350 L 126 356 M 182 350 L 182 356 M 238 350 L 238 356 M 294 350 L 294 356 M 350 350 L 350 356 M 406 350 L 406 356 M 462 350 L 462 356 M 518 350 L 518 356"},
+        {"layer": "axes", "fill": "ink", "line": 1.6, "d": "M 520 344 L 530 350 L 520 356 M 64 62 L 70 52 L 76 62"},
+        {"layer": "axes", "part": "resp-protective", "fill": "ink", "line": 1.6, "d": "M 72 266 L 80 266 M 86 266 L 94 266 M 100 266 L 108 266 M 114 266 L 122 266 M 128 266 L 136 266 M 142 266 L 150 266 M 156 266 L 164 266 M 170 266 L 178 266 M 184 266 L 192 266 M 198 266 L 206 266 M 212 266 L 220 266 M 226 266 L 234 266 M 240 266 L 248 266 M 254 266 L 262 266 M 268 266 L 276 266 M 282 266 L 290 266 M 296 266 L 304 266 M 310 266 L 318 266 M 324 266 L 332 266 M 338 266 L 346 266 M 352 266 L 360 266 M 366 266 L 374 266 M 380 266 L 388 266 M 394 266 L 402 266 M 408 266 L 416 266 M 422 266 L 430 266 M 436 266 L 444 266 M 450 266 L 458 266 M 464 266 L 472 266 M 478 266 L 486 266 M 492 266 L 500 266 M 506 266 L 514 266"},
+        {"layer": "first", "part": "resp-primary", "fill": "antibody", "line": 3.6, "d": "M 98 350 C 101.7 349.7, 114.3 351.1, 120.4 348.3 C 126.5 345.5, 130.2 339.9, 134.4 333.2 C 138.6 326.5, 141.9 314.5, 145.6 308 C 149.3 301.5, 152.6 295.4, 156.8 294 C 161 292.6, 164.3 295.4, 170.8 299.6 C 177.3 303.8, 187.1 313.6, 196 319.2 C 204.9 324.8, 212.3 329.5, 224 333.2 C 235.7 336.9, 249.7 339.7, 266 341.6 C 282.3 343.5, 312.7 343.9, 322 344.4"},
+        {"layer": "second", "part": "resp-secondary", "fill": "antibody", "line": 3.6, "d": "M 322 344.4 C 323.2 343, 326.2 350.9, 329 336 C 331.8 321.1, 334.8 287.9, 338.8 254.8 C 342.8 221.7, 348.1 164.3, 352.8 137.2 C 357.5 110.1, 360.7 98.9, 366.8 92.4 C 372.9 85.9, 378 91.5, 389.2 98 C 400.4 104.5, 419.5 122.3, 434 131.6 C 448.5 140.9, 462 147.5, 476 154 C 490 160.5, 511 168, 518 170.8"},
+        {"layer": "first", "part": "resp-first", "fill": "ink", "line": 1.2, "d": "M 98 112 L 98 119 M 98 125 L 98 132 M 98 138 L 98 145 M 98 151 L 98 158 M 98 164 L 98 171 M 98 177 L 98 184 M 98 190 L 98 197 M 98 203 L 98 210 M 98 216 L 98 223 M 98 229 L 98 236 M 98 242 L 98 249 M 98 255 L 98 262 M 98 268 L 98 275 M 98 281 L 98 288 M 98 294 L 98 301 M 98 307 L 98 314 M 98 320 L 98 327 M 98 333 L 98 340"},
+        {"layer": "first", "part": "resp-first", "fill": "antigen", "d": "M 89 94 L 107 94 L 98 108 Z"},
+        {"layer": "second", "part": "resp-second", "fill": "ink", "line": 1.2, "d": "M 322 112 L 322 119 M 322 125 L 322 132 M 322 138 L 322 145 M 322 151 L 322 158 M 322 164 L 322 171 M 322 177 L 322 184 M 322 190 L 322 197 M 322 203 L 322 210 M 322 216 L 322 223 M 322 229 L 322 236 M 322 242 L 322 249 M 322 255 L 322 262 M 322 268 L 322 275 M 322 281 L 322 288 M 322 294 L 322 301 M 322 307 L 322 314 M 322 320 L 322 327 M 322 333 L 322 340"},
+        {"layer": "second", "part": "resp-second", "fill": "antigen", "d": "M 313 94 L 331 94 L 322 108 Z"},
+        {"layer": "first", "part": "resp-lag", "fill": "ink", "line": 1.8, "d": "M 98 330 L 98 338 L 123.2 338 L 123.2 330"},
+        {"layer": "memory", "part": "resp-memory", "fill": "cell", "d": "M 180.1 214 A 7.5 7.5 0 1 0 195.1 214 A 7.5 7.5 0 1 0 180.1 214 Z M 202.1 214 A 7.5 7.5 0 1 0 217.1 214 A 7.5 7.5 0 1 0 202.1 214 Z M 224.1 214 A 7.5 7.5 0 1 0 239.1 214 A 7.5 7.5 0 1 0 224.1 214 Z M 246.1 214 A 7.5 7.5 0 1 0 261.1 214 A 7.5 7.5 0 1 0 246.1 214 Z M 268.1 214 A 7.5 7.5 0 1 0 283.1 214 A 7.5 7.5 0 1 0 268.1 214 Z M 290.1 214 A 7.5 7.5 0 1 0 305.1 214 A 7.5 7.5 0 1 0 290.1 214 Z"},
+        {"layer": "memory", "part": "resp-memory", "fill": "nucleus", "d": "M 182.6 214 A 5 5 0 1 0 192.6 214 A 5 5 0 1 0 182.6 214 Z M 204.6 214 A 5 5 0 1 0 214.6 214 A 5 5 0 1 0 204.6 214 Z M 226.6 214 A 5 5 0 1 0 236.6 214 A 5 5 0 1 0 226.6 214 Z M 248.6 214 A 5 5 0 1 0 258.6 214 A 5 5 0 1 0 248.6 214 Z M 270.6 214 A 5 5 0 1 0 280.6 214 A 5 5 0 1 0 270.6 214 Z M 292.6 214 A 5 5 0 1 0 302.6 214 A 5 5 0 1 0 292.6 214 Z"}
+      ],
+      "flows": [],
+      "words": [
+        {"layer": "axes", "at": [150, 40], "text": "Antibodies in the blood"},
+        {"layer": "axes", "at": [300, 400], "text": "Time in weeks"},
+        {"layer": "axes", "at": [70, 374], "text": "0"},
+        {"layer": "axes", "at": [182, 374], "text": "4"},
+        {"layer": "axes", "at": [294, 374], "text": "8"},
+        {"layer": "axes", "at": [406, 374], "text": "12"},
+        {"layer": "axes", "at": [518, 374], "text": "16"}
+      ],
+      "parts": [
+        {"id": "resp-first", "name": "First exposure", "layer": "first", "at": [98, 100], "side": "left", "y": 100,
+          "note": "The first time the antigen enters, by infection or by a vaccine. Only a few lymphocytes fit it, so the response starts slowly.",
+          "ask": "When is the antigen met for the first time, by infection or by a vaccine?"},
+        {"id": "resp-lag", "name": "Lag period", "layer": "first", "at": [110.6, 338], "side": "left", "y": 338,
+          "note": "The days before any antibody can be measured, while the few lymphocytes that fit the antigen divide. In an infection the pathogen multiplies freely meanwhile, so the person falls ill.",
+          "ask": "What is the delay before antibodies appear after the first exposure called?"},
+        {"id": "resp-primary", "name": "Primary response", "layer": "first", "at": [156.8, 294.0], "side": "left", "y": 294,
+          "note": "The antibodies made after the first exposure: slow to rise, low at their peak and soon gone. The person usually suffers the disease before it is overcome; memory cells are left behind.",
+          "ask": "Which slow, small rise in antibodies follows the first meeting with an antigen?"},
+        {"id": "resp-memory", "name": "Memory cells", "layer": "memory", "at": [187.6, 214], "side": "left", "y": 214,
+          "note": "Lymphocytes left from the primary response that live on for years, ready to divide as soon as the same antigen returns. They are what makes the second response so fast.",
+          "ask": "What is left in the body after the first response, ready for the same antigen?"},
+        {"id": "resp-second", "name": "Second exposure", "layer": "second", "at": [322, 100], "side": "right", "y": 97,
+          "note": "The same antigen entering again, by infection or by a booster dose of the vaccine. The memory cells respond at once.",
+          "ask": "When does the same antigen enter again, by infection or a booster dose?"},
+        {"id": "resp-secondary", "name": "Secondary response", "layer": "second", "at": [414.4, 117.6], "side": "right", "y": 121,
+          "note": "The antibodies made after a second exposure: almost at once, far more of them, and lasting longer. They rise above the protective level before the pathogen can multiply, so the person does not fall ill: they are immune.",
+          "ask": "Which fast, large rise in antibodies follows a later meeting with the same antigen?"},
+        {"id": "resp-protective", "name": "Protective level", "layer": "axes", "at": [504.0, 266.0], "side": "right", "y": 266,
+          "note": "The level of antibodies taken here as enough to destroy the pathogen before it causes disease. The primary response stays below it; the secondary response passes it within days.",
+          "ask": "Which dashed line shows the level of antibodies enough to stop the disease?"}
+      ]
+    }
+  ],
+  "credits": []
+}

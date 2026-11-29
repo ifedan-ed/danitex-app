@@ -1,0 +1,863 @@
+{
+  "format": 1,
+  "id": "skeletal",
+  "version": "2026-11-12.2",
+  "name": "Skeleton and muscles",
+  "summary": "The bones of the axial and appendicular skeleton, how a synovial joint is built, and how antagonistic muscles move a bone about a joint.",
+  "guide": {
+    "sections": [
+      {
+        "id": "what-a-skeleton-does",
+        "title": "What a skeleton is for",
+        "cards": [
+          {
+            "title": "The skeleton supports and protects",
+            "text": "The skeleton is the framework of the body: it supports the body and gives it its shape. It also protects delicate organs. The skull protects the brain, the vertebral column the spinal cord, and the rib cage the heart and lungs.",
+            "links": [
+              {
+                "words": "skull",
+                "part": "skeleton-cranium"
+              },
+              {
+                "words": "vertebral column",
+                "part": "skeleton-vertebral-column"
+              }
+            ]
+          },
+          {
+            "title": "It moves the body, makes blood and stores minerals",
+            "text": "With the muscles fixed to it, the skeleton makes movement possible. The red marrow in some bones makes blood cells. The bones also store calcium and phosphate, which they give up to the blood when needed.",
+            "links": [
+              {
+                "words": "red marrow",
+                "part": "joint-marrow"
+              }
+            ]
+          },
+          {
+            "title": "A skeleton of fluid: the earthworm",
+            "text": "There are three kinds of skeleton among animals. A hydrostatic skeleton is fluid held under pressure in a body cavity, as in the earthworm. The muscles of the body wall press on this fluid, which holds the worm's shape."
+          },
+          {
+            "title": "Outside the body or inside it",
+            "text": "An exoskeleton lies outside the body, as the chitin cuticle of insects and crustaceans. It cannot grow, so it must be shed (moulting, ecdysis) for the animal to grow. An endoskeleton lies inside the body and grows with it, as the bone and cartilage of vertebrates such as man."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these is not a function of the human skeleton?",
+            "options": [
+              "Making blood cells",
+              "Storing calcium and phosphate",
+              "Secreting digestive enzymes",
+              "Protecting the brain"
+            ],
+            "answer": 2,
+            "why": "The skeleton supports, protects, allows movement, makes blood cells in its red marrow and stores minerals; digestive enzymes come from glands of the gut."
+          },
+          {
+            "ask": "Why must an insect moult in order to grow?",
+            "options": [
+              "Its skeleton is fluid under pressure",
+              "Its endoskeleton is made of cartilage",
+              "Its bones have no blood vessels",
+              "Its chitin exoskeleton lies outside the body and cannot grow"
+            ],
+            "answer": 3,
+            "why": "An exoskeleton of chitin encloses the body and does not grow with it, so it is shed (ecdysis) and a larger one formed."
+          }
+        ]
+      },
+      {
+        "id": "two-parts-of-the-skeleton",
+        "title": "The two parts of the human skeleton",
+        "cards": [
+          {
+            "title": "The axial skeleton is the body's axis",
+            "text": "The human skeleton has two parts, axial and appendicular. The axial skeleton is the axis of the body: the skull, the vertebral column, the ribs and the sternum. The skull includes the cranium, which encloses the brain, and the mandible, the lower jaw.",
+            "links": [
+              {
+                "words": "ribs",
+                "part": "skeleton-ribs"
+              },
+              {
+                "words": "sternum",
+                "part": "skeleton-sternum"
+              },
+              {
+                "words": "cranium",
+                "part": "skeleton-cranium"
+              },
+              {
+                "words": "mandible",
+                "part": "skeleton-mandible"
+              }
+            ]
+          },
+          {
+            "title": "Girdles and limbs make the appendicular skeleton",
+            "text": "The appendicular skeleton is the girdles and the limbs that hang from them. There are two girdles: the pectoral girdle at the shoulders and the pelvic girdle at the hips.",
+            "links": [
+              {
+                "words": "pelvic girdle",
+                "part": "skeleton-pelvic-girdle"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The girdles belong to the appendicular skeleton, not the axial, though they lie close to the axis. The sacrum, which the hip bones meet, is part of the vertebral column and so is axial."
+            }
+          },
+          {
+            "title": "The pectoral girdle and the arm",
+            "text": "The pectoral girdle is the clavicles and the scapulae. The arms hang from it: the humerus in the upper arm, the radius and ulna in the forearm, then the carpals of the wrist, the metacarpals of the palm and the phalanges of the fingers.",
+            "links": [
+              {
+                "words": "clavicles",
+                "part": "skeleton-clavicle"
+              },
+              {
+                "words": "scapulae",
+                "part": "skeleton-scapula"
+              },
+              {
+                "words": "humerus",
+                "part": "skeleton-humerus"
+              },
+              {
+                "words": "radius",
+                "part": "skeleton-radius"
+              },
+              {
+                "words": "ulna",
+                "part": "skeleton-ulna"
+              },
+              {
+                "words": "carpals",
+                "part": "skeleton-hand"
+              }
+            ]
+          },
+          {
+            "title": "The pelvic girdle and the leg",
+            "text": "The pelvic girdle is the hip bones. The legs hang from it: the femur in the thigh, the patella at the knee, the tibia and fibula in the lower leg, then the tarsals of the ankle, the metatarsals of the foot and the phalanges of the toes.",
+            "links": [
+              {
+                "words": "femur",
+                "part": "skeleton-femur"
+              },
+              {
+                "words": "patella",
+                "part": "skeleton-patella"
+              },
+              {
+                "words": "tibia",
+                "part": "skeleton-tibia"
+              },
+              {
+                "words": "fibula",
+                "part": "skeleton-fibula"
+              },
+              {
+                "words": "tarsals",
+                "part": "skeleton-foot"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these bones belongs to the axial skeleton?",
+            "options": [
+              "Sternum",
+              "Scapula",
+              "Clavicle",
+              "Femur"
+            ],
+            "answer": 0,
+            "why": "The axial skeleton is the skull, vertebral column, ribs and sternum; the scapula and clavicle are the pectoral girdle and the femur a limb bone, all appendicular."
+          },
+          {
+            "ask": "Which bones are in the forearm?",
+            "options": [
+              "Tibia and fibula",
+              "Humerus and ulna",
+              "Radius and ulna",
+              "Carpals and metacarpals"
+            ],
+            "answer": 2,
+            "why": "The humerus is the upper arm; the radius and ulna are the forearm; the tibia and fibula are the lower leg."
+          }
+        ]
+      },
+      {
+        "id": "bone-and-cartilage",
+        "title": "Bone is alive, and cartilage bends",
+        "cards": [
+          {
+            "title": "Bone is a living tissue",
+            "text": "Bone is living tissue: bone cells in a matrix of collagen fibres hardened with calcium phosphate. It has blood vessels and nerves. The collagen keeps bone from being brittle and the calcium phosphate makes it hard."
+          },
+          {
+            "title": "Inside a long bone",
+            "text": "A long bone has a shaft of hard compact bone round a marrow cavity. Its ends are spongy bone, a lattice with red marrow in its spaces. This red marrow is where blood cells are made.",
+            "links": [
+              {
+                "words": "compact bone",
+                "part": "joint-compact-bone"
+              },
+              {
+                "words": "spongy bone",
+                "part": "joint-spongy-bone"
+              },
+              {
+                "words": "red marrow",
+                "part": "joint-marrow"
+              }
+            ]
+          },
+          {
+            "title": "Cartilage is softer and flexible",
+            "text": "Cartilage is softer than bone and flexible, without blood vessels. It caps the bones in joints, joins the ribs to the sternum, makes the discs between the vertebrae and holds the trachea open.",
+            "links": [
+              {
+                "words": "cartilage",
+                "part": "joint-cartilage"
+              }
+            ]
+          },
+          {
+            "title": "A baby's skeleton is mostly cartilage",
+            "text": "A baby's skeleton is largely cartilage. As the child grows, the cartilage turns to bone (it ossifies), so the skeleton becomes harder and stronger."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Where in a long bone is red marrow found?",
+            "options": [
+              "Shaft of compact bone",
+              "Spaces of the spongy bone at its ends",
+              "Articular cartilage",
+              "Joint capsule"
+            ],
+            "answer": 1,
+            "why": "The ends of a long bone are spongy bone, a lattice whose spaces hold red marrow; the shaft is compact bone round a marrow cavity."
+          }
+        ]
+      },
+      {
+        "id": "the-vertebral-column",
+        "title": "The vertebral column, bone by bone",
+        "cards": [
+          {
+            "title": "33 vertebrae in five regions",
+            "text": "The vertebral column has 33 vertebrae: 7 cervical in the neck, 12 thoracic in the chest and 5 lumbar in the lower back. Below them, 5 sacral vertebrae are fused into the sacrum and 4 coccygeal are fused into the coccyx.",
+            "links": [
+              {
+                "words": "vertebral column",
+                "part": "skeleton-vertebral-column"
+              },
+              {
+                "words": "sacrum",
+                "part": "skeleton-sacrum"
+              }
+            ]
+          },
+          {
+            "title": "The parts of a typical vertebra",
+            "text": "A typical vertebra has a centrum, the body, which bears weight. A neural arch surrounds the neural canal, through which the spinal cord passes. A neural spine points backwards. The transverse processes, pointing to the sides, are where muscles (and in the thorax the ribs) are attached.",
+            "links": [
+              {
+                "words": "ribs",
+                "part": "skeleton-ribs"
+              }
+            ]
+          },
+          {
+            "title": "The atlas nods and the axis turns",
+            "text": "The first cervical vertebra, the atlas, has no centrum and lets the head nod. The second, the axis, has an odontoid process on which the atlas and the head turn.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Do not swap them: the atlas is the first vertebra and lets the head nod; the axis is the second and carries the odontoid process on which the head turns."
+            }
+          },
+          {
+            "title": "Why lumbar vertebrae are the biggest",
+            "text": "Lumbar vertebrae have the largest centra. They are low in the column, so they carry the most weight."
+          }
+        ],
+        "check": [
+          {
+            "ask": "How many thoracic vertebrae has a human?",
+            "options": [
+              "7",
+              "5",
+              "12",
+              "4"
+            ],
+            "answer": 2,
+            "why": "There are 7 cervical, 12 thoracic, 5 lumbar, 5 sacral and 4 coccygeal vertebrae, 33 in all; the 12 thoracic bear the ribs."
+          },
+          {
+            "ask": "Which vertebra has an odontoid process?",
+            "options": [
+              "The atlas",
+              "A lumbar vertebra",
+              "A thoracic vertebra",
+              "The axis"
+            ],
+            "answer": 3,
+            "why": "The axis, the second cervical vertebra, has the odontoid process on which the atlas and the head turn."
+          }
+        ]
+      },
+      {
+        "id": "joints",
+        "title": "Where bones meet: joints",
+        "cards": [
+          {
+            "title": "Fixed, slightly movable and freely movable",
+            "text": "A joint is where two or more bones meet. Immovable (fixed) joints, such as the sutures of the skull, allow no movement. Slightly movable joints, such as those between the vertebrae with their discs of cartilage, allow a little. Freely movable joints are synovial joints.",
+            "links": [
+              {
+                "words": "skull",
+                "part": "skeleton-cranium"
+              }
+            ]
+          },
+          {
+            "title": "How a synovial joint is built",
+            "text": "In a synovial joint the ends of the bones are capped with cartilage, which is smooth and reduces friction. Ligaments hold the bones together, in a capsule lined by the synovial membrane. The membrane secretes synovial fluid, which lubricates the joint.",
+            "links": [
+              {
+                "words": "cartilage",
+                "part": "joint-cartilage"
+              },
+              {
+                "words": "ligaments",
+                "part": "joint-ligament"
+              },
+              {
+                "words": "capsule",
+                "part": "joint-capsule"
+              },
+              {
+                "words": "synovial membrane",
+                "part": "joint-synovial-membrane"
+              },
+              {
+                "words": "synovial fluid",
+                "part": "joint-synovial-fluid"
+              }
+            ]
+          },
+          {
+            "title": "Hinge joints move in one plane",
+            "text": "A hinge joint moves in one plane only, like a door on its hinges. The elbow, the knee and the joints of the fingers are hinge joints.",
+            "links": [
+              {
+                "words": "elbow",
+                "part": "arm-elbow"
+              }
+            ]
+          },
+          {
+            "title": "Ball-and-socket joints move every way",
+            "text": "In a ball-and-socket joint the rounded head of one bone fits a cup in another. It moves in all planes and can turn round. The shoulder and the hip are ball-and-socket joints.",
+            "callout": {
+              "kind": "tip",
+              "text": "Learn an example of each kind: the elbow or knee for a hinge joint, the shoulder or hip for a ball-and-socket joint, the atlas on the axis for a pivot joint."
+            }
+          },
+          {
+            "title": "Pivot and gliding joints",
+            "text": "A pivot joint lets one bone rotate on another, as the atlas does on the axis. Gliding joints, such as those between the carpals and between the tarsals, let flat surfaces slide over each other.",
+            "links": [
+              {
+                "words": "carpals",
+                "part": "skeleton-hand"
+              },
+              {
+                "words": "tarsals",
+                "part": "skeleton-foot"
+              }
+            ]
+          },
+          {
+            "title": "Ligaments hold joints, tendons pull bones",
+            "text": "Ligaments join bone to bone; they are strong and slightly elastic, holding a joint together while letting it move. Tendons join muscle to bone; they are strong and inelastic, so that when the muscle shortens, the whole pull reaches the bone.",
+            "links": [
+              {
+                "words": "ligaments",
+                "part": "joint-ligament"
+              },
+              {
+                "words": "tendons",
+                "part": "arm-origin-tendons"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Do not swap them: a ligament joins bone to bone, a tendon joins muscle to bone."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "What kind of joint is the shoulder?",
+            "options": [
+              "Hinge joint",
+              "Pivot joint",
+              "Ball-and-socket joint",
+              "Gliding joint"
+            ],
+            "answer": 2,
+            "why": "At the shoulder the rounded head of the humerus fits a cup in the scapula, so it moves in all planes: a ball-and-socket joint."
+          },
+          {
+            "ask": "Which structure secretes synovial fluid?",
+            "options": [
+              "The synovial membrane",
+              "The articular cartilage",
+              "The ligament",
+              "The tendon"
+            ],
+            "answer": 0,
+            "why": "The synovial membrane lines the capsule and secretes synovial fluid, which lubricates the joint."
+          }
+        ]
+      },
+      {
+        "id": "three-kinds-of-muscle",
+        "title": "Three kinds of muscle",
+        "cards": [
+          {
+            "title": "Skeletal muscle moves bones at our will",
+            "text": "There are three kinds of muscle. Skeletal (striated, voluntary) muscle is fixed to the bones and moves them under our control. It contracts quickly and tires."
+          },
+          {
+            "title": "Smooth muscle works without our will",
+            "text": "Smooth (unstriated, involuntary) muscle is in the walls of the gut, blood vessels and bladder. It contracts slowly without our will."
+          },
+          {
+            "title": "Cardiac muscle beats for life",
+            "text": "Cardiac muscle is found only in the heart. It contracts rhythmically all through life and does not tire."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which kind of muscle contracts rhythmically all through life without tiring?",
+            "options": [
+              "Skeletal muscle",
+              "Smooth muscle",
+              "Cardiac muscle",
+              "Striated voluntary muscle"
+            ],
+            "answer": 2,
+            "why": "Cardiac muscle, found only in the heart, contracts rhythmically all through life and does not tire; skeletal muscle tires."
+          }
+        ]
+      },
+      {
+        "id": "how-muscles-move-bones",
+        "title": "How muscles move a bone",
+        "cards": [
+          {
+            "title": "Muscles pull, so they work in pairs",
+            "text": "A muscle can only contract and pull; it cannot push. So skeletal muscles work in antagonistic pairs, one pulling the bone one way and the other pulling it back."
+          },
+          {
+            "title": "Biceps bends the arm, triceps straightens it",
+            "text": "At the elbow the biceps (a flexor) contracts to bend the arm while the triceps relaxes. The triceps (an extensor) contracts to straighten it while the biceps relaxes.",
+            "links": [
+              {
+                "words": "elbow",
+                "part": "arm-elbow"
+              },
+              {
+                "words": "biceps",
+                "part": "arm-biceps"
+              },
+              {
+                "words": "triceps",
+                "part": "arm-triceps"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The biceps does not push the arm straight: the triceps pulls it straight, while the biceps relaxes."
+            }
+          },
+          {
+            "title": "Origin and insertion",
+            "text": "The origin of a muscle is its end fixed to a bone that stays still; the insertion is its end on the bone that moves. The biceps has its tendons of origin on the scapula and its tendon of insertion on the radius.",
+            "links": [
+              {
+                "words": "tendons of origin",
+                "part": "arm-origin-tendons"
+              },
+              {
+                "words": "scapula",
+                "part": "arm-scapula"
+              },
+              {
+                "words": "tendon of insertion",
+                "part": "arm-insertion-tendon"
+              },
+              {
+                "words": "radius",
+                "part": "arm-radius"
+              }
+            ]
+          },
+          {
+            "title": "The forearm is a lever",
+            "text": "The forearm is a lever. The elbow is the fulcrum, the biceps pulls (the effort) on the radius just in front of the elbow, and the load is in the hand, further away. At the elbow joint the ulna hinges on the humerus.",
+            "links": [
+              {
+                "words": "elbow",
+                "part": "arm-elbow"
+              },
+              {
+                "words": "radius",
+                "part": "arm-radius"
+              },
+              {
+                "words": "humerus",
+                "part": "arm-humerus"
+              },
+              {
+                "words": "ulna",
+                "part": "arm-ulna"
+              },
+              {
+                "words": "elbow joint",
+                "part": "arm-elbow"
+              }
+            ]
+          },
+          {
+            "title": "Why the forearm is a third-class lever",
+            "text": "With the effort between the fulcrum and the load, the forearm is a third-class lever. The muscle must pull much harder than the weight of the load. In return, a small shortening of the muscle moves the hand a long way and fast."
+          }
+        ],
+        "check": [
+          {
+            "ask": "What happens when the arm is bent at the elbow?",
+            "options": [
+              "The triceps contracts and the biceps relaxes",
+              "The biceps contracts and the triceps relaxes",
+              "Both muscles contract",
+              "The biceps pushes the forearm up"
+            ],
+            "answer": 1,
+            "why": "The biceps, a flexor, contracts to bend the arm while its antagonist the triceps relaxes; a muscle can only pull."
+          },
+          {
+            "ask": "Where is the fulcrum when the forearm acts as a lever?",
+            "options": [
+              "Elbow",
+              "Hand",
+              "Shoulder",
+              "Insertion of the biceps"
+            ],
+            "answer": 0,
+            "why": "The elbow is the fulcrum, the biceps pulls on the radius as the effort and the load is in the hand: a third-class lever."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "hydrostatic skeleton",
+        "means": "A skeleton of fluid held under pressure in a body cavity, which the muscles press against, as in the earthworm."
+      },
+      {
+        "term": "exoskeleton",
+        "means": "A skeleton outside the body, such as the chitin cuticle of insects and crustaceans."
+      },
+      {
+        "term": "endoskeleton",
+        "means": "A skeleton inside the body, of bone and cartilage, that grows with the animal, as in vertebrates."
+      },
+      {
+        "term": "chitin",
+        "means": "The tough, light substance of which the cuticle of insects and crustaceans is made."
+      },
+      {
+        "term": "ecdysis",
+        "means": "Moulting: the shedding of an exoskeleton so that the animal can grow before a new, larger one hardens."
+      },
+      {
+        "term": "axial skeleton",
+        "means": "The skeleton of the axis of the body: the skull, the vertebral column, the ribs and the sternum."
+      },
+      {
+        "term": "appendicular skeleton",
+        "means": "The girdles and the bones of the limbs that hang from them."
+      },
+      {
+        "term": "collagen",
+        "means": "A tough protein made into fibres; in bone the fibres keep it from being brittle."
+      },
+      {
+        "term": "centrum",
+        "means": "The solid body of a vertebra, which bears the weight of the body above it."
+      },
+      {
+        "term": "neural canal",
+        "means": "The canal enclosed by the neural arch of a vertebra, through which the spinal cord passes."
+      },
+      {
+        "term": "odontoid process",
+        "means": "The peg on the axis vertebra on which the atlas, and so the head, turns."
+      },
+      {
+        "term": "suture",
+        "means": "An immovable joint where the bones of the skull meet and are locked together."
+      },
+      {
+        "term": "synovial joint",
+        "means": "A freely movable joint, whose bones are capped with cartilage and held in a capsule lined by a membrane that secretes synovial fluid."
+      },
+      {
+        "term": "striated",
+        "means": "Striped: skeletal muscle looks banded across under the microscope; smooth muscle is unstriated."
+      },
+      {
+        "term": "involuntary",
+        "means": "Working without our will, as smooth and cardiac muscle do."
+      },
+      {
+        "term": "antagonistic pair",
+        "means": "Two muscles that act against each other on a joint, one contracting while the other relaxes, as the biceps and triceps."
+      },
+      {
+        "term": "flexor",
+        "means": "A muscle that bends a joint when it contracts, such as the biceps."
+      },
+      {
+        "term": "extensor",
+        "means": "A muscle that straightens a joint when it contracts, such as the triceps."
+      },
+      {
+        "term": "fulcrum",
+        "means": "The fixed point about which a lever turns; in the forearm it is the elbow."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "skeleton",
+      "name": "The human skeleton",
+      "caption": "The skeleton from the front, standing with the palms forward. The axial skeleton (skull, vertebral column, ribs and sternum) is the axis of the body; the appendicular skeleton (the girdles and the bones of the limbs) hangs from it. Switch either layer off to see the other alone.",
+      "size": [360, 740],
+      "labels": {"left": 230, "right": 610, "offset": 240},
+      "layers": [
+        {"id": "axial", "name": "Axial skeleton"},
+        {"id": "appendicular", "name": "Appendicular skeleton"}
+      ],
+      "shapes": [
+        {"layer": "axial", "part": "skeleton-vertebral-column", "fill": "bone", "d": "M 173.5 113 L 186.5 113 Q 188 113 188 114.5 L 188 116.5 Q 188 118 186.5 118 L 173.5 118 Q 172 118 172 116.5 L 172 114.5 Q 172 113 173.5 113 Z M 173.5 119.4 L 186.5 119.4 Q 188 119.4 188 120.9 L 188 122.9 Q 188 124.4 186.5 124.4 L 173.5 124.4 Q 172 124.4 172 122.9 L 172 120.9 Q 172 119.4 173.5 119.4 Z M 173.5 125.8 L 186.5 125.8 Q 188 125.8 188 127.3 L 188 129.3 Q 188 130.8 186.5 130.8 L 173.5 130.8 Q 172 130.8 172 129.3 L 172 127.3 Q 172 125.8 173.5 125.8 Z M 173.5 132.2 L 186.5 132.2 Q 188 132.2 188 133.7 L 188 135.7 Q 188 137.2 186.5 137.2 L 173.5 137.2 Q 172 137.2 172 135.7 L 172 133.7 Q 172 132.2 173.5 132.2 Z M 173.5 138.6 L 186.5 138.6 Q 188 138.6 188 140.1 L 188 142.1 Q 188 143.6 186.5 143.6 L 173.5 143.6 Q 172 143.6 172 142.1 L 172 140.1 Q 172 138.6 173.5 138.6 Z M 173.5 145 L 186.5 145 Q 188 145 188 146.5 L 188 148.5 Q 188 150 186.5 150 L 173.5 150 Q 172 150 172 148.5 L 172 146.5 Q 172 145 173.5 145 Z M 173.5 151.4 L 186.5 151.4 Q 188 151.4 188 152.9 L 188 154.9 Q 188 156.4 186.5 156.4 L 173.5 156.4 Q 172 156.4 172 154.9 L 172 152.9 Q 172 151.4 173.5 151.4 Z M 173 158 L 187 158 Q 189 158 189 160 L 189 164.4 Q 189 166.4 187 166.4 L 173 166.4 Q 171 166.4 171 164.4 L 171 160 Q 171 158 173 158 Z M 172.7 168.6 L 187.3 168.6 Q 189.3 168.6 189.3 170.6 L 189.3 175 Q 189.3 177 187.3 177 L 172.7 177 Q 170.7 177 170.7 175 L 170.7 170.6 Q 170.7 168.6 172.7 168.6 Z M 172.4 179.2 L 187.6 179.2 Q 189.6 179.2 189.6 181.2 L 189.6 185.6 Q 189.6 187.6 187.6 187.6 L 172.4 187.6 Q 170.4 187.6 170.4 185.6 L 170.4 181.2 Q 170.4 179.2 172.4 179.2 Z M 172.1 189.8 L 187.9 189.8 Q 189.9 189.8 189.9 191.8 L 189.9 196.2 Q 189.9 198.2 187.9 198.2 L 172.1 198.2 Q 170.1 198.2 170.1 196.2 L 170.1 191.8 Q 170.1 189.8 172.1 189.8 Z M 171.8 200.4 L 188.2 200.4 Q 190.2 200.4 190.2 202.4 L 190.2 206.8 Q 190.2 208.8 188.2 208.8 L 171.8 208.8 Q 169.8 208.8 169.8 206.8 L 169.8 202.4 Q 169.8 200.4 171.8 200.4 Z M 171.5 211 L 188.5 211 Q 190.5 211 190.5 213 L 190.5 217.4 Q 190.5 219.4 188.5 219.4 L 171.5 219.4 Q 169.5 219.4 169.5 217.4 L 169.5 213 Q 169.5 211 171.5 211 Z M 171.2 221.6 L 188.8 221.6 Q 190.8 221.6 190.8 223.6 L 190.8 228 Q 190.8 230 188.8 230 L 171.2 230 Q 169.2 230 169.2 228 L 169.2 223.6 Q 169.2 221.6 171.2 221.6 Z M 170.9 232.2 L 189.1 232.2 Q 191.1 232.2 191.1 234.2 L 191.1 238.6 Q 191.1 240.6 189.1 240.6 L 170.9 240.6 Q 168.9 240.6 168.9 238.6 L 168.9 234.2 Q 168.9 232.2 170.9 232.2 Z M 170.6 242.8 L 189.4 242.8 Q 191.4 242.8 191.4 244.8 L 191.4 249.2 Q 191.4 251.2 189.4 251.2 L 170.6 251.2 Q 168.6 251.2 168.6 249.2 L 168.6 244.8 Q 168.6 242.8 170.6 242.8 Z M 170.3 253.4 L 189.7 253.4 Q 191.7 253.4 191.7 255.4 L 191.7 259.8 Q 191.7 261.8 189.7 261.8 L 170.3 261.8 Q 168.3 261.8 168.3 259.8 L 168.3 255.4 Q 168.3 253.4 170.3 253.4 Z M 170 264 L 190 264 Q 192 264 192 266 L 192 270.4 Q 192 272.4 190 272.4 L 170 272.4 Q 168 272.4 168 270.4 L 168 266 Q 168 264 170 264 Z M 169.7 274.6 L 190.3 274.6 Q 192.3 274.6 192.3 276.6 L 192.3 281 Q 192.3 283 190.3 283 L 169.7 283 Q 167.7 283 167.7 281 L 167.7 276.6 Q 167.7 274.6 169.7 274.6 Z M 169.5 288 L 190.5 288 Q 193 288 193 290.5 L 193 296.1 Q 193 298.6 190.5 298.6 L 169.5 298.6 Q 167 298.6 167 296.1 L 167 290.5 Q 167 288 169.5 288 Z M 168.9 300.6 L 191.1 300.6 Q 193.6 300.6 193.6 303.1 L 193.6 308.7 Q 193.6 311.2 191.1 311.2 L 168.9 311.2 Q 166.4 311.2 166.4 308.7 L 166.4 303.1 Q 166.4 300.6 168.9 300.6 Z M 168.3 313.2 L 191.7 313.2 Q 194.2 313.2 194.2 315.7 L 194.2 321.3 Q 194.2 323.8 191.7 323.8 L 168.3 323.8 Q 165.8 323.8 165.8 321.3 L 165.8 315.7 Q 165.8 313.2 168.3 313.2 Z M 167.7 325.8 L 192.3 325.8 Q 194.8 325.8 194.8 328.3 L 194.8 333.9 Q 194.8 336.4 192.3 336.4 L 167.7 336.4 Q 165.2 336.4 165.2 333.9 L 165.2 328.3 Q 165.2 325.8 167.7 325.8 Z M 167.1 338.4 L 192.9 338.4 Q 195.4 338.4 195.4 340.9 L 195.4 346.5 Q 195.4 349 192.9 349 L 167.1 349 Q 164.6 349 164.6 346.5 L 164.6 340.9 Q 164.6 338.4 167.1 338.4 Z"},
+        {"layer": "axial", "part": "skeleton-vertebral-column", "fill": "bone", "d": "M 156 291 L 204 291 Q 206 291 206 293 L 206 293.4 Q 206 295.4 204 295.4 L 156 295.4 Q 154 295.4 154 293.4 L 154 293 Q 154 291 156 291 Z M 155.4 303.6 L 204.6 303.6 Q 206.6 303.6 206.6 305.6 L 206.6 306 Q 206.6 308 204.6 308 L 155.4 308 Q 153.4 308 153.4 306 L 153.4 305.6 Q 153.4 303.6 155.4 303.6 Z M 154.8 316.2 L 205.2 316.2 Q 207.2 316.2 207.2 318.2 L 207.2 318.6 Q 207.2 320.6 205.2 320.6 L 154.8 320.6 Q 152.8 320.6 152.8 318.6 L 152.8 318.2 Q 152.8 316.2 154.8 316.2 Z M 154.2 328.8 L 205.8 328.8 Q 207.8 328.8 207.8 330.8 L 207.8 331.2 Q 207.8 333.2 205.8 333.2 L 154.2 333.2 Q 152.2 333.2 152.2 331.2 L 152.2 330.8 Q 152.2 328.8 154.2 328.8 Z M 153.6 341.4 L 206.4 341.4 Q 208.4 341.4 208.4 343.4 L 208.4 343.8 Q 208.4 345.8 206.4 345.8 L 153.6 345.8 Q 151.6 345.8 151.6 343.8 L 151.6 343.4 Q 151.6 341.4 153.6 341.4 Z"},
+        {"layer": "axial", "part": "skeleton-vertebral-column", "fill": "bone", "d": "M 169.5 288 L 190.5 288 Q 193 288 193 290.5 L 193 296.1 Q 193 298.6 190.5 298.6 L 169.5 298.6 Q 167 298.6 167 296.1 L 167 290.5 Q 167 288 169.5 288 Z M 168.9 300.6 L 191.1 300.6 Q 193.6 300.6 193.6 303.1 L 193.6 308.7 Q 193.6 311.2 191.1 311.2 L 168.9 311.2 Q 166.4 311.2 166.4 308.7 L 166.4 303.1 Q 166.4 300.6 168.9 300.6 Z M 168.3 313.2 L 191.7 313.2 Q 194.2 313.2 194.2 315.7 L 194.2 321.3 Q 194.2 323.8 191.7 323.8 L 168.3 323.8 Q 165.8 323.8 165.8 321.3 L 165.8 315.7 Q 165.8 313.2 168.3 313.2 Z M 167.7 325.8 L 192.3 325.8 Q 194.8 325.8 194.8 328.3 L 194.8 333.9 Q 194.8 336.4 192.3 336.4 L 167.7 336.4 Q 165.2 336.4 165.2 333.9 L 165.2 328.3 Q 165.2 325.8 167.7 325.8 Z M 167.1 338.4 L 192.9 338.4 Q 195.4 338.4 195.4 340.9 L 195.4 346.5 Q 195.4 349 192.9 349 L 167.1 349 Q 164.6 349 164.6 346.5 L 164.6 340.9 Q 164.6 338.4 167.1 338.4 Z"},
+        {"layer": "appendicular", "part": "skeleton-scapula", "fill": "bone", "d": "M 216 160 C 221 153.8, 236.7 153, 244 153 C 251.3 153, 257.2 154.5, 260 160 C 262.8 165.5, 262.2 177, 261 186 C 259.8 195, 257.2 205, 253 214 C 248.8 223, 241.2 238, 236 240 C 230.8 242, 225.7 234.3, 222 226 C 218.3 217.7, 215 201, 214 190 C 213 179, 211 166.2, 216 160 Z M 144 160 C 139 153.8, 123.3 153, 116 153 C 108.7 153, 102.8 154.5, 100 160 C 97.2 165.5, 97.8 177, 99 186 C 100.2 195, 102.8 205, 107 214 C 111.2 223, 118.8 238, 124 240 C 129.2 242, 134.3 234.3, 138 226 C 141.7 217.7, 145 201, 146 190 C 147 179, 149 166.2, 144 160 Z"},
+        {"layer": "axial", "part": "skeleton-sacrum", "fill": "bone", "d": "M 158 352 C 164.7 348.7, 195.3 348.7, 202 352 C 208.7 355.3, 200.2 365, 198 372 C 195.8 379, 192 389, 189 394 C 186 399, 183 402, 180 402 C 177 402, 174 399, 171 394 C 168 389, 164.2 379, 162 372 C 159.8 365, 151.3 355.3, 158 352 Z"},
+        {"layer": "axial", "part": "skeleton-sacrum", "fill": "bone", "d": "M 178 404 L 182 404 Q 184 404 184 406 L 184 407 Q 184 409 182 409 L 178 409 Q 176 409 176 407 L 176 406 Q 176 404 178 404 Z M 179 410 L 181 410 Q 183 410 183 412 L 183 412 Q 183 414 181 414 L 179 414 Q 177 414 177 412 L 177 412 Q 177 410 179 410 Z"},
+        {"layer": "axial", "part": "skeleton-sacrum", "fill": "tissue-deep", "edge": false, "d": "M 169.8 366 A 2.2 2.2 0 1 0 174.2 366 A 2.2 2.2 0 1 0 169.8 366 Z M 169.8 377 A 2.2 2.2 0 1 0 174.2 377 A 2.2 2.2 0 1 0 169.8 377 Z M 169.8 388 A 2.2 2.2 0 1 0 174.2 388 A 2.2 2.2 0 1 0 169.8 388 Z M 185.8 366 A 2.2 2.2 0 1 0 190.2 366 A 2.2 2.2 0 1 0 185.8 366 Z M 185.8 377 A 2.2 2.2 0 1 0 190.2 377 A 2.2 2.2 0 1 0 185.8 377 Z M 185.8 388 A 2.2 2.2 0 1 0 190.2 388 A 2.2 2.2 0 1 0 185.8 388 Z"},
+        {"layer": "axial", "part": "skeleton-ribs", "fill": "bone", "d": "M 194.6 169.2 C 195.9 172.2, 204.4 177.7, 207.1 182.6 C 209.8 187.4, 210.3 193.8, 210.8 198.3 C 211.2 202.9, 208.8 207.7, 209.7 209.7 C 210.7 211.7, 215 212.3, 216.2 210.3 C 217.5 208.3, 217.8 202.8, 217.2 197.7 C 216.7 192.5, 215.7 184.9, 212.8 179.4 C 209.8 174, 202.4 166.5, 199.4 164.8 C 196.4 163.1, 193.3 166.2, 194.6 169.2 Z M 195.7 180.5 C 196.6 182, 199.9 181.5, 203.6 183.8 C 207.2 186.2, 214.6 190, 217.8 194.4 C 221 198.8, 222.2 205.8, 222.8 210.4 C 223.4 214.9, 220.5 219.7, 221.4 221.7 C 222.2 223.8, 226.5 224.5, 227.8 222.5 C 229.2 220.4, 230 214.8, 229.2 209.4 C 228.4 204.1, 226.8 195.8, 223.1 190.6 C 219.4 185.4, 211.2 181, 207 178.4 C 202.9 175.7, 200.2 174.2, 198.3 174.5 C 196.4 174.9, 194.8 178.9, 195.7 180.5 Z M 196.1 191.1 C 198 192.8, 204.2 192.6, 209.4 195.1 C 214.5 197.6, 222.9 201.6, 226.8 206.1 C 230.7 210.6, 232.1 217.7, 232.8 222.3 C 233.5 226.9, 230.3 231.7, 231.1 233.8 C 231.9 235.8, 236.2 236.7, 237.5 234.6 C 238.9 232.6, 240.2 226.7, 239.2 221.3 C 238.2 215.8, 236.2 207.2, 231.8 201.9 C 227.3 196.6, 217.9 192.1, 212.2 189.3 C 206.6 186.5, 200.6 184.6, 197.9 184.9 C 195.2 185.2, 194.2 189.4, 196.1 191.1 Z M 196.1 201.6 C 198.7 203.5, 207.2 203.6, 213.3 206.3 C 219.5 209, 228.7 213, 233.1 217.7 C 237.5 222.4, 239 229.6, 239.8 234.3 C 240.6 239, 237.1 243.7, 237.9 245.8 C 238.6 247.9, 242.9 248.9, 244.3 246.8 C 245.7 244.7, 247.3 238.7, 246.2 233.1 C 245.1 227.5, 242.9 218.7, 237.8 213.3 C 232.8 207.8, 222.6 203.3, 216 200.3 C 209.3 197.3, 201.2 195.1, 197.9 195.4 C 194.5 195.6, 193.6 199.8, 196.1 201.6 Z M 196.2 212.1 C 199.2 214.1, 209.2 214.5, 216.1 217.4 C 223 220.3, 232.7 224.5, 237.5 229.3 C 242.3 234.1, 243.9 241.5, 244.8 246.2 C 245.7 251, 242 255.8, 242.8 257.9 C 243.5 260, 247.8 261.1, 249.2 258.9 C 250.6 256.8, 252.4 250.7, 251.2 245 C 250 239.3, 247.6 230.3, 242.2 224.7 C 236.7 219.1, 226 214.5, 218.7 211.4 C 211.3 208.3, 201.6 205.7, 197.8 205.9 C 194.1 206, 193.1 210.2, 196.2 212.1 Z M 196.1 222.6 C 199.5 224.7, 210.5 225.5, 217.8 228.5 C 225.1 231.5, 235.2 235.9, 240.2 240.8 C 245.2 245.7, 246.9 253.3, 247.8 258.1 C 248.7 263, 245 267.8, 245.7 270 C 246.4 272.1, 250.7 273.2, 252.1 271 C 253.5 268.8, 255.4 262.7, 254.2 256.9 C 253 251.1, 250.4 241.9, 244.8 236.2 C 239.1 230.5, 228.1 225.8, 220.3 222.5 C 212.5 219.2, 201.9 216.3, 197.9 216.4 C 193.8 216.4, 192.8 220.6, 196.1 222.6 Z M 196.1 233.1 C 199.5 235.2, 210.8 236.4, 218.3 239.6 C 225.8 242.8, 236 247.2, 241 252.3 C 246.1 257.4, 247.9 265.1, 248.8 270 C 249.7 275, 245.9 279.9, 246.6 282.1 C 247.3 284.3, 251.6 285.3, 253 283.1 C 254.5 280.9, 256.4 274.7, 255.2 268.8 C 254 262.9, 251.4 253.6, 245.7 247.7 C 240 241.9, 228.8 237.1, 220.9 233.6 C 212.9 230.1, 202 227, 197.9 226.9 C 193.8 226.8, 192.7 231, 196.1 233.1 Z M 206.4 252.2 C 208.2 253.6, 212.5 251.7, 218.3 254.2 C 224.1 256.7, 235.9 262, 241 267.3 C 246.1 272.5, 247.9 280.4, 248.8 285.4 C 249.7 290.5, 245.9 295.5, 246.6 297.7 C 247.3 299.9, 251.6 301, 253 298.7 C 254.5 296.5, 256.4 290.2, 255.2 284.2 C 254 278.2, 251.4 268.7, 245.7 262.7 C 240 256.8, 227.3 251, 220.9 248.2 C 214.6 245.4, 210 245.1, 207.6 245.8 C 205.1 246.5, 204.7 250.8, 206.4 252.2 Z M 218 262.6 C 220.8 266.2, 234.3 273.2, 239.1 279 C 243.9 284.9, 245.9 292.6, 246.8 297.8 C 247.7 303, 244 308.1, 244.7 310.3 C 245.4 312.6, 249.7 313.6, 251.1 311.3 C 252.5 309, 254.4 302.7, 253.2 296.6 C 252 290.5, 249.3 281.5, 244.1 275 C 238.9 268.4, 226.4 259.5, 222 257.4 C 217.7 255.4, 215.1 259, 218 262.6 Z M 229.9 272 C 231 278.8, 241 301.8, 242.8 310.3 C 244.6 318.8, 240.1 320.7, 240.8 322.9 C 241.5 325.2, 245.8 326.2, 247.2 323.9 C 248.6 321.5, 251 317.9, 249.2 308.9 C 247.3 299.9, 239.3 276.1, 236.1 270 C 232.9 263.8, 228.8 265.3, 229.9 272 Z M 160.6 164.8 C 157.6 166.5, 150.2 174, 147.2 179.4 C 144.3 184.9, 143.3 192.5, 142.8 197.7 C 142.2 202.8, 142.5 208.3, 143.8 210.3 C 145 212.3, 149.3 211.7, 150.3 209.7 C 151.2 207.7, 148.8 202.9, 149.2 198.3 C 149.7 193.8, 150.2 187.4, 152.9 182.6 C 155.6 177.7, 164.1 172.2, 165.4 169.2 C 166.7 166.2, 163.6 163.1, 160.6 164.8 Z M 161.7 174.5 C 159.8 174.2, 157.1 175.7, 153 178.4 C 148.8 181, 140.6 185.4, 136.9 190.6 C 133.2 195.8, 131.6 204.1, 130.8 209.4 C 130 214.8, 130.8 220.4, 132.2 222.5 C 133.5 224.5, 137.8 223.8, 138.6 221.7 C 139.5 219.7, 136.6 214.9, 137.2 210.4 C 137.8 205.8, 139 198.8, 142.2 194.4 C 145.4 190, 152.8 186.2, 156.4 183.8 C 160.1 181.5, 163.4 182, 164.3 180.5 C 165.2 178.9, 163.6 174.9, 161.7 174.5 Z M 162.1 184.9 C 159.4 184.6, 153.4 186.5, 147.8 189.3 C 142.1 192.1, 132.7 196.6, 128.2 201.9 C 123.8 207.2, 121.8 215.8, 120.8 221.3 C 119.8 226.7, 121.1 232.6, 122.5 234.6 C 123.8 236.7, 128.1 235.8, 128.9 233.8 C 129.7 231.7, 126.5 226.9, 127.2 222.3 C 127.9 217.7, 129.3 210.6, 133.2 206.1 C 137.1 201.6, 145.5 197.6, 150.6 195.1 C 155.8 192.6, 162 192.8, 163.9 191.1 C 165.8 189.4, 164.8 185.2, 162.1 184.9 Z M 162.1 195.4 C 158.8 195.1, 150.7 197.3, 144 200.3 C 137.4 203.3, 127.2 207.8, 122.2 213.3 C 117.1 218.7, 114.9 227.5, 113.8 233.1 C 112.7 238.7, 114.3 244.7, 115.7 246.8 C 117.1 248.9, 121.4 247.9, 122.1 245.8 C 122.9 243.7, 119.4 239, 120.2 234.3 C 121 229.6, 122.5 222.4, 126.9 217.7 C 131.3 213, 140.5 209, 146.7 206.3 C 152.8 203.6, 161.3 203.5, 163.9 201.6 C 166.4 199.8, 165.5 195.6, 162.1 195.4 Z M 162.2 205.9 C 158.4 205.7, 148.7 208.3, 141.3 211.4 C 134 214.5, 123.3 219.1, 117.8 224.7 C 112.4 230.3, 110 239.3, 108.8 245 C 107.6 250.7, 109.4 256.8, 110.8 258.9 C 112.2 261.1, 116.5 260, 117.2 257.9 C 118 255.8, 114.3 251, 115.2 246.2 C 116.1 241.5, 117.7 234.1, 122.5 229.3 C 127.3 224.5, 137 220.3, 143.9 217.4 C 150.8 214.5, 160.8 214.1, 163.8 212.1 C 166.9 210.2, 165.9 206, 162.2 205.9 Z M 162.1 216.4 C 158.1 216.3, 147.5 219.2, 139.7 222.5 C 131.9 225.8, 120.9 230.5, 115.2 236.2 C 109.6 241.9, 107 251.1, 105.8 256.9 C 104.6 262.7, 106.5 268.8, 107.9 271 C 109.3 273.2, 113.6 272.1, 114.3 270 C 115 267.8, 111.3 263, 112.2 258.1 C 113.1 253.3, 114.8 245.7, 119.8 240.8 C 124.8 235.9, 134.9 231.5, 142.2 228.5 C 149.5 225.5, 160.5 224.7, 163.9 222.6 C 167.2 220.6, 166.2 216.4, 162.1 216.4 Z M 162.1 226.9 C 158 227, 147.1 230.1, 139.1 233.6 C 131.2 237.1, 120 241.9, 114.3 247.7 C 108.6 253.6, 106 262.9, 104.8 268.8 C 103.6 274.7, 105.5 280.9, 107 283.1 C 108.4 285.3, 112.7 284.3, 113.4 282.1 C 114.1 279.9, 110.3 275, 111.2 270 C 112.1 265.1, 113.9 257.4, 119 252.3 C 124 247.2, 134.2 242.8, 141.7 239.6 C 149.2 236.4, 160.5 235.2, 163.9 233.1 C 167.3 231, 166.2 226.8, 162.1 226.9 Z M 152.4 245.8 C 150 245.1, 145.4 245.4, 139.1 248.2 C 132.7 251, 120 256.8, 114.3 262.7 C 108.6 268.7, 106 278.2, 104.8 284.2 C 103.6 290.2, 105.5 296.5, 107 298.7 C 108.4 301, 112.7 299.9, 113.4 297.7 C 114.1 295.5, 110.3 290.5, 111.2 285.4 C 112.1 280.4, 113.9 272.5, 119 267.3 C 124.1 262, 135.9 256.7, 141.7 254.2 C 147.5 251.7, 151.8 253.6, 153.6 252.2 C 155.3 250.8, 154.9 246.5, 152.4 245.8 Z M 138 257.4 C 133.6 259.5, 121.1 268.4, 115.9 275 C 110.7 281.5, 108 290.5, 106.8 296.6 C 105.6 302.7, 107.5 309, 108.9 311.3 C 110.3 313.6, 114.6 312.6, 115.3 310.3 C 116 308.1, 112.3 303, 113.2 297.8 C 114.1 292.6, 116.1 284.9, 120.9 279 C 125.7 273.2, 139.2 266.2, 142 262.6 C 144.9 259, 142.3 255.4, 138 257.4 Z M 123.9 270 C 120.7 276.1, 112.7 299.9, 110.8 308.9 C 109 317.9, 111.4 321.5, 112.8 323.9 C 114.2 326.2, 118.5 325.2, 119.2 322.9 C 119.9 320.7, 115.4 318.8, 117.2 310.3 C 119 301.8, 129 278.8, 130.1 272 C 131.2 265.3, 127.1 263.8, 123.9 270 Z M 201.3 288.9 C 204 290.5, 213.5 290.6, 218.8 292.7 C 224 294.9, 230.1 300.7, 232.8 301.6 C 235.6 302.6, 237.1 300.8, 235.2 298.4 C 233.2 296, 226.6 289.8, 221.2 287.3 C 215.8 284.7, 206 282.8, 202.7 283.1 C 199.3 283.4, 198.7 287.3, 201.3 288.9 Z M 199.2 299.9 C 201.1 301.5, 208.7 301.9, 212.7 303.7 C 216.6 305.5, 220.7 309.9, 222.8 310.6 C 224.8 311.2, 226.5 309.5, 225.2 307.4 C 224 305.4, 219.4 300.5, 215.3 298.3 C 211.3 296.1, 203.5 293.9, 200.8 294.1 C 198.1 294.4, 197.2 298.3, 199.2 299.9 Z M 157.3 283.1 C 154 282.8, 144.2 284.7, 138.8 287.3 C 133.4 289.8, 126.8 296, 124.8 298.4 C 122.9 300.8, 124.4 302.6, 127.2 301.6 C 129.9 300.7, 136 294.9, 141.2 292.7 C 146.5 290.6, 156 290.5, 158.7 288.9 C 161.3 287.3, 160.7 283.4, 157.3 283.1 Z M 159.2 294.1 C 156.5 293.9, 148.7 296.1, 144.7 298.3 C 140.6 300.5, 136 305.4, 134.8 307.4 C 133.5 309.5, 135.2 311.2, 137.2 310.6 C 139.3 309.9, 143.4 305.5, 147.3 303.7 C 151.3 301.9, 158.9 301.5, 160.8 299.9 C 162.8 298.3, 161.9 294.4, 159.2 294.1 Z"},
+        {"layer": "axial", "part": "skeleton-ribs", "fill": "cartilage", "d": "M 184.8 169 C 186.9 170.2, 195.5 170.8, 197.8 170 C 200 169.2, 200.3 165.2, 198.2 164 C 196.1 162.8, 187.5 162.2, 185.2 163 C 183 163.8, 182.7 167.8, 184.8 169 Z M 184.8 179.5 C 186.9 180.7, 195.5 181.3, 197.8 180.5 C 200 179.7, 200.3 175.7, 198.2 174.5 C 196.1 173.3, 187.5 172.7, 185.2 173.5 C 183 174.3, 182.7 178.3, 184.8 179.5 Z M 184.8 190 C 186.9 191.2, 195.5 191.8, 197.8 191 C 200 190.2, 200.3 186.2, 198.2 185 C 196.1 183.8, 187.5 183.2, 185.2 184 C 183 184.8, 182.7 188.8, 184.8 190 Z M 184.8 200.5 C 186.9 201.7, 195.5 202.3, 197.8 201.5 C 200 200.7, 200.3 196.7, 198.2 195.5 C 196.1 194.3, 187.5 193.7, 185.2 194.5 C 183 195.3, 182.7 199.3, 184.8 200.5 Z M 184.8 211 C 186.9 212.2, 195.5 212.8, 197.8 212 C 200 211.2, 200.3 207.2, 198.2 206 C 196.1 204.8, 187.5 204.2, 185.2 205 C 183 205.8, 182.7 209.8, 184.8 211 Z M 184.8 221.5 C 186.9 222.7, 195.5 223.3, 197.8 222.5 C 200 221.7, 200.3 217.7, 198.2 216.5 C 196.1 215.3, 187.5 214.7, 185.2 215.5 C 183 216.3, 182.7 220.3, 184.8 221.5 Z M 184.8 232 C 186.9 233.2, 195.5 233.8, 197.8 233 C 200 232.2, 200.3 228.2, 198.2 227 C 196.1 225.8, 187.5 225.2, 185.2 226 C 183 226.8, 182.7 230.8, 184.8 232 Z"},
+        {"layer": "axial", "part": "skeleton-ribs", "fill": "cartilage", "d": "M 174.8 163 C 172.5 162.2, 163.9 162.8, 161.8 164 C 159.7 165.2, 160 169.2, 162.2 170 C 164.5 170.8, 173.1 170.2, 175.2 169 C 177.3 167.8, 177 163.8, 174.8 163 Z M 174.8 173.5 C 172.5 172.7, 163.9 173.3, 161.8 174.5 C 159.7 175.7, 160 179.7, 162.2 180.5 C 164.5 181.3, 173.1 180.7, 175.2 179.5 C 177.3 178.3, 177 174.3, 174.8 173.5 Z M 174.8 184 C 172.5 183.2, 163.9 183.8, 161.8 185 C 159.7 186.2, 160 190.2, 162.2 191 C 164.5 191.8, 173.1 191.2, 175.2 190 C 177.3 188.8, 177 184.8, 174.8 184 Z M 174.8 194.5 C 172.5 193.7, 163.9 194.3, 161.8 195.5 C 159.7 196.7, 160 200.7, 162.2 201.5 C 164.5 202.3, 173.1 201.7, 175.2 200.5 C 177.3 199.3, 177 195.3, 174.8 194.5 Z M 174.8 205 C 172.5 204.2, 163.9 204.8, 161.8 206 C 159.7 207.2, 160 211.2, 162.2 212 C 164.5 212.8, 173.1 212.2, 175.2 211 C 177.3 209.8, 177 205.8, 174.8 205 Z M 174.8 215.5 C 172.5 214.7, 163.9 215.3, 161.8 216.5 C 159.7 217.7, 160 221.7, 162.2 222.5 C 164.5 223.3, 173.1 222.7, 175.2 221.5 C 177.3 220.3, 177 216.3, 174.8 215.5 Z M 174.8 226 C 172.5 225.2, 163.9 225.8, 161.8 227 C 159.7 228.2, 160 232.2, 162.2 233 C 164.5 233.8, 173.1 233.2, 175.2 232 C 177.3 230.8, 177 226.8, 174.8 226 Z M 184.3 240.5 C 185.8 242.6, 192.3 245.4, 196.2 248.4 C 200.1 251.4, 204 254.6, 208 258.2 C 211.9 261.8, 215.9 265.9, 219.8 270.1 C 223.8 274.2, 229.1 281.6, 231.8 283 C 234.5 284.5, 237.5 281.8, 236.2 279 C 234.9 276.1, 228.2 270.1, 224.2 265.9 C 220.1 261.7, 216.1 257.5, 212 253.8 C 208 250.1, 203.9 246.6, 199.8 243.6 C 195.7 240.6, 190.2 236, 187.7 235.5 C 185.1 235, 182.9 238.3, 184.3 240.5 Z M 172.3 235.5 C 169.8 236, 164.3 240.6, 160.2 243.6 C 156.1 246.6, 152 250.1, 148 253.8 C 143.9 257.5, 139.9 261.7, 135.8 265.9 C 131.8 270.1, 125.1 276.1, 123.8 279 C 122.5 281.8, 125.5 284.5, 128.2 283 C 130.9 281.6, 136.2 274.2, 140.2 270.1 C 144.1 265.9, 148.1 261.8, 152 258.2 C 156 254.6, 159.9 251.4, 163.8 248.4 C 167.7 245.4, 174.2 242.6, 175.7 240.5 C 177.1 238.3, 174.9 235, 172.3 235.5 Z"},
+        {"layer": "axial", "part": "skeleton-sternum", "fill": "bone", "d": "M 171 157 C 174.2 154.8, 185.8 154.8, 189 157 C 192.2 159.2, 190.5 166.7, 190 170 C 189.5 173.3, 186.5 166, 186 177 C 185.5 188, 187.5 223.8, 187 236 C 186.5 248.2, 184.2 246.3, 183 250 C 181.8 253.7, 181 258, 180 258 C 179 258, 178.2 253.7, 177 250 C 175.8 246.3, 173.5 248.2, 173 236 C 172.5 223.8, 174.5 188, 174 177 C 173.5 166, 170.5 173.3, 170 170 C 169.5 166.7, 167.8 159.2, 171 157 Z"},
+        {"layer": "appendicular", "part": "skeleton-clavicle", "fill": "bone", "d": "M 188 160.4 C 191 160.7, 198.5 155.8, 204.2 155.5 C 209.9 155.1, 216.4 158.4, 222.1 158.2 C 227.8 158.1, 233.4 154.9, 238.3 154.5 C 243.3 154.1, 249.4 157.1, 251.7 156 C 254 154.9, 254.6 149.4, 252.3 148 C 249.9 146.6, 242.7 146.9, 237.7 147.5 C 232.6 148.1, 227.5 151.6, 221.9 151.8 C 216.3 151.9, 209.8 148.2, 203.8 148.5 C 197.8 148.8, 188.6 151.7, 186 153.6 C 183.4 155.6, 185 160, 188 160.4 Z M 174 153.6 C 171.4 151.7, 162.2 148.8, 156.2 148.5 C 150.2 148.2, 143.7 151.9, 138.1 151.8 C 132.5 151.6, 127.4 148.1, 122.3 147.5 C 117.3 146.9, 110.1 146.6, 107.7 148 C 105.4 149.4, 106 154.9, 108.3 156 C 110.6 157.1, 116.7 154.1, 121.7 154.5 C 126.6 154.9, 132.2 158.1, 137.9 158.2 C 143.6 158.4, 150.1 155.1, 155.8 155.5 C 161.5 155.8, 169 160.7, 172 160.4 C 175 160, 176.6 155.6, 174 153.6 Z"},
+        {"layer": "axial", "part": "skeleton-cranium", "fill": "bone", "d": "M 180 29.2 C 187.8 29.2, 197.2 29.9, 203.5 33.4 C 209.8 36.9, 214.9 43.6, 217.8 50.2 C 220.7 56.8, 221.3 65.7, 221.2 72.9 C 221 80, 219.1 88, 217 93 C 214.9 98.1, 211.1 100, 208.6 103.1 C 206 106.2, 204.5 109.6, 201.8 111.5 C 199.2 113.5, 196.2 114.2, 192.6 114.9 C 189 115.6, 184.2 115.7, 180 115.7 C 175.8 115.7, 171 115.6, 167.4 114.9 C 163.8 114.2, 160.8 113.5, 158.2 111.5 C 155.5 109.6, 154 106.2, 151.4 103.1 C 148.9 100, 145.1 98.1, 143 93 C 140.9 88, 139 80, 138.8 72.9 C 138.7 65.7, 139.3 56.8, 142.2 50.2 C 145.1 43.6, 150.2 36.9, 156.5 33.4 C 162.8 29.9, 172.2 29.2, 180 29.2 Z"},
+        {"layer": "axial", "part": "skeleton-cranium", "fill": "keratin", "d": "M 158.6 81.3 A 8.8 7.6 0 1 0 176.2 81.3 A 8.8 7.6 0 1 0 158.6 81.3 Z M 183.8 81.3 A 8.8 7.6 0 1 0 201.4 81.3 A 8.8 7.6 0 1 0 183.8 81.3 Z M 180 89.7 L 184.2 101.4 L 175.8 101.4 Z"},
+        {"layer": "axial", "part": "skeleton-mandible", "fill": "bone", "d": "M 154.8 105.6 C 154.7 107.5, 156.8 115.4, 159 119.1 C 161.2 122.7, 164.7 125.7, 168.2 127.5 C 171.7 129.3, 176.1 130, 180 130 C 183.9 130, 188.3 129.3, 191.8 127.5 C 195.3 125.7, 198.8 122.7, 201 119.1 C 203.2 115.4, 205.3 107.5, 205.2 105.6 C 205.1 103.8, 201.8 106.2, 200.2 108.2 C 198.5 110.1, 198.5 115.2, 195.1 117.4 C 191.8 119.6, 185 121.6, 180 121.6 C 175 121.6, 168.2 119.6, 164.9 117.4 C 161.5 115.2, 161.5 110.1, 159.8 108.2 C 158.2 106.2, 154.9 103.8, 154.8 105.6 Z"},
+        {"layer": "axial", "part": "skeleton-mandible", "fill": "enamel", "d": "M 168.9 109.8 L 191.1 109.8 Q 192.6 109.8 192.6 111.3 L 192.6 112.5 Q 192.6 114 191.1 114 L 168.9 114 Q 167.4 114 167.4 112.5 L 167.4 111.3 Q 167.4 109.8 168.9 109.8 Z M 169.7 115.7 L 190.3 115.7 Q 191.8 115.7 191.8 117.2 L 191.8 118 Q 191.8 119.5 190.3 119.5 L 169.7 119.5 Q 168.2 119.5 168.2 118 L 168.2 117.2 Q 168.2 115.7 169.7 115.7 Z"},
+        {"layer": "appendicular", "part": "skeleton-pelvic-girdle", "fill": "bone", "d": "M 196 350 C 197.8 346, 204 340.8, 210 338 C 216 335.2, 225 333.2, 232 333 C 239 332.8, 246.5 333.8, 252 337 C 257.5 340.2, 263.2 346.8, 265 352 C 266.8 357.2, 265 363.3, 263 368 C 261 372.7, 255.5 376, 253 380 C 250.5 384, 249.7 387.3, 248 392 C 246.3 396.7, 244.8 402.7, 243 408 C 241.2 413.3, 240.3 420.2, 237 424 C 233.7 427.8, 228.3 430.5, 223 431 C 217.7 431.5, 211.2 428.7, 205 427 C 198.8 425.3, 189.3 424.2, 186 421 C 182.7 417.8, 183 411, 185 408 C 187 405, 193.8 404.8, 198 403 C 202.2 401.2, 207.2 400.2, 210 397 C 212.8 393.8, 215.5 388.5, 215 384 C 214.5 379.5, 209.7 373.7, 207 370 C 204.3 366.3, 200.8 365.3, 199 362 C 197.2 358.7, 194.2 354, 196 350 Z M 210 413 A 10 7.5 0 1 0 230 413 A 10 7.5 0 1 0 210 413 Z M 164 350 C 162.2 346, 156 340.8, 150 338 C 144 335.2, 135 333.2, 128 333 C 121 332.8, 113.5 333.8, 108 337 C 102.5 340.2, 96.8 346.8, 95 352 C 93.2 357.2, 95 363.3, 97 368 C 99 372.7, 104.5 376, 107 380 C 109.5 384, 110.3 387.3, 112 392 C 113.7 396.7, 115.2 402.7, 117 408 C 118.8 413.3, 119.7 420.2, 123 424 C 126.3 427.8, 131.7 430.5, 137 431 C 142.3 431.5, 148.8 428.7, 155 427 C 161.2 425.3, 170.7 424.2, 174 421 C 177.3 417.8, 177 411, 175 408 C 173 405, 166.2 404.8, 162 403 C 157.8 401.2, 152.8 400.2, 150 397 C 147.2 393.8, 144.5 388.5, 145 384 C 145.5 379.5, 150.3 373.7, 153 370 C 155.7 366.3, 159.2 365.3, 161 362 C 162.8 358.7, 165.8 354, 164 350 Z M 130 413 A 10 7.5 0 1 1 150 413 A 10 7.5 0 1 1 130 413 Z"},
+        {"layer": "appendicular", "part": "skeleton-humerus", "fill": "bone", "d": "M 256 176 C 257.5 172.7, 270.5 171.3, 274 174 C 277.5 176.7, 276.5 179.3, 277 192 C 277.5 204.7, 276.3 234.3, 277 250 C 277.7 265.7, 279 277.8, 281 286 C 283 294.2, 288 295.2, 289 299 C 290 302.8, 288.8 307.8, 287 309 C 285.2 310.2, 280.7 305.8, 278 306 C 275.3 306.2, 273.7 310, 271 310 C 268.3 310, 263.3 309.3, 262 306 C 260.7 302.7, 262.3 299.3, 263 290 C 263.7 280.7, 265.7 266, 266 250 C 266.3 234, 266.7 206.3, 265 194 C 263.3 181.7, 254.5 179.3, 256 176 Z M 252 170 A 12 12 0 1 0 276 170 A 12 12 0 1 0 252 170 Z M 104 176 C 102.5 172.7, 89.5 171.3, 86 174 C 82.5 176.7, 83.5 179.3, 83 192 C 82.5 204.7, 83.7 234.3, 83 250 C 82.3 265.7, 81 277.8, 79 286 C 77 294.2, 72 295.2, 71 299 C 70 302.8, 71.2 307.8, 73 309 C 74.8 310.2, 79.3 305.8, 82 306 C 84.7 306.2, 86.3 310, 89 310 C 91.7 310, 96.7 309.3, 98 306 C 99.3 302.7, 97.7 299.3, 97 290 C 96.3 280.7, 94.3 266, 94 250 C 93.7 234, 93.3 206.3, 95 194 C 96.7 181.7, 105.5 179.3, 104 176 Z M 84 170 A 12 12 0 1 0 108 170 A 12 12 0 1 0 84 170 Z"},
+        {"layer": "appendicular", "part": "skeleton-ulna", "fill": "bone", "d": "M 262.6 313.1 C 262.1 318.4, 267.9 332.1, 270.1 342.7 C 272.2 353.3, 273.7 366.2, 275.5 376.6 C 277.4 386.9, 279.1 400, 281 404.5 C 282.9 409, 286.7 408.3, 287 403.5 C 287.2 398.6, 284 385.8, 282.5 375.4 C 281 365.1, 279.5 352.1, 277.9 341.3 C 276.4 330.6, 275.9 315.6, 273.4 310.9 C 270.8 306.2, 263.2 307.8, 262.6 313.1 Z M 86.6 310.9 C 84.1 315.6, 83.6 330.6, 82.1 341.3 C 80.5 352.1, 79 365.1, 77.5 375.4 C 76 385.8, 72.8 398.6, 73 403.5 C 73.3 408.3, 77.1 409, 79 404.5 C 80.9 400, 82.6 386.9, 84.5 376.6 C 86.3 366.2, 87.8 353.3, 89.9 342.7 C 92.1 332.1, 97.9 318.4, 97.4 313.1 C 96.8 307.8, 89.2 306.2, 86.6 310.9 Z"},
+        {"layer": "appendicular", "part": "skeleton-radius", "fill": "bone", "d": "M 280 314.5 C 279.8 320, 283.3 335.8, 284.8 346.5 C 286.3 357.2, 287.6 369, 289.1 378.7 C 290.5 388.5, 291.1 401.2, 293.6 405.2 C 296.2 409.2, 303.8 407.4, 304.4 402.8 C 304.9 398.1, 299.1 386.8, 296.9 377.3 C 294.7 367.7, 293 356.1, 291.2 345.5 C 289.4 334.9, 287.8 318.7, 286 313.5 C 284.1 308.4, 280.2 309, 280 314.5 Z M 74 313.5 C 72.2 318.7, 70.6 334.9, 68.8 345.5 C 67 356.1, 65.3 367.7, 63.1 377.3 C 60.9 386.8, 55.1 398.1, 55.6 402.8 C 56.2 407.4, 63.8 409.2, 66.4 405.2 C 68.9 401.2, 69.5 388.5, 70.9 378.7 C 72.4 369, 73.7 357.2, 75.2 346.5 C 76.7 335.8, 80.2 320, 80 314.5 C 79.8 309, 75.9 308.4, 74 313.5 Z"},
+        {"layer": "appendicular", "part": "skeleton-hand", "fill": "bone", "d": "M 278.4 411 A 3.6 3.6 0 1 0 285.6 411 A 3.6 3.6 0 1 0 278.4 411 Z M 284.9 411 A 3.6 3.6 0 1 0 292.1 411 A 3.6 3.6 0 1 0 284.9 411 Z M 291.4 411 A 3.6 3.6 0 1 0 298.6 411 A 3.6 3.6 0 1 0 291.4 411 Z M 297.9 411 A 3.6 3.6 0 1 0 305.1 411 A 3.6 3.6 0 1 0 297.9 411 Z M 278.4 418 A 3.6 3.6 0 1 0 285.6 418 A 3.6 3.6 0 1 0 278.4 418 Z M 284.9 418 A 3.6 3.6 0 1 0 292.1 418 A 3.6 3.6 0 1 0 284.9 418 Z M 291.4 418 A 3.6 3.6 0 1 0 298.6 418 A 3.6 3.6 0 1 0 291.4 418 Z M 297.9 418 A 3.6 3.6 0 1 0 305.1 418 A 3.6 3.6 0 1 0 297.9 418 Z M 277.4 423.8 C 276.3 427.4, 275 442.1, 275.3 445.8 C 275.5 449.5, 277.9 449.8, 279 446.2 C 280.1 442.6, 282 428, 281.7 424.2 C 281.5 420.5, 278.5 420.2, 277.4 423.8 Z M 274.6 448.8 C 273.7 450.7, 273.1 458.7, 273.6 460.8 C 274.1 462.9, 276.5 463.1, 277.4 461.2 C 278.3 459.3, 279.5 451.3, 279 449.2 C 278.5 447.2, 275.5 446.8, 274.6 448.8 Z M 273 463.8 C 272.1 465, 271.9 470.4, 272.4 471.8 C 272.9 473.2, 275.3 473.5, 276.2 472.2 C 277 470.9, 277.9 465.6, 277.3 464.2 C 276.8 462.8, 273.8 462.5, 273 463.8 Z M 271.8 474.8 C 271 475.7, 270.8 479.7, 271.4 480.8 C 272 481.9, 274.4 482.1, 275.2 481.2 C 276 480.3, 276.7 476.3, 276.1 475.2 C 275.6 474.2, 272.6 473.8, 271.8 474.8 Z M 284.7 423.9 C 283.8 427.6, 283.6 442.2, 284.1 445.9 C 284.7 449.6, 287.1 449.7, 287.9 446.1 C 288.8 442.4, 289.6 427.8, 289.1 424.1 C 288.5 420.4, 285.5 420.3, 284.7 423.9 Z M 283.7 448.9 C 283 450.9, 283 458.9, 283.6 460.9 C 284.2 463, 286.6 463, 287.4 461.1 C 288.2 459.1, 288.7 451.1, 288.1 449.1 C 287.5 447.1, 284.5 446.9, 283.7 448.9 Z M 283.2 463.9 C 282.5 465.2, 282.6 470.6, 283.2 471.9 C 283.8 473.3, 286.3 473.4, 287 472.1 C 287.7 470.8, 288.2 465.4, 287.6 464.1 C 287 462.7, 283.9 462.6, 283.2 463.9 Z M 282.8 474.9 C 282.1 475.9, 282.2 479.9, 282.9 480.9 C 283.5 482, 285.9 482, 286.7 481.1 C 287.4 480.1, 287.8 476.1, 287.2 475.1 C 286.5 474.1, 283.5 473.9, 282.8 474.9 Z M 291.9 424.1 C 291.4 427.8, 292.2 442.4, 293.1 446.1 C 293.9 449.7, 296.3 449.6, 296.9 445.9 C 297.4 442.2, 297.2 427.6, 296.3 423.9 C 295.5 420.3, 292.5 420.4, 291.9 424.1 Z M 292.9 449.1 C 292.3 451.1, 292.8 459.1, 293.6 461.1 C 294.4 463, 296.8 463, 297.4 460.9 C 298 458.9, 298 450.9, 297.3 448.9 C 296.5 446.9, 293.5 447.1, 292.9 449.1 Z M 293.4 464.1 C 292.8 465.4, 293.3 470.8, 294 472.1 C 294.7 473.4, 297.2 473.3, 297.8 471.9 C 298.4 470.6, 298.5 465.2, 297.8 463.9 C 297.1 462.6, 294 462.7, 293.4 464.1 Z M 293.8 475.1 C 293.2 476.1, 293.6 480.1, 294.3 481.1 C 295.1 482, 297.5 482, 298.1 480.9 C 298.8 479.9, 298.9 475.9, 298.2 474.9 C 297.5 473.9, 294.5 474.1, 293.8 475.1 Z M 299.3 424.2 C 299 428, 300.9 442.6, 302 446.2 C 303.1 449.8, 305.5 449.5, 305.7 445.8 C 306 442.1, 304.7 427.4, 303.6 423.8 C 302.5 420.2, 299.5 420.5, 299.3 424.2 Z M 302 449.2 C 301.5 451.3, 302.7 459.3, 303.6 461.2 C 304.5 463.1, 306.9 462.9, 307.4 460.8 C 307.9 458.7, 307.3 450.7, 306.4 448.8 C 305.5 446.8, 302.5 447.2, 302 449.2 Z M 303.7 464.2 C 303.1 465.6, 304 470.9, 304.8 472.2 C 305.7 473.5, 308.1 473.2, 308.6 471.8 C 309.1 470.4, 308.9 465, 308 463.8 C 307.2 462.5, 304.2 462.8, 303.7 464.2 Z M 304.9 475.2 C 304.3 476.3, 305 480.3, 305.8 481.2 C 306.6 482.1, 309 481.9, 309.6 480.8 C 310.2 479.7, 310 475.7, 309.2 474.8 C 308.4 473.8, 305.4 474.2, 304.9 475.2 Z M 303.8 424.8 C 304.2 427.7, 308.5 438.3, 310.1 440.7 C 311.8 443.1, 314.2 442.2, 313.9 439.3 C 313.5 436.4, 309.8 425.6, 308.2 423.2 C 306.5 420.8, 303.5 421.9, 303.8 424.8 Z M 310.8 443.8 C 310.8 445.9, 313.8 453.1, 315.1 454.7 C 316.5 456.3, 318.9 455.4, 318.9 453.3 C 318.9 451.2, 316.5 443.8, 315.2 442.2 C 313.8 440.6, 310.8 441.7, 310.8 443.8 Z M 315.8 457.8 C 315.7 459.4, 318 464.6, 319.1 465.7 C 320.3 466.8, 322.7 465.9, 322.9 464.3 C 323 462.7, 321.3 457.3, 320.2 456.2 C 319 455.1, 316 456.2, 315.8 457.8 Z M 74.4 411 A 3.6 3.6 0 1 0 81.6 411 A 3.6 3.6 0 1 0 74.4 411 Z M 67.9 411 A 3.6 3.6 0 1 0 75.1 411 A 3.6 3.6 0 1 0 67.9 411 Z M 61.4 411 A 3.6 3.6 0 1 0 68.6 411 A 3.6 3.6 0 1 0 61.4 411 Z M 54.9 411 A 3.6 3.6 0 1 0 62.1 411 A 3.6 3.6 0 1 0 54.9 411 Z M 74.4 418 A 3.6 3.6 0 1 0 81.6 418 A 3.6 3.6 0 1 0 74.4 418 Z M 67.9 418 A 3.6 3.6 0 1 0 75.1 418 A 3.6 3.6 0 1 0 67.9 418 Z M 61.4 418 A 3.6 3.6 0 1 0 68.6 418 A 3.6 3.6 0 1 0 61.4 418 Z M 54.9 418 A 3.6 3.6 0 1 0 62.1 418 A 3.6 3.6 0 1 0 54.9 418 Z M 78.3 424.2 C 78 428, 79.9 442.6, 81 446.2 C 82.1 449.8, 84.5 449.5, 84.7 445.8 C 85 442.1, 83.7 427.4, 82.6 423.8 C 81.5 420.2, 78.5 420.5, 78.3 424.2 Z M 81 449.2 C 80.5 451.3, 81.7 459.3, 82.6 461.2 C 83.5 463.1, 85.9 462.9, 86.4 460.8 C 86.9 458.7, 86.3 450.7, 85.4 448.8 C 84.5 446.8, 81.5 447.2, 81 449.2 Z M 82.7 464.2 C 82.1 465.6, 83 470.9, 83.8 472.2 C 84.7 473.5, 87.1 473.2, 87.6 471.8 C 88.1 470.4, 87.9 465, 87 463.8 C 86.2 462.5, 83.2 462.8, 82.7 464.2 Z M 83.9 475.2 C 83.3 476.3, 84 480.3, 84.8 481.2 C 85.6 482.1, 88 481.9, 88.6 480.8 C 89.2 479.7, 89 475.7, 88.2 474.8 C 87.4 473.8, 84.4 474.2, 83.9 475.2 Z M 70.9 424.1 C 70.4 427.8, 71.2 442.4, 72.1 446.1 C 72.9 449.7, 75.3 449.6, 75.9 445.9 C 76.4 442.2, 76.2 427.6, 75.3 423.9 C 74.5 420.3, 71.5 420.4, 70.9 424.1 Z M 71.9 449.1 C 71.3 451.1, 71.8 459.1, 72.6 461.1 C 73.4 463, 75.8 463, 76.4 460.9 C 77 458.9, 77 450.9, 76.3 448.9 C 75.5 446.9, 72.5 447.1, 71.9 449.1 Z M 72.4 464.1 C 71.8 465.4, 72.3 470.8, 73 472.1 C 73.7 473.4, 76.2 473.3, 76.8 471.9 C 77.4 470.6, 77.5 465.2, 76.8 463.9 C 76.1 462.6, 73 462.7, 72.4 464.1 Z M 72.8 475.1 C 72.2 476.1, 72.6 480.1, 73.3 481.1 C 74.1 482, 76.5 482, 77.1 480.9 C 77.8 479.9, 77.9 475.9, 77.2 474.9 C 76.5 473.9, 73.5 474.1, 72.8 475.1 Z M 63.7 423.9 C 62.8 427.6, 62.6 442.2, 63.1 445.9 C 63.7 449.6, 66.1 449.7, 66.9 446.1 C 67.8 442.4, 68.6 427.8, 68.1 424.1 C 67.5 420.4, 64.5 420.3, 63.7 423.9 Z M 62.7 448.9 C 62 450.9, 62 458.9, 62.6 460.9 C 63.2 463, 65.6 463, 66.4 461.1 C 67.2 459.1, 67.7 451.1, 67.1 449.1 C 66.5 447.1, 63.5 446.9, 62.7 448.9 Z M 62.2 463.9 C 61.5 465.2, 61.6 470.6, 62.2 471.9 C 62.8 473.3, 65.3 473.4, 66 472.1 C 66.7 470.8, 67.2 465.4, 66.6 464.1 C 66 462.7, 62.9 462.6, 62.2 463.9 Z M 61.8 474.9 C 61.1 475.9, 61.2 479.9, 61.9 480.9 C 62.5 482, 64.9 482, 65.7 481.1 C 66.4 480.1, 66.8 476.1, 66.2 475.1 C 65.5 474.1, 62.5 473.9, 61.8 474.9 Z M 56.4 423.8 C 55.3 427.4, 54 442.1, 54.3 445.8 C 54.5 449.5, 56.9 449.8, 58 446.2 C 59.1 442.6, 61 428, 60.7 424.2 C 60.5 420.5, 57.5 420.2, 56.4 423.8 Z M 53.6 448.8 C 52.7 450.7, 52.1 458.7, 52.6 460.8 C 53.1 462.9, 55.5 463.1, 56.4 461.2 C 57.3 459.3, 58.5 451.3, 58 449.2 C 57.5 447.2, 54.5 446.8, 53.6 448.8 Z M 52 463.8 C 51.1 465, 50.9 470.4, 51.4 471.8 C 51.9 473.2, 54.3 473.5, 55.2 472.2 C 56 470.9, 56.9 465.6, 56.3 464.2 C 55.8 462.8, 52.8 462.5, 52 463.8 Z M 50.8 474.8 C 50 475.7, 49.8 479.7, 50.4 480.8 C 51 481.9, 53.4 482.1, 54.2 481.2 C 55 480.3, 55.7 476.3, 55.1 475.2 C 54.6 474.2, 51.6 473.8, 50.8 474.8 Z M 51.8 423.2 C 50.2 425.6, 46.5 436.4, 46.1 439.3 C 45.8 442.2, 48.2 443.1, 49.9 440.7 C 51.5 438.3, 55.8 427.7, 56.2 424.8 C 56.5 421.9, 53.5 420.8, 51.8 423.2 Z M 44.8 442.2 C 43.5 443.8, 41.1 451.2, 41.1 453.3 C 41.1 455.4, 43.5 456.3, 44.9 454.7 C 46.2 453.1, 49.2 445.9, 49.2 443.8 C 49.2 441.7, 46.2 440.6, 44.8 442.2 Z M 39.8 456.2 C 38.7 457.3, 37 462.7, 37.1 464.3 C 37.3 465.9, 39.7 466.8, 40.9 465.7 C 42 464.6, 44.3 459.4, 44.2 457.8 C 44 456.2, 41 455.1, 39.8 456.2 Z"},
+        {"layer": "appendicular", "part": "skeleton-femur", "fill": "bone", "d": "M 230 386 C 232 383.3, 237.7 383.2, 242 384 C 246.3 384.8, 251.7 388.8, 256 391 C 260.3 393.2, 265.8 393.7, 268 397 C 270.2 400.3, 270.2 406.5, 269 411 C 267.8 415.5, 263.8 414.2, 261 424 C 258.2 433.8, 254.7 455.3, 252 470 C 249.3 484.7, 246 502.3, 245 512 C 244 521.7, 245 523, 246 528 C 247 533, 251.2 537.8, 251 542 C 250.8 546.2, 248.3 551.5, 245 553 C 241.7 554.5, 235.7 551, 231 551 C 226.3 551, 220.2 554.5, 217 553 C 213.8 551.5, 211.8 546.2, 212 542 C 212.2 537.8, 215 533, 218 528 C 221 523, 226.3 521.7, 230 512 C 233.7 502.3, 237.3 484, 240 470 C 242.7 456, 246 438, 246 428 C 246 418, 242.7 414.7, 240 410 C 237.3 405.3, 231.7 404, 230 400 C 228.3 396, 228 388.7, 230 386 Z M 225.5 393 A 10.5 10.5 0 1 0 246.5 393 A 10.5 10.5 0 1 0 225.5 393 Z M 130 386 C 128 383.3, 122.3 383.2, 118 384 C 113.7 384.8, 108.3 388.8, 104 391 C 99.7 393.2, 94.2 393.7, 92 397 C 89.8 400.3, 89.8 406.5, 91 411 C 92.2 415.5, 96.2 414.2, 99 424 C 101.8 433.8, 105.3 455.3, 108 470 C 110.7 484.7, 114 502.3, 115 512 C 116 521.7, 115 523, 114 528 C 113 533, 108.8 537.8, 109 542 C 109.2 546.2, 111.7 551.5, 115 553 C 118.3 554.5, 124.3 551, 129 551 C 133.7 551, 139.8 554.5, 143 553 C 146.2 551.5, 148.2 546.2, 148 542 C 147.8 537.8, 145 533, 142 528 C 139 523, 133.7 521.7, 130 512 C 126.3 502.3, 122.7 484, 120 470 C 117.3 456, 114 438, 114 428 C 114 418, 117.3 414.7, 120 410 C 122.7 405.3, 128.3 404, 130 400 C 131.7 396, 132 388.7, 130 386 Z M 113.5 393 A 10.5 10.5 0 1 0 134.5 393 A 10.5 10.5 0 1 0 113.5 393 Z"},
+        {"layer": "appendicular", "part": "skeleton-fibula", "fill": "bone", "d": "M 247 572.1 C 246.3 580.1, 248.6 604.5, 248.5 620 C 248.4 635.4, 247.4 652.9, 246.5 664.9 C 245.6 676.8, 242.3 687.1, 243 691.7 C 243.8 696.3, 249.6 696.7, 251 692.3 C 252.4 687.9, 251.1 677.2, 251.5 665.1 C 251.9 653.1, 253.2 635.6, 253.5 620 C 253.8 604.5, 254.1 579.9, 253 571.9 C 251.9 563.9, 247.8 564.1, 247 572.1 Z M 244.5 569 A 5.5 5.5 0 1 0 255.5 569 A 5.5 5.5 0 1 0 244.5 569 Z M 107 571.9 C 105.9 579.9, 106.2 604.5, 106.5 620 C 106.8 635.6, 108.1 653.1, 108.5 665.1 C 108.9 677.2, 107.6 687.9, 109 692.3 C 110.4 696.7, 116.2 696.3, 117 691.7 C 117.7 687.1, 114.4 676.8, 113.5 664.9 C 112.6 652.9, 111.6 635.4, 111.5 620 C 111.4 604.5, 113.7 580.1, 113 572.1 C 112.2 564.1, 108.1 563.9, 107 571.9 Z M 104.5 569 A 5.5 5.5 0 1 0 115.5 569 A 5.5 5.5 0 1 0 104.5 569 Z"},
+        {"layer": "appendicular", "part": "skeleton-tibia", "fill": "bone", "d": "M 212 558 C 217.8 556, 240.2 556, 246 558 C 251.8 560, 248.2 565, 247 570 C 245.8 575, 240.8 576.3, 239 588 C 237.2 599.7, 236.7 625.3, 236 640 C 235.3 654.7, 234.7 667.7, 235 676 C 235.3 684.3, 239.7 687, 238 690 C 236.3 693, 228.2 694.7, 225 694 C 221.8 693.3, 219.7 695, 219 686 C 218.3 677, 221 656.3, 221 640 C 221 623.7, 220.7 599.7, 219 588 C 217.3 576.3, 212.2 575, 211 570 C 209.8 565, 206.2 560, 212 558 Z M 148 558 C 142.2 556, 119.8 556, 114 558 C 108.2 560, 111.8 565, 113 570 C 114.2 575, 119.2 576.3, 121 588 C 122.8 599.7, 123.3 625.3, 124 640 C 124.7 654.7, 125.3 667.7, 125 676 C 124.7 684.3, 120.3 687, 122 690 C 123.7 693, 131.8 694.7, 135 694 C 138.2 693.3, 140.3 695, 141 686 C 141.7 677, 139 656.3, 139 640 C 139 623.7, 139.3 599.7, 141 588 C 142.7 576.3, 147.8 575, 149 570 C 150.2 565, 153.8 560, 148 558 Z"},
+        {"layer": "appendicular", "part": "skeleton-patella", "fill": "bone", "d": "M 222.5 535 A 8.5 11 0 1 0 239.5 535 A 8.5 11 0 1 0 222.5 535 Z M 120.5 535 A 8.5 11 0 1 0 137.5 535 A 8.5 11 0 1 0 120.5 535 Z"},
+        {"layer": "appendicular", "part": "skeleton-foot", "fill": "bone", "d": "M 218 697 C 223.7 695.3, 241.8 695.3, 248 697 C 254.2 698.7, 254.2 704.2, 255 707 C 255.8 709.8, 258.8 712.8, 253 714 C 247.2 715.2, 226.5 715.2, 220 714 C 213.5 712.8, 214.3 709.8, 214 707 C 213.7 704.2, 212.3 698.7, 218 697 Z M 217.3 715.4 C 216 717, 214.5 724.4, 215 726.4 C 215.4 728.5, 218.5 729.2, 219.8 727.6 C 221.1 725.9, 223.2 718.7, 222.7 716.6 C 222.3 714.6, 218.6 713.7, 217.3 715.4 Z M 225.6 715.6 C 224.5 717.3, 223.6 724.7, 224.1 726.6 C 224.6 728.6, 227.6 729.1, 228.7 727.4 C 229.8 725.7, 231.3 718.4, 230.8 716.4 C 230.3 714.5, 226.7 713.9, 225.6 715.6 Z M 233.9 715.8 C 233 717.5, 232.6 724.9, 233.2 726.8 C 233.8 728.7, 236.6 729, 237.6 727.2 C 238.5 725.4, 239.5 718.1, 238.9 716.2 C 238.3 714.3, 234.9 714, 233.9 715.8 Z M 242.3 716 C 241.5 717.8, 241.7 725.1, 242.4 727 C 243.1 728.8, 245.7 728.9, 246.4 727 C 247.2 725.2, 247.6 717.9, 246.9 716 C 246.2 714.2, 243 714.1, 242.3 716 Z M 250.6 716.1 C 250 718, 250.7 725.3, 251.5 727.1 C 252.3 728.9, 254.7 728.8, 255.3 726.9 C 255.9 725, 255.8 717.7, 255 715.9 C 254.2 714.1, 251.2 714.2, 250.6 716.1 Z M 142 697 C 136.3 695.3, 118.2 695.3, 112 697 C 105.8 698.7, 105.8 704.2, 105 707 C 104.2 709.8, 101.2 712.8, 107 714 C 112.8 715.2, 133.5 715.2, 140 714 C 146.5 712.8, 145.7 709.8, 146 707 C 146.3 704.2, 147.7 698.7, 142 697 Z M 137.3 716.6 C 136.8 718.7, 138.9 725.9, 140.2 727.6 C 141.5 729.2, 144.6 728.5, 145 726.4 C 145.5 724.4, 144 717, 142.7 715.4 C 141.4 713.7, 137.7 714.6, 137.3 716.6 Z M 129.2 716.4 C 128.7 718.4, 130.2 725.7, 131.3 727.4 C 132.4 729.1, 135.4 728.6, 135.9 726.6 C 136.4 724.7, 135.5 717.3, 134.4 715.6 C 133.3 713.9, 129.7 714.5, 129.2 716.4 Z M 121.1 716.2 C 120.5 718.1, 121.5 725.4, 122.4 727.2 C 123.4 729, 126.2 728.7, 126.8 726.8 C 127.4 724.9, 127 717.5, 126.1 715.8 C 125.1 714, 121.7 714.3, 121.1 716.2 Z M 113.1 716 C 112.4 717.9, 112.8 725.2, 113.6 727 C 114.3 728.9, 116.9 728.8, 117.6 727 C 118.3 725.1, 118.5 717.8, 117.7 716 C 117 714.1, 113.8 714.2, 113.1 716 Z M 105 715.9 C 104.2 717.7, 104.1 725, 104.7 726.9 C 105.3 728.8, 107.7 728.9, 108.5 727.1 C 109.3 725.3, 110 718, 109.4 716.1 C 108.8 714.2, 105.8 714.1, 105 715.9 Z"}
+      ],
+      "flows": [],
+      "parts": [
+        {"id": "skeleton-clavicle", "name": "Clavicle (collarbone)", "layer": "appendicular", "at": [136, 155], "side": "left", "y": 150,
+          "note": "Part of the pectoral (shoulder) girdle. It is a strut from the sternum to the scapula that holds the shoulder out from the chest so the arm can swing freely. It is often broken in a fall on an outstretched hand.",
+          "ask": "Which bone braces the shoulder out from the breastbone?"},
+        {"id": "skeleton-sternum", "name": "Sternum (breastbone)", "layer": "axial", "at": [180, 205], "side": "left", "y": 200,
+          "note": "A flat bone in the middle of the front of the chest, part of the axial skeleton. The ribs are joined to it by costal cartilages, and it protects the heart. Its red marrow makes blood cells throughout life.",
+          "ask": "To which flat bone at the front of the chest are the ribs joined?"},
+        {"id": "skeleton-ribs", "name": "Ribs", "layer": "axial", "at": [114, 236], "side": "left", "y": 250,
+          "note": "Twelve pairs, each joined to a thoracic vertebra behind. The first seven pairs (true ribs) reach the sternum by their own costal cartilage; the next three (false ribs) join the cartilage above; the last two (floating ribs) are free in front. The rib cage protects the heart and lungs, and the intercostal muscles move it up and out in breathing in.",
+          "ask": "Which curved bones make a cage round the heart and lungs?"},
+        {"id": "skeleton-vertebral-column", "name": "Vertebral column", "layer": "axial", "at": [180, 314], "side": "left", "y": 300,
+          "note": "The backbone: 33 vertebrae, 7 cervical, 12 thoracic, 5 lumbar, 5 fused into the sacrum and 4 fused into the coccyx. It supports the head and trunk, protects the spinal cord in its neural canal and gives attachment to the ribs and muscles. Discs of cartilage between the vertebrae absorb shocks and allow the column to bend a little.",
+          "ask": "Which column of bones protects the spinal cord?"},
+        {"id": "skeleton-pelvic-girdle", "name": "Pelvic girdle", "layer": "appendicular", "at": [114, 352], "side": "left", "y": 345,
+          "note": "Two hip bones, each made of the ilium, ischium and pubis fused together, joined to each other in front (pubic symphysis) and to the sacrum behind. The head of the femur fits its socket, the acetabulum, in a ball-and-socket joint. It carries the weight of the trunk to the legs and protects the bladder and, in a woman, the uterus; it is wider in women, for childbirth.",
+          "ask": "Which girdle passes the weight of the trunk to the legs?"},
+        {"id": "skeleton-sacrum", "name": "Sacrum", "layer": "axial", "at": [180, 378], "side": "left", "y": 390,
+          "note": "Five sacral vertebrae fused into one bone, wedged between the two hip bones, which it joins firmly. Through it the weight of the upper body passes to the pelvic girdle. Below it is the coccyx, four small fused vertebrae.",
+          "ask": "Which fused vertebrae are joined to the hip bones?"},
+        {"id": "skeleton-femur", "name": "Femur (thigh bone)", "layer": "appendicular", "at": [114, 460], "side": "left", "y": 460,
+          "note": "The longest and strongest bone in the body. Its rounded head fits the acetabulum of the hip bone (a ball-and-socket joint); its lower end makes a hinge joint at the knee with the tibia. Its hollow shaft holds bone marrow.",
+          "ask": "Which is the longest bone in the body?"},
+        {"id": "skeleton-patella", "name": "Patella (kneecap)", "layer": "appendicular", "at": [129, 535], "side": "left", "y": 530,
+          "note": "A small, flat bone in the tendon of the thigh muscle, in front of the knee joint. It protects the front of the joint and lets the muscle pull on the tibia with more leverage when the leg is straightened.",
+          "ask": "Which small bone sits in front of the knee joint?"},
+        {"id": "skeleton-tibia", "name": "Tibia (shin bone)", "layer": "appendicular", "at": [132, 625], "side": "left", "y": 620,
+          "note": "The larger of the two bones of the lower leg, on the inner side. It carries the weight of the body from the femur to the foot, with hinge joints at the knee and the ankle. Its front edge is the shin, just under the skin.",
+          "ask": "Which bone of the lower leg carries most of the weight of the body?"},
+        {"id": "skeleton-foot", "name": "Bones of the foot", "layer": "appendicular", "at": [126, 705], "side": "left", "y": 700,
+          "note": "Seven tarsals (the ankle and the heel bone), five metatarsals and fourteen phalanges (two in the big toe, three in each of the others). They form arches that carry the weight of the body and act as a spring in walking and running.",
+          "ask": "What do the tarsals, metatarsals and phalanges of the lower limb make up?"},
+        {"id": "skeleton-cranium", "name": "Cranium", "layer": "axial", "at": [202, 46], "side": "right", "y": 46,
+          "note": "The part of the skull that boxes in and protects the brain. Its flat bones are joined by sutures, immovable joints that are not yet closed in a baby (the soft spots, fontanelles). With the bones of the face it also protects the eyes, the inner ears and the nose.",
+          "ask": "Which bones of the skull enclose the brain?"},
+        {"id": "skeleton-mandible", "name": "Mandible (lower jaw)", "layer": "axial", "at": [199, 121], "side": "right", "y": 110,
+          "note": "The lower jaw, the only bone of the skull that moves. It is hinged to the skull just in front of each ear, so the mouth opens and closes in biting and chewing. It carries the lower teeth.",
+          "ask": "Which bone of the skull moves when we chew?"},
+        {"id": "skeleton-scapula", "name": "Scapula (shoulder blade)", "layer": "appendicular", "at": [246, 196], "side": "right", "y": 172,
+          "note": "A flat, triangular bone over the back of the ribs; with the clavicle it makes the pectoral girdle. Its shallow glenoid cavity takes the head of the humerus in the ball-and-socket joint of the shoulder, and many muscles of the arm, the biceps and triceps among them, are fixed to it.",
+          "ask": "Which flat bone of the shoulder holds the socket for the upper arm?"},
+        {"id": "skeleton-humerus", "name": "Humerus", "layer": "appendicular", "at": [272, 248], "side": "right", "y": 240,
+          "note": "The bone of the upper arm. Its rounded head fits the glenoid cavity of the scapula (ball-and-socket joint); its lower end makes the hinge joint of the elbow with the ulna and radius.",
+          "ask": "Which long bone runs from the shoulder to the elbow?"},
+        {"id": "skeleton-ulna", "name": "Ulna", "layer": "appendicular", "at": [272, 326], "side": "right", "y": 318,
+          "note": "The bone of the forearm on the side of the little finger. Its upper end, the olecranon process, is the point of the elbow, where the triceps is inserted, and it makes the hinge joint with the humerus.",
+          "ask": "Which bone of the forearm makes the point of the elbow?"},
+        {"id": "skeleton-radius", "name": "Radius", "layer": "appendicular", "at": [294, 382], "side": "right", "y": 372,
+          "note": "The bone of the forearm on the side of the thumb. It can turn round the ulna, so the palm faces up or down, and the biceps is inserted on it.",
+          "ask": "Which bone of the forearm is on the thumb side?"},
+        {"id": "skeleton-hand", "name": "Bones of the hand", "layer": "appendicular", "at": [296, 450], "side": "right", "y": 442,
+          "note": "Eight carpals in the wrist, which glide over one another; five metacarpals in the palm; fourteen phalanges in the fingers (two in the thumb, three in each finger). The thumb can be moved across the palm to meet the fingers, which gives a firm grip.",
+          "ask": "What do the carpals, metacarpals and phalanges of the upper limb make up?"},
+        {"id": "skeleton-fibula", "name": "Fibula", "layer": "appendicular", "at": [250, 625], "side": "right", "y": 625,
+          "note": "The slender bone on the outer side of the lower leg, beside the tibia. It carries little of the weight of the body; muscles are fixed to it, and its lower end makes the outer knob of the ankle.",
+          "ask": "Which slender bone runs beside the shin bone on the outer side?"}
+      ]
+    },
+    {
+      "id": "synovial-joint",
+      "name": "A synovial joint",
+      "caption": "A hinge joint, such as the elbow or the knee, cut lengthways, simplified. The ends of two bones, capped with cartilage, meet in a cavity of synovial fluid closed by the capsule; ligaments outside hold the bones together.",
+      "size": [440, 500],
+      "labels": {"left": 230, "right": 690, "offset": 240},
+      "layers": [
+        {"id": "bone", "name": "Bone"},
+        {"id": "joint", "name": "Cartilage and fluid"},
+        {"id": "capsule", "name": "Capsule and ligaments"}
+      ],
+      "shapes": [
+        {"layer": "joint", "part": "joint-synovial-fluid", "fill": "clear-fluid", "edge": false, "d": "M 150 176 C 121.3 181.7, 125.8 196.8, 118 210 C 110.2 223.2, 104.8 240, 103 255 C 101.2 270, 103.5 286.2, 107 300 C 110.5 313.8, 116.5 328, 124 338 C 131.5 348, 124.7 356.3, 152 360 C 179.3 363.7, 260.7 363.7, 288 360 C 315.3 356.3, 308.5 348, 316 338 C 323.5 328, 329.5 313.8, 333 300 C 336.5 286.2, 338.8 270, 337 255 C 335.2 240, 329.8 223.2, 322 210 C 314.2 196.8, 318.7 181.7, 290 176 C 261.3 170.3, 178.7 170.3, 150 176 Z"},
+        {"layer": "capsule", "part": "joint-ligament", "fill": "fibrous", "d": "M 165.2 122.9 C 155.8 128.7, 133.5 148.5, 118.5 167.7 C 103.5 186.8, 82.9 215.4, 75.4 237.7 C 67.8 260.1, 68 280.9, 73.2 301.7 C 78.5 322.6, 91.4 346.1, 106.9 362.8 C 122.4 379.5, 155 397.3, 166.2 401.9 C 177.3 406.4, 182 398.3, 173.8 390.1 C 165.7 382, 131.6 368.5, 117.1 353.2 C 102.6 337.9, 91.5 316.8, 86.8 298.3 C 82 279.8, 81.5 262.6, 88.6 242.3 C 95.7 222, 115.1 194.5, 129.5 176.3 C 143.9 158.1, 168.9 142, 174.8 133.1 C 180.8 124.2, 174.6 117.2, 165.2 122.9 Z M 265.2 133.1 C 271.1 142, 296.1 158.1, 310.5 176.3 C 324.9 194.5, 344.3 222, 351.4 242.3 C 358.5 262.6, 358 279.8, 353.2 298.3 C 348.5 316.8, 337.4 337.9, 322.9 353.2 C 308.4 368.5, 274.3 382, 266.2 390.1 C 258 398.3, 262.7 406.4, 273.8 401.9 C 285 397.3, 317.6 379.5, 333.1 362.8 C 348.6 346.1, 361.5 322.6, 366.8 301.7 C 372 280.9, 372.2 260.1, 364.6 237.7 C 357.1 215.4, 336.5 186.8, 321.5 167.7 C 306.5 148.5, 284.2 128.7, 274.8 122.9 C 265.4 117.2, 259.2 124.2, 265.2 133.1 Z"},
+        {"layer": "capsule", "part": "joint-ligament", "fill": "tissue-deep", "line": 1, "d": "M 120.5 172 C 113.5 183.3, 85.8 218.7, 78.5 240 C 71.2 261.3, 71.5 280.3, 76.5 300 C 81.5 319.7, 103.2 348.3, 108.5 358 M 319.5 172 C 326.5 183.3, 354.2 218.7, 361.5 240 C 368.8 261.3, 368.5 280.3, 363.5 300 C 358.5 319.7, 336.8 348.3, 331.5 358 M 124 172 C 117 183.3, 89.3 218.7, 82 240 C 74.7 261.3, 75 280.3, 80 300 C 85 319.7, 106.7 348.3, 112 358 M 316 172 C 323 183.3, 350.7 218.7, 358 240 C 365.3 261.3, 365 280.3, 360 300 C 355 319.7, 333.3 348.3, 328 358 M 127.5 172 C 120.5 183.3, 92.8 218.7, 85.5 240 C 78.2 261.3, 78.5 280.3, 83.5 300 C 88.5 319.7, 110.2 348.3, 115.5 358 M 312.5 172 C 319.5 183.3, 347.2 218.7, 354.5 240 C 361.8 261.3, 361.5 280.3, 356.5 300 C 351.5 319.7, 329.8 348.3, 324.5 358"},
+        {"layer": "capsule", "part": "joint-capsule", "fill": "fibrous", "d": "M 151.9 151.7 C 142.6 157.8, 115.4 179.7, 104.9 196.9 C 94.4 214, 91.2 236.2, 89 254.3 C 86.9 272.4, 88.1 289.9, 92.2 305.5 C 96.2 321.1, 103 335.3, 113.4 347.8 C 123.7 360.4, 146.2 376.8, 154.3 380.7 C 162.3 384.6, 167 378.1, 161.7 371.3 C 156.5 364.6, 132.3 351.6, 122.6 340.2 C 113 328.7, 107.4 316.6, 103.8 302.5 C 100.2 288.4, 99.1 272.2, 101 255.7 C 102.8 239.1, 105.2 219, 115.1 203.1 C 125 187.3, 154 168.9, 160.1 160.3 C 166.3 151.8, 161.1 145.6, 151.9 151.7 Z M 279.9 160.3 C 286 168.9, 315 187.3, 324.9 203.1 C 334.8 219, 337.2 239.1, 339 255.7 C 340.9 272.2, 339.8 288.4, 336.2 302.5 C 332.6 316.6, 327 328.7, 317.4 340.2 C 307.7 351.6, 283.5 364.6, 278.3 371.3 C 273 378.1, 277.7 384.6, 285.7 380.7 C 293.8 376.8, 316.3 360.4, 326.6 347.8 C 337 335.3, 343.8 321.1, 347.8 305.5 C 351.9 289.9, 353.1 272.4, 351 254.3 C 348.8 236.2, 345.6 214, 335.1 196.9 C 324.6 179.7, 297.4 157.8, 288.1 151.7 C 278.9 145.6, 273.7 151.8, 279.9 160.3 Z"},
+        {"layer": "capsule", "part": "joint-synovial-membrane", "fill": "lining", "d": "M 148.2 174.3 C 142.2 179.5, 123.8 195.3, 115.9 208.7 C 107.9 222.1, 102.4 239.4, 100.5 254.7 C 98.6 270, 101 286.5, 104.6 300.6 C 108.2 314.7, 114.4 329.3, 122 339.5 C 129.6 349.7, 145.2 358.9, 150.5 362 C 155.7 365.1, 157.6 362.3, 153.5 358 C 149.5 353.8, 133.4 346.3, 126 336.5 C 118.6 326.7, 112.8 312.9, 109.4 299.4 C 106 285.9, 103.7 270, 105.5 255.3 C 107.3 240.6, 112.4 224.2, 120.1 211.3 C 127.9 198.3, 147.1 183.9, 151.8 177.7 C 156.5 171.5, 154.2 169.1, 148.2 174.3 Z M 288.2 177.7 C 292.9 183.9, 312.1 198.3, 319.9 211.3 C 327.6 224.2, 332.7 240.6, 334.5 255.3 C 336.3 270, 334 285.9, 330.6 299.4 C 327.2 312.9, 321.4 326.7, 314 336.5 C 306.6 346.3, 290.5 353.8, 286.5 358 C 282.4 362.3, 284.3 365.1, 289.5 362 C 294.8 358.9, 310.4 349.7, 318 339.5 C 325.6 329.3, 331.8 314.7, 335.4 300.6 C 339 286.5, 341.4 270, 339.5 254.7 C 337.6 239.4, 332.1 222.1, 324.1 208.7 C 316.2 195.3, 297.8 179.5, 291.8 174.3 C 285.8 169.1, 283.5 171.5, 288.2 177.7 Z"},
+        {"layer": "joint", "part": "joint-cartilage", "fill": "cartilage", "d": "M 116 212 C 113 219, 117.8 229.8, 122 238 C 126.2 246.2, 132.7 255, 141 261 C 149.3 267, 158.8 271.2, 172 274 C 185.2 276.8, 204 278, 220 278 C 236 278, 254.8 276.8, 268 274 C 281.2 271.2, 290.7 267, 299 261 C 307.3 255, 313.8 246.2, 318 238 C 322.2 229.8, 327 219, 324 212 C 321 205, 330.7 198.7, 300 196 C 269.3 193.3, 170.7 193.3, 140 196 C 109.3 198.7, 119 205, 116 212 Z M 121 278 C 126.3 275.2, 139.3 281.3, 150 283 C 160.7 284.7, 173.3 286.8, 185 288 C 196.7 289.2, 208.3 290, 220 290 C 231.7 290, 243.3 289.2, 255 288 C 266.7 286.8, 279.3 284.7, 290 283 C 300.7 281.3, 313.7 275.2, 319 278 C 324.3 280.8, 355.5 296.3, 322 300 C 288.5 303.7, 151.5 303.7, 118 300 C 84.5 296.3, 115.7 280.8, 121 278 Z"},
+        {"layer": "bone", "part": "joint-compact-bone", "fill": "bone", "d": "M 175 0 C 190.2 -20, 249.8 -20, 265 0 C 280.2 20, 262.7 92.5, 266 120 C 269.3 147.5, 277.3 152, 285 165 C 292.7 178, 306.5 187.8, 312 198 C 317.5 208.2, 320 217.3, 318 226 C 316 234.7, 308 244, 300 250 C 292 256, 283.3 259.3, 270 262 C 256.7 264.7, 236.7 266, 220 266 C 203.3 266, 183.3 264.7, 170 262 C 156.7 259.3, 148 256, 140 250 C 132 244, 124 234.7, 122 226 C 120 217.3, 122.5 208.2, 128 198 C 133.5 187.8, 147.3 178, 155 165 C 162.7 152, 170.7 147.5, 174 120 C 177.3 92.5, 159.8 20, 175 0 Z M 120 282 C 126 280.3, 139.2 289.3, 150 292 C 160.8 294.7, 173.3 296.7, 185 298 C 196.7 299.3, 208.3 300, 220 300 C 231.7 300, 243.3 299.3, 255 298 C 266.7 296.7, 279.2 294.7, 290 292 C 300.8 289.3, 314 280.3, 320 282 C 326 283.7, 327.3 294, 326 302 C 324.7 310, 319.3 320.3, 312 330 C 304.7 339.7, 289.7 348.3, 282 360 C 274.3 371.7, 268.8 376.7, 266 400 C 263.2 423.3, 280.2 483.3, 265 500 C 249.8 516.7, 190.2 516.7, 175 500 C 159.8 483.3, 176.8 423.3, 174 400 C 171.2 376.7, 165.7 371.7, 158 360 C 150.3 348.3, 135.3 339.7, 128 330 C 120.7 320.3, 115.3 310, 114 302 C 112.7 294, 114 283.7, 120 282 Z"},
+        {"layer": "bone", "part": "joint-spongy-bone", "fill": "marrow", "d": "M 190 132 C 202.3 126, 237.7 126, 250 132 C 262.3 138, 257 156.7, 264 168 C 271 179.3, 286.3 190.3, 292 200 C 297.7 209.7, 299.3 219, 298 226 C 296.7 233, 290.3 237.8, 284 242 C 277.7 246.2, 270.7 249, 260 251 C 249.3 253, 233.3 254, 220 254 C 206.7 254, 190.7 253, 180 251 C 169.3 249, 162.3 246.2, 156 242 C 149.7 237.8, 143.3 233, 142 226 C 140.7 219, 142.3 209.7, 148 200 C 153.7 190.3, 169 179.3, 176 168 C 183 156.7, 177.7 138, 190 132 Z M 140 306 C 147.3 304.2, 166.7 309.8, 180 311 C 193.3 312.2, 206.7 313, 220 313 C 233.3 313, 246.7 312.2, 260 311 C 273.3 309.8, 292.7 304.2, 300 306 C 307.3 307.8, 307 315.3, 304 322 C 301 328.7, 290 336, 282 346 C 274 356, 272.3 376, 256 382 C 239.7 388, 200.3 388, 184 382 C 167.7 376, 166 356, 158 346 C 150 336, 139 328.7, 136 322 C 133 315.3, 132.7 307.8, 140 306 Z"},
+        {"layer": "bone", "part": "joint-spongy-bone", "fill": "bone", "line": 2.6, "d": "M 149.3 214 L 160.6 239 M 157.6 195 L 181.3 247 M 168.7 182 L 198.7 248 M 179.8 169 L 216.2 249 M 187.7 149 L 233.2 249 M 198.8 136 L 249.3 247 M 215.8 136 L 264.9 244 M 232.8 136 L 279.6 239 M 269.4 179 L 291.6 228 M 195.2 136 L 151.5 232 M 212.2 136 L 164.5 241 M 229.2 136 L 179.2 246 M 246.2 136 L 195.3 248 M 254.5 155 L 211.8 249 M 263.4 173 L 228.8 249 M 274.5 186 L 246.3 248 M 286 198 L 264.6 245 M 292.5 221 L 286.6 234 M 142.7 312 L 154.1 337 M 160.2 313 L 189.3 377 M 178.1 315 L 206.3 377 M 195.5 316 L 223.3 377 M 213 317 L 240.3 377 M 230 317 L 256.4 375 M 246.5 316 L 267 361 M 263.1 315 L 277.2 346 M 279.2 313 L 288.7 334 M 295.3 311 L 299.4 320 M 154.3 312 L 146.5 329 M 170.4 314 L 158.1 341 M 186.5 316 L 168.7 355 M 203 317 L 179.4 369 M 220 317 L 192.7 377 M 237 317 L 209.7 377 M 254.5 316 L 226.7 377 M 272.4 314 L 243.7 377 M 290.3 312 L 269.8 357"},
+        {"layer": "bone", "part": "joint-marrow", "fill": "fat", "d": "M 216 -4 L 224 -4 Q 250 -4 250 22 L 250 110 Q 250 136 224 136 L 216 136 Q 190 136 190 110 L 190 22 Q 190 -4 216 -4 Z M 216 386 L 224 386 Q 250 386 250 412 L 250 480 Q 250 506 224 506 L 216 506 Q 190 506 190 480 L 190 412 Q 190 386 216 386 Z"}
+      ],
+      "flows": [],
+      "parts": [
+        {"id": "joint-compact-bone", "name": "Compact bone", "layer": "bone", "at": [182, 60], "side": "left", "y": 60,
+          "note": "The hard, dense outer layer of a bone, thickest in the shaft. It is living tissue: bone cells in a matrix of collagen fibres hardened with calcium phosphate, supplied with blood vessels. The collagen keeps it from being brittle and the calcium salts make it hard.",
+          "ask": "Which hard, dense layer forms the wall of the shaft?"},
+        {"id": "joint-ligament", "name": "Ligament", "layer": "capsule", "at": [84, 236], "side": "left", "y": 222,
+          "note": "A strong band of fibrous tissue joining bone to bone across the joint. It is slightly elastic, so it holds the bones together and lets them move in the right direction while stopping them from being pulled apart (dislocated). A tendon, by contrast, joins muscle to bone and does not stretch.",
+          "ask": "What joins bone to bone across a joint?"},
+        {"id": "joint-capsule", "name": "Joint capsule", "layer": "capsule", "at": [96, 276], "side": "left", "y": 276,
+          "note": "A tough sleeve of fibrous tissue fixed to both bones, which closes the joint all round and holds in the synovial fluid. It also helps to hold the bones together.",
+          "ask": "What tough sleeve closes the joint cavity all round?"},
+        {"id": "joint-synovial-fluid", "name": "Synovial fluid", "layer": "joint", "at": [220, 283], "side": "right", "y": 340,
+          "note": "A slippery liquid that fills the joint cavity. It lubricates the joint so that the cartilages slide over each other with little friction, and it feeds the cartilage, which has no blood vessels of its own.",
+          "ask": "Which liquid lubricates a freely movable joint?"},
+        {"id": "joint-marrow", "name": "Bone marrow", "layer": "bone", "at": [220, 90], "side": "right", "y": 80,
+          "note": "The soft tissue in the hollow shaft of a long bone (the marrow cavity), mostly fat (yellow marrow) in an adult. Red marrow, in the spaces of spongy bone, makes the red cells, the white cells and the platelets of the blood.",
+          "ask": "What soft tissue fills the hollow shaft of a long bone?"},
+        {"id": "joint-spongy-bone", "name": "Spongy bone", "layer": "bone", "at": [230, 210], "side": "right", "y": 170,
+          "note": "A lattice of thin plates of bone in the ends of a long bone, with red marrow in the spaces. It is light but strong, because the plates lie along the lines of stress and spread the load from the joint into the shaft.",
+          "ask": "Which latticed kind of bone fills the ends of a long bone?"},
+        {"id": "joint-cartilage", "name": "Articular cartilage", "layer": "joint", "at": [306, 252], "side": "right", "y": 240,
+          "note": "A smooth layer of hyaline cartilage capping the end of each bone where it meets the other. It reduces friction and absorbs shock. When it is worn away, as in osteoarthritis, bone grinds on bone and the joint is stiff and painful.",
+          "ask": "What smooth, rubbery layer caps the ends of the bones inside the joint?"},
+        {"id": "joint-synovial-membrane", "name": "Synovial membrane", "layer": "capsule", "at": [110, 322], "side": "left", "y": 330,
+          "note": "A thin membrane lining the inside of the capsule. It secretes the synovial fluid into the joint cavity.",
+          "ask": "Which lining of the capsule makes the lubricating liquid?"}
+      ]
+    },
+    {
+      "id": "arm-muscles",
+      "name": "Antagonistic muscles at the elbow",
+      "caption": "The right arm from the outer side, the forearm raised. The biceps has contracted and shortened, pulling the radius up about the elbow; the triceps, its antagonist, has relaxed and is stretched. To straighten the arm the triceps contracts and the biceps relaxes.",
+      "size": [520, 440],
+      "labels": {"left": 230, "right": 770, "offset": 240},
+      "layers": [
+        {"id": "bones", "name": "Bones"},
+        {"id": "muscles", "name": "Muscles and tendons"},
+        {"id": "movement", "name": "Movement", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "bones", "part": "arm-scapula", "fill": "bone", "d": "M 56 22 C 70.3 10.7, 129.7 20.7, 150 24 C 170.3 27.3, 173.7 36, 178 42 C 182.3 48, 180.7 53.3, 176 60 C 171.3 66.7, 161 74, 150 82 C 139 90, 121.7 101.3, 110 108 C 98.3 114.7, 87.7 124.7, 80 122 C 72.3 119.3, 68 108.7, 64 92 C 60 75.3, 41.7 33.3, 56 22 Z"},
+        {"layer": "bones", "part": "arm-humerus", "fill": "bone", "d": "M 160 86.7 C 157.2 97.6, 164.9 126.6, 167 150.6 C 169.2 174.7, 171.7 208.3, 173 230.9 C 174.4 253.5, 169.9 277.7, 175.2 286.2 C 180.5 294.7, 202.2 291.3, 204.8 281.8 C 207.5 272.3, 194.3 251.1, 191 229.1 C 187.6 207, 186.1 173.3, 185 149.4 C 183.8 125.4, 188.1 95.7, 184 85.3 C 179.8 74.8, 162.8 75.9, 160 86.7 Z M 155 72 A 17 17 0 1 0 189 72 A 17 17 0 1 0 155 72 Z M 176 296 A 17 17 0 1 0 210 296 A 17 17 0 1 0 176 296 Z"},
+        {"layer": "bones", "part": "arm-ulna", "fill": "bone", "d": "M 174.1 332.8 C 178.6 337, 185.5 338.9, 205.1 335.9 C 224.7 332.9, 262.2 322.2, 291.6 314.8 C 321 307.5, 366.9 297.6, 381.4 291.8 C 395.9 286.1, 394.1 278.6, 378.6 280.2 C 363.1 281.7, 317.7 294.9, 288.4 301.2 C 259.1 307.5, 221.3 316.4, 202.9 318.1 C 184.5 319.7, 182.7 308.7, 177.9 311.2 C 173.1 313.6, 169.5 328.7, 174.1 332.8 Z M 160 314 A 10 10 0 1 0 180 314 A 10 10 0 1 0 160 314 Z"},
+        {"layer": "bones", "part": "arm-radius", "fill": "bone", "d": "M 210.9 305.9 C 224.6 306, 262.8 299.7, 291.3 294.4 C 319.8 289.1, 367.6 280.4, 382 274.3 C 396.5 268.2, 393.5 256.5, 378 257.7 C 362.4 259, 316.9 275.6, 288.7 281.6 C 260.6 287.7, 222.1 290, 209.1 294.1 C 196.1 298.1, 197.2 305.9, 210.9 305.9 Z"},
+        {"layer": "bones", "fill": "bone", "d": "M 385.4 262 A 4.6 4.6 0 1 0 394.6 262 A 4.6 4.6 0 1 0 385.4 262 Z M 394.4 262 A 4.6 4.6 0 1 0 403.6 262 A 4.6 4.6 0 1 0 394.4 262 Z M 403.4 262 A 4.6 4.6 0 1 0 412.6 262 A 4.6 4.6 0 1 0 403.4 262 Z M 385.4 272 A 4.6 4.6 0 1 0 394.6 272 A 4.6 4.6 0 1 0 385.4 272 Z M 394.4 272 A 4.6 4.6 0 1 0 403.6 272 A 4.6 4.6 0 1 0 394.4 272 Z M 403.4 272 A 4.6 4.6 0 1 0 412.6 272 A 4.6 4.6 0 1 0 403.4 272 Z M 412.2 261.6 C 416.8 262.1, 432.3 258.8, 439.8 259.3 C 447.3 259.8, 452.8 262.2, 457 264.7 C 461.1 267.2, 462.9 272.9, 464.6 274.1 C 466.3 275.3, 468.3 274, 467.4 271.9 C 466.5 269.7, 463.6 264.2, 459 261.3 C 454.5 258.4, 448.1 255.5, 440.2 254.7 C 432.3 253.9, 416.5 255.3, 411.8 256.4 C 407.1 257.6, 407.5 261.1, 412.2 261.6 Z M 412.2 269.6 C 416.8 270.1, 432.3 266.8, 439.8 267.3 C 447.3 267.8, 452.8 270.2, 457 272.7 C 461.1 275.2, 462.9 280.9, 464.6 282.1 C 466.3 283.3, 468.3 282, 467.4 279.9 C 466.5 277.7, 463.6 272.2, 459 269.3 C 454.5 266.4, 448.1 263.5, 440.2 262.7 C 432.3 261.9, 416.5 263.3, 411.8 264.4 C 407.1 265.6, 407.5 269.1, 412.2 269.6 Z M 412.2 277.6 C 416.8 278.1, 432.3 274.8, 439.8 275.3 C 447.3 275.8, 452.8 278.2, 457 280.7 C 461.1 283.2, 462.9 288.9, 464.6 290.1 C 466.3 291.3, 468.3 290, 467.4 287.9 C 466.5 285.7, 463.6 280.2, 459 277.3 C 454.5 274.4, 448.1 271.5, 440.2 270.7 C 432.3 269.9, 416.5 271.3, 411.8 272.4 C 407.1 273.6, 407.5 277.1, 412.2 277.6 Z M 412.2 285.6 C 416.8 286.1, 432.3 282.8, 439.8 283.3 C 447.3 283.8, 452.8 286.2, 457 288.7 C 461.1 291.2, 462.9 296.9, 464.6 298.1 C 466.3 299.3, 468.3 298, 467.4 295.9 C 466.5 293.7, 463.6 288.2, 459 285.3 C 454.5 282.4, 448.1 279.5, 440.2 278.7 C 432.3 277.9, 416.5 279.3, 411.8 280.4 C 407.1 281.6, 407.5 285.1, 412.2 285.6 Z M 407.5 254 C 410.2 253, 416.6 246.7, 421.1 244 C 425.7 241.3, 432.8 239.5, 434.8 237.8 C 436.8 236.2, 435.9 233.8, 433.2 234.2 C 430.6 234.5, 423.7 237.4, 418.9 240 C 414.1 242.7, 406.5 247.6, 404.5 250 C 402.6 252.3, 404.7 255, 407.5 254 Z"},
+        {"layer": "bones", "part": "arm-elbow", "fill": "cartilage", "d": "M 210.9 289.5 A 19 19 0 1 1 175.1 289.5 L 178.9 290.9 A 15 15 0 1 0 207.1 290.9 Z"},
+        {"layer": "muscles", "part": "arm-biceps", "fill": "muscle", "d": "M 200.5 115.9 C 199.9 121.8, 202.1 135.7, 203.8 147.3 C 205.4 158.9, 208.7 173.8, 210.5 185.4 C 212.4 196.9, 214.6 205.1, 214.8 216.4 C 215 227.8, 210.6 246.7, 211.6 253.7 C 212.5 260.6, 213.5 262.7, 220.4 258.3 C 227.4 254, 245.7 241.5, 253.2 227.6 C 260.7 213.6, 269 190.5, 265.5 174.6 C 262 158.8, 241.9 143.1, 232.2 132.7 C 222.6 122.3, 212.8 114.9, 207.5 112.1 C 202.2 109.3, 201.1 110, 200.5 115.9 Z"},
+        {"layer": "muscles", "part": "arm-biceps", "fill": "muscle-deep", "line": 1.2, "d": "M 225.8 136 C 230.4 142.8, 250 162.2, 253.1 177.1 C 256.2 191.9, 246 217.1, 244.6 225.1 M 220.1 138.9 C 223.8 145.6, 239.3 165.2, 242.1 179.2 C 244.9 193.2, 237.8 215.6, 236.9 222.8 M 214.4 141.8 C 217.2 148.4, 228.7 168.2, 231.1 181.3 C 233.6 194.5, 229.5 214.1, 229.2 220.6 M 209.5 144.4 C 211.5 150.9, 219.3 170.8, 221.5 183.2 C 223.7 195.6, 222.3 212.8, 222.5 218.7"},
+        {"layer": "muscles", "part": "arm-triceps", "fill": "muscle", "d": "M 140 102.2 C 137.2 110.3, 136 132.2, 135 150.2 C 134 168.3, 133 191.6, 134 210.5 C 135 229.4, 137.5 249.8, 141.1 263.6 C 144.7 277.4, 151.8 288.6, 155.7 293.2 C 159.5 297.7, 163.1 296.3, 164.3 290.8 C 165.6 285.4, 163.3 274, 162.9 260.4 C 162.5 246.9, 162.3 227.9, 162 209.5 C 161.7 191.1, 162.7 167.7, 161 149.8 C 159.3 131.8, 155.5 109.7, 152 101.8 C 148.5 93.8, 142.8 94.2, 140 102.2 Z"},
+        {"layer": "muscles", "part": "arm-triceps", "fill": "muscle-deep", "line": 1.2, "d": "M 153.8 149.9 C 153.9 159.9, 153.8 191.2, 154.3 209.8 C 154.8 228.3, 156.5 252.7, 156.9 261.3 M 148 150 C 148 160, 147.3 191.3, 148 210 C 148.7 228.7, 151.3 253.3, 152 262 M 142.2 150.1 C 142.1 160.1, 140.9 191.5, 141.7 210.2 C 142.5 229, 146.2 254, 147.1 262.7"},
+        {"layer": "muscles", "part": "arm-triceps", "fill": "fibrous", "d": "M 155.8 289.6 C 155.5 292.7, 160.4 300.4, 162.2 305.3 C 164 310.2, 164.8 317, 166.6 319 C 168.5 320.9, 172.8 319.7, 173.4 317 C 173.9 314.3, 171.3 307.8, 169.8 302.7 C 168.3 297.6, 166.5 288.6, 164.2 286.4 C 161.9 284.2, 156.1 286.4, 155.8 289.6 Z"},
+        {"layer": "muscles", "part": "arm-origin-tendons", "fill": "fibrous", "d": "M 204.9 117.4 C 204.5 110.5, 200.2 88.3, 196.4 77.2 C 192.6 66.1, 185.3 54.8, 182.2 50.8 C 179.1 46.8, 176.2 48.5, 177.8 53.2 C 179.4 57.8, 188.1 67.9, 191.6 78.8 C 195.2 89.7, 196.8 112.2, 199.1 118.6 C 201.3 125, 205.4 124.3, 204.9 117.4 Z M 213 122.2 C 214.2 115.7, 217.9 95.6, 214.4 83.3 C 210.9 71.1, 196.5 54, 192.1 48.6 C 187.7 43.3, 185 45.4, 187.9 51.4 C 190.8 57.4, 206.4 72.9, 209.6 84.7 C 212.8 96.4, 206.4 115.6, 207 121.8 C 207.6 128.1, 211.8 128.6, 213 122.2 Z"},
+        {"layer": "muscles", "part": "arm-insertion-tendon", "fill": "fibrous", "d": "M 209.7 251.2 C 209.3 255.2, 214 266.1, 216.2 273.1 C 218.3 280.1, 220.4 290, 222.6 293 C 224.8 296, 229.2 294.7, 229.4 291 C 229.6 287.3, 225.7 277.9, 223.8 270.9 C 222 263.9, 220.7 252.1, 218.3 248.8 C 216 245.5, 210 247.1, 209.7 251.2 Z"}
+      ],
+      "flows": [
+        {"layer": "movement", "fill": "ink", "d": "M 452.5 259.5 A 262 262 0 0 0 393.7 127.6"},
+        {"layer": "movement", "fill": "ink", "d": "M 282 236 L 282 140"}
+      ],
+      "words": [
+        {"layer": "movement", "at": [318, 192], "text": "contracts"},
+        {"layer": "movement", "at": [96, 200], "text": "relaxes"}
+      ],
+      "parts": [
+        {"id": "arm-scapula", "name": "Scapula", "layer": "bones", "at": [92, 70], "side": "left", "y": 46,
+          "note": "The shoulder blade. The tendons of origin of the biceps and the long head of the triceps are fixed to it. It is held still by other muscles while the arm moves, so these ends of the muscles stay put.",
+          "ask": "To which bone are the upper ends of both muscles of the upper arm fixed?"},
+        {"id": "arm-humerus", "name": "Humerus", "layer": "bones", "at": [178, 180], "side": "left", "y": 150,
+          "note": "The bone of the upper arm. The biceps lies in front of it and the triceps behind it; neither is attached to the part they move, the forearm, except across the elbow.",
+          "ask": "Along which bone do the bending and straightening muscles both lie?"},
+        {"id": "arm-triceps", "name": "Triceps", "layer": "muscles", "at": [146, 226], "side": "left", "y": 230,
+          "note": "The muscle at the back of the upper arm, with three heads at its origin. It is inserted on the olecranon process of the ulna, behind the elbow. When it contracts it straightens (extends) the arm, so it is an extensor; as it does, the biceps relaxes.",
+          "ask": "Which muscle straightens the arm at the elbow?"},
+        {"id": "arm-elbow", "name": "Elbow joint", "layer": "bones", "at": [186, 312], "side": "left", "y": 320,
+          "note": "A hinge joint, a synovial joint that lets the forearm move in one plane only, up and down, like a door on its hinge. It is the fulcrum of the lever when the forearm is raised.",
+          "ask": "Which joint is the pivot when the forearm is raised?"},
+        {"id": "arm-origin-tendons", "name": "Tendons of origin", "layer": "muscles", "at": [195, 70], "side": "right", "y": 50,
+          "note": "The two tendons that fix the upper end of the biceps to the scapula. The origin is the end of a muscle fixed to a bone that does not move when the muscle contracts. A tendon is tough and does not stretch, so all the shortening of the muscle pulls on the bone.",
+          "ask": "Which cords fix the upper end of the bending muscle to the shoulder blade?"},
+        {"id": "arm-biceps", "name": "Biceps", "layer": "muscles", "at": [236, 186], "side": "right", "y": 140,
+          "note": "The muscle at the front of the upper arm, with two heads at its origin. When it contracts it gets shorter and thicker and pulls the radius up, bending (flexing) the arm at the elbow, so it is a flexor. A muscle can only pull, never push, so it needs the triceps to straighten the arm again.",
+          "ask": "Which muscle bends the arm at the elbow?"},
+        {"id": "arm-radius", "name": "Radius", "layer": "bones", "at": [300, 286], "side": "right", "y": 300,
+          "note": "The bone of the forearm on the thumb side. The biceps is inserted on it just below the elbow, so it is this bone the biceps pulls up.",
+          "ask": "Into which forearm bone is the bending muscle inserted?"},
+        {"id": "arm-insertion-tendon", "name": "Tendon of insertion", "layer": "muscles", "at": [221, 276], "side": "right", "y": 230,
+          "note": "The tendon that joins the lower end of the biceps to the radius. The insertion is the end of a muscle fixed to the bone that moves when the muscle contracts. Because it is close to the elbow, a small shortening of the muscle moves the hand a long way.",
+          "ask": "Which cord joins the bending muscle to the bone it moves?"},
+        {"id": "arm-ulna", "name": "Ulna", "layer": "bones", "at": [350, 293], "side": "right", "y": 352,
+          "note": "The bone of the forearm on the side of the little finger. Its olecranon process, behind the elbow, is where the triceps is inserted, and its notch makes the hinge with the humerus.",
+          "ask": "Into which forearm bone is the straightening muscle inserted?"}
+      ]
+    }
+  ],
+  "credits": []
+}

@@ -1,0 +1,970 @@
+{
+  "format": 1,
+  "id": "teeth",
+  "version": "2026-11-13.1",
+  "name": "Teeth and dentition",
+  "summary": "The four kinds of teeth and their work, the milk and permanent sets and the dental formula, how the teeth of a plant-eater and a flesh-eater suit their food, and how teeth decay and are cared for.",
+  "guide": {
+    "sections": [
+      {
+        "id": "four-kinds",
+        "title": "Four kinds of teeth, four jobs",
+        "cards": [
+          {
+            "title": "Mammals have teeth of different kinds",
+            "text": "Fish and most reptiles have teeth that are all alike, a homodont dentition. Mammals have four kinds, each shaped for its own work: incisors, canines, premolars and molars, so their dentition is heterodont. The front teeth take food into the mouth and the cheek teeth break it up.",
+            "links": [
+              {
+                "words": "incisors",
+                "part": "kinds-incisor"
+              },
+              {
+                "words": "canines",
+                "part": "kinds-canine"
+              },
+              {
+                "words": "premolars",
+                "part": "kinds-premolar"
+              },
+              {
+                "words": "molars",
+                "part": "kinds-molar"
+              }
+            ]
+          },
+          {
+            "title": "Incisors cut, canines grip and tear",
+            "text": "An incisor has a chisel-shaped crown with a sharp cutting edge, and the incisors bite off pieces of food. A canine is pointed, with the longest root of any tooth, and grips and tears tough food.",
+            "links": [
+              {
+                "words": "cutting edge",
+                "part": "kinds-cutting-edge"
+              }
+            ]
+          },
+          {
+            "title": "Premolars crush, molars grind",
+            "text": "Premolars and molars have broad crowns with raised cusps, which fit into the hollows of the teeth opposite. A human premolar has two cusps and crushes food; a molar has four or five and grinds it. Chewing breaks food into small pieces with a larger surface for the enzymes, and mixes it with saliva.",
+            "links": [
+              {
+                "words": "cusps",
+                "part": "kinds-cusps"
+              }
+            ]
+          },
+          {
+            "title": "How many roots each tooth has",
+            "text": "Incisors, canines and lower premolars have one root each; the upper first premolar often has two. Lower molars have two roots and upper molars three, which hold the broad crowns firm against the force of grinding. The roots sit in sockets in the jaw bone, sealed at the top by the gum.",
+            "links": [
+              {
+                "words": "jaw bone",
+                "part": "kinds-jaw-bone"
+              },
+              {
+                "words": "gum",
+                "part": "kinds-gum"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "When asked about a kind of tooth, give its shape and its work together: a molar is broad, with cusps and two or three roots, and grinds food."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which teeth have a chisel-shaped crown for biting off food?",
+            "options": [
+              "Canines",
+              "Incisors",
+              "Premolars",
+              "Molars"
+            ],
+            "answer": 1,
+            "why": "Incisors have a sharp, chisel-shaped cutting edge; canines are pointed, and premolars and molars are broad with cusps."
+          },
+          {
+            "ask": "How many roots has a lower molar?",
+            "options": [
+              "One",
+              "Two",
+              "Three",
+              "Four"
+            ],
+            "answer": 1,
+            "why": "A lower molar has two roots and an upper molar three; incisors, canines and lower premolars have one."
+          }
+        ]
+      },
+      {
+        "id": "two-sets",
+        "title": "Milk teeth and permanent teeth",
+        "cards": [
+          {
+            "title": "Two sets of teeth in a lifetime",
+            "text": "Humans grow two sets of teeth. The milk teeth, also called deciduous teeth, come through from about six months old, and all twenty are in place by about two and a half to three years. From about six years they are shed one by one and replaced by the permanent set of thirty-two."
+          },
+          {
+            "title": "What the milk set lacks",
+            "text": "A milk set has incisors, canines and molars but no premolars: i 2/2, c 1/1, m 2/2 in each half of the mouth, twenty teeth in all. The two milk molars in each half-jaw are later replaced by the two premolars.",
+            "links": [
+              {
+                "words": "premolars",
+                "part": "dent-first-premolar"
+              }
+            ]
+          },
+          {
+            "title": "The permanent molars come only once",
+            "text": "The permanent molars have no milk teeth before them, so they are never replaced. The first molar comes through behind the milk teeth at about six years old, the second molar at about twelve, and the third, the wisdom tooth, between about 17 and 25 years, if at all.",
+            "links": [
+              {
+                "words": "first molar",
+                "part": "dent-first-molar"
+              },
+              {
+                "words": "second molar",
+                "part": "dent-second-molar"
+              },
+              {
+                "words": "wisdom tooth",
+                "part": "dent-wisdom-tooth"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The first permanent molar, which comes at six years, is often taken for a milk tooth and neglected. It is never replaced, so its decay costs a tooth for life."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "How many teeth are in a full set of milk teeth?",
+            "options": [
+              "20",
+              "28",
+              "32",
+              "16"
+            ],
+            "answer": 0,
+            "why": "The milk set is i 2/2, c 1/1, m 2/2 in each half of the mouth: 10 a side, 20 in all. It has no premolars."
+          }
+        ]
+      },
+      {
+        "id": "dental-formula",
+        "title": "Reading a dental formula",
+        "cards": [
+          {
+            "title": "Half of each jaw, upper over lower",
+            "text": "A dental formula gives the number of each kind of tooth in one half of the upper jaw over the number in one half of the lower jaw. The letters stand for incisors (i), canines (c), premolars (pm) and molars (m)."
+          },
+          {
+            "title": "The adult human formula",
+            "text": "For an adult human it is i 2/2, c 1/1, pm 2/2, m 3/3. Each half of the upper jaw has 2 + 1 + 2 + 3 = 8 teeth, and so has each half of the lower jaw. One side of the mouth therefore has 16 teeth and the whole mouth 32."
+          },
+          {
+            "title": "The arch from front to back",
+            "text": "Seen from below, each half of the upper jaw holds, from the middle backwards, a central incisor, a lateral incisor, a canine, the first premolar, the second premolar and three molars. The arch curves round the hard palate, the bony roof of the mouth.",
+            "links": [
+              {
+                "words": "central incisor",
+                "part": "dent-central-incisor"
+              },
+              {
+                "words": "lateral incisor",
+                "part": "dent-lateral-incisor"
+              },
+              {
+                "words": "canine",
+                "part": "dent-canine"
+              },
+              {
+                "words": "first premolar",
+                "part": "dent-first-premolar"
+              },
+              {
+                "words": "second premolar",
+                "part": "dent-second-premolar"
+              },
+              {
+                "words": "hard palate",
+                "part": "dent-palate"
+              }
+            ]
+          },
+          {
+            "title": "Counting the teeth from a formula",
+            "text": "To find the total, add the numbers above and below and double the sum, since the formula gives one side of the mouth only. For a dog, i 3/3, c 1/1, pm 4/4, m 2/3 gives (3 + 1 + 4 + 2) + (3 + 1 + 4 + 3) = 21, and 21 × 2 = 42.",
+            "callout": {
+              "kind": "tip",
+              "text": "Always double the sum: the formula is for one side of the mouth. Forgetting gives half the true number."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "A mammal's dental formula is i 3/3, c 1/1, pm 4/4, m 3/3. How many teeth has it?",
+            "options": [
+              "22",
+              "44",
+              "40",
+              "42"
+            ],
+            "answer": 1,
+            "why": "Above, 3 + 1 + 4 + 3 = 11, and below the same: 22 for one side of the mouth, doubled for both sides to 44. It is the pig's full set."
+          },
+          {
+            "ask": "In a dental formula, what does the number below the line give?",
+            "options": [
+              "The teeth in one half of the lower jaw",
+              "The teeth in the whole lower jaw",
+              "The milk teeth",
+              "The teeth on the left side"
+            ],
+            "answer": 0,
+            "why": "The formula is for one half of each jaw: the number above the line for the upper jaw, the number below for the lower."
+          }
+        ]
+      },
+      {
+        "id": "herbivore",
+        "title": "A plant-eater's teeth: the sheep",
+        "cards": [
+          {
+            "title": "No upper front teeth, but a horny pad",
+            "text": "A sheep has no upper incisors or canines. In their place is a horny pad, against which the chisel-shaped lower incisors press the grass, and the sheep tears it off with a jerk of the head. The lower canines are shaped like incisors and work with them.",
+            "links": [
+              {
+                "words": "horny pad",
+                "part": "sheep-horny-pad"
+              },
+              {
+                "words": "lower incisors",
+                "part": "sheep-lower-incisors"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "The sheep's formula is i 0/3, c 0/1, pm 3/3, m 3/3, which is 32 teeth. Write the zeros: they show that it has no upper front teeth."
+            }
+          },
+          {
+            "title": "The diastema leaves room for the tongue",
+            "text": "Between the front teeth and the cheek teeth is a wide toothless gap, the diastema. The tongue uses it to move the cut grass back to the cheek teeth and to turn it over as it is chewed.",
+            "links": [
+              {
+                "words": "diastema",
+                "part": "sheep-diastema"
+              }
+            ]
+          },
+          {
+            "title": "Ridged cheek teeth grind tough grass",
+            "text": "The premolars and molars are broad, with crescent-shaped ridges of hard enamel standing above the softer dentine, which wears away faster. The grinding surface therefore stays rough, like a file, however worn the tooth. Their crowns are tall, so they last a lifetime of grinding gritty grass.",
+            "links": [
+              {
+                "words": "premolars",
+                "part": "sheep-premolars"
+              },
+              {
+                "words": "molars",
+                "part": "sheep-molars"
+              },
+              {
+                "words": "ridges of hard enamel",
+                "part": "sheep-enamel-ridges"
+              },
+              {
+                "words": "dentine",
+                "part": "decay-dentine"
+              }
+            ]
+          },
+          {
+            "title": "The jaw grinds from side to side",
+            "text": "The lower jaw is narrower than the upper and its joint is loose, so it swings from side to side as well as up and down, grinding on one side at a time. Strong masseter muscles on the cheeks work it; the jaw joint is not a tight hinge as in a dog.",
+            "links": [
+              {
+                "words": "lower jaw",
+                "part": "sheep-lower-jaw"
+              },
+              {
+                "words": "jaw joint",
+                "part": "sheep-jaw-joint"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "What is the diastema of a sheep?",
+            "options": [
+              "The horny pad of the upper jaw",
+              "A toothless gap between the front teeth and the cheek teeth",
+              "A ridge of enamel on a molar",
+              "The joint of the lower jaw"
+            ],
+            "answer": 1,
+            "why": "The diastema is the wide gap with no teeth between the front teeth and the cheek teeth, where the tongue moves the grass."
+          },
+          {
+            "ask": "Why does the grinding surface of a sheep's molar stay rough as it wears?",
+            "options": [
+              "It is covered in plaque",
+              "The softer dentine wears faster than the ridges of enamel",
+              "It grows new cusps every year",
+              "The horny pad roughens it"
+            ],
+            "answer": 1,
+            "why": "Enamel is harder than dentine, so the dentine between the ridges wears away faster and the enamel stands up in ridges, like a file."
+          }
+        ]
+      },
+      {
+        "id": "carnivore",
+        "title": "A flesh-eater's teeth: the dog",
+        "cards": [
+          {
+            "title": "Long canines seize the prey",
+            "text": "A dog's canines are long, curved and pointed, and set deep in the jaw. They pierce, seize and hold the prey and tear its flesh. The small incisors scrape meat off bones.",
+            "links": [
+              {
+                "words": "canines",
+                "part": "dog-canines"
+              },
+              {
+                "words": "incisors",
+                "part": "dog-incisors"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "A dog's formula is i 3/3, c 1/1, pm 4/4, m 2/3, which is 42 teeth. Note the molars: two above and three below."
+            }
+          },
+          {
+            "title": "Carnassials slice like scissors",
+            "text": "The last upper premolar and the first lower molar are the carnassial teeth, the largest of the cheek teeth. Their sharp ridges slide past each other like the blades of scissors, slicing flesh and cracking bones. Only flesh-eaters have them.",
+            "links": [
+              {
+                "words": "carnassial teeth",
+                "part": "dog-carnassials"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The carnassials are not a fifth kind of tooth. They are the last upper premolar and the first lower molar, enlarged."
+            }
+          },
+          {
+            "title": "Pointed premolars, crushing molars",
+            "text": "The other premolars have sharp, pointed cusps for cutting flesh, not for grinding it. The molars behind the carnassials are flatter and crush bones.",
+            "links": [
+              {
+                "words": "premolars",
+                "part": "dog-premolars"
+              },
+              {
+                "words": "molars",
+                "part": "dog-molars"
+              }
+            ]
+          },
+          {
+            "title": "A tight hinge and powerful muscles",
+            "text": "The jaw joint is a tight hinge, so the jaw opens and closes but cannot move from side to side, and struggling prey cannot pull it out of place. A large temporal muscle on each side of the skull, fixed to a tall plate at the back of the lower jaw, closes it with great force.",
+            "links": [
+              {
+                "words": "jaw joint",
+                "part": "dog-jaw-joint"
+              },
+              {
+                "words": "lower jaw",
+                "part": "dog-lower-jaw"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which teeth of a dog are the carnassials?",
+            "options": [
+              "The upper and lower canines",
+              "The last upper premolar and the first lower molar",
+              "The last upper molar and the first lower premolar",
+              "All of its molars"
+            ],
+            "answer": 1,
+            "why": "The carnassials are the last upper premolar and the first lower molar, enlarged into shearing blades."
+          },
+          {
+            "ask": "Why can a dog's jaw not grind from side to side?",
+            "options": [
+              "Its jaw joint is a tight hinge",
+              "It has no molars",
+              "Its canines lock together",
+              "It has a diastema"
+            ],
+            "answer": 0,
+            "why": "The rounded end of the lower jaw fits into a deep groove of the skull, a tight hinge that lets the jaw open and close only."
+          }
+        ]
+      },
+      {
+        "id": "omnivores-rodents",
+        "title": "Omnivores, and teeth that keep growing",
+        "cards": [
+          {
+            "title": "Humans have teeth for every food",
+            "text": "An omnivore, such as a human or a pig, eats both plants and flesh. It has all four kinds of teeth, none much enlarged: small incisors and canines, and premolars and molars with low, rounded cusps for crushing and grinding. Its jaw moves up and down and a little from side to side."
+          },
+          {
+            "title": "Comparing the three diets",
+            "text": "In a herbivore the canines are missing or shaped like incisors, there is a diastema and the cheek teeth are ridged for grinding. In a carnivore the canines are long and the cheek teeth pointed, with carnassials for slicing. In an omnivore the teeth are unspecialised and deal with either food.",
+            "callout": {
+              "kind": "tip",
+              "text": "To tell a skull's diet, look at the canines and the cheek teeth first. Long canines and carnassials mean flesh; no upper incisors, a diastema and ridged molars mean plants."
+            }
+          },
+          {
+            "title": "A rabbit's incisors never stop growing",
+            "text": "Rodents and rabbits gnaw with chisel-like incisors that grow throughout life, because their roots stay open. Hard enamel is mainly on their front face, so the softer dentine behind wears faster and keeps the edge sharp. A rabbit's formula is i 2/1, c 0/0, pm 3/2, m 3/3, which makes 28."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these shows that a skull came from a herbivore?",
+            "options": [
+              "Long, curved canines",
+              "Carnassial teeth",
+              "A diastema and ridged cheek teeth",
+              "A jaw joint that is a tight hinge"
+            ],
+            "answer": 2,
+            "why": "A diastema and broad, ridged cheek teeth suit grinding plants; long canines, carnassials and a tight hinge belong to a flesh-eater."
+          }
+        ]
+      },
+      {
+        "id": "decay",
+        "title": "How teeth decay",
+        "cards": [
+          {
+            "title": "Plaque bacteria turn sugar into acid",
+            "text": "Tooth decay, dental caries, begins in plaque, a sticky film of bacteria, saliva and food on the teeth, worst in their grooves and between them. The bacteria feed on sugar left in the mouth and turn it into acid. The acid dissolves the calcium salts of the enamel, the hard, non-living covering of the crown.",
+            "links": [
+              {
+                "words": "plaque",
+                "part": "decay-plaque"
+              },
+              {
+                "words": "enamel",
+                "part": "decay-enamel"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Decay is caused by the acid the bacteria make from sugar, not by the sugar itself. Name the acid and the bacteria when asked for its cause."
+            }
+          },
+          {
+            "title": "From a hole in the enamel to the dentine",
+            "text": "First the acid makes a cavity in the enamel, which does not hurt, since enamel has no nerves. Decay in the dentine, which is softer and living, spreads faster, and the tooth aches with sweet, hot or cold food.",
+            "links": [
+              {
+                "words": "cavity in the enamel",
+                "part": "decay-enamel-cavity"
+              },
+              {
+                "words": "decay in the dentine",
+                "part": "decay-dentine-decay"
+              }
+            ]
+          },
+          {
+            "title": "Into the pulp: pain and an abscess",
+            "text": "When the decay reaches the pulp cavity, the infected pulp swells inside its rigid walls and presses on the nerve, so the pain is severe, and the pulp may die. The infection can spread out through the tip of the root into the jaw bone and form an abscess, a pocket of pus.",
+            "links": [
+              {
+                "words": "infected pulp",
+                "part": "decay-pulp"
+              },
+              {
+                "words": "jaw bone",
+                "part": "decay-jaw-bone"
+              },
+              {
+                "words": "abscess",
+                "part": "decay-abscess"
+              }
+            ]
+          },
+          {
+            "title": "Gum disease loosens the teeth",
+            "text": "Plaque left at the necks of the teeth hardens into tartar and inflames the gums, which swell and bleed when brushed (gingivitis). In time the fibres and bone that hold the teeth are destroyed, pockets form round the necks, and the teeth loosen and may fall out. A lack of vitamin C (scurvy) also makes the gums bleed.",
+            "links": [
+              {
+                "words": "gums",
+                "part": "kinds-gum"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "What causes the enamel of a tooth to decay?",
+            "options": [
+              "Sugar dissolving it directly",
+              "Acid made from sugar by bacteria in plaque",
+              "Too much fluoride",
+              "Chewing hard food"
+            ],
+            "answer": 1,
+            "why": "Bacteria in plaque turn sugar into acid, and the acid dissolves the calcium salts of the enamel."
+          },
+          {
+            "ask": "Why does a cavity in the enamel alone not hurt?",
+            "options": [
+              "Enamel has no nerves",
+              "The pulp is already dead",
+              "Plaque numbs the tooth",
+              "Saliva fills the hole"
+            ],
+            "answer": 0,
+            "why": "Enamel is non-living and has no nerves; pain begins once the decay reaches the living dentine and grows when it reaches the pulp."
+          }
+        ]
+      },
+      {
+        "id": "care",
+        "title": "Caring for the teeth",
+        "cards": [
+          {
+            "title": "Clean away the plaque",
+            "text": "Brushing the teeth after meals and before bed, with a brush or a chewing stick, removes plaque before its bacteria can do much harm. Cleaning between the teeth with dental floss reaches plaque that a brush misses.",
+            "callout": {
+              "kind": "tip",
+              "text": "Give the reason with each way of caring for the teeth. Brushing removes plaque, fluoride hardens enamel and less sugar means less acid."
+            }
+          },
+          {
+            "title": "Fluoride helps enamel resist acid",
+            "text": "Fluoride in toothpaste, and in some drinking water, is taken into the enamel and makes it harder and better at resisting acid. It also helps the enamel recover from early damage, before a cavity has formed."
+          },
+          {
+            "title": "Less sugar, and less often",
+            "text": "Sweet and sticky foods eaten between meals keep the mouth acid for long periods, so sugar does less harm eaten less often and at mealtimes. A diet with calcium, phosphorus and vitamin D builds strong teeth, and vitamin C keeps the gums healthy."
+          },
+          {
+            "title": "Teeth for food, and a dentist twice a year",
+            "text": "Opening bottles or cracking hard things with the teeth chips the enamel. A dentist, seen regularly, can find and fill a cavity while it is still small and scrape off the tartar that brushing cannot remove."
+          }
+        ],
+        "check": [
+          {
+            "ask": "How does fluoride protect the teeth?",
+            "options": [
+              "It kills all the bacteria in the mouth",
+              "It makes enamel harder and better at resisting acid",
+              "It dissolves plaque",
+              "It replaces lost dentine"
+            ],
+            "answer": 1,
+            "why": "Fluoride is taken into the enamel and makes it harder and more resistant to the acid that plaque bacteria make."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "dentition",
+        "means": "The kinds, number and arrangement of the teeth in a mouth."
+      },
+      {
+        "term": "homodont",
+        "means": "Having teeth that are all alike, as in fish and most reptiles."
+      },
+      {
+        "term": "heterodont",
+        "means": "Having teeth of different kinds, each shaped for its own work, as in mammals."
+      },
+      {
+        "term": "deciduous teeth",
+        "means": "The milk teeth: the first set, which are shed and replaced by the permanent teeth."
+      },
+      {
+        "term": "cusp",
+        "means": "A raised point on the crown of a tooth; the cusps of the upper and lower teeth fit together in chewing."
+      },
+      {
+        "term": "dental formula",
+        "means": "The number of each kind of tooth in one half of the upper jaw over the number in one half of the lower jaw."
+      },
+      {
+        "term": "diastema",
+        "means": "A gap with no teeth between the front teeth and the cheek teeth, as in a sheep, a goat or a rabbit."
+      },
+      {
+        "term": "carnassial",
+        "means": "One of the large shearing cheek teeth of a flesh-eater: the last upper premolar or the first lower molar."
+      },
+      {
+        "term": "masseter",
+        "means": "The strong chewing muscle on the side of the face, from the cheekbone to the lower jaw."
+      },
+      {
+        "term": "herbivore",
+        "means": "An animal that feeds on plants, such as a sheep, a goat or a cow."
+      },
+      {
+        "term": "carnivore",
+        "means": "An animal that feeds on the flesh of other animals, such as a dog, a cat or a lion."
+      },
+      {
+        "term": "omnivore",
+        "means": "An animal that feeds on both plants and animals, such as a human or a pig."
+      },
+      {
+        "term": "dental caries",
+        "means": "Tooth decay: the destruction of enamel and dentine by acid made by bacteria."
+      },
+      {
+        "term": "tartar",
+        "means": "Plaque that has hardened with calcium salts on the teeth; brushing cannot remove it, but a dentist can."
+      },
+      {
+        "term": "gingivitis",
+        "means": "Inflammation of the gums, which swell and bleed easily; the first stage of gum disease."
+      },
+      {
+        "term": "fluoride",
+        "means": "A compound of fluorine, added to toothpaste and some drinking water, that makes enamel harder and more resistant to acid."
+      },
+      {
+        "term": "dental floss",
+        "means": "A fine thread drawn between the teeth to clean plaque from where a brush cannot reach."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "tooth-kinds",
+      "name": "The four kinds of teeth",
+      "caption": "The four kinds of human teeth, as in one half of the lower jaw, seen from the lip and cheek side, the roots drawn through the bone: the incisor cuts, the canine grips and tears, the premolar crushes and the molar grinds. An upper molar has three roots, not two.",
+      "size": [520, 450],
+      "labels": {"left": 240, "right": 780, "offset": 250},
+      "layers": [
+        {"id": "jaw", "name": "Jaw and gum"},
+        {"id": "front", "name": "Front teeth"},
+        {"id": "cheek", "name": "Cheek teeth"}
+      ],
+      "shapes": [
+        {"layer": "jaw", "part": "kinds-jaw-bone", "fill": "bone", "d": "M 20 236 L 500 236 L 500 390 Q 500 412 478 412 L 42 412 Q 20 412 20 390 Z"},
+        {"layer": "front", "part": "kinds-incisor", "fill": "dentine", "d": "M 68 226 L 92 226 C 90 290, 85 340, 80 372 C 75 340, 70 290, 68 226 Z"},
+        {"layer": "front", "part": "kinds-incisor", "fill": "enamel", "d": "M 68 226 C 64 196, 60 160, 62 122 L 98 122 C 100 160, 96 196, 92 226 Z"},
+        {"layer": "front", "part": "kinds-cutting-edge", "fill": "enamel", "edge": false, "d": "M 61.6 130 L 62 122 L 98 122 L 98.4 130 Z"},
+        {"layer": "front", "part": "kinds-cutting-edge", "fill": "ink", "line": 3, "d": "M 62 122 L 98 122"},
+        {"layer": "front", "part": "kinds-canine", "fill": "dentine", "d": "M 172 226 L 208 226 C 206 300, 198 360, 190 398 C 182 360, 174 300, 172 226 Z"},
+        {"layer": "front", "part": "kinds-canine", "fill": "enamel", "d": "M 172 226 C 167 182, 176 122, 190 90 C 204 122, 213 182, 208 226 Z"},
+        {"layer": "cheek", "part": "kinds-premolar", "fill": "dentine", "d": "M 290 226 L 330 226 C 328 290, 318 340, 310 370 C 302 340, 292 290, 290 226 Z"},
+        {"layer": "cheek", "part": "kinds-premolar", "fill": "enamel", "d": "M 290 226 C 283 200, 282 160, 288 142 C 291 132, 294 124, 299 124 C 304 124, 307 134, 310 140 C 313 134, 317 126, 322 126 C 327 126, 331 134, 333 144 C 338 164, 337 200, 330 226 Z"},
+        {"layer": "cheek", "part": "kinds-molar", "fill": "dentine", "d": "M 404 226 L 476 226 C 476 250, 474 262, 472 300 C 471 330, 472 350, 468 357 C 464 362, 459 355, 457 340 C 454 312, 449 284, 440 272 C 431 284, 426 312, 423 340 C 421 355, 416 362, 412 357 C 408 350, 409 330, 408 300 C 406 262, 404 250, 404 226 Z"},
+        {"layer": "cheek", "part": "kinds-molar", "fill": "enamel", "d": "M 404 226 C 397 205, 394 170, 398 150 C 401 138, 406 132, 412 132 C 418 132, 422 140, 426 143 C 430 136, 434 126, 440 126 C 446 126, 450 136, 454 143 C 458 140, 462 132, 468 132 C 474 132, 479 138, 482 150 C 486 170, 483 205, 476 226 Z"},
+        {"layer": "cheek", "part": "kinds-cusps", "fill": "enamel", "edge": false, "d": "M 288 142 C 291 132, 294 124, 299 124 C 304 124, 307 134, 310 140 L 310 146 L 288 146 Z M 310 140 C 313 134, 317 126, 322 126 C 327 126, 331 134, 333 144 L 310 146 Z M 398 150 C 401 138, 406 132, 412 132 C 418 132, 422 140, 426 143 L 426 152 L 398 152 Z M 426 143 C 430 136, 434 126, 440 126 C 446 126, 450 136, 454 143 L 454 152 L 426 152 Z M 454 143 C 458 140, 462 132, 468 132 C 474 132, 479 138, 482 150 L 482 152 L 454 152 Z"},
+        {"layer": "cheek", "part": "kinds-cusps", "fill": "ink", "line": 2.2, "d": "M 288 142 C 291 132, 294 124, 299 124 C 304 124, 307 134, 310 140 C 313 134, 317 126, 322 126 C 327 126, 331 134, 333 144 M 398 150 C 401 138, 406 132, 412 132 C 418 132, 422 140, 426 143 C 430 136, 434 126, 440 126 C 446 126, 450 136, 454 143 C 458 140, 462 132, 468 132 C 474 132, 479 138, 482 150"},
+        {"layer": "jaw", "part": "kinds-gum", "fill": "tissue", "d": "M 20 250 L 20 222 L 50 214 Q 60 222 66 226 Q 80 220 94 226 Q 110 210 135 210 Q 160 210 172 226 Q 190 219 208 226 Q 230 210 250 210 Q 272 210 290 226 Q 310 220 330 226 Q 350 210 368 210 Q 390 210 404 226 Q 440 219 476 226 Q 488 214 500 214 L 500 250 Z"}
+      ],
+      "flows": [],
+      "words": [
+        {"layer": "front", "at": [80, 432], "text": "cut"},
+        {"layer": "front", "at": [190, 432], "text": "tear"},
+        {"layer": "cheek", "at": [310, 432], "text": "crush"},
+        {"layer": "cheek", "at": [440, 432], "text": "grind"}
+      ],
+      "parts": [
+        {"id": "kinds-incisor", "name": "Incisor", "layer": "front", "at": [80, 180], "side": "left", "y": 180,
+          "note": "A front tooth with a chisel-shaped crown and one root. Humans have eight, four in each jaw. The incisors bite and cut food, as when a piece is bitten off a mango.",
+          "ask": "Which chisel-shaped tooth bites off a piece of food?"},
+        {"id": "kinds-cutting-edge", "name": "Cutting edge", "layer": "front", "at": [80, 124], "side": "left", "y": 124,
+          "note": "The sharp, straight edge of an incisor's crown. The upper and lower incisors pass close to each other like the blades of a pair of scissors, which is how they cut.",
+          "ask": "What edge of a front tooth works like the blade of a pair of scissors?"},
+        {"id": "kinds-canine", "name": "Canine", "layer": "front", "at": [190, 112], "side": "left", "y": 80,
+          "note": "A pointed tooth beside the incisors, one in each half of each jaw, with the longest root of all. In humans it helps to grip and tear tough food; in a flesh-eater it is long and curved for holding and killing prey.",
+          "ask": "Which pointed tooth, with the longest root, grips and tears food?"},
+        {"id": "kinds-premolar", "name": "Premolar", "layer": "cheek", "at": [310, 200], "side": "left", "y": 252,
+          "note": "A cheek tooth behind the canine with two cusps on its crown, so it is also called a bicuspid. It has one root (the upper first premolar often two). Premolars crush and grind food; they replace the milk molars of a child.",
+          "ask": "Which cheek tooth has two cusps and replaces a milk molar?"},
+        {"id": "kinds-molar", "name": "Molar", "layer": "cheek", "at": [440, 190], "side": "right", "y": 190,
+          "note": "The broadest tooth, at the back of the jaw, with four or five cusps. A lower molar has two roots and an upper one three. Molars grind food into small pieces; they come only once and are never replaced.",
+          "ask": "Which broad back tooth has several roots and is never replaced?"},
+        {"id": "kinds-cusps", "name": "Cusps", "layer": "cheek", "at": [440, 132], "side": "right", "y": 132,
+          "note": "The raised points on the crown of a premolar or molar. The cusps of the upper and lower teeth fit into each other's hollows, so food caught between them is crushed and ground.",
+          "ask": "What are the raised points on the grinding surface of a back tooth called?"},
+        {"id": "kinds-gum", "name": "Gum", "layer": "jaw", "at": [135, 226], "side": "left", "y": 226,
+          "note": "The soft pink tissue that covers the jaw bone and fits tightly round the neck of each tooth. A healthy gum seals the socket against bacteria; a gum that bleeds when brushed is a sign of gum disease.",
+          "ask": "What tissue fits tightly round the neck of each tooth, sealing its socket?"},
+        {"id": "kinds-jaw-bone", "name": "Jaw bone", "layer": "jaw", "at": [250, 380], "side": "right", "y": 380,
+          "note": "The bone in whose sockets the roots are fixed. The roots are drawn whole here, as if the bone were clear: an incisor, canine and premolar have one root each, and a lower molar two.",
+          "ask": "In what are the sockets that hold the roots of the teeth?"}
+      ]
+    },
+    {
+      "id": "human-dentition",
+      "name": "The human dentition",
+      "caption": "The upper jaw of an adult, seen from below, the front teeth at the top. Each half has two incisors, a canine, two premolars and three molars; the lower jaw has the same, so the dental formula is i 2/2, c 1/1, pm 2/2, m 3/3, which is 16 teeth on a side and 32 in all.",
+      "size": [520, 430],
+      "labels": {"left": 240, "right": 780, "offset": 250},
+      "layers": [
+        {"id": "mouth", "name": "Palate and gum"},
+        {"id": "front", "name": "Incisors and canines"},
+        {"id": "cheek", "name": "Premolars and molars"}
+      ],
+      "shapes": [
+        {"layer": "mouth", "part": "dent-palate", "fill": "lining", "d": "M 175 250 C 175.3 231.3, 175.3 235.8, 176.3 226.6 C 177.3 217.3, 178.1 212.6, 180.1 203.8 C 182.1 195, 183.4 190.6, 186.4 182.5 C 189.3 174.4, 191.1 170.4, 194.9 163.2 C 198.7 156, 200.8 152.6, 205.4 146.6 C 209.9 140.6, 212.4 137.8, 217.5 133.1 C 222.6 128.4, 225.4 126.3, 230.9 123.1 C 236.5 119.9, 239.4 118.7, 245.2 117.1 C 251.1 115.4, 254.1 115, 260 115 C 265.9 115, 268.9 115.4, 274.8 117.1 C 280.6 118.7, 283.5 119.9, 289.1 123.1 C 294.6 126.3, 297.4 128.4, 302.5 133.1 C 307.6 137.8, 310.1 140.6, 314.6 146.6 C 319.2 152.6, 321.3 156, 325.1 163.2 C 328.9 170.4, 330.7 174.4, 333.6 182.5 C 336.6 190.6, 337.9 195, 339.9 203.8 C 341.9 212.6, 342.7 217.3, 343.7 226.6 C 344.7 235.8, 344.7 231.3, 345 250 C 345.3 268.7, 345.8 299.2, 345 320 C 344.2 340.8, 358 345.6, 341 354 C 324 362.4, 292.4 362, 260 362 C 227.6 362, 196 362.4, 179 354 C 162 345.6, 175.8 340.8, 175 320 C 174.2 299.2, 174.7 268.7, 175 250 Z"},
+        {"layer": "mouth", "part": "dent-palate", "fill": "tissue-deep", "line": 2, "d": "M 230 150 Q 245 142 260 150 Q 275 142 290 150 M 214 172 Q 237 164 260 172 Q 283 164 306 172 M 202 196 Q 231 188 260 196 Q 289 188 318 196"},
+        {"layer": "mouth", "part": "dent-palate", "fill": "tissue-deep", "line": 1.4, "d": "M 260 132 L 260 350"},
+        {"layer": "mouth", "part": "dent-gum", "fill": "tissue", "tube": 66, "d": "M 145 350 L 145 330 L 145 310 L 145 290 L 145 270 L 145 250 L 145.1 244.2 L 145.3 238.5 L 145.6 232.8 L 146.1 227 L 146.7 221.3 L 147.5 215.7 L 148.4 210.1 L 149.5 204.5 L 150.6 199 L 151.9 193.6 L 153.4 188.2 L 154.9 182.9 L 156.6 177.7 L 158.5 172.5 L 160.4 167.5 L 162.5 162.6 L 164.7 157.7 L 167 153 L 169.4 148.4 L 171.9 143.9 L 174.5 139.6 L 177.3 135.4 L 180.1 131.3 L 183 127.4 L 186.1 123.6 L 189.2 120 L 192.4 116.5 L 195.7 113.2 L 199.1 110.1 L 202.5 107.1 L 206 104.3 L 209.6 101.7 L 213.2 99.3 L 216.9 97 L 220.7 95 L 224.5 93.1 L 228.3 91.4 L 232.2 89.9 L 236.1 88.6 L 240 87.5 L 244 86.6 L 248 85.9 L 252 85.4 L 256 85.1 L 260 85 L 260 85 L 264 85.1 L 268 85.4 L 272 85.9 L 276 86.6 L 280 87.5 L 283.9 88.6 L 287.8 89.9 L 291.7 91.4 L 295.5 93.1 L 299.3 95 L 303.1 97 L 306.8 99.3 L 310.4 101.7 L 314 104.3 L 317.5 107.1 L 320.9 110.1 L 324.3 113.2 L 327.6 116.5 L 330.8 120 L 333.9 123.6 L 337 127.4 L 339.9 131.3 L 342.7 135.4 L 345.5 139.6 L 348.1 143.9 L 350.6 148.4 L 353 153 L 355.3 157.7 L 357.5 162.6 L 359.6 167.5 L 361.5 172.5 L 363.4 177.7 L 365.1 182.9 L 366.6 188.2 L 368.1 193.6 L 369.4 199 L 370.5 204.5 L 371.6 210.1 L 372.5 215.7 L 373.3 221.3 L 373.9 227 L 374.4 232.8 L 374.7 238.5 L 374.9 244.2 L 375 250 L 375 270 L 375 290 L 375 310 L 375 330 L 375 350"},
+        {"layer": "front", "part": "dent-central-incisor", "fill": "enamel", "d": "M 263.4 75.2 C 267.8 71.7, 273.4 75.6, 281.7 77.7 C 290 79.7, 296.8 78.8, 299.1 83.9 C 301.4 89, 296.8 95.9, 291.5 99.4 C 286.3 103, 283.2 100.7, 276.5 99.1 C 269.8 97.5, 266 98.1, 263 92.5 C 260 86.9, 259.1 78.6, 263.4 75.2 Z M 256.6 75.2 C 252.2 71.7, 246.6 75.6, 238.3 77.7 C 230 79.7, 223.2 78.8, 220.9 83.9 C 218.6 89, 223.2 95.9, 228.5 99.4 C 233.7 103, 236.8 100.7, 243.5 99.1 C 250.2 97.5, 254 98.1, 257 92.5 C 260 86.9, 260.9 78.6, 256.6 75.2 Z"},
+        {"layer": "front", "part": "dent-lateral-incisor", "fill": "enamel", "d": "M 303.2 88.2 C 307.5 86.6, 310.2 91.1, 315.4 94.8 C 320.7 98.4, 325.8 99.4, 325.7 104 C 325.7 108.6, 320.1 112.8, 315.1 114.3 C 310.2 115.7, 308.8 113.2, 304.5 110.2 C 300.3 107.3, 297.4 106.8, 297.1 101.7 C 296.8 96.5, 298.9 89.8, 303.2 88.2 Z M 216.8 88.2 C 212.5 86.6, 209.8 91.1, 204.6 94.8 C 199.3 98.4, 194.2 99.4, 194.3 104 C 194.3 108.6, 199.9 112.8, 204.9 114.3 C 209.8 115.7, 211.2 113.2, 215.5 110.2 C 219.7 107.3, 222.6 106.8, 222.9 101.7 C 223.2 96.5, 221.1 89.8, 216.8 88.2 Z"},
+        {"layer": "front", "part": "dent-canine", "fill": "enamel", "d": "M 326.6 109 C 331.8 107.5, 340.5 109.9, 344.6 114.8 C 348.7 119.8, 349.4 128.8, 347 133.7 C 344.7 138.6, 337.4 139.6, 332.6 139.4 C 327.9 139.1, 326.2 135.9, 323.3 132.5 C 320.5 129, 317.7 126.8, 318.3 122.1 C 318.9 117.4, 321.3 110.4, 326.6 109 Z M 193.4 109 C 188.2 107.5, 179.5 109.9, 175.4 114.8 C 171.3 119.8, 170.6 128.8, 173 133.7 C 175.3 138.6, 182.6 139.6, 187.4 139.4 C 192.1 139.1, 193.8 135.9, 196.7 132.5 C 199.5 129, 202.3 126.8, 201.7 122.1 C 201.1 117.4, 198.7 110.4, 193.4 109 Z"},
+        {"layer": "cheek", "part": "dent-first-premolar", "fill": "enamel", "d": "M 355.5 133 C 361.6 133.2, 363.3 139, 366 144.3 C 368.8 149.6, 372.6 154.3, 369.2 159.5 C 365.8 164.6, 355.1 170.1, 349 169.9 C 342.8 169.8, 341.2 163.9, 338.5 158.6 C 335.7 153.3, 331.9 148.6, 335.3 143.5 C 338.7 138.4, 349.3 132.8, 355.5 133 Z M 164.5 133 C 158.4 133.2, 156.7 139, 154 144.3 C 151.2 149.6, 147.4 154.3, 150.8 159.5 C 154.2 164.6, 164.9 170.1, 171 169.9 C 177.2 169.8, 178.8 163.9, 181.5 158.6 C 184.3 153.3, 188.1 148.6, 184.7 143.5 C 181.3 138.4, 170.7 132.8, 164.5 133 Z"},
+        {"layer": "cheek", "part": "dent-first-premolar", "fill": "dentine", "line": 2, "d": "M 347.4 142.2 L 357 160.7 M 172.6 142.2 L 163 160.7"},
+        {"layer": "cheek", "part": "dent-second-premolar", "fill": "enamel", "d": "M 370.7 163.5 C 376.7 164.5, 377.2 170.1, 378.9 175.3 C 380.6 180.5, 383.5 185.4, 379.3 189.7 C 375 193.9, 363.6 197.7, 357.6 196.7 C 351.6 195.8, 351.1 190.1, 349.4 184.9 C 347.7 179.7, 344.8 174.8, 349.1 170.6 C 353.4 166.3, 364.8 162.6, 370.7 163.5 Z M 149.3 163.5 C 143.3 164.5, 142.8 170.1, 141.1 175.3 C 139.4 180.5, 136.5 185.4, 140.7 189.7 C 145 193.9, 156.4 197.7, 162.4 196.7 C 168.4 195.8, 168.9 190.1, 170.6 184.9 C 172.3 179.7, 175.2 174.8, 170.9 170.6 C 166.6 166.3, 155.2 162.6, 149.3 163.5 Z"},
+        {"layer": "cheek", "part": "dent-second-premolar", "fill": "dentine", "line": 2, "d": "M 361.2 171 L 367.2 189.3 M 158.8 171 L 152.8 189.3"},
+        {"layer": "cheek", "part": "dent-first-molar", "fill": "enamel", "d": "M 387.1 193 C 391.8 196.8, 391.5 205.6, 392.7 214.2 C 393.9 222.8, 396.7 231.2, 393.3 236.1 C 389.9 241.1, 382.8 238.1, 375.8 239.1 C 368.8 240.1, 362.9 245, 358.2 241.1 C 353.6 237.3, 353.9 228.5, 352.6 219.9 C 351.4 211.3, 348.7 202.9, 352.1 198 C 355.5 193, 362.5 196, 369.5 195 C 376.6 194, 382.5 189.1, 387.1 193 Z M 132.9 193 C 128.2 196.8, 128.5 205.6, 127.3 214.2 C 126.1 222.8, 123.3 231.2, 126.7 236.1 C 130.1 241.1, 137.2 238.1, 144.2 239.1 C 151.2 240.1, 157.1 245, 161.8 241.1 C 166.4 237.3, 166.1 228.5, 167.4 219.9 C 168.6 211.3, 171.3 202.9, 167.9 198 C 164.5 193, 157.5 196, 150.5 195 C 143.4 194, 137.5 189.1, 132.9 193 Z"},
+        {"layer": "cheek", "part": "dent-first-molar", "fill": "dentine", "line": 2, "d": "M 370.4 200.9 L 375 233.2 M 387.7 214.9 L 357.7 219.2 M 149.6 200.9 L 145 233.2 M 132.3 214.9 L 162.3 219.2"},
+        {"layer": "cheek", "part": "dent-second-molar", "fill": "enamel", "d": "M 392.7 241.1 C 396.8 245.1, 395.2 252.8, 395.2 260.6 C 395.2 268.4, 396.8 276.2, 392.7 280.1 C 388.7 284.1, 382.1 280.5, 375 280.5 C 367.9 280.5, 361.3 284.1, 357.3 280.1 C 353.2 276.2, 354.8 268.4, 354.8 260.6 C 354.8 252.8, 353.2 245.1, 357.3 241.1 C 361.3 237.2, 367.9 240.7, 375 240.7 C 382.1 240.7, 388.7 237.2, 392.7 241.1 Z M 127.3 241.1 C 123.2 245.1, 124.8 252.8, 124.8 260.6 C 124.8 268.4, 123.2 276.2, 127.3 280.1 C 131.3 284.1, 137.9 280.5, 145 280.5 C 152.1 280.5, 158.7 284.1, 162.7 280.1 C 166.8 276.2, 165.2 268.4, 165.2 260.6 C 165.2 252.8, 166.8 245.1, 162.7 241.1 C 158.7 237.2, 152.1 240.7, 145 240.7 C 137.9 240.7, 131.3 237.2, 127.3 241.1 Z"},
+        {"layer": "cheek", "part": "dent-second-molar", "fill": "dentine", "line": 2, "d": "M 375 246 L 375 275.3 M 390.2 260.6 L 359.8 260.6 M 145 246 L 145 275.3 M 129.8 260.6 L 160.2 260.6"},
+        {"layer": "cheek", "part": "dent-wisdom-tooth", "fill": "enamel", "d": "M 391.1 282.5 C 394.8 286.3, 393.4 293.5, 393.4 300.9 C 393.4 308.2, 394.8 315.5, 391.1 319.2 C 387.4 323, 381.4 319.6, 375 319.6 C 368.6 319.6, 362.6 323, 358.9 319.2 C 355.2 315.5, 356.6 308.2, 356.6 300.9 C 356.6 293.5, 355.2 286.3, 358.9 282.5 C 362.6 278.8, 368.6 282.2, 375 282.2 C 381.4 282.2, 387.4 278.8, 391.1 282.5 Z M 128.9 282.5 C 125.2 286.3, 126.6 293.5, 126.6 300.9 C 126.6 308.2, 125.2 315.5, 128.9 319.2 C 132.6 323, 138.6 319.6, 145 319.6 C 151.4 319.6, 157.4 323, 161.1 319.2 C 164.8 315.5, 163.4 308.2, 163.4 300.9 C 163.4 293.5, 164.8 286.3, 161.1 282.5 C 157.4 278.8, 151.4 282.2, 145 282.2 C 138.6 282.2, 132.6 278.8, 128.9 282.5 Z"},
+        {"layer": "cheek", "part": "dent-wisdom-tooth", "fill": "dentine", "line": 2, "d": "M 375 287.1 L 375 314.6 M 388.8 300.9 L 361.2 300.9 M 145 287.1 L 145 314.6 M 131.2 300.9 L 158.8 300.9"}
+      ],
+      "flows": [],
+      "words": [
+        {"layer": "mouth", "at": [260.0, 410], "text": "i 2/2 · c 1/1 · pm 2/2 · m 3/3"}
+      ],
+      "parts": [
+        {"id": "dent-central-incisor", "name": "Central incisor", "layer": "front", "at": [279.4, 87.4], "side": "right", "y": 80,
+          "note": "The two teeth either side of the middle of the jaw: the widest incisors, with a straight cutting edge. They are the first permanent teeth of the front of the mouth, at about seven years old.",
+          "ask": "Which teeth stand either side of the middle of the upper jaw?"},
+        {"id": "dent-lateral-incisor", "name": "Lateral incisor", "layer": "front", "at": [310.5, 101.8], "side": "right", "y": 104,
+          "note": "The smaller incisor beside each central one. With the central incisors they make the two incisors in each half of each jaw that the formula counts as i 2/2.",
+          "ask": "Which smaller cutting tooth stands between a central incisor and a canine?"},
+        {"id": "dent-canine", "name": "Canine", "layer": "front", "at": [334.0, 123.7], "side": "right", "y": 128,
+          "note": "The pointed tooth at the corner of the arch, one in each half of each jaw (c 1/1). Its root is the longest of any tooth, which anchors it firmly; the upper canine is sometimes called the eye tooth.",
+          "ask": "Which tooth stands at the corner of the arch, one in each half-jaw, and is called the eye tooth?"},
+        {"id": "dent-first-premolar", "name": "First premolar", "layer": "cheek", "at": [352.2, 151.5], "side": "right", "y": 152,
+          "note": "The first of the two premolars in each half-jaw (pm 2/2), with a cheek-side and a tongue-side cusp. Premolars take the place of the two milk molars of a child, at about ten to twelve years old.",
+          "ask": "Which cheek tooth comes straight after the canine?"},
+        {"id": "dent-second-premolar", "name": "Second premolar", "layer": "cheek", "at": [364.2, 180.1], "side": "right", "y": 180,
+          "note": "The second premolar, much like the first. The groove between its two cusps is drawn as a line; food is crushed between the cusps of the upper and lower premolars.",
+          "ask": "Which tooth stands between the first premolar and the first molar?"},
+        {"id": "dent-first-molar", "name": "First molar", "layer": "cheek", "at": [372.7, 217.0], "side": "right", "y": 217,
+          "note": "The largest tooth, with four cusps divided by grooves. It comes through at about six years old, behind the milk teeth, and is often mistaken for a milk tooth; it is never replaced, so its decay costs a tooth for life.",
+          "ask": "Which permanent tooth comes through at about six years old, behind the milk teeth?"},
+        {"id": "dent-second-molar", "name": "Second molar", "layer": "cheek", "at": [375.0, 260.6], "side": "right", "y": 261,
+          "note": "The molar behind the first, coming through at about twelve years old. The molars together grind the food: three in each half of each jaw, m 3/3.",
+          "ask": "Which back tooth comes through at about twelve years old?"},
+        {"id": "dent-wisdom-tooth", "name": "Wisdom tooth", "layer": "cheek", "at": [375.0, 300.9], "side": "right", "y": 301,
+          "note": "The third molar, the last tooth of the arch. It comes through between about 17 and 25 years old, if at all; where the jaw has no room for it, it may stay trapped in the bone (impacted).",
+          "ask": "Which tooth, the last of the arch, may come through only in early adulthood or stay trapped in the bone?"},
+        {"id": "dent-palate", "name": "Hard palate", "layer": "mouth", "at": [260.0, 300], "side": "left", "y": 300,
+          "note": "The bony roof of the mouth, covered with a pink lining with ridges at the front. It separates the mouth from the nasal cavity, and the tongue presses food against it while chewing.",
+          "ask": "What bony roof separates the mouth from the nasal cavity?"},
+        {"id": "dent-gum", "name": "Gum", "layer": "mouth", "at": [120.6, 213.2], "side": "left", "y": 213,
+          "note": "The gum covers the bone of the jaw round every tooth. Each half of the arch holds the same eight teeth in the same order, so only one half is named here.",
+          "ask": "What covers the bone of the jaw all round the arch of teeth?"}
+      ]
+    },
+    {
+      "id": "sheep-skull",
+      "name": "A herbivore's teeth: the sheep",
+      "caption": "A sheep's skull and lower jaw from the side, facing left. A horny pad takes the place of upper incisors; a toothless gap, the diastema, separates the front teeth from the ridged cheek teeth. Below left, the grinding surface of a molar from above. Dental formula i 0/3, c 0/1, pm 3/3, m 3/3: 32 teeth.",
+      "size": [540, 410],
+      "labels": {"left": 240, "right": 800, "offset": 250},
+      "layers": [
+        {"id": "skull", "name": "Skull and lower jaw"},
+        {"id": "front", "name": "Horny pad and front teeth"},
+        {"id": "cheek", "name": "Cheek teeth"},
+        {"id": "surface", "name": "Grinding surface"}
+      ],
+      "shapes": [
+        {"layer": "skull", "fill": "bone", "d": "M 40 200 C 40.7 195.6, 43.2 191.5, 56 186 C 68.8 180.5, 87.3 176.2, 110 170 C 132.7 163.8, 154.3 159.3, 180 152 C 205.7 144.7, 226.2 138.4, 250 130 C 273.8 121.6, 291.7 114.4, 310 106 C 328.3 97.6, 335 91.7, 350 84 C 365 76.3, 376.2 68.8, 392 64 C 407.8 59.2, 421 56.5, 436 58 C 451 59.5, 462.3 63.6, 474 72 C 485.7 80.4, 494.5 91.5, 500 104 C 505.5 116.5, 506.2 127.9, 504 140 C 501.8 152.1, 496.1 161.6, 488 170 C 479.9 178.4, 470.6 181.6, 460 186 C 449.4 190.4, 442.8 191.1, 430 194 C 417.2 196.9, 408.3 199.8, 390 202 C 371.7 204.2, 361.2 205.1, 330 206 C 298.8 206.9, 256.7 207, 220 207 C 183.3 207, 155.7 205.8, 130 206 C 104.3 206.2, 94.3 207.3, 80 208 C 65.7 208.7, 59.3 211.5, 52 210 C 44.7 208.5, 39.3 204.4, 40 200 Z"},
+        {"layer": "skull", "fill": "cavity", "d": "M 364 118 A 24 24 0 1 0 412 118 A 24 24 0 1 0 364 118 Z"},
+        {"layer": "skull", "fill": "ink", "line": 1.4, "d": "M 300 166 C 340 176, 390 178, 440 172"},
+        {"layer": "skull", "part": "sheep-lower-jaw", "fill": "bone", "d": "M 56 246 C 59.7 245.7, 66 253.3, 80 256 C 94 258.7, 116.3 260.3, 140 262 C 163.7 263.7, 190.3 265, 222 266 C 253.7 267, 300.7 268, 330 268 C 359.3 268, 385 271.3, 398 266 C 411 260.7, 405.3 246, 408 236 C 410.7 226, 411.3 214.3, 414 206 C 416.7 197.7, 420.7 187, 424 186 C 427.3 185, 431.3 198.3, 434 200 C 436.7 201.7, 437 195, 440 196 C 443 197, 450.3 198.7, 452 206 C 453.7 213.3, 451 227.7, 450 240 C 449 252.3, 449.3 268, 446 280 C 442.7 292, 438.3 305, 430 312 C 421.7 319, 412.7 321.7, 396 322 C 379.3 322.3, 359.3 318, 330 314 C 300.7 310, 251.7 303, 220 298 C 188.3 293, 162.7 288.7, 140 284 C 117.3 279.3, 97.7 274.3, 84 270 C 70.3 265.7, 62.7 262, 58 258 C 53.3 254, 52.3 246.3, 56 246 Z"},
+        {"layer": "skull", "part": "sheep-jaw-joint", "fill": "cartilage", "d": "M 433 200 A 11 8 0 1 0 455 200 A 11 8 0 1 0 433 200 Z"},
+        {"layer": "front", "part": "sheep-horny-pad", "fill": "keratin", "d": "M 46 206 C 48 196, 60 192, 76 192 C 92 192, 106 196, 112 204 C 106 214, 90 218, 72 218 C 58 218, 46 214, 46 206 Z"},
+        {"layer": "front", "part": "sheep-lower-incisors", "fill": "enamel", "d": "M 91 263.8 L 74.2 238.8 L 70.5 229.4 Q 72.5 224.8 77.5 225.4 L 83.8 233.3 L 97 260.2 Z M 83 259.8 L 67 236.1 L 63.5 227.1 Q 65.5 222.5 70.5 223.1 L 76.5 230.6 L 89 256.2 Z M 75 255.8 L 59.7 233.4 L 56.5 224.8 Q 58.5 220.2 63.5 220.8 L 69.3 227.9 L 81 252.2 Z M 67 251.8 L 52.5 230.7 L 49.5 222.6 Q 51.5 218 56.5 218.6 L 62 225.2 L 73 248.2 Z"},
+        {"layer": "skull", "part": "sheep-diastema", "fill": "tissue", "line": 5, "d": "M 116 210 C 150 208, 190 208, 222 208 M 104 254 C 140 262, 180 266, 222 266"},
+        {"layer": "cheek", "part": "sheep-premolars", "fill": "enamel", "d": "M 225.5 206 L 226.5 231 Q 227.5 234 231.5 234 L 238.5 234 Q 242.5 234 243.5 231 L 244.5 206 Z M 247.5 206 L 248.5 231 Q 249.5 234 253.5 234 L 262.5 234 Q 266.5 234 267.5 231 L 268.5 206 Z M 271.5 206 L 272.5 231 Q 273.5 234 277.5 234 L 288.5 234 Q 292.5 234 293.5 231 L 294.5 206 Z M 225.5 266 L 226.5 241 Q 227.5 238 231.5 238 L 238.5 238 Q 242.5 238 243.5 241 L 244.5 266 Z M 247.5 266 L 248.5 241 Q 249.5 238 253.5 238 L 262.5 238 Q 266.5 238 267.5 241 L 268.5 266 Z M 271.5 266 L 272.5 241 Q 273.5 238 277.5 238 L 288.5 238 Q 292.5 238 293.5 241 L 294.5 266 Z"},
+        {"layer": "cheek", "part": "sheep-molars", "fill": "enamel", "d": "M 297.5 206 L 298.5 233 Q 299.5 236 303.5 236 L 320.5 236 Q 324.5 236 325.5 233 L 326.5 206 Z M 329.5 206 L 330.5 233 Q 331.5 236 335.5 236 L 354.5 236 Q 358.5 236 359.5 233 L 360.5 206 Z M 363.5 206 L 364.5 233 Q 365.5 236 369.5 236 L 390.5 236 Q 394.5 236 395.5 233 L 396.5 206 Z M 297.5 268 L 298.5 241 Q 299.5 238 303.5 238 L 320.5 238 Q 324.5 238 325.5 241 L 326.5 268 Z M 329.5 268 L 330.5 241 Q 331.5 238 335.5 238 L 354.5 238 Q 358.5 238 359.5 241 L 360.5 268 Z M 363.5 268 L 364.5 241 Q 365.5 238 369.5 238 L 390.5 238 Q 394.5 238 395.5 241 L 396.5 268 Z"},
+        {"layer": "cheek", "part": "sheep-molars", "fill": "dentine", "line": 2, "d": "M 312 210 L 312 232 M 312 242 L 312 264 M 345 210 L 345 232 M 345 242 L 345 264 M 380 210 L 380 232 M 380 242 L 380 264"},
+        {"layer": "surface", "fill": "cavity", "d": "M 46 362 A 50 50 0 1 0 146 362 A 50 50 0 1 0 46 362 Z"},
+        {"layer": "surface", "part": "sheep-enamel-ridges", "fill": "dentine", "d": "M 60 362 C 60 340, 72 334, 96 334 C 120 334, 132 340, 132 362 C 132 384, 120 390, 96 390 C 72 390, 60 384, 60 362 Z"},
+        {"layer": "surface", "part": "sheep-enamel-ridges", "fill": "enamel", "line": 4, "d": "M 70 346 C 84 352, 84 372, 70 378 M 90 344 C 104 352, 104 372, 90 380 M 102 344 C 116 352, 116 372, 102 380 M 122 346 C 108 352, 108 372, 122 378"},
+        {"layer": "surface", "part": "sheep-enamel-ridges", "fill": "enamel", "line": 4, "d": "M 60 362 C 60 340, 72 334, 96 334 C 120 334, 132 340, 132 362 C 132 384, 120 390, 96 390 C 72 390, 60 384, 60 362 Z"},
+        {"layer": "surface", "fill": "ink", "line": 1, "d": "M 290 268 C 230 300, 170 330, 148 350"}
+      ],
+      "flows": [],
+      "words": [
+        {"layer": "skull", "at": [300, 384], "text": "i 0/3 · c 0/1 · pm 3/3 · m 3/3"}
+      ],
+      "parts": [
+        {"id": "sheep-horny-pad", "name": "Horny pad", "layer": "front", "at": [78, 204], "side": "left", "y": 204,
+          "note": "A tough, horny plate on the front of the upper jaw, where other mammals have upper incisors. The lower incisors press the grass against it and the sheep cuts or tears the grass off with a jerk of its head.",
+          "ask": "Against what tough plate do a sheep's lower front teeth press the grass?"},
+        {"id": "sheep-lower-incisors", "name": "Lower incisors", "layer": "front", "at": [66, 238], "side": "left", "y": 238,
+          "note": "Three incisors and a canine shaped like an incisor in each half of the lower jaw, all chisel-shaped and leaning forward. They work against the horny pad to crop grass; there are no upper incisors or canines (i 0/3, c 0/1).",
+          "ask": "In a sheep, which chisel-shaped front teeth crop the grass?"},
+        {"id": "sheep-diastema", "name": "Diastema", "layer": "skull", "at": [170, 264], "side": "left", "y": 264,
+          "note": "A wide gap with no teeth between the front teeth and the cheek teeth, above and below. The tongue uses the space to move the cut grass back to the cheek teeth and turn it as it is chewed.",
+          "ask": "What is the toothless gap between a herbivore's front teeth and cheek teeth called?"},
+        {"id": "sheep-premolars", "name": "Premolars", "layer": "cheek", "at": [236, 220], "side": "right", "y": 214,
+          "note": "Three premolars in each half of each jaw (pm 3/3). With the molars they form one long grinding battery of cheek teeth, with broad, ridged surfaces.",
+          "ask": "Which cheek teeth, three a side in each jaw, stand in front of a sheep's molars?"},
+        {"id": "sheep-molars", "name": "Molars", "layer": "cheek", "at": [330, 222], "side": "right", "y": 238,
+          "note": "Three large molars in each half of each jaw (m 3/3). Their crowns are tall and wear down slowly through life as the gritty grass grinds them.",
+          "ask": "Which tall-crowned cheek teeth grind grass at the back of a sheep's jaw?"},
+        {"id": "sheep-enamel-ridges", "name": "Enamel ridges", "layer": "surface", "at": [90, 362], "side": "left", "y": 362,
+          "note": "The grinding surface of a sheep's molar, seen from above. Hard enamel stands up in crescent-shaped ridges because the softer dentine between them wears away faster, so the surface stays rough, like a file, however worn the tooth.",
+          "ask": "What keeps the grinding surface of a herbivore's molar rough as it wears?"},
+        {"id": "sheep-lower-jaw", "name": "Lower jaw", "layer": "skull", "at": [330, 292], "side": "right", "y": 292,
+          "note": "The mandible. A sheep's lower jaw is narrower than the upper, so it grinds on one side at a time, moving from side to side as well as up and down.",
+          "ask": "Which bone of a sheep moves from side to side as it chews?"},
+        {"id": "sheep-jaw-joint", "name": "Jaw joint", "layer": "skull", "at": [444, 200], "side": "right", "y": 190,
+          "note": "Where the lower jaw hinges on the skull. In a sheep it is loose and flat, so the jaw can swing from side to side in grinding, as well as open and close.",
+          "ask": "Which joint is loose in a sheep, letting the lower jaw swing from side to side?"}
+      ]
+    },
+    {
+      "id": "dog-skull",
+      "name": "A carnivore's teeth: the dog",
+      "caption": "A dog's skull and lower jaw from the side, facing left. Long canines hold the prey, the carnassial teeth shear its flesh like scissors, and the jaw works as a tight hinge, up and down only. Dental formula i 3/3, c 1/1, pm 4/4, m 2/3: 42 teeth.",
+      "size": [540, 340],
+      "labels": {"left": 240, "right": 800, "offset": 250},
+      "layers": [
+        {"id": "skull", "name": "Skull and lower jaw"},
+        {"id": "front", "name": "Incisors and canines"},
+        {"id": "cheek", "name": "Premolars, carnassials and molars"}
+      ],
+      "shapes": [
+        {"layer": "skull", "fill": "bone", "d": "M 44 176 C 45.3 172.3, 47.3 165.3, 60 160 C 72.7 154.7, 98.3 150.3, 120 144 C 141.7 137.7, 170 129.7, 190 122 C 210 114.3, 223.3 106, 240 98 C 256.7 90, 273.3 81.3, 290 74 C 306.7 66.7, 325 59.7, 340 54 C 355 48.3, 366.7 42.7, 380 40 C 393.3 37.3, 407 36.3, 420 38 C 433 39.7, 446 43, 458 50 C 470 57, 484 69, 492 80 C 500 91, 505.7 105, 506 116 C 506.3 127, 500.7 138.3, 494 146 C 487.3 153.7, 476.7 158, 466 162 C 455.3 166, 444.3 168, 430 170 C 415.7 172, 396.7 172.7, 380 174 C 363.3 175.3, 351.7 177, 330 178 C 308.3 179, 280 179.7, 250 180 C 220 180.3, 178.3 180, 150 180 C 121.7 180, 96.3 179.7, 80 180 C 63.7 180.3, 58 182.7, 52 182 C 46 181.3, 42.7 179.7, 44 176 Z"},
+        {"layer": "skull", "fill": "ink", "line": 1.4, "d": "M 330 52 C 370 36, 420 34, 470 58"},
+        {"layer": "skull", "fill": "cavity", "d": "M 268 118 A 24 24 0 1 0 316 118 A 24 24 0 1 0 268 118 Z"},
+        {"layer": "skull", "fill": "ink", "line": 1.4, "d": "M 262 152 C 300 164, 370 168, 420 160"},
+        {"layer": "skull", "part": "dog-lower-jaw", "fill": "bone", "d": "M 54 252 C 59.7 249.9, 74.1 250.3, 90 250 C 105.9 249.7, 136 250, 160 250 C 184 250, 224.5 250, 250 250 C 275.5 250, 313.5 252.1, 330 250 C 346.5 247.9, 353.4 245, 360 236 C 366.6 227, 370.1 204.1, 374 190 C 377.9 175.9, 382.4 148.6, 386 142 C 389.6 135.4, 395.3 140.6, 398 146 C 400.7 151.4, 401.6 173.2, 404 178 C 406.4 182.8, 411 179.5, 414 178 C 417 176.5, 420.4 168.6, 424 168 C 427.6 167.4, 436.2 169.8, 438 174 C 439.8 178.2, 437.2 186.1, 436 196 C 434.8 205.9, 432.7 227.4, 430 240 C 427.3 252.6, 424 271, 418 280 C 412 289, 404.7 297.6, 390 300 C 375.3 302.4, 345.5 298.1, 320 296 C 294.5 293.9, 248.5 289, 220 286 C 191.5 283, 152.2 278.1, 130 276 C 107.8 273.9, 83.7 273.8, 72 272 C 60.3 270.2, 54.7 267, 52 264 C 49.3 261, 48.3 254.1, 54 252 Z"},
+        {"layer": "skull", "part": "dog-jaw-joint", "fill": "cartilage", "d": "M 419 176 A 11 8 0 1 0 441 176 A 11 8 0 1 0 419 176 Z"},
+        {"layer": "front", "part": "dog-incisors", "fill": "enamel", "d": "M 56 180 C 56 192, 60 197, 61 200 C 62 197, 66 192, 66 180 Z M 60 250 C 60 239.2, 64 234.7, 65 232 C 66 234.7, 70 239.2, 70 250 Z M 68 180 C 68 192, 72 197, 73 200 C 74 197, 78 192, 78 180 Z M 72 250 C 72 239.2, 76 234.7, 77 232 C 78 234.7, 82 239.2, 82 250 Z M 80 180 C 80 192, 84 197, 85 200 C 86 197, 90 192, 90 180 Z M 84 250 C 84 239.2, 88 234.7, 89 232 C 90 234.7, 94 239.2, 94 250 Z"},
+        {"layer": "front", "part": "dog-canines", "fill": "enamel", "d": "M 98 180 C 96 204, 104 230, 116 250 C 116 226, 120 202, 124 180 Z M 88 250 C 88 228, 94 206, 102 190 C 105 212, 108 232, 110 250 Z"},
+        {"layer": "cheek", "part": "dog-premolars", "fill": "enamel", "d": "M 132 180 C 132 189.6, 139 193.6, 140 196 C 141 193.6, 148 189.6, 148 180 Z M 154 180 C 154 193.2, 163 198.7, 164 202 C 165 198.7, 174 193.2, 174 180 Z M 180 180 C 180 195.6, 190 202.1, 191 206 C 192 202.1, 202 195.6, 202 180 Z M 124 250 C 124 241.6, 130 238.1, 131 236 C 132 238.1, 138 241.6, 138 250 Z M 144 250 C 144 239.2, 152 234.7, 153 232 C 154 234.7, 162 239.2, 162 250 Z M 168 250 C 168 236.8, 177 231.3, 178 228 C 179 231.3, 188 236.8, 188 250 Z M 194 250 C 194 235.6, 203 229.6, 204 226 C 205 229.6, 214 235.6, 214 250 Z"},
+        {"layer": "cheek", "part": "dog-carnassials", "fill": "enamel", "d": "M 220 250 L 224 232 L 234 210 L 242 226 L 252 206 L 260 230 L 264 250 Z M 208 180 L 212 198 L 218 206 L 224 198 L 234 226 L 246 204 L 252 208 L 258 180 Z"},
+        {"layer": "cheek", "part": "dog-molars", "fill": "enamel", "d": "M 264 180 C 264 192, 268 198, 276 198 C 284 198, 290 192, 292 180 Z M 296 180 C 296 188, 300 192, 306 192 C 312 192, 314 188, 314 180 Z M 270 250 C 270 240, 274 232, 282 232 C 290 232, 294 240, 296 250 Z M 300 250 C 300 243, 304 238, 309 238 C 314 238, 317 243, 318 250 Z M 322 250 C 322 245, 325 242, 329 242 C 333 242, 335 245, 336 250 Z"}
+      ],
+      "flows": [],
+      "words": [
+        {"layer": "skull", "at": [260, 326], "text": "i 3/3 · c 1/1 · pm 4/4 · m 2/3"}
+      ],
+      "parts": [
+        {"id": "dog-incisors", "name": "Incisors", "layer": "front", "at": [74, 196], "side": "left", "y": 196,
+          "note": "Three small incisors in each half of each jaw (i 3/3). They are used to nibble and scrape the flesh off bones and to groom the fur.",
+          "ask": "Which small front teeth does a dog use to scrape meat off a bone?"},
+        {"id": "dog-canines", "name": "Canines", "layer": "front", "at": [112, 226], "side": "left", "y": 226,
+          "note": "One long, curved and pointed canine in each half of each jaw (c 1/1), set deep in the bone. They pierce, seize and hold the prey and tear its flesh; the lower canine fits in front of the upper when the mouth closes.",
+          "ask": "Which long, curved teeth of a dog seize and hold its prey?"},
+        {"id": "dog-premolars", "name": "Premolars", "layer": "cheek", "at": [178, 238], "side": "left", "y": 292,
+          "note": "Four premolars in each half of each jaw (pm 4/4), with sharp, pointed cusps for cutting and tearing flesh rather than grinding.",
+          "ask": "Which pointed cheek teeth, four in each half-jaw, stand between a dog's canines and its carnassials?"},
+        {"id": "dog-carnassials", "name": "Carnassial teeth", "layer": "cheek", "at": [238, 192], "side": "right", "y": 196,
+          "note": "The largest cheek teeth: the last upper premolar and the first lower molar. Their sharp ridges pass each other like the blades of scissors, slicing flesh and cracking bones. They are found only in flesh-eaters.",
+          "ask": "Which pair of a flesh-eater's cheek teeth shear flesh like scissors?"},
+        {"id": "dog-molars", "name": "Molars", "layer": "cheek", "at": [283, 242], "side": "right", "y": 242,
+          "note": "Two molars above and three below in each half-jaw (m 2/3), behind the carnassials. They are flatter, and crush bones.",
+          "ask": "Which flattish teeth behind a dog's carnassials crush bones?"},
+        {"id": "dog-lower-jaw", "name": "Lower jaw", "layer": "skull", "at": [330, 274], "side": "right", "y": 274,
+          "note": "The mandible, deep and strong. Its tall upward plate at the back, the coronoid process, takes the large temporal muscle that closes the jaw with great force.",
+          "ask": "Which strong bone, closed by a large temporal muscle, carries a dog's lower teeth?"},
+        {"id": "dog-jaw-joint", "name": "Jaw joint", "layer": "skull", "at": [430, 176], "side": "right", "y": 172,
+          "note": "A tight hinge: the rounded end of the lower jaw fits into a deep groove of the skull, so the jaw opens and closes but cannot move from side to side, and is not pulled out of place by struggling prey.",
+          "ask": "Which joint of a dog lets its jaw open and close but not move sideways?"}
+      ]
+    },
+    {
+      "id": "tooth-decay",
+      "name": "How a tooth decays",
+      "caption": "Four stages of decay (dental caries) in a molar, in section. 1: plaque bacteria turn sugar into acid. 2: the acid dissolves a hole through the enamel. 3: the decay spreads through the softer dentine. 4: it reaches the pulp, which is infected, and an abscess forms at a root tip.",
+      "size": [530, 356],
+      "labels": {"left": 240, "right": 790, "offset": 250},
+      "layers": [
+        {"id": "tooth", "name": "Tooth, gum and bone"},
+        {"id": "decay", "name": "Plaque and decay"},
+        {"id": "acid", "name": "Acid at work", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "tooth", "part": "decay-jaw-bone", "fill": "bone", "d": "M 8 170 L 136 170 L 136 312 Q 136 322 126 322 L 18 322 Q 8 322 8 312 Z"},
+        {"layer": "tooth", "part": "decay-enamel", "fill": "enamel", "d": "M 30 156 C 26 128, 26 98, 32 82 C 36 72, 44 68, 52 68 C 60 68, 64 76, 72 80 C 80 76, 84 68, 92 68 C 100 68, 108 72, 112 82 C 118 98, 118 128, 114 156 Z"},
+        {"layer": "tooth", "fill": "dentine", "d": "M 40 156 C 38 132, 38 108, 42 96 C 46 88, 54 86, 60 90 C 66 94, 70 96, 72 96 C 74 96, 78 94, 84 90 C 90 86, 98 88, 102 96 C 106 108, 106 132, 104 156 L 100 240 C 98 268, 92 284, 86 286 C 80 286, 78 270, 76 252 L 72 214 L 68 252 C 66 270, 64 286, 58 286 C 52 284, 46 268, 44 240 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 54 150 C 54 140, 56 130, 62 126 C 66 124, 70 128, 72 128 C 74 128, 78 124, 82 126 C 88 130, 90 140, 90 150 L 86 236 C 85 252, 84 262, 82 266 L 80 266 L 76 218 L 72 200 L 68 218 L 64 266 L 62 266 C 60 262, 59 252, 58 236 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 8 176 L 8 156 Q 22 150 30 158 L 32 176 Z M 136 176 L 136 156 Q 122 150 114 158 L 112 176 Z"},
+        {"layer": "tooth", "fill": "bone", "d": "M 138 170 L 266 170 L 266 312 Q 266 322 256 322 L 148 322 Q 138 322 138 312 Z"},
+        {"layer": "tooth", "fill": "enamel", "d": "M 160 156 C 156 128, 156 98, 162 82 C 166 72, 174 68, 182 68 C 190 68, 194 76, 202 80 C 210 76, 214 68, 222 68 C 230 68, 238 72, 242 82 C 248 98, 248 128, 244 156 Z"},
+        {"layer": "tooth", "fill": "dentine", "d": "M 170 156 C 168 132, 168 108, 172 96 C 176 88, 184 86, 190 90 C 196 94, 200 96, 202 96 C 204 96, 208 94, 214 90 C 220 86, 228 88, 232 96 C 236 108, 236 132, 234 156 L 230 240 C 228 268, 222 284, 216 286 C 210 286, 208 270, 206 252 L 202 214 L 198 252 C 196 270, 194 286, 188 286 C 182 284, 176 268, 174 240 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 184 150 C 184 140, 186 130, 192 126 C 196 124, 200 128, 202 128 C 204 128, 208 124, 212 126 C 218 130, 220 140, 220 150 L 216 236 C 215 252, 214 262, 212 266 L 210 266 L 206 218 L 202 200 L 198 218 L 194 266 L 192 266 C 190 262, 189 252, 188 236 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 138 176 L 138 156 Q 152 150 160 158 L 162 176 Z M 266 176 L 266 156 Q 252 150 244 158 L 242 176 Z"},
+        {"layer": "tooth", "fill": "bone", "d": "M 268 170 L 396 170 L 396 312 Q 396 322 386 322 L 278 322 Q 268 322 268 312 Z"},
+        {"layer": "tooth", "fill": "enamel", "d": "M 290 156 C 286 128, 286 98, 292 82 C 296 72, 304 68, 312 68 C 320 68, 324 76, 332 80 C 340 76, 344 68, 352 68 C 360 68, 368 72, 372 82 C 378 98, 378 128, 374 156 Z"},
+        {"layer": "tooth", "part": "decay-dentine", "fill": "dentine", "d": "M 300 156 C 298 132, 298 108, 302 96 C 306 88, 314 86, 320 90 C 326 94, 330 96, 332 96 C 334 96, 338 94, 344 90 C 350 86, 358 88, 362 96 C 366 108, 366 132, 364 156 L 360 240 C 358 268, 352 284, 346 286 C 340 286, 338 270, 336 252 L 332 214 L 328 252 C 326 270, 324 286, 318 286 C 312 284, 306 268, 304 240 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 314 150 C 314 140, 316 130, 322 126 C 326 124, 330 128, 332 128 C 334 128, 338 124, 342 126 C 348 130, 350 140, 350 150 L 346 236 C 345 252, 344 262, 342 266 L 340 266 L 336 218 L 332 200 L 328 218 L 324 266 L 322 266 C 320 262, 319 252, 318 236 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 268 176 L 268 156 Q 282 150 290 158 L 292 176 Z M 396 176 L 396 156 Q 382 150 374 158 L 372 176 Z"},
+        {"layer": "tooth", "fill": "bone", "d": "M 398 170 L 526 170 L 526 312 Q 526 322 516 322 L 408 322 Q 398 322 398 312 Z"},
+        {"layer": "tooth", "fill": "enamel", "d": "M 420 156 C 416 128, 416 98, 422 82 C 426 72, 434 68, 442 68 C 450 68, 454 76, 462 80 C 470 76, 474 68, 482 68 C 490 68, 498 72, 502 82 C 508 98, 508 128, 504 156 Z"},
+        {"layer": "tooth", "fill": "dentine", "d": "M 430 156 C 428 132, 428 108, 432 96 C 436 88, 444 86, 450 90 C 456 94, 460 96, 462 96 C 464 96, 468 94, 474 90 C 480 86, 488 88, 492 96 C 496 108, 496 132, 494 156 L 490 240 C 488 268, 482 284, 476 286 C 470 286, 468 270, 466 252 L 462 214 L 458 252 C 456 270, 454 286, 448 286 C 442 284, 436 268, 434 240 Z"},
+        {"layer": "tooth", "part": "decay-pulp", "fill": "oxygenated", "d": "M 444 150 C 444 140, 446 130, 452 126 C 456 124, 460 128, 462 128 C 464 128, 468 124, 472 126 C 478 130, 480 140, 480 150 L 476 236 C 475 252, 474 262, 472 266 L 470 266 L 466 218 L 462 200 L 458 218 L 454 266 L 452 266 C 450 262, 449 252, 448 236 Z"},
+        {"layer": "tooth", "fill": "tissue", "d": "M 398 176 L 398 156 Q 412 150 420 158 L 422 176 Z M 526 176 L 526 156 Q 512 150 504 158 L 502 176 Z"},
+        {"layer": "decay", "part": "decay-plaque", "fill": "pathogen", "d": "M 30 120 C 28 100, 30 86, 36 78 C 42 70, 50 66, 56 68 C 62 70, 66 78, 72 82 C 78 78, 82 70, 88 68 C 94 66, 102 70, 108 78 C 114 86, 116 100, 114 120 L 110 120 C 111 100, 108 88, 104 82 C 98 74, 92 74, 88 76 C 82 80, 78 86, 72 88 C 66 86, 62 80, 56 76 C 52 74, 44 76, 40 82 C 36 88, 33 100, 34 120 Z"},
+        {"layer": "decay", "part": "decay-enamel-cavity", "fill": "decay", "d": "M 194 80 C 196 78, 200 80, 202 82 C 204 80, 208 78, 210 80 C 212 88, 208 96, 202 98 C 196 96, 192 88, 194 80 Z"},
+        {"layer": "decay", "part": "decay-dentine-decay", "fill": "decay", "d": "M 324 80 C 326 78, 330 80, 332 82 C 334 80, 338 78, 340 80 C 342 86, 340 92, 338 95 C 350 99, 352 108, 348 114 C 342 120, 322 120, 316 114 C 312 108, 314 99, 326 95 C 324 92, 322 86, 324 80 Z"},
+        {"layer": "decay", "fill": "decay", "d": "M 452 78 C 456 76, 460 80, 462 82 C 464 80, 468 76, 472 78 C 476 88, 474 96, 470 99 C 482 104, 484 114, 478 122 L 470 132 L 454 132 L 446 122 C 440 114, 442 104, 454 99 C 450 96, 448 88, 452 78 Z"},
+        {"layer": "decay", "part": "decay-abscess", "fill": "pus", "d": "M 434 294 A 14 11 0 1 0 462 294 A 14 11 0 1 0 434 294 Z"}
+      ],
+      "flows": [
+        {"layer": "acid", "fill": "decay", "d": "M 72 90 L 72 104"},
+        {"layer": "acid", "fill": "decay", "d": "M 46 80 L 52 92"},
+        {"layer": "acid", "fill": "decay", "d": "M 202 84 L 202 100"}
+      ],
+      "words": [
+        {"layer": "tooth", "at": [72, 344], "text": "1"},
+        {"layer": "tooth", "at": [202, 344], "text": "2"},
+        {"layer": "tooth", "at": [332, 344], "text": "3"},
+        {"layer": "tooth", "at": [462, 344], "text": "4"}
+      ],
+      "parts": [
+        {"id": "decay-plaque", "name": "Plaque", "layer": "decay", "at": [108, 104], "side": "left", "y": 100,
+          "note": "A sticky film of bacteria, saliva and food on the teeth, worst in the grooves and between the teeth. The bacteria feed on sugar and make acid from it, which starts the decay. Brushing removes plaque; left for days, it hardens into tartar.",
+          "ask": "What sticky film of bacteria on the teeth makes acid from sugar?"},
+        {"id": "decay-enamel", "name": "Enamel", "layer": "tooth", "at": [32, 120], "side": "left", "y": 124,
+          "note": "The hard, non-living covering of the crown, made mostly of calcium phosphate. Acid dissolves it a little after every sugary meal; saliva and fluoride can harden it again only while the damage is small.",
+          "ask": "What hard, non-living layer of the crown is the first to be dissolved by acid?"},
+        {"id": "decay-enamel-cavity", "name": "Cavity in the enamel", "layer": "decay", "at": [202, 90], "side": "right", "y": 22,
+          "note": "Stage 2: the acid has dissolved a small hole through the enamel. There is no pain yet, since enamel has no nerves; a dentist can still fill it with little drilling.",
+          "ask": "At what stage of decay is there a hole but no pain, because enamel has no nerves?"},
+        {"id": "decay-dentine", "name": "Dentine", "layer": "tooth", "at": [366, 200], "side": "right", "y": 200,
+          "note": "The living, bone-like layer under the enamel. It is softer than enamel, so decay spreads faster once it reaches it, and the tooth begins to hurt with sweet, hot or cold food.",
+          "ask": "Which softer layer of a tooth does decay spread through fastest?"},
+        {"id": "decay-dentine-decay", "name": "Decay in the dentine", "layer": "decay", "at": [332, 116], "side": "right", "y": 116,
+          "note": "Stage 3: the cavity has widened under the enamel through the dentine. The tooth aches with sweet, hot or cold food; it can still be filled.",
+          "ask": "At which stage does a decaying tooth first ache with sweet, hot or cold food?"},
+        {"id": "decay-pulp", "name": "Infected pulp", "layer": "tooth", "at": [462, 160], "side": "right", "y": 160,
+          "note": "Stage 4: the decay has reached the pulp cavity and bacteria infect it. The pulp swells inside its rigid walls and presses on the nerve, so the pain is severe; the pulp may die.",
+          "ask": "When decay reaches the soft centre of a tooth, what becomes infected and causes severe pain?"},
+        {"id": "decay-abscess", "name": "Abscess", "layer": "decay", "at": [448, 294], "side": "right", "y": 294,
+          "note": "A pocket of pus at the tip of a root, where infection has spread out of the pulp into the bone. The gum swells and the tooth may have to be treated by a dentist or pulled out.",
+          "ask": "What pocket of pus forms at a root tip when infection spreads out of a tooth?"},
+        {"id": "decay-jaw-bone", "name": "Jaw bone", "layer": "tooth", "at": [40, 300], "side": "left", "y": 300,
+          "note": "The bone in which the tooth's roots sit. Infection from a dead pulp spreads into it at the root tips, and gum disease destroys it round the necks of the teeth, loosening them.",
+          "ask": "Into which bone does infection spread from the root tips of a decayed tooth?"}
+      ]
+    }
+  ],
+  "credits": []
+}

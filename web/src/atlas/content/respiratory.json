@@ -1,0 +1,790 @@
+{
+  "format": 1,
+  "id": "respiratory",
+  "version": "2026-11-12.2",
+  "name": "Respiratory system",
+  "summary": "The air passages, the lungs and the alveoli: how air is breathed in and out, and how oxygen and carbon dioxide are exchanged with the blood.",
+  "guide": {
+    "sections": [
+      {
+        "id": "breathing-gas-exchange-respiration",
+        "title": "Three words that are easily confused",
+        "cards": [
+          {
+            "title": "Breathing moves air in and out",
+            "text": "Three things are easily confused: breathing, gaseous exchange and respiration. Breathing (ventilation) is the movement of air into and out of the lungs. It is done by the muscles of the chest, so it is a physical process, not a chemical one.",
+            "links": [
+              {
+                "words": "lungs",
+                "part": "lung-lung"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Do not write that breathing is respiration. Breathing moves air; respiration releases energy from food in the cells."
+            }
+          },
+          {
+            "title": "Gaseous exchange happens at the respiratory surface",
+            "text": "Gaseous exchange is the diffusion of oxygen from the air into the blood and of carbon dioxide from the blood into the air. It takes place at the respiratory surface, which in a human is the lining of the alveoli.",
+            "links": [
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              }
+            ]
+          },
+          {
+            "title": "Respiration releases energy in every cell",
+            "text": "Respiration (cellular or tissue respiration) is the release of energy from food inside every living cell. In aerobic respiration: glucose + oxygen → carbon dioxide + water + energy (as ATP). It goes on all the time, in plants as well as in animals."
+          },
+          {
+            "title": "Breathing and gaseous exchange serve respiration",
+            "text": "Breathing and gaseous exchange serve respiration by supplying its oxygen and removing its carbon dioxide. Breathing brings fresh air to the alveoli; gaseous exchange moves the gases between that air and the blood, which carries them to and from the cells.",
+            "links": [
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these is the release of energy from food inside living cells?",
+            "options": [
+              "Breathing",
+              "Gaseous exchange",
+              "Respiration",
+              "Ventilation"
+            ],
+            "answer": 2,
+            "why": "Respiration goes on in every living cell. Breathing (ventilation) only moves air, and gaseous exchange only moves gases between the air and the blood."
+          },
+          {
+            "ask": "What are the products of aerobic respiration?",
+            "options": [
+              "Glucose and oxygen",
+              "Carbon dioxide, water and energy",
+              "Oxygen, water and energy",
+              "Carbon dioxide and glucose"
+            ],
+            "answer": 1,
+            "why": "Glucose + oxygen → carbon dioxide + water + energy: glucose and oxygen are used up, the other three are made."
+          }
+        ]
+      },
+      {
+        "id": "air-passages",
+        "title": "The way air goes in, and how it is cleaned",
+        "cards": [
+          {
+            "title": "From the nostrils to the alveoli",
+            "text": "Air reaches the respiratory surface by this path: nostrils, nasal cavity, pharynx, larynx, trachea, bronchi, bronchioles, alveoli. The trachea divides into two bronchi, one bronchus entering each lung. Inside the lung each bronchus branches again and again into fine bronchioles, which end in the alveoli.",
+            "links": [
+              {
+                "words": "nasal cavity",
+                "part": "lung-nasal-cavity"
+              },
+              {
+                "words": "pharynx",
+                "part": "lung-pharynx"
+              },
+              {
+                "words": "larynx",
+                "part": "lung-larynx"
+              },
+              {
+                "words": "trachea",
+                "part": "lung-trachea"
+              },
+              {
+                "words": "bronchus",
+                "part": "lung-bronchus"
+              },
+              {
+                "words": "bronchioles",
+                "part": "lung-bronchioles"
+              },
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              },
+              {
+                "words": "lung",
+                "part": "lung-lung"
+              }
+            ]
+          },
+          {
+            "title": "Air is warmed, moistened and cleaned on the way",
+            "text": "On the way the air is warmed, moistened and cleaned. Hairs and mucus trap dust and germs, and cilia sweep the mucus up to the throat to be swallowed. The rich blood supply of the nasal cavity warms and moistens the air, which is why breathing through the nose is better than through the mouth.",
+            "links": [
+              {
+                "words": "nasal cavity",
+                "part": "lung-nasal-cavity"
+              }
+            ]
+          },
+          {
+            "title": "Rings of cartilage hold the airway open",
+            "text": "Rings of cartilage hold the trachea and bronchi open, so the airway does not collapse when the pressure inside falls during breathing in. The rings are C-shaped, with the open side facing the gullet so that it can bulge as food is swallowed. The smallest bronchioles have no cartilage; their walls have muscle, which can narrow them, as in asthma.",
+            "links": [
+              {
+                "words": "rings of cartilage",
+                "part": "lung-cartilage"
+              },
+              {
+                "words": "trachea",
+                "part": "lung-trachea"
+              },
+              {
+                "words": "gullet",
+                "part": "lung-gullet"
+              },
+              {
+                "words": "bronchioles",
+                "part": "lung-bronchioles"
+              }
+            ]
+          },
+          {
+            "title": "The epiglottis keeps food out of the trachea",
+            "text": "Air and food share the pharynx, and their paths cross there. During swallowing the epiglottis, a flap of cartilage at the top of the larynx, covers the opening of the windpipe (the glottis). Food and drink then pass into the gullet and not into the trachea. The larynx itself holds the vocal cords, which vibrate to make sound as air is forced past them.",
+            "links": [
+              {
+                "words": "pharynx",
+                "part": "lung-pharynx"
+              },
+              {
+                "words": "epiglottis",
+                "part": "lung-epiglottis"
+              },
+              {
+                "words": "larynx",
+                "part": "lung-larynx"
+              },
+              {
+                "words": "gullet",
+                "part": "lung-gullet"
+              },
+              {
+                "words": "trachea",
+                "part": "lung-trachea"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which structures keep the trachea open?",
+            "options": [
+              "Cilia",
+              "Rings of cartilage",
+              "The epiglottis",
+              "Mucus"
+            ],
+            "answer": 1,
+            "why": "C-shaped rings of cartilage in its wall stop the trachea collapsing when the pressure inside falls during breathing in."
+          },
+          {
+            "ask": "In which order does air pass on its way to the alveoli?",
+            "options": [
+              "Larynx, pharynx, trachea, bronchi",
+              "Pharynx, trachea, larynx, bronchioles",
+              "Trachea, larynx, bronchi, bronchioles",
+              "Pharynx, larynx, trachea, bronchi"
+            ],
+            "answer": 3,
+            "why": "The path is nostrils, nasal cavity, pharynx, larynx, trachea, bronchi, bronchioles, alveoli."
+          }
+        ]
+      },
+      {
+        "id": "breathing-movements",
+        "title": "How the chest draws air in and pushes it out",
+        "cards": [
+          {
+            "title": "The lungs cannot move themselves",
+            "text": "The lungs are spongy and elastic, but a lung has no muscle of its own: it is inflated and emptied by the movements of the ribs and the diaphragm. The pleural membranes, one covering each lung and one lining the chest wall, make the chest cavity airtight. The pleural fluid between them lets the lungs slide without friction.",
+            "links": [
+              {
+                "words": "lungs",
+                "part": "lung-lung"
+              },
+              {
+                "words": "ribs",
+                "part": "lung-ribs"
+              },
+              {
+                "words": "diaphragm",
+                "part": "lung-diaphragm"
+              },
+              {
+                "words": "pleural membranes",
+                "part": "lung-pleura"
+              }
+            ]
+          },
+          {
+            "title": "Breathing in: the chest gets bigger",
+            "text": "Breathing in (inspiration, inhalation): the diaphragm contracts and flattens. The external intercostal muscles contract and pull the ribs upwards and outwards. Both movements make the thorax larger.",
+            "links": [
+              {
+                "words": "diaphragm",
+                "part": "lung-diaphragm"
+              },
+              {
+                "words": "intercostal muscles",
+                "part": "lung-intercostal"
+              },
+              {
+                "words": "ribs",
+                "part": "lung-ribs"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The diaphragm moves down (flattens) when breathing in, not up. It is a muscle, so it does its work by contracting."
+            }
+          },
+          {
+            "title": "Why air rushes in",
+            "text": "The volume of the thorax increases, so the pressure in the lungs falls below atmospheric pressure. Air rushes in through the air passages until the two pressures are equal.",
+            "links": [
+              {
+                "words": "lungs",
+                "part": "lung-lung"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Give the whole chain: muscles contract, volume increases, pressure falls, air rushes in. An answer that stops at the muscles misses the marks for volume and pressure."
+            }
+          },
+          {
+            "title": "Breathing out at rest is the reverse",
+            "text": "Breathing out (expiration, exhalation) at rest is the reverse of breathing in. The diaphragm relaxes and returns to its dome shape. The external intercostal muscles relax and the ribs move downwards and inwards.",
+            "links": [
+              {
+                "words": "diaphragm",
+                "part": "lung-diaphragm"
+              },
+              {
+                "words": "intercostal muscles",
+                "part": "lung-intercostal"
+              },
+              {
+                "words": "ribs",
+                "part": "lung-ribs"
+              }
+            ]
+          },
+          {
+            "title": "Why air is forced out",
+            "text": "The volume of the thorax decreases, so the pressure in the lungs rises above atmospheric pressure. Air is forced out, helped by the elastic recoil of the lungs. In forced breathing out, as in hard exercise or coughing, the internal intercostal muscles also contract and pull the ribs down.",
+            "links": [
+              {
+                "words": "lungs",
+                "part": "lung-lung"
+              },
+              {
+                "words": "intercostal muscles",
+                "part": "lung-intercostal"
+              },
+              {
+                "words": "ribs",
+                "part": "lung-ribs"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "During inspiration, what happens to the diaphragm and to the pressure in the lungs?",
+            "options": [
+              "It contracts and the pressure falls",
+              "It relaxes and the pressure rises",
+              "It contracts and the pressure rises",
+              "It relaxes and the pressure falls"
+            ],
+            "answer": 0,
+            "why": "The diaphragm contracts and flattens, the thorax gets larger, so the pressure in the lungs falls below atmospheric pressure and air rushes in."
+          },
+          {
+            "ask": "What helps to force air out of the lungs when breathing out at rest?",
+            "options": [
+              "Contraction of the diaphragm",
+              "Elastic recoil of the lungs",
+              "Contraction of the external intercostal muscles",
+              "Raising of the ribs"
+            ],
+            "answer": 1,
+            "why": "At rest the muscles simply relax; the stretched, elastic lungs recoil and help push the air out. The other three happen in breathing in."
+          }
+        ]
+      },
+      {
+        "id": "respiratory-surface",
+        "title": "Why the alveoli are so good at gaseous exchange",
+        "cards": [
+          {
+            "title": "What every respiratory surface needs",
+            "text": "The characteristics of a respiratory surface are a large surface area, thinness, moistness, a rich supply of blood (in animals with a transport system) and good ventilation. The gills of a fish and the moist skin of a frog have them too. In a human the surface is the alveoli, and they have all of them.",
+            "links": [
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              }
+            ]
+          },
+          {
+            "title": "Hundreds of millions of alveoli",
+            "text": "At the end of a bronchiole sits a cluster of tiny air sacs, the alveoli. Hundreds of millions of alveoli in the two lungs give a very large surface area, far larger than the outside of the body.",
+            "links": [
+              {
+                "words": "end of a bronchiole",
+                "part": "alveolus-bronchiole"
+              },
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              },
+              {
+                "words": "lungs",
+                "part": "lung-lung"
+              }
+            ]
+          },
+          {
+            "title": "Thin walls make the distance short",
+            "text": "Their walls are one cell thick: the wall of the alveolus is a single layer of thin, flattened cells. The wall of the capillary is one cell thick too, so the air and the blood are only two cells apart and the diffusion distance is short. The capillary is so narrow that red blood cells pass in single file, slowly and close to the air.",
+            "links": [
+              {
+                "words": "wall of the alveolus",
+                "part": "alveolus-wall"
+              },
+              {
+                "words": "wall of the capillary",
+                "part": "alveolus-capillary-wall"
+              },
+              {
+                "words": "red blood cells",
+                "part": "alveolus-red-cell"
+              }
+            ]
+          },
+          {
+            "title": "A film of moisture dissolves the oxygen",
+            "text": "The alveoli are lined with a film of moisture in which oxygen dissolves. Oxygen must dissolve before it can diffuse through the wall into the blood, so a respiratory surface must be moist.",
+            "links": [
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              },
+              {
+                "words": "film of moisture",
+                "part": "alveolus-moisture"
+              }
+            ]
+          },
+          {
+            "title": "Blood and breathing keep the gradients steep",
+            "text": "Each alveolus is covered by a dense network of blood capillaries. Breathing and the flow of blood keep the concentration gradients steep. Fresh air brought down the bronchiole keeps oxygen high and carbon dioxide low in the alveolus, and the blood carries the oxygen away as fast as it arrives.",
+            "links": [
+              {
+                "words": "bronchiole",
+                "part": "alveolus-bronchiole"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these is NOT a characteristic of a good respiratory surface?",
+            "options": [
+              "A large surface area",
+              "A thick wall",
+              "A moist lining",
+              "A rich supply of blood"
+            ],
+            "answer": 1,
+            "why": "A respiratory surface must be thin, so the gases have only a short distance to diffuse; the alveolus wall is one cell thick."
+          },
+          {
+            "ask": "Why must the lining of the alveoli be moist?",
+            "options": [
+              "To kill germs in the air",
+              "To lubricate the lungs against the chest wall",
+              "So that oxygen can dissolve before diffusing into the blood"
+            ],
+            "answer": 2,
+            "why": "Oxygen dissolves in the film of moisture before it diffuses through the wall into the blood. Lubricating the lungs is the work of the pleural fluid."
+          }
+        ]
+      },
+      {
+        "id": "gaseous-exchange",
+        "title": "Oxygen into the blood, carbon dioxide out",
+        "cards": [
+          {
+            "title": "Gaseous exchange is diffusion",
+            "text": "Gaseous exchange is by diffusion: each gas moves from where its concentration is higher to where it is lower. Oxygen diffuses from the alveolar air, where its concentration is higher, into the blood. The air space of the alveolus has more oxygen and less carbon dioxide than the deoxygenated blood arriving from the pulmonary artery.",
+            "links": [
+              {
+                "words": "air space",
+                "part": "alveolus-air-space"
+              },
+              {
+                "words": "deoxygenated blood",
+                "part": "alveolus-deoxygenated"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Gases cross the alveolus wall by diffusion, not by osmosis or active transport. Osmosis is the movement of water, not of gases."
+            }
+          },
+          {
+            "title": "Oxygen is carried as oxyhaemoglobin",
+            "text": "In the blood, oxygen combines with haemoglobin in the red blood cells to form oxyhaemoglobin. That is how nearly all the oxygen is carried; in the tissues the oxyhaemoglobin gives the oxygen up again. The oxygenated blood leaves for the pulmonary vein and the left side of the heart.",
+            "links": [
+              {
+                "words": "red blood cells",
+                "part": "alveolus-red-cell"
+              },
+              {
+                "words": "oxygenated blood",
+                "part": "alveolus-oxygenated"
+              }
+            ]
+          },
+          {
+            "title": "Carbon dioxide comes out of the plasma",
+            "text": "Carbon dioxide is carried mostly as hydrogencarbonate ions in the blood plasma. In the lungs it is released as carbon dioxide gas, which diffuses from the blood into the alveolar air and is breathed out.",
+            "links": [
+              {
+                "words": "blood plasma",
+                "part": "alveolus-plasma"
+              },
+              {
+                "words": "lungs",
+                "part": "lung-lung"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "In which form is most carbon dioxide carried in the blood?",
+            "options": [
+              "As hydrogencarbonate ions in the plasma",
+              "As oxyhaemoglobin",
+              "Dissolved in the film of moisture",
+              "Combined with glucose"
+            ],
+            "answer": 0,
+            "why": "Most carbon dioxide travels in the plasma as hydrogencarbonate ions; in the lungs it is released as gas and diffuses into the alveolus."
+          },
+          {
+            "ask": "By what process does oxygen pass from the alveolus into the blood?",
+            "options": [
+              "Osmosis",
+              "Active transport",
+              "Diffusion",
+              "Transpiration"
+            ],
+            "answer": 2,
+            "why": "Oxygen is more concentrated in the alveolar air than in the blood arriving there, so it diffuses down its concentration gradient."
+          }
+        ]
+      },
+      {
+        "id": "inhaled-and-exhaled-air",
+        "title": "How breathed-out air differs from breathed-in air",
+        "cards": [
+          {
+            "title": "What breathed-in air contains",
+            "text": "Breathed-in (inhaled) air is about 21% oxygen, 0.03 to 0.04% carbon dioxide and 78 to 79% nitrogen. It has a variable amount of water vapour, which depends on the weather."
+          },
+          {
+            "title": "What breathed-out air contains",
+            "text": "Breathed-out (exhaled) air is about 16% oxygen and 4% carbon dioxide, with the nitrogen unchanged. It is saturated with water vapour and warmer, at about body temperature.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Breathed-out air is not mostly carbon dioxide: it is still mostly nitrogen, with about 16% oxygen. That oxygen is why mouth-to-mouth resuscitation works."
+            }
+          },
+          {
+            "title": "Why the air has changed",
+            "text": "In the alveoli oxygen has diffused into the blood and carbon dioxide out of it, so oxygen falls and carbon dioxide rises. Water evaporates from the film of moisture, so the air leaves saturated, and the warm blood heats it. The body neither uses nor makes nitrogen, so its amount stays the same. Breathed-out air turns lime water milky much faster than breathed-in air, the test for its extra carbon dioxide.",
+            "links": [
+              {
+                "words": "alveoli",
+                "part": "lung-alveoli"
+              },
+              {
+                "words": "film of moisture",
+                "part": "alveolus-moisture"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "About what percentage of breathed-out air is oxygen?",
+            "options": [
+              "21%",
+              "4%",
+              "0.04%",
+              "16%"
+            ],
+            "answer": 3,
+            "why": "Breathed-out air is about 16% oxygen: of the 21% breathed in, only part diffuses into the blood. 4% is its carbon dioxide."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "ventilation",
+        "means": "Breathing: the movement of air into and out of the lungs, which keeps fresh air at the respiratory surface."
+      },
+      {
+        "term": "gaseous exchange",
+        "means": "The diffusion of oxygen into the blood and of carbon dioxide out of it, across a respiratory surface."
+      },
+      {
+        "term": "respiratory surface",
+        "means": "The surface across which gases are exchanged between an organism and its surroundings: the alveoli in humans, the gills in a fish."
+      },
+      {
+        "term": "aerobic respiration",
+        "means": "Respiration that uses oxygen, breaking glucose down completely to carbon dioxide and water and releasing much energy."
+      },
+      {
+        "term": "ATP",
+        "means": "Adenosine triphosphate, the molecule in which a cell holds the energy released in respiration until the energy is used."
+      },
+      {
+        "term": "cilia",
+        "means": "Tiny hair-like threads on the cells lining the air passages, which beat together to sweep mucus along."
+      },
+      {
+        "term": "mucus",
+        "means": "A sticky liquid made by the lining of the air passages, which traps dust and germs."
+      },
+      {
+        "term": "glottis",
+        "means": "The opening at the top of the larynx through which air passes into the windpipe."
+      },
+      {
+        "term": "thorax",
+        "means": "The chest: the part of the body enclosed by the ribs and separated from the abdomen by the diaphragm."
+      },
+      {
+        "term": "atmospheric pressure",
+        "means": "The pressure of the air outside the body. Air moves into the lungs when the pressure inside them is lower than this, and out when it is higher."
+      },
+      {
+        "term": "elastic recoil",
+        "means": "The springing back of the stretched lungs to their smaller size, like a stretched rubber band let go."
+      },
+      {
+        "term": "diffusion",
+        "means": "The movement of molecules from a region of higher concentration to a region of lower concentration, down a concentration gradient."
+      },
+      {
+        "term": "concentration gradient",
+        "means": "The difference in the concentration of a substance between two regions; the steeper it is, the faster the substance diffuses."
+      },
+      {
+        "term": "haemoglobin",
+        "means": "The red, iron-containing pigment in red blood cells that carries oxygen."
+      },
+      {
+        "term": "oxyhaemoglobin",
+        "means": "Haemoglobin combined with oxygen. It forms where oxygen is plentiful, in the lungs, and gives the oxygen up where it is scarce, in the tissues."
+      },
+      {
+        "term": "hydrogencarbonate",
+        "means": "The ion (HCO₃⁻) in which most carbon dioxide is carried in the blood plasma."
+      },
+      {
+        "term": "inspiration",
+        "means": "Breathing in, also called inhalation: air drawn into the lungs as the thorax gets larger."
+      },
+      {
+        "term": "expiration",
+        "means": "Breathing out, also called exhalation: air pushed out of the lungs as the thorax gets smaller."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "lungs",
+      "name": "The lungs and air passages",
+      "caption": "The chest seen from the front, with the head and neck in section from the side. The lung on the right of the picture (the left lung) is cut open to show the bronchioles and alveoli, drawn much larger than they are; the heart lies between the lungs. The arrows show air being breathed in.",
+      "size": [500, 520],
+      "labels": {"left": 240, "right": 760, "offset": 250},
+      "layers": [
+        {"id": "chest", "name": "Ribs and muscles"},
+        {"id": "lungs", "name": "Lungs and pleura"},
+        {"id": "airways", "name": "Air passages"},
+        {"id": "flow", "name": "Air breathed in", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "chest", "part": "lung-intercostal", "fill": "muscle", "tube": 13, "d": "M 112 220 C 80 250, 56 300, 53 350 C 51 400, 50 450, 48 490"},
+        {"layer": "chest", "part": "lung-intercostal", "fill": "muscle", "tube": 13, "d": "M 380 220 C 412 250, 436 300, 439 350 C 441 400, 442 450, 444 490"},
+        {"layer": "chest", "part": "lung-ribs", "fill": "bone", "d": "M 92.5 221.7 A 13 9 50 1 0 109.2 241.6 A 13 9 50 1 0 92.5 221.7 Z M 70.8 255.4 A 13 9 62 1 0 83 278.4 A 13 9 62 1 0 70.8 255.4 Z M 57 295.8 A 13 9 76 1 0 63.3 321.1 A 13 9 76 1 0 57 295.8 Z M 52 340 A 13 9 86 1 0 53.8 366 A 13 9 86 1 0 52 340 Z M 50.9 384.7 A 13 9 88 1 0 51.8 410.7 A 13 9 88 1 0 50.9 384.7 Z M 50 427.6 A 13 9 90 1 0 50 453.6 A 13 9 90 1 0 50 427.6 Z"},
+        {"layer": "chest", "part": "lung-ribs", "fill": "bone", "d": "M 399.5 221.7 A 13 9 130 1 0 382.8 241.6 A 13 9 130 1 0 399.5 221.7 Z M 421.2 255.4 A 13 9 118 1 0 409 278.4 A 13 9 118 1 0 421.2 255.4 Z M 435 295.8 A 13 9 104 1 0 428.7 321.1 A 13 9 104 1 0 435 295.8 Z M 440 340 A 13 9 94 1 0 438.2 366 A 13 9 94 1 0 440 340 Z M 441.1 384.7 A 13 9 92 1 0 440.2 410.7 A 13 9 92 1 0 441.1 384.7 Z M 442 427.6 A 13 9 90 1 0 442 453.6 A 13 9 90 1 0 442 427.6 Z"},
+        {"layer": "chest", "part": "lung-diaphragm", "fill": "muscle-deep", "d": "M 42 488 C 90 452, 180 446, 246 466 C 312 446, 402 452, 450 488 L 452 506 C 402 470, 312 464, 246 484 C 180 464, 90 470, 40 506 Z"},
+        {"layer": "lungs", "part": "lung-pleura", "fill": "fluid", "d": "M 232 248 C 230 220, 198 200, 163 207 C 116 215, 79 264, 67 329 C 59 376, 59 430, 69 472 C 108 448, 170 441, 228 460 C 235 400, 234 300, 232 248 Z"},
+        {"layer": "lungs", "part": "lung-pleura", "fill": "fluid", "d": "M 260 248 C 262 220, 294 200, 329 207 C 376 215, 413 264, 425 329 C 433 376, 433 430, 423 472 C 392 453, 352 445, 308 452 C 300 424, 294 402, 278 376 C 265 352, 260 300, 260 248 Z"},
+        {"layer": "lungs", "fill": "muscle", "d": "M 238 350 C 252 338, 278 346, 288 374 C 298 402, 302 428, 298 444 C 280 450, 252 450, 236 442 C 230 412, 230 372, 238 350 Z"},
+        {"layer": "lungs", "part": "lung-lung", "fill": "tissue", "d": "M 226 250 C 224 226, 196 208, 164 214 C 122 222, 86 268, 74 330 C 66 376, 66 426, 74 462 C 110 440, 170 434, 222 452 C 228 400, 228 300, 226 250 Z"},
+        {"layer": "lungs", "part": "lung-lung", "fill": "tissue", "d": "M 266 250 C 268 226, 296 208, 328 214 C 370 222, 406 268, 418 330 C 426 376, 426 426, 418 462 C 390 446, 350 438, 312 444 C 306 420, 300 400, 284 372 C 272 350, 266 300, 266 250 Z"},
+        {"layer": "lungs", "part": "lung-lung", "fill": "tissue-deep", "line": 1.6, "d": "M 100 292 C 140 300, 180 296, 226 330 M 88 396 C 130 372, 180 368, 226 380"},
+        {"layer": "lungs", "fill": "cavity", "d": "M 286 262 C 300 234, 346 236, 378 276 C 402 316, 412 380, 408 442 C 382 432, 350 428, 322 432 C 316 410, 308 392, 294 366 C 284 346, 280 296, 286 262 Z"},
+        {"layer": "airways", "fill": "skin", "d": "M 200 12 C 190 30, 186 44, 180 58 L 158 84 C 156 90, 162 94, 172 94 L 174 102 C 166 106, 166 112, 174 114 C 168 120, 170 126, 176 128 C 172 138, 178 150, 196 152 C 212 154, 218 160, 218 176 L 218 198 L 292 198 L 294 150 C 306 130, 318 100, 318 60 L 318 12 Z"},
+        {"layer": "airways", "fill": "cavity", "d": "M 178 112 C 198 104, 226 102, 244 106 L 244 122 C 228 124, 200 124, 180 118 Z"},
+        {"layer": "airways", "part": "lung-nasal-cavity", "fill": "air", "d": "M 166 90 C 176 72, 204 62, 238 64 C 244 64, 248 65, 250 66 L 252 94 C 232 86, 200 86, 174 95 Z"},
+        {"layer": "airways", "part": "lung-pharynx", "fill": "air", "d": "M 250 66 C 264 66, 272 76, 272 92 L 276 150 L 240 150 L 244 122 L 244 106 L 252 94 Z"},
+        {"layer": "airways", "part": "lung-gullet", "fill": "lining", "tube": 9, "d": "M 270 149 L 273 198"},
+        {"layer": "airways", "part": "lung-bronchus", "fill": "lining", "tube": 15, "d": "M 246 256 C 240 280, 220 296, 196 306 M 246 256 C 252 280, 272 296, 298 306"},
+        {"layer": "airways", "part": "lung-bronchioles", "fill": "lining", "tube": 8, "d": "M 294 305 C 314 308, 330 298, 338 278 M 294 305 C 318 314, 340 332, 350 358"},
+        {"layer": "airways", "part": "lung-bronchioles", "fill": "lining", "tube": 4, "d": "M 338 278 Q 336 262 326 254 M 338 278 Q 350 268 364 270 M 322 312 Q 344 306 366 312 M 350 358 Q 366 348 384 346 M 350 358 Q 356 380 372 396 M 350 358 Q 340 380 334 400 M 330 328 Q 316 344 312 362"},
+        {"layer": "airways", "part": "lung-alveoli", "fill": "cell", "d": "M 315 249.6 A 5.5 5.5 0 1 0 326 249.6 A 5.5 5.5 0 1 0 315 249.6 Z M 312.9 258.9 A 5.5 5.5 0 1 0 323.9 258.9 A 5.5 5.5 0 1 0 312.9 258.9 Z M 323.6 245.6 A 5.5 5.5 0 1 0 334.6 245.6 A 5.5 5.5 0 1 0 323.6 245.6 Z M 303.6 251.9 A 5.5 5.5 0 1 0 314.6 251.9 A 5.5 5.5 0 1 0 303.6 251.9 Z M 314.7 238 A 5.5 5.5 0 1 0 325.7 238 A 5.5 5.5 0 1 0 314.7 238 Z M 365.4 271 A 5.5 5.5 0 1 0 376.4 271 A 5.5 5.5 0 1 0 365.4 271 Z M 362.5 261.9 A 5.5 5.5 0 1 0 373.5 261.9 A 5.5 5.5 0 1 0 362.5 261.9 Z M 360.1 278.9 A 5.5 5.5 0 1 0 371.1 278.9 A 5.5 5.5 0 1 0 360.1 278.9 Z M 374.1 263.3 A 5.5 5.5 0 1 0 385.1 263.3 A 5.5 5.5 0 1 0 374.1 263.3 Z M 371.6 280.8 A 5.5 5.5 0 1 0 382.6 280.8 A 5.5 5.5 0 1 0 371.6 280.8 Z M 367.3 313.8 A 5.5 5.5 0 1 0 378.3 313.8 A 5.5 5.5 0 1 0 367.3 313.8 Z M 365.5 304.5 A 5.5 5.5 0 1 0 376.5 304.5 A 5.5 5.5 0 1 0 365.5 304.5 Z M 361 321 A 5.5 5.5 0 1 0 372 321 A 5.5 5.5 0 1 0 361 321 Z M 376.8 307.2 A 5.5 5.5 0 1 0 387.8 307.2 A 5.5 5.5 0 1 0 376.8 307.2 Z M 372.1 324.4 A 5.5 5.5 0 1 0 383.1 324.4 A 5.5 5.5 0 1 0 372.1 324.4 Z M 385.5 345.2 A 5.5 5.5 0 1 0 396.5 345.2 A 5.5 5.5 0 1 0 385.5 345.2 Z M 380.4 337.2 A 5.5 5.5 0 1 0 391.4 337.2 A 5.5 5.5 0 1 0 380.4 337.2 Z M 382.3 354.2 A 5.5 5.5 0 1 0 393.3 354.2 A 5.5 5.5 0 1 0 382.3 354.2 Z M 391.9 335.6 A 5.5 5.5 0 1 0 402.9 335.6 A 5.5 5.5 0 1 0 391.9 335.6 Z M 393.9 353.2 A 5.5 5.5 0 1 0 404.9 353.2 A 5.5 5.5 0 1 0 393.9 353.2 Z M 371.4 400.9 A 5.5 5.5 0 1 0 382.4 400.9 A 5.5 5.5 0 1 0 371.4 400.9 Z M 374.5 392 A 5.5 5.5 0 1 0 385.5 392 A 5.5 5.5 0 1 0 374.5 392 Z M 362.5 404 A 5.5 5.5 0 1 0 373.5 404 A 5.5 5.5 0 1 0 362.5 404 Z M 383 400 A 5.5 5.5 0 1 0 394 400 A 5.5 5.5 0 1 0 383 400 Z M 370.5 412.5 A 5.5 5.5 0 1 0 381.5 412.5 A 5.5 5.5 0 1 0 370.5 412.5 Z M 326.5 406.7 A 5.5 5.5 0 1 0 337.5 406.7 A 5.5 5.5 0 1 0 326.5 406.7 Z M 335.9 405.2 A 5.5 5.5 0 1 0 346.9 405.2 A 5.5 5.5 0 1 0 335.9 405.2 Z M 319.5 400.3 A 5.5 5.5 0 1 0 330.5 400.3 A 5.5 5.5 0 1 0 319.5 400.3 Z M 332.8 416.4 A 5.5 5.5 0 1 0 343.8 416.4 A 5.5 5.5 0 1 0 332.8 416.4 Z M 315.8 411.3 A 5.5 5.5 0 1 0 326.8 411.3 A 5.5 5.5 0 1 0 315.8 411.3 Z M 305 368.8 A 5.5 5.5 0 1 0 316 368.8 A 5.5 5.5 0 1 0 305 368.8 Z M 314.2 366.6 A 5.5 5.5 0 1 0 325.2 366.6 A 5.5 5.5 0 1 0 314.2 366.6 Z M 297.5 362.9 A 5.5 5.5 0 1 0 308.5 362.9 A 5.5 5.5 0 1 0 297.5 362.9 Z M 312 378.1 A 5.5 5.5 0 1 0 323 378.1 A 5.5 5.5 0 1 0 312 378.1 Z M 294.7 374.2 A 5.5 5.5 0 1 0 305.7 374.2 A 5.5 5.5 0 1 0 294.7 374.2 Z"},
+        {"layer": "airways", "part": "lung-trachea", "fill": "lining", "tube": 24, "d": "M 246 182 L 246 264"},
+        {"layer": "airways", "part": "lung-cartilage", "fill": "cartilage", "line": 4.5, "d": "M 236.5 196 Q 246 200 255.5 196 M 236.5 208 Q 246 212 255.5 208 M 236.5 220 Q 246 224 255.5 220 M 236.5 232 Q 246 236 255.5 232 M 236.5 244 Q 246 248 255.5 244 M 236.5 256 Q 246 260 255.5 256"},
+        {"layer": "airways", "part": "lung-larynx", "fill": "cartilage", "d": "M 233 153 C 233 148, 259 148, 259 153 L 261 180 C 261 186, 231 186, 231 180 Z"},
+        {"layer": "airways", "part": "lung-epiglottis", "fill": "cartilage", "d": "M 235 152 C 237 138, 245 128, 256 124 C 257 134, 251 146, 244 154 Z"}
+      ],
+      "flows": [
+        {"layer": "flow", "fill": "ink", "d": "M 132 96 L 170 90 C 200 74, 240 70, 258 82 C 268 100, 268 128, 260 146 L 247 168 L 246 246"},
+        {"layer": "flow", "fill": "ink", "d": "M 244 262 C 238 280, 222 292, 204 300"},
+        {"layer": "flow", "fill": "ink", "d": "M 248 262 C 254 280, 270 292, 288 300"}
+      ],
+      "parts": [
+        {"id": "lung-nasal-cavity", "name": "Nasal cavity", "layer": "airways", "at": [206, 76], "side": "left", "y": 36,
+          "note": "The space behind the nose. Its hairs trap dust, its mucus traps dust and germs, and its rich blood supply warms and moistens the air before it reaches the lungs. That is why it is better to breathe through the nose than the mouth.",
+          "ask": "Where is the air warmed, moistened and cleaned as it is breathed in?"},
+        {"id": "lung-epiglottis", "name": "Epiglottis", "layer": "airways", "at": [246, 138], "side": "left", "y": 80,
+          "note": "A flap of cartilage at the top of the larynx. During swallowing it covers the opening of the windpipe (the glottis), so that food and drink pass into the gullet and not into the trachea.",
+          "ask": "Which flap stops food entering the windpipe during swallowing?"},
+        {"id": "lung-larynx", "name": "Larynx (voice box)", "layer": "airways", "at": [240, 172], "side": "left", "y": 124,
+          "note": "The box of cartilage at the top of the trachea. It contains the vocal cords, which vibrate to produce sound as air is forced past them.",
+          "ask": "Which organ contains the vocal cords?"},
+        {"id": "lung-trachea", "name": "Trachea (windpipe)", "layer": "airways", "at": [246, 214], "side": "left", "y": 168,
+          "note": "The tube that carries air from the larynx down to the two bronchi. Its lining makes mucus, which traps dust and germs, and bears cilia, which beat to sweep the mucus up to the throat to be swallowed.",
+          "ask": "Which tube carries air from the voice box towards the lungs?"},
+        {"id": "lung-ribs", "name": "Ribs", "layer": "chest", "at": [77, 267], "side": "left", "y": 244,
+          "note": "The bones of the chest, forming a cage that protects the lungs and the heart. In breathing in they are pulled upwards and outwards, which makes the chest cavity larger; in breathing out they fall back.",
+          "ask": "Which bones move upwards and outwards when you breathe in?"},
+        {"id": "lung-intercostal", "name": "Intercostal muscles", "layer": "chest", "at": [56, 331], "side": "left", "y": 298,
+          "note": "The muscles between the ribs. When the external intercostal muscles contract they pull the ribs upwards and outwards (inspiration); when they relax the ribs move down and in (expiration). The internal intercostals contract in forced breathing out.",
+          "ask": "Which muscles move the rib cage in breathing?"},
+        {"id": "lung-lung", "name": "Lung", "layer": "lungs", "at": [146, 352], "side": "left", "y": 352,
+          "note": "One of the two spongy, elastic organs of gaseous exchange, which fill most of the chest cavity. A lung has no muscle of its own: it is inflated and emptied by the movements of the ribs and the diaphragm.",
+          "ask": "Which spongy organ is inflated by the movement of the ribs and diaphragm?"},
+        {"id": "lung-pleura", "name": "Pleural membranes", "layer": "lungs", "at": [66, 412], "side": "left", "y": 412,
+          "note": "Two thin membranes, one covering each lung and one lining the chest wall. The pleural fluid between them lubricates the lungs so that they slide without friction as they expand, and holds the lungs against the chest wall. The membranes also make the chest cavity airtight.",
+          "ask": "What covers the lungs and lets them slide against the chest wall without friction?"},
+        {"id": "lung-pharynx", "name": "Pharynx (throat)", "layer": "airways", "at": [261, 104], "side": "right", "y": 40,
+          "note": "The passage at the back of the nose and mouth, shared by air and food. Air passes from it through the glottis into the larynx; food passes into the gullet.",
+          "ask": "Which passage is shared by food and air?"},
+        {"id": "lung-gullet", "name": "Gullet (oesophagus)", "layer": "airways", "at": [272, 190], "side": "right", "y": 100,
+          "note": "The food tube, lying behind the trachea. It is drawn here only to show why the epiglottis is needed: the pathways for food and for air cross in the pharynx.",
+          "ask": "Which tube lies just behind the trachea and carries food?"},
+        {"id": "lung-cartilage", "name": "Rings of cartilage", "layer": "airways", "at": [255.5, 244], "side": "right", "y": 160,
+          "note": "C-shaped rings of cartilage in the wall of the trachea and bronchi. They keep the airway open at all times, so that it does not collapse when the pressure inside falls during breathing in. The open side of the C faces the gullet, letting it bulge as food is swallowed.",
+          "ask": "What keeps the windpipe from collapsing when air is drawn in?"},
+        {"id": "lung-bronchus", "name": "Bronchus", "layer": "airways", "at": [276, 296], "side": "right", "y": 220,
+          "note": "One of the two branches of the trachea (plural: bronchi), one entering each lung. Like the trachea it is held open by cartilage and lined with mucus and cilia.",
+          "ask": "What is each of the two branches of the windpipe called?"},
+        {"id": "lung-bronchioles", "name": "Bronchioles", "layer": "airways", "at": [344, 344], "side": "right", "y": 290,
+          "note": "The many fine branches of a bronchus inside the lung, ending in the alveoli. The smallest have no cartilage; their walls have muscle, which can narrow them (as in asthma).",
+          "ask": "Which fine tubes carry air from a bronchus to the air sacs?"},
+        {"id": "lung-alveoli", "name": "Alveoli (air sacs)", "layer": "airways", "at": [384, 396], "side": "right", "y": 360,
+          "note": "The tiny thin-walled sacs at the ends of the bronchioles, each surrounded by blood capillaries. They are the respiratory surface: gaseous exchange between the air and the blood takes place here. The two lungs hold hundreds of millions of them. Their size is greatly exaggerated in this drawing.",
+          "ask": "Where in the lungs does gaseous exchange take place?"},
+        {"id": "lung-diaphragm", "name": "Diaphragm", "layer": "chest", "at": [352, 462], "side": "right", "y": 478,
+          "note": "The dome-shaped sheet of muscle that separates the chest (thorax) from the abdomen. When it contracts it flattens, increasing the volume of the chest so that air is drawn in; when it relaxes it returns to its dome shape and air is pushed out.",
+          "ask": "Which sheet of muscle flattens when you breathe in?"}
+      ]
+    },
+    {
+      "id": "alveolus",
+      "name": "An alveolus and gaseous exchange",
+      "caption": "One alveolus (air sac) in section, with a blood capillary running round it. Blood arrives low in oxygen (blue) and leaves rich in oxygen (red). Oxygen diffuses from the air into the blood; carbon dioxide diffuses from the blood into the air.",
+      "size": [500, 456],
+      "labels": {"left": 240, "right": 760, "offset": 250},
+      "layers": [
+        {"id": "alveolus", "name": "Alveolus"},
+        {"id": "capillary", "name": "Capillary wall"},
+        {"id": "blood", "name": "Blood"},
+        {"id": "gases", "name": "Movement of gases and blood", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "capillary", "part": "alveolus-capillary-wall", "fill": "cell", "tube": 34, "d": "M 44 40 C 40 130, 52 200, 65.8 267.5 A 187 187 0 0 0 434.2 267.5 C 448 200, 460 130, 456 40"},
+        {"layer": "capillary", "part": "alveolus-capillary-wall", "fill": "ink", "line": 1, "d": "M 64.4 302.5 L 58.3 304.8 M 97.1 323.3 L 102.8 320 M 98.7 362 L 93.7 366.1 M 136.5 370.2 L 140.7 365.2 M 151.3 406 L 148 411.7 M 189.6 400.9 L 191.9 394.7 M 215.7 429.5 L 214.6 435.9 M 250 411.5 L 250 405 M 284.3 429.5 L 285.4 435.9 M 310.4 400.9 L 308.1 394.7 M 348.8 406 L 352 411.7 M 363.5 370.2 L 359.3 365.2 M 401.3 362 L 406.3 366.1 M 402.9 323.3 L 397.2 320 M 435.6 302.5 L 441.7 304.8 M 423.8 265.6 L 417.4 264.5"},
+        {"layer": "capillary", "part": "alveolus-capillary-wall", "fill": "nucleus", "edge": false, "d": "M 78.5 339.1 A 4.4 2 240 1 0 74.1 331.5 A 4.4 2 240 1 0 78.5 339.1 Z M 88.6 298.4 A 4.4 2 250 1 0 85.6 290.2 A 4.4 2 250 1 0 88.6 298.4 Z M 124.5 391.5 A 4.4 2 220 1 0 117.7 385.9 A 4.4 2 220 1 0 124.5 391.5 Z M 120 349.9 A 4.4 2 230 1 0 114.4 343.1 A 4.4 2 230 1 0 120 349.9 Z M 185.5 425 A 4.4 2 200 1 0 177.3 422 A 4.4 2 200 1 0 185.5 425 Z M 167.1 387.4 A 4.4 2 210 1 0 159.5 383 A 4.4 2 210 1 0 167.1 387.4 Z M 254.4 435.6 A 4.4 2 180 1 0 245.6 435.6 A 4.4 2 180 1 0 254.4 435.6 Z M 224.2 406.6 A 4.4 2 190 1 0 215.6 405 A 4.4 2 190 1 0 224.2 406.6 Z M 322.7 422 A 4.4 2 160 1 0 314.5 425 A 4.4 2 160 1 0 322.7 422 Z M 284.4 405 A 4.4 2 170 1 0 275.8 406.6 A 4.4 2 170 1 0 284.4 405 Z M 382.3 385.9 A 4.4 2 140 1 0 375.5 391.5 A 4.4 2 140 1 0 382.3 385.9 Z M 340.5 383 A 4.4 2 150 1 0 332.9 387.4 A 4.4 2 150 1 0 340.5 383 Z M 425.9 331.5 A 4.4 2 120 1 0 421.5 339.1 A 4.4 2 120 1 0 425.9 331.5 Z M 385.6 343.1 A 4.4 2 130 1 0 380 349.9 A 4.4 2 130 1 0 385.6 343.1 Z M 448.4 265.5 A 4.4 2 100 1 0 446.8 274.1 A 4.4 2 100 1 0 448.4 265.5 Z M 414.4 290.2 A 4.4 2 110 1 0 411.4 298.4 A 4.4 2 110 1 0 414.4 290.2 Z"},
+        {"layer": "blood", "part": "alveolus-plasma", "fill": "plasma", "tube": 20, "d": "M 44 40 C 40 130, 52 200, 65.8 267.5 A 187 187 0 0 0 434.2 267.5 C 448 200, 460 130, 456 40"},
+        {"layer": "blood", "part": "alveolus-deoxygenated", "fill": "deoxygenated", "d": "M 36 96.7 A 7.5 7.5 0 1 0 51 96.7 A 7.5 7.5 0 1 0 36 96.7 Z M 41.2 166.6 A 7.5 7.5 0 1 0 56.2 166.6 A 7.5 7.5 0 1 0 41.2 166.6 Z M 50.3 226.6 A 7.5 7.5 0 1 0 65.3 226.6 A 7.5 7.5 0 1 0 50.3 226.6 Z M 73 314 A 7.5 7.5 0 1 0 88 314 A 7.5 7.5 0 1 0 73 314 Z M 99.2 355.2 A 7.5 7.5 0 1 0 114.2 355.2 A 7.5 7.5 0 1 0 99.2 355.2 Z M 135.2 388.2 A 7.5 7.5 0 1 0 150.2 388.2 A 7.5 7.5 0 1 0 135.2 388.2 Z"},
+        {"layer": "blood", "part": "alveolus-red-cell", "fill": "mixed", "d": "M 194.1 415.6 A 7.5 7.5 0 1 0 209.1 415.6 A 7.5 7.5 0 1 0 194.1 415.6 Z M 242.5 422 A 7.5 7.5 0 1 0 257.5 422 A 7.5 7.5 0 1 0 242.5 422 Z M 290.9 415.6 A 7.5 7.5 0 1 0 305.9 415.6 A 7.5 7.5 0 1 0 290.9 415.6 Z"},
+        {"layer": "blood", "part": "alveolus-oxygenated", "fill": "oxygenated", "d": "M 349.8 388.2 A 7.5 7.5 0 1 0 364.8 388.2 A 7.5 7.5 0 1 0 349.8 388.2 Z M 385.8 355.2 A 7.5 7.5 0 1 0 400.8 355.2 A 7.5 7.5 0 1 0 385.8 355.2 Z M 412 314 A 7.5 7.5 0 1 0 427 314 A 7.5 7.5 0 1 0 412 314 Z M 449 96.7 A 7.5 7.5 0 1 0 464 96.7 A 7.5 7.5 0 1 0 449 96.7 Z M 443.8 166.6 A 7.5 7.5 0 1 0 458.8 166.6 A 7.5 7.5 0 1 0 443.8 166.6 Z M 434.7 226.6 A 7.5 7.5 0 1 0 449.7 226.6 A 7.5 7.5 0 1 0 434.7 226.6 Z"},
+        {"layer": "alveolus", "part": "alveolus-air-space", "fill": "air", "d": "M 100 235 A 150 150 0 1 0 400 235 A 150 150 0 1 0 100 235 Z"},
+        {"layer": "alveolus", "part": "alveolus-air-space", "fill": "air", "edge": false, "d": "M 214.7 95.5 L 228 8 L 272 8 L 285.3 95.5 Z"},
+        {"layer": "alveolus", "part": "alveolus-moisture", "fill": "fluid", "line": 6, "d": "M 290.2 94.7 A 146 146 0 1 1 209.8 94.7"},
+        {"layer": "alveolus", "part": "alveolus-wall", "fill": "cell", "d": "M 290.2 73.9 A 166 166 0 0 1 344.6 98.6 L 335.5 111.8 A 150 150 0 0 0 286.3 89.5 Z M 344.6 98.6 A 166 166 0 0 1 386.8 141 L 373.6 150 A 150 150 0 0 0 335.5 111.8 Z M 386.8 141 A 166 166 0 0 1 411.2 195.5 L 395.7 199.3 A 150 150 0 0 0 373.6 150 Z M 411.2 195.5 A 166 166 0 0 1 414.8 255.2 L 398.9 253.3 A 150 150 0 0 0 395.7 199.3 Z M 414.8 255.2 A 166 166 0 0 1 396.9 312.3 L 382.7 304.8 A 150 150 0 0 0 398.9 253.3 Z M 396.9 312.3 A 166 166 0 0 1 360 359.3 L 349.4 347.3 A 150 150 0 0 0 382.7 304.8 Z M 360 359.3 A 166 166 0 0 1 308.8 390.2 L 303.1 375.3 A 150 150 0 0 0 349.4 347.3 Z M 308.8 390.2 A 166 166 0 0 1 250 401 L 250 385 A 150 150 0 0 0 303.1 375.3 Z M 250 401 A 166 166 0 0 1 191.2 390.2 L 196.9 375.3 A 150 150 0 0 0 250 385 Z M 191.2 390.2 A 166 166 0 0 1 140 359.3 L 150.6 347.3 A 150 150 0 0 0 196.9 375.3 Z M 140 359.3 A 166 166 0 0 1 103.1 312.3 L 117.3 304.8 A 150 150 0 0 0 150.6 347.3 Z M 103.1 312.3 A 166 166 0 0 1 85.2 255.2 L 101.1 253.3 A 150 150 0 0 0 117.3 304.8 Z M 85.2 255.2 A 166 166 0 0 1 88.8 195.5 L 104.3 199.3 A 150 150 0 0 0 101.1 253.3 Z M 88.8 195.5 A 166 166 0 0 1 113.2 141 L 126.4 150 A 150 150 0 0 0 104.3 199.3 Z M 113.2 141 A 166 166 0 0 1 155.4 98.6 L 164.5 111.8 A 150 150 0 0 0 126.4 150 Z M 155.4 98.6 A 166 166 0 0 1 209.8 73.9 L 213.7 89.5 A 150 150 0 0 0 164.5 111.8 Z"},
+        {"layer": "alveolus", "part": "alveolus-wall", "fill": "nucleus", "edge": false, "d": "M 309.7 88.6 A 6 3 24.375 1 0 320.7 93.6 A 6 3 24.375 1 0 309.7 88.6 Z M 357.8 119.2 A 6 3 45.125 1 0 366.2 127.8 A 6 3 45.125 1 0 357.8 119.2 Z M 391.7 164.9 A 6 3 65.875 1 0 396.7 175.9 A 6 3 65.875 1 0 391.7 164.9 Z M 407.3 219.7 A 6 3 86.625 1 0 408.1 231.7 A 6 3 86.625 1 0 407.3 219.7 Z M 402.6 276.5 A 6 3 107.375 1 0 399 287.9 A 6 3 107.375 1 0 402.6 276.5 Z M 378 327.8 A 6 3 128.125 1 0 370.6 337.2 A 6 3 128.125 1 0 378 327.8 Z M 336.8 367.2 A 6 3 148.875 1 0 326.6 373.4 A 6 3 148.875 1 0 336.8 367.2 Z M 284.4 389.3 A 6 3 169.625 1 0 272.6 391.5 A 6 3 169.625 1 0 284.4 389.3 Z M 227.4 391.5 A 6 3 190.375 1 0 215.6 389.3 A 6 3 190.375 1 0 227.4 391.5 Z M 173.4 373.4 A 6 3 211.125 1 0 163.2 367.2 A 6 3 211.125 1 0 173.4 373.4 Z M 129.4 337.2 A 6 3 231.875 1 0 122 327.8 A 6 3 231.875 1 0 129.4 337.2 Z M 101 287.9 A 6 3 252.625 1 0 97.4 276.5 A 6 3 252.625 1 0 101 287.9 Z M 91.9 231.7 A 6 3 273.375 1 0 92.7 219.7 A 6 3 273.375 1 0 91.9 231.7 Z M 103.3 175.9 A 6 3 294.125 1 0 108.3 164.9 A 6 3 294.125 1 0 103.3 175.9 Z M 133.8 127.8 A 6 3 314.875 1 0 142.2 119.2 A 6 3 314.875 1 0 133.8 127.8 Z M 179.3 93.6 A 6 3 335.625 1 0 190.3 88.6 A 6 3 335.625 1 0 179.3 93.6 Z"},
+        {"layer": "alveolus", "part": "alveolus-bronchiole", "fill": "lining", "d": "M 213.7 89.5 L 228 8 L 214 8 L 209.8 73.9 Z"},
+        {"layer": "alveolus", "part": "alveolus-bronchiole", "fill": "lining", "d": "M 286.3 89.5 L 272 8 L 286 8 L 290.2 73.9 Z"}
+      ],
+      "flows": [
+        {"layer": "gases", "fill": "ink", "d": "M 243 16 L 243 96"},
+        {"layer": "gases", "fill": "ink", "d": "M 257 96 L 257 20"},
+        {"layer": "gases", "fill": "oxygenated", "d": "M 264.5 338 L 297.6 412.7"},
+        {"layer": "gases", "fill": "oxygenated", "d": "M 298.8 326.8 L 355.5 385.7"},
+        {"layer": "gases", "fill": "deoxygenated", "d": "M 126.9 371.7 L 189.2 321.8"},
+        {"layer": "gases", "fill": "deoxygenated", "d": "M 181.1 405.6 L 222.6 337.4"},
+        {"layer": "gases", "fill": "ink", "d": "M 20 70 C 18 150, 28 210, 39.7 279.7"},
+        {"layer": "gases", "fill": "ink", "d": "M 460.3 279.7 C 472 210, 482 150, 480 70"}
+      ],
+      "words": [
+        {"layer": "gases", "at": [280.1, 317.7], "text": "O₂"},
+        {"layer": "gases", "at": [211.4, 314.1], "text": "CO₂"}
+      ],
+      "parts": [
+        {"id": "alveolus-bronchiole", "name": "End of a bronchiole", "layer": "alveolus", "at": [221, 42], "side": "left", "y": 34,
+          "note": "The finest branch of the airway, opening into the alveolus. Breathing in brings fresh air rich in oxygen down it, and breathing out carries away air that has gained carbon dioxide. This ventilation keeps the concentration of oxygen in the alveolus high and of carbon dioxide low.",
+          "ask": "Through which tube does air enter and leave the air sac?"},
+        {"id": "alveolus-moisture", "name": "Film of moisture", "layer": "alveolus", "at": [124, 161], "side": "left", "y": 118,
+          "note": "A thin layer of water lining the alveolus. Oxygen from the air dissolves in it before diffusing through the wall into the blood: a respiratory surface must be moist. Water evaporates from it, which is why breathed-out air is saturated with water vapour.",
+          "ask": "In what does oxygen dissolve before it diffuses into the blood?"},
+        {"id": "alveolus-deoxygenated", "name": "Deoxygenated blood", "layer": "blood", "at": [44, 206], "side": "left", "y": 206,
+          "note": "Blood arriving from the pulmonary artery. It has come from the tissues of the body through the right side of the heart, so it is low in oxygen and high in carbon dioxide. It is drawn blue by convention; it is really dark red.",
+          "ask": "What kind of blood does the pulmonary artery bring to the air sacs?"},
+        {"id": "alveolus-capillary-wall", "name": "Wall of the capillary", "layer": "capillary", "at": [96, 364.2], "side": "left", "y": 352,
+          "note": "A single layer of thin, flat cells (endothelium). With the wall of the alveolus it makes a barrier only two cells thick, so the gases have a very short distance to diffuse. The capillary is so narrow that red blood cells pass in single file, slowly and close to the air.",
+          "ask": "Which single layer of cells encloses the blood beside the air sac?"},
+        {"id": "alveolus-wall", "name": "Wall of the alveolus", "layer": "alveolus", "at": [381, 146.6], "side": "right", "y": 92,
+          "note": "A single layer of thin, flattened cells (squamous epithelium). Being one cell thick, it gives oxygen and carbon dioxide a very short diffusion distance between the air and the blood.",
+          "ask": "Which layer, one cell thick, separates the air from the capillary?"},
+        {"id": "alveolus-oxygenated", "name": "Oxygenated blood", "layer": "blood", "at": [456, 206], "side": "right", "y": 150,
+          "note": "Blood leaving for the pulmonary vein, which takes it to the left side of the heart to be pumped round the body. It is rich in oxygen, carried as oxyhaemoglobin in the red blood cells, and has lost much of its carbon dioxide.",
+          "ask": "What kind of blood leaves the air sacs for the pulmonary vein?"},
+        {"id": "alveolus-air-space", "name": "Air space", "layer": "alveolus", "at": [300, 190], "side": "right", "y": 208,
+          "note": "The air inside the alveolus. It has a higher concentration of oxygen and a lower concentration of carbon dioxide than the blood arriving in the capillary, so oxygen diffuses into the blood and carbon dioxide diffuses out, each down its own concentration gradient.",
+          "ask": "Which region holds the highest concentration of oxygen in this drawing?"},
+        {"id": "alveolus-plasma", "name": "Blood plasma", "layer": "blood", "at": [407.7, 335.5], "side": "right", "y": 300,
+          "note": "The liquid part of the blood. Most carbon dioxide is carried in the plasma as hydrogencarbonate ions (some is carried by haemoglobin and a little is dissolved); in the lungs it is released as carbon dioxide gas, which diffuses into the alveolus.",
+          "ask": "Which part of the blood carries most of the carbon dioxide?"},
+        {"id": "alveolus-red-cell", "name": "Red blood cell", "layer": "blood", "at": [250, 422], "side": "right", "y": 426,
+          "note": "Contains haemoglobin. Oxygen diffusing in from the alveolus combines with it to form oxyhaemoglobin, which is how nearly all the oxygen is carried; in the tissues the oxyhaemoglobin gives the oxygen up again. Its biconcave shape gives a large surface area for taking up oxygen.",
+          "ask": "Which cell carries oxygen as oxyhaemoglobin?"}
+      ]
+    }
+  ],
+  "credits": []
+}

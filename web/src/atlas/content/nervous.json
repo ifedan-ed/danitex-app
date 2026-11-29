@@ -1,0 +1,1042 @@
+{
+  "format": 1,
+  "id": "nervous",
+  "version": "2026-11-12.2",
+  "name": "Nervous system",
+  "summary": "The brain, the spinal cord and the nerves: how impulses are carried by neurones, passed across synapses and turned into reflex and voluntary actions.",
+  "guide": {
+    "sections": [
+      {
+        "id": "coordination",
+        "title": "How the body keeps its parts working together",
+        "cards": [
+          {
+            "title": "Two ways the body coordinates its parts",
+            "text": "Coordination is the working together of the parts of the body. Animals coordinate in two ways: by the nervous system, which sends impulses along nerves, and by the endocrine system, which sends hormones in the blood."
+          },
+          {
+            "title": "The central and the peripheral nervous system",
+            "text": "The nervous system has two parts. The central nervous system (CNS) is the brain and the spinal cord. The peripheral nervous system is the nerves that join the CNS to every part of the body: 12 pairs of cranial nerves from the brain and 31 pairs of spinal nerves from the spinal cord.",
+            "links": [
+              {
+                "words": "spinal cord",
+                "part": "brain-spinal-cord"
+              },
+              {
+                "words": "spinal nerves",
+                "part": "reflex-spinal-nerve"
+              }
+            ]
+          },
+          {
+            "title": "From stimulus to response",
+            "text": "The work of the nervous system is to detect stimuli by receptors and carry impulses to the CNS. There the impulses are interpreted, and impulses are carried out to the effectors (muscles and glands), which respond.",
+            "links": [
+              {
+                "words": "receptors",
+                "part": "neurone-receptor"
+              },
+              {
+                "words": "effectors",
+                "part": "reflex-effector"
+              },
+              {
+                "words": "muscles",
+                "part": "neurone-muscle"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "What makes up the peripheral nervous system?",
+            "options": [
+              "the brain and the spinal cord",
+              "12 pairs of cranial nerves and 31 pairs of spinal nerves",
+              "the cerebrum and the cerebellum",
+              "the endocrine glands"
+            ],
+            "answer": 1,
+            "why": "The brain and spinal cord are the central nervous system; the peripheral nervous system is the nerves joining them to the rest of the body."
+          }
+        ]
+      },
+      {
+        "id": "neurones",
+        "title": "Neurones: the cells that carry the messages",
+        "cards": [
+          {
+            "title": "The parts of a neurone",
+            "text": "The unit of the nervous system is the neurone (nerve cell): a cell body with its nucleus, and long fibres. Dendrites (and the dendron) carry impulses towards the cell body; the axon carries them away.",
+            "links": [
+              {
+                "words": "cell body",
+                "part": "neurone-cell-body"
+              },
+              {
+                "words": "nucleus",
+                "part": "neurone-nucleus"
+              },
+              {
+                "words": "Dendrites",
+                "part": "neurone-dendrites"
+              },
+              {
+                "words": "dendron",
+                "part": "neurone-dendron"
+              },
+              {
+                "words": "axon",
+                "part": "neurone-axon"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "In a labelled drawing of a neurone, show the direction of the impulse with arrows: towards the cell body along the dendron, away from it along the axon."
+            }
+          },
+          {
+            "title": "The myelin sheath and its gaps",
+            "text": "Most long fibres have a myelin sheath, made by Schwann cells. The sheath is broken at the nodes of Ranvier, and the axon ends in fine branches, the axon terminals.",
+            "links": [
+              {
+                "words": "myelin sheath",
+                "part": "neurone-myelin"
+              },
+              {
+                "words": "Schwann cells",
+                "part": "neurone-schwann"
+              },
+              {
+                "words": "nodes of Ranvier",
+                "part": "neurone-node"
+              },
+              {
+                "words": "axon terminals",
+                "part": "neurone-terminals"
+              }
+            ]
+          },
+          {
+            "title": "Sensory and motor neurones",
+            "text": "There are three kinds of neurone. A sensory neurone, or afferent neurone, carries impulses from a receptor to the CNS; its cell body lies on a side branch, in a ganglion. A motor neurone, or efferent neurone, carries impulses from the CNS to an effector; its cell body is in the CNS.",
+            "links": [
+              {
+                "words": "sensory neurone",
+                "part": "reflex-sensory-neurone"
+              },
+              {
+                "words": "ganglion",
+                "part": "reflex-ganglion"
+              },
+              {
+                "words": "motor neurone",
+                "part": "reflex-motor-neurone"
+              }
+            ]
+          },
+          {
+            "title": "The relay neurone, and what a nerve is",
+            "text": "A relay neurone (also called an intermediate, association or connector neurone) lies wholly inside the CNS and links sensory and motor neurones. A nerve is a bundle of nerve fibres in a sheath. It may be sensory, motor or, like the spinal nerves, mixed.",
+            "links": [
+              {
+                "words": "relay neurone",
+                "part": "reflex-relay-neurone"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which neurone has its cell body in a ganglion outside the central nervous system?",
+            "options": [
+              "Motor neurone",
+              "Relay neurone",
+              "Sensory neurone"
+            ],
+            "answer": 2,
+            "why": "The sensory neurone’s cell body lies on a side branch in a ganglion (the dorsal root ganglion); motor and relay neurones have theirs in the CNS."
+          },
+          {
+            "ask": "Which part of a neurone carries impulses away from the cell body?",
+            "options": [
+              "axon",
+              "dendron",
+              "dendrites",
+              "node of Ranvier"
+            ],
+            "answer": 0,
+            "why": "Dendrites and the dendron carry impulses towards the cell body; the axon carries them away."
+          }
+        ]
+      },
+      {
+        "id": "impulses-and-synapses",
+        "title": "How a message travels, and how it crosses a gap",
+        "cards": [
+          {
+            "title": "What a nerve impulse is",
+            "text": "A nerve impulse is a wave of electrical change that travels along the membrane of a nerve fibre, started by a stimulus at a receptor. It travels in one direction along a fibre, fast in myelinated fibres: up to about 100 m per second."
+          },
+          {
+            "title": "A stronger stimulus means more impulses, not bigger",
+            "text": "An impulse is the same size however strong the stimulus is. A stronger stimulus sends more impulses each second, not bigger ones."
+          },
+          {
+            "title": "At a synapse the neurones do not touch",
+            "text": "A synapse is the junction between two neurones, or between a neurone and an effector, as at a motor end plate. The two do not touch: a narrow gap, the synaptic cleft, lies between them.",
+            "links": [
+              {
+                "words": "motor end plate",
+                "part": "neurone-end-plates"
+              },
+              {
+                "words": "synaptic cleft",
+                "part": "synapse-cleft"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Neurones do not touch at a synapse. The impulse is carried across the cleft by a chemical, not passed on as electricity."
+            }
+          },
+          {
+            "title": "How the impulse crosses the cleft",
+            "text": "An impulse reaching the synaptic knob makes vesicles release a chemical transmitter (a neurotransmitter such as acetylcholine). The transmitter diffuses across the cleft and starts an impulse in the next neurone. An enzyme then breaks the transmitter down. Mitochondria in the knob supply the energy for making more.",
+            "links": [
+              {
+                "words": "synaptic knob",
+                "part": "synapse-knob"
+              },
+              {
+                "words": "vesicles",
+                "part": "synapse-vesicle"
+              },
+              {
+                "words": "neurotransmitter",
+                "part": "synapse-transmitter"
+              },
+              {
+                "words": "Mitochondria",
+                "part": "synapse-mitochondrion"
+              }
+            ]
+          },
+          {
+            "title": "Why impulses cross a synapse one way only",
+            "text": "Only the knob holds the transmitter, and only the next neurone has receptors for it, at the receptor sites on its postsynaptic membrane. So impulses cross a synapse in one direction only, and travel the right way round the body. Synapses also allow impulses from many neurones to be combined, and they are where many drugs act.",
+            "links": [
+              {
+                "words": "receptor sites",
+                "part": "synapse-receptors"
+              },
+              {
+                "words": "postsynaptic membrane",
+                "part": "synapse-post-membrane"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why does an impulse cross a synapse in one direction only?",
+            "options": [
+              "The synaptic cleft is wider on one side",
+              "Only the synaptic knob releases transmitter and only the next neurone has receptors for it",
+              "The myelin sheath stops it going back",
+              "Impulses always travel towards the brain"
+            ],
+            "answer": 1,
+            "why": "The transmitter is held only in the knob, and only the postsynaptic membrane has receptors for it, so the message can only go forward."
+          },
+          {
+            "ask": "What does a strong stimulus on a receptor produce, compared with a weak one?",
+            "options": [
+              "bigger impulses",
+              "impulses in both directions along the fibre",
+              "more impulses each second, each the same size"
+            ],
+            "answer": 2,
+            "why": "An impulse is always the same size; a stronger stimulus sends more of them each second."
+          }
+        ]
+      },
+      {
+        "id": "brain",
+        "title": "The brain: three regions and what each controls",
+        "cards": [
+          {
+            "title": "Forebrain, midbrain and hindbrain",
+            "text": "The brain has three main regions: the forebrain, the midbrain and the hindbrain. The midbrain links the fore- and hindbrain and holds the reflex centres of sight and hearing. The whole brain lies in the cranium, wrapped in three membranes, the meninges.",
+            "links": [
+              {
+                "words": "midbrain",
+                "part": "brain-midbrain"
+              },
+              {
+                "words": "cranium",
+                "part": "brain-cranium"
+              },
+              {
+                "words": "meninges",
+                "part": "brain-meninges"
+              }
+            ]
+          },
+          {
+            "title": "The cerebrum: thought, memory and choice",
+            "text": "The forebrain holds the cerebrum, the largest part of the brain. It is the seat of intelligence, memory and thought, it starts voluntary actions, and the senses are felt there. Its two halves are joined by the corpus callosum, a band of nerve fibres.",
+            "links": [
+              {
+                "words": "cerebrum",
+                "part": "brain-cerebrum"
+              },
+              {
+                "words": "corpus callosum",
+                "part": "brain-corpus-callosum"
+              }
+            ]
+          },
+          {
+            "title": "The thalamus relays; the hypothalamus regulates",
+            "text": "The forebrain also holds the thalamus, the relay of sensory impulses to the cerebrum, and below it the hypothalamus. The hypothalamus controls body temperature, thirst, hunger and water balance, and it controls the pituitary gland beneath it.",
+            "links": [
+              {
+                "words": "thalamus",
+                "part": "brain-thalamus"
+              },
+              {
+                "words": "hypothalamus",
+                "part": "brain-hypothalamus"
+              },
+              {
+                "words": "pituitary gland",
+                "part": "brain-pituitary"
+              }
+            ]
+          },
+          {
+            "title": "The cerebellum: balance and smooth movement",
+            "text": "The hindbrain holds the cerebellum, at the back of the head below the cerebrum. It controls balance and posture and the coordination of muscular movement, so that a movement is smooth and exact.",
+            "links": [
+              {
+                "words": "cerebellum",
+                "part": "brain-cerebellum"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Do not confuse the cerebellum with the cerebrum. Balance and the coordination of movement belong to the cerebellum; thought and voluntary action to the cerebrum."
+            }
+          },
+          {
+            "title": "Pons and medulla: breathing and heartbeat",
+            "text": "The pons is a bridge of fibres in the hindbrain; it helps control breathing. The medulla oblongata, which joins the brain to the spinal cord, controls the heartbeat, breathing and blood pressure. It is also the centre of reflexes such as swallowing, coughing, sneezing and vomiting.",
+            "links": [
+              {
+                "words": "pons",
+                "part": "brain-pons"
+              },
+              {
+                "words": "medulla oblongata",
+                "part": "brain-medulla"
+              }
+            ]
+          },
+          {
+            "title": "Grey matter and white matter change places",
+            "text": "Grey matter is mostly cell bodies; white matter is fibres, white with their myelin. In the brain the grey matter is outside and the white matter inside. In the spinal cord it is the other way round: the grey matter lies in the middle, round the central canal, with the white matter outside it.",
+            "links": [
+              {
+                "words": "Grey matter",
+                "part": "reflex-grey-matter"
+              },
+              {
+                "words": "white matter",
+                "part": "reflex-white-matter"
+              },
+              {
+                "words": "central canal",
+                "part": "reflex-central-canal"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "A person has lost balance and cannot make smooth, exact movements. Which part of the brain is most likely damaged?",
+            "options": [
+              "cerebrum",
+              "cerebellum",
+              "medulla oblongata",
+              "hypothalamus"
+            ],
+            "answer": 1,
+            "why": "The cerebellum controls balance, posture and the coordination of muscular movement."
+          },
+          {
+            "ask": "Which part of the brain controls the heartbeat, breathing and blood pressure?",
+            "options": [
+              "Thalamus",
+              "Corpus callosum",
+              "Cerebrum",
+              "Medulla oblongata"
+            ],
+            "answer": 3,
+            "why": "The medulla oblongata holds the centres for the heartbeat, breathing and blood pressure, and for reflexes such as coughing and vomiting."
+          }
+        ]
+      },
+      {
+        "id": "ventricles",
+        "title": "The spaces inside the brain, and the fluid that fills them",
+        "cards": [
+          {
+            "title": "The ventricles: cavities inside the brain",
+            "text": "Inside the brain are cavities called ventricles: two lateral ventricles, one in each half of the cerebrum, and a third ventricle in the middle of the forebrain. A narrow channel, the cerebral aqueduct, runs through the midbrain to the fourth ventricle, between the cerebellum and the pons and medulla. The fourth ventricle continues down the spinal cord as its central canal.",
+            "links": [
+              {
+                "words": "lateral ventricles",
+                "part": "brain-lateral-ventricle"
+              },
+              {
+                "words": "third ventricle",
+                "part": "brain-third-ventricle"
+              },
+              {
+                "words": "cerebral aqueduct",
+                "part": "brain-cerebral-aqueduct"
+              },
+              {
+                "words": "fourth ventricle",
+                "part": "brain-fourth-ventricle"
+              }
+            ]
+          },
+          {
+            "title": "Where cerebrospinal fluid comes from and goes",
+            "text": "The ventricles are filled with cerebrospinal fluid, a clear, watery fluid made from the blood by networks of capillaries in the ventricles. It flows through the ventricles and out round the brain and spinal cord, in the space between the meninges. From there it passes back into the blood.",
+            "links": [
+              {
+                "words": "meninges",
+                "part": "brain-meninges"
+              }
+            ]
+          },
+          {
+            "title": "What cerebrospinal fluid does",
+            "text": "Cerebrospinal fluid cushions the brain and spinal cord against shocks, like a water jacket round them. It also carries food and oxygen to the nerve cells and removes their wastes.",
+            "callout": {
+              "kind": "tip",
+              "text": "Give the functions as the exams want them: it protects against shock, supplies food and oxygen, and removes wastes."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these is a function of cerebrospinal fluid?",
+            "options": [
+              "It carries impulses from the brain to the spinal cord",
+              "It makes the myelin sheath of nerve fibres",
+              "It cushions the brain and spinal cord against shocks",
+              "It carries hormones from the pituitary gland"
+            ],
+            "answer": 2,
+            "why": "Cerebrospinal fluid absorbs shocks, brings food and oxygen to the nerve cells and takes their wastes away; it carries no impulses."
+          },
+          {
+            "ask": "What does the cerebral aqueduct join?",
+            "options": [
+              "the third ventricle to the fourth ventricle",
+              "the two lateral ventricles to each other",
+              "the fourth ventricle to the central canal"
+            ],
+            "answer": 0,
+            "why": "The aqueduct runs through the midbrain from the third ventricle to the fourth, which continues as the central canal of the spinal cord."
+          }
+        ]
+      },
+      {
+        "id": "reflex-and-voluntary",
+        "title": "Reflex actions and the actions we choose",
+        "cards": [
+          {
+            "title": "A reflex action is fast and made without thinking",
+            "text": "A reflex action is a rapid, automatic response to a stimulus, made without thinking. Examples are removing the hand from a hot object, the knee jerk, blinking when something comes near the eye, the narrowing of the pupil in bright light, sneezing and coughing."
+          },
+          {
+            "title": "The path of a reflex arc",
+            "text": "The path of the impulse in a reflex is the reflex arc: stimulus → receptor → sensory neurone → relay neurone → motor neurone → effector → response. The sensory neurone enters the spinal cord by the dorsal root, and the motor neurone leaves it by the ventral root.",
+            "links": [
+              {
+                "words": "receptor",
+                "part": "reflex-receptor"
+              },
+              {
+                "words": "sensory neurone",
+                "part": "reflex-sensory-neurone"
+              },
+              {
+                "words": "relay neurone",
+                "part": "reflex-relay-neurone"
+              },
+              {
+                "words": "motor neurone",
+                "part": "reflex-motor-neurone"
+              },
+              {
+                "words": "effector",
+                "part": "reflex-effector"
+              },
+              {
+                "words": "dorsal root",
+                "part": "reflex-dorsal-root"
+              },
+              {
+                "words": "ventral root",
+                "part": "reflex-ventral-root"
+              }
+            ]
+          },
+          {
+            "title": "Why the hand moves before the pain is felt",
+            "text": "In a reflex the impulse need not reach the brain first, so the response is fast and protects the body. The brain is informed afterwards, which is why the pain is felt after the hand has moved.",
+            "callout": {
+              "kind": "mistake",
+              "text": "The brain does not make a spinal reflex. The spinal cord makes the response; the brain only learns of it afterwards."
+            }
+          },
+          {
+            "title": "Spinal reflexes and cranial reflexes",
+            "text": "Reflexes through the spinal cord, such as the knee jerk, are spinal reflexes. Those through the brain, such as blinking and the pupil reflex, are cranial reflexes."
+          },
+          {
+            "title": "A voluntary action is chosen, and slower",
+            "text": "A voluntary action is one we choose to make, under the control of the cerebrum: writing, walking, talking, picking up a pen. It is slower than a reflex, because the impulse must reach the brain and be acted on there, and it can be learned and changed."
+          },
+          {
+            "title": "A conditioned reflex is learned by experience",
+            "text": "A conditioned reflex is a reflex learned by experience, in which a new stimulus comes to cause the response. Pavlov's dog, which had heard a bell each time it was fed, came to salivate at the bell alone. Learning to ride a bicycle or to type makes actions that were voluntary become nearly automatic."
+          }
+        ],
+        "check": [
+          {
+            "ask": "In a spinal reflex arc, which neurone lies wholly inside the spinal cord?",
+            "options": [
+              "sensory neurone",
+              "motor neurone",
+              "relay neurone"
+            ],
+            "answer": 2,
+            "why": "The relay neurone is wholly within the CNS, joining the sensory neurone to the motor neurone in the grey matter."
+          },
+          {
+            "ask": "Which of these is a conditioned reflex?",
+            "options": [
+              "A dog salivating at the sound of a bell it has learned to link with food",
+              "Blinking when dust comes near the eye",
+              "Removing the hand from a hot pan",
+              "The knee jerk"
+            ],
+            "answer": 0,
+            "why": "A conditioned reflex is learned: a new stimulus, the bell, comes to cause a response, salivating, that food caused before."
+          }
+        ]
+      },
+      {
+        "id": "autonomic",
+        "title": "The autonomic system: the organs’ own control",
+        "cards": [
+          {
+            "title": "The autonomic system works the internal organs",
+            "text": "The autonomic nervous system is the part of the peripheral nervous system that controls involuntary actions of internal organs: the heart, the smooth muscle of the gut and blood vessels, the glands. It has two parts that work against each other, the sympathetic and the parasympathetic systems."
+          },
+          {
+            "title": "Sympathetic: ready for fight or flight",
+            "text": "The sympathetic system prepares the body for action (fight or flight). It speeds up the heartbeat and breathing, widens the pupils and the bronchioles, raises blood sugar and slows digestion.",
+            "callout": {
+              "kind": "tip",
+              "text": "The sympathetic system’s effects are much the same as those of adrenaline, which is why both are tied to fight or flight."
+            }
+          },
+          {
+            "title": "Parasympathetic: calm at rest",
+            "text": "The parasympathetic system calms the body at rest. It slows the heartbeat, narrows the pupils and speeds up digestion."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which is an effect of the sympathetic nervous system?",
+            "options": [
+              "Slowing of the heartbeat",
+              "Narrowing of the pupils",
+              "Speeding up of digestion",
+              "Widening of the bronchioles"
+            ],
+            "answer": 3,
+            "why": "The sympathetic system readies the body for action: faster heartbeat and breathing, wider pupils and bronchioles, slower digestion."
+          }
+        ]
+      },
+      {
+        "id": "nerves-hormones-harm",
+        "title": "Nerves against hormones, and what harms the nerves",
+        "cards": [
+          {
+            "title": "Nervous and hormonal messages compared",
+            "text": "Nervous messages are electrical impulses along nerves: very fast, short-lived and sent to one exact place. Hormonal messages are chemicals carried in the blood: slower, longer-lasting and reaching many organs. The hypothalamus and the pituitary gland join the two systems.",
+            "links": [
+              {
+                "words": "hypothalamus",
+                "part": "brain-hypothalamus"
+              },
+              {
+                "words": "pituitary gland",
+                "part": "brain-pituitary"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "Set out the comparison point by point, each feature of nervous control beside the same feature of hormonal control."
+            }
+          },
+          {
+            "title": "Drugs that WAEC and NECO ask about",
+            "text": "The nervous system is harmed by drugs and diseases. Alcohol and sedatives slow the reactions. Stimulants and hard drugs (cocaine, heroin, Indian hemp) cause dependence and damage the brain."
+          },
+          {
+            "title": "Meningitis and poliomyelitis",
+            "text": "Meningitis is an infection of the meninges. Poliomyelitis, caused by a virus, damages the motor neurones of the spinal cord and causes paralysis.",
+            "links": [
+              {
+                "words": "motor neurones",
+                "part": "reflex-motor-neurone"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Poliomyelitis causes paralysis. What does its virus damage?",
+            "options": [
+              "meninges round the brain",
+              "motor neurones of the spinal cord",
+              "cerebellum",
+              "receptors of the skin"
+            ],
+            "answer": 1,
+            "why": "With its motor neurones destroyed, a muscle gets no impulses and cannot contract."
+          },
+          {
+            "ask": "Which is true of hormonal coordination but not of nervous coordination?",
+            "options": [
+              "Its messages are electrical impulses",
+              "Its effects are short-lived",
+              "Its messages travel in the blood and reach many organs",
+              "Its messages go to one exact place"
+            ],
+            "answer": 2,
+            "why": "Hormones are chemicals carried in the blood: slower, longer-lasting and reaching many organs."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "coordination",
+        "means": "The working together of the parts of the body, so that they respond to stimuli as one; in animals it is done by the nervous and endocrine systems."
+      },
+      {
+        "term": "stimulus",
+        "means": "A change in the surroundings or inside the body (light, heat, touch, sound) that is detected by a receptor and brings about a response. Plural: stimuli."
+      },
+      {
+        "term": "afferent",
+        "means": "Carrying impulses towards the central nervous system; afferent neurones are sensory neurones."
+      },
+      {
+        "term": "efferent",
+        "means": "Carrying impulses away from the central nervous system, out to the effectors; efferent neurones are motor neurones."
+      },
+      {
+        "term": "myelinated",
+        "means": "Covered by a myelin sheath, the fatty covering of a nerve fibre that insulates it and speeds up the impulse."
+      },
+      {
+        "term": "acetylcholine",
+        "means": "The chemical transmitter released at many synapses and at motor end plates; it is broken down by an enzyme (cholinesterase) once it has acted."
+      },
+      {
+        "term": "involuntary",
+        "means": "Done without the will or control of the person, as the beating of the heart or the movement of food along the gut."
+      },
+      {
+        "term": "conditioned reflex",
+        "means": "A reflex learned by experience, in which a stimulus that once had nothing to do with the response comes to cause it."
+      },
+      {
+        "term": "cerebrospinal fluid",
+        "means": "The clear fluid that fills the ventricles of the brain and the central canal, and surrounds the brain and spinal cord between the meninges."
+      },
+      {
+        "term": "sedative",
+        "means": "A drug that calms a person and slows the working of the nervous system, such as a sleeping tablet; misused, it can cause dependence."
+      },
+      {
+        "term": "stimulant",
+        "means": "A drug that speeds up the working of the nervous system and makes a person more alert, such as caffeine or cocaine."
+      },
+      {
+        "term": "dependence",
+        "means": "The state of a person whose body or mind has come to need a drug, so that stopping it brings unpleasant withdrawal symptoms."
+      },
+      {
+        "term": "meningitis",
+        "means": "Inflammation of the meninges, the membranes round the brain and spinal cord, caused by an infection with bacteria or a virus."
+      },
+      {
+        "term": "poliomyelitis",
+        "means": "A disease caused by the polio virus, which destroys motor neurones in the spinal cord and can leave muscles paralysed; it is prevented by vaccination."
+      },
+      {
+        "term": "paralysis",
+        "means": "Loss of the power to move a part of the body, because its muscles no longer receive impulses from motor neurones."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "brain-section",
+      "name": "The brain, in section",
+      "caption": "The right half of the brain seen from the middle, cut down its length, with the front of the head on the left. The cerebrum is cut through the corpus callosum; the brainstem (midbrain, pons, medulla) runs down into the spinal cord, with the cerebellum behind it. Inside, the ventricles hold cerebrospinal fluid, which flows from the lateral ventricle through the third ventricle, the cerebral aqueduct and the fourth ventricle, out into the space between the meninges and down the central canal of the spinal cord.",
+      "size": [500, 460],
+      "labels": {"left": 240, "right": 760, "offset": 250},
+      "layers": [
+        {"id": "skull", "name": "Cranium and meninges"},
+        {"id": "cerebrum", "name": "Cerebrum"},
+        {"id": "deep", "name": "Corpus callosum, thalamus, hypothalamus, pituitary"},
+        {"id": "stem", "name": "Brainstem, cerebellum, spinal cord"},
+        {"id": "ventricles", "name": "Ventricles and cerebrospinal fluid"},
+        {"id": "csf-flow", "name": "Flow of cerebrospinal fluid", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "skull", "part": "brain-cranium", "fill": "bone", "d": "M 62.9 288.6 C 63.5 273.4, 49.8 227.3, 49 199.8 C 48.2 172.3, 48.9 145.9, 58.3 123.5 C 67.7 101.1, 83.2 80.8, 105.2 65.3 C 127.2 49.9, 162.5 37.6, 190.2 30.7 C 217.9 23.8, 243.8 22.7, 271.6 24 C 299.3 25.3, 331.1 28.4, 356.7 38.4 C 382.3 48.4, 407.9 65.1, 425.4 84.1 C 442.8 103.1, 454.4 128.5, 461.4 152.5 C 468.3 176.5, 467 205.1, 467 228 C 467 250.9, 465.6 270.8, 461.2 290 C 456.8 309.1, 450.7 328.5, 440.6 342.8 C 430.6 357.1, 416.1 368.5, 401 376 C 385.9 383.4, 357.8 382.4, 350 387.2 C 342.2 392, 344.2 404, 354 404.8 C 363.8 405.6, 392.1 400.6, 409 392 C 425.9 383.5, 443.7 369.5, 455.4 353.2 C 467 336.9, 473.8 314.9, 478.8 294 C 483.7 273.2, 485 252.4, 485 228 C 485 203.6, 486.4 173.5, 478.6 147.5 C 470.9 121.5, 457.9 92.9, 438.6 71.9 C 419.4 50.9, 391 32.6, 363.3 21.6 C 335.6 10.6, 302 7.4, 272.4 6 C 242.8 4.6, 215.4 5.8, 185.8 13.3 C 156.2 20.7, 118.8 33.5, 94.8 50.7 C 70.8 67.9, 52.3 91.6, 41.7 116.5 C 31.1 141.4, 30.4 171.1, 31 200.2 C 31.6 229.4, 39.8 276.6, 45.1 291.4 C 50.4 306.1, 62.2 303.9, 62.9 288.6 Z"},
+        {"layer": "skull", "part": "brain-cranium", "fill": "bone", "d": "M 46.1 292.2 C 54.3 297, 80.2 305.4, 99 308.4 C 117.7 311.5, 142 311.5, 158.4 310.5 C 174.8 309.5, 191.3 305.8, 197.3 302.4 C 203.4 298.9, 201.3 290.4, 194.7 289.6 C 188 288.8, 173.2 296.5, 157.6 297.5 C 142 298.5, 119 298.5, 101 295.6 C 83.1 292.6, 59.1 280.3, 49.9 279.8 C 40.8 279.2, 37.9 287.4, 46.1 292.2 Z"},
+        {"layer": "skull", "fill": "clear-fluid", "edge": false, "d": "M 66 288 C 60.8 272.3, 53.5 227.2, 53 200 C 52.5 172.8, 53.5 147, 63 125 C 72.5 103, 88.5 83, 110 68 C 131.5 53, 165 41.7, 192 35 C 219 28.3, 244.7 26.7, 272 28 C 299.3 29.3, 330.8 33, 356 43 C 381.2 53, 406 69.5, 423 88 C 440 106.5, 451.2 130.7, 458 154 C 464.8 177.3, 464 205.3, 464 228 C 464 250.7, 462.3 271.3, 458 290 C 453.7 308.7, 447.7 326.3, 438 340 C 428.3 353.7, 414.3 364.8, 400 372 C 385.7 379.2, 365.7 383, 352 383 C 338.3 383, 323.7 385.8, 318 372 C 312.3 358.2, 329.3 312, 318 300 C 306.7 288, 269.7 301.3, 250 300 C 230.3 298.7, 216.7 292.3, 200 292 C 183.3 291.7, 169.3 297.7, 150 298 C 130.7 298.3, 98 295.7, 84 294 C 70 292.3, 71.2 303.7, 66 288 Z"},
+        {"layer": "skull", "part": "brain-meninges", "fill": "lining", "d": "M 69.5 287.5 C 68.5 272.7, 57 226.8, 56.5 199.9 C 56 173.1, 57 147.9, 66.2 126.4 C 75.5 104.9, 90.9 85.5, 112 70.9 C 133.1 56.2, 166.2 45, 192.8 38.4 C 219.5 31.8, 244.9 30.2, 271.8 31.5 C 298.8 32.8, 329.9 36.4, 354.7 46.3 C 379.5 56.1, 403.8 72.2, 420.4 90.4 C 437.1 108.5, 448 132, 454.6 155 C 461.3 177.9, 460.5 205.6, 460.5 228 C 460.5 250.4, 458.8 270.9, 454.6 289.2 C 450.4 307.5, 444.5 324.7, 435.1 338 C 425.8 351.3, 412.4 361.9, 398.4 368.9 C 384.4 375.8, 358.8 376.7, 351.2 379.6 C 343.6 382.5, 344.4 387.2, 352.8 386.4 C 361.2 385.7, 386.9 382.5, 401.6 375.1 C 416.2 367.7, 430.9 356.1, 440.9 342 C 450.8 328, 457 309.8, 461.4 290.8 C 465.8 271.8, 467.5 251, 467.5 228 C 467.5 205, 468.3 176.7, 461.4 153 C 454.4 129.3, 442.9 104.5, 425.6 85.6 C 408.2 66.8, 382.9 49.9, 357.3 39.7 C 331.7 29.6, 299.9 25.9, 272.2 24.5 C 244.5 23.1, 218.5 24.8, 191.2 31.6 C 163.8 38.4, 129.9 49.8, 108 65.1 C 86.1 80.5, 69.5 101.1, 59.8 123.6 C 50 146.1, 49 172.6, 49.5 200.1 C 50 227.5, 59.2 273.9, 62.5 288.5 C 65.9 303.1, 70.5 302.3, 69.5 287.5 Z"},
+        {"layer": "cerebrum", "part": "brain-cerebrum", "fill": "tissue", "d": "M 84 274 C 71 260.7, 64 224.3, 62 200 C 60 175.7, 63 148.7, 72 128 C 81 107.3, 96 89.7, 116 76 C 136 62.3, 166 52, 192 46 C 218 40, 245.7 38.7, 272 40 C 298.3 41.3, 326.3 44.7, 350 54 C 373.7 63.3, 397.8 78.7, 414 96 C 430.2 113.3, 441 137.7, 447 158 C 453 178.3, 452.8 201.7, 450 218 C 447.2 234.3, 440.3 248, 430 256 C 419.7 264, 403.3 265.7, 388 266 C 372.7 266.3, 352.7 261.3, 338 258 C 323.3 254.7, 314.3 249.3, 300 246 C 285.7 242.7, 267 238, 252 238 C 237 238, 221.3 241.3, 210 246 C 198.7 250.7, 195.7 260.3, 184 266 C 172.3 271.7, 156.7 278.7, 140 280 C 123.3 281.3, 97 287.3, 84 274 Z"},
+        {"layer": "cerebrum", "part": "brain-cerebrum", "fill": "tissue-deep", "line": 2.4, "d": "M 268 42 C 267 46.7, 261.7 61, 262 70 C 262.3 79, 270.7 88, 270 96 C 269.3 104, 260 114.3, 258 118 M 196 48 C 194.3 52.7, 186 67.7, 186 76 C 186 84.3, 196.3 91, 196 98 C 195.7 105, 186 114.7, 184 118 M 130 74 C 130.3 78.3, 134 91.7, 132 100 C 130 108.3, 120.3 120, 118 124 M 350 56 C 348 60.7, 338.3 76, 338 84 C 337.7 92, 346.3 100.7, 348 104 M 412 96 C 408.7 100.7, 394.3 115.3, 392 124 C 389.7 132.7, 397 144, 398 148 M 66 175 C 70.3 175.5, 85.7 173.8, 92 178 C 98.3 182.2, 102 196.3, 104 200 M 78 232 C 82.3 231.7, 97 227, 104 230 C 111 233, 117.3 246.7, 120 250 M 446 186 C 441.7 187.7, 427 191, 420 196 C 413 201, 406.7 212.7, 404 216 M 310 48 C 308.7 52.3, 301.3 66.3, 302 74 C 302.7 81.7, 312 90.7, 314 94 M 230 44 C 229 48, 223 60.7, 224 68 C 225 75.3, 234 84.7, 236 88 M 160 60 C 161 64, 167.7 77, 166 84 C 164.3 91, 152.7 99, 150 102 M 94 104 C 97.7 106, 111.7 110, 116 116 C 120.3 122, 119.3 136, 120 140 M 66 150 C 70.3 150.3, 85.3 148.7, 92 152 C 98.7 155.3, 103.7 167, 106 170 M 434 128 C 430.7 130.3, 417.7 135, 414 142 C 410.3 149, 412.3 165.3, 412 170 M 446 236 C 442.3 236.3, 430 235.3, 424 238 C 418 240.7, 412.3 249.7, 410 252 M 104 262 C 108 260.3, 120 252, 128 252 C 136 252, 148 260.3, 152 262 M 150 214 C 148 206.3, 135 182.3, 138 168 C 141 153.7, 152.7 137.3, 168 128 C 183.3 118.7, 208 114.7, 230 112 C 252 109.3, 278.3 110, 300 112 C 321.7 114, 344 116.7, 360 124 C 376 131.3, 388.7 144, 396 156 C 403.3 168, 402.7 189.3, 404 196"},
+        {"layer": "deep", "part": "brain-corpus-callosum", "fill": "white-matter", "d": "M 185.3 196.3 C 186.7 192.1, 176.8 181.2, 179 174.6 C 181.3 168.1, 186 161.5, 198.7 157 C 211.4 152.5, 235.7 148.1, 255.2 147.5 C 274.8 146.9, 300.8 149.3, 316.1 153.2 C 331.3 157.2, 341.1 165.5, 346.6 171.2 C 352 176.9, 345.8 185.2, 348.6 187.5 C 351.4 189.7, 361.9 189, 363.4 184.5 C 364.8 180.1, 364.7 168.5, 357.4 160.8 C 350.2 153.2, 337.1 143.5, 319.9 138.8 C 302.8 134, 275.9 131.8, 254.8 132.5 C 233.6 133.2, 208.3 136.9, 193.3 143 C 178.3 149.1, 168.7 159.9, 165 169.4 C 161.2 178.8, 167.3 195.2, 170.7 199.7 C 174.1 204.2, 183.9 200.5, 185.3 196.3 Z"},
+        {"layer": "stem", "part": "brain-midbrain", "fill": "lining", "d": "M 258 214 C 265.3 209, 285 204.3, 296 204 C 307 203.7, 318 207.3, 324 212 C 330 216.7, 332.7 225.7, 332 232 C 331.3 238.3, 331 246.7, 320 250 C 309 253.3, 277.3 254.7, 266 252 C 254.7 249.3, 253.3 240.3, 252 234 C 250.7 227.7, 250.7 219, 258 214 Z"},
+        {"layer": "deep", "part": "brain-thalamus", "fill": "grey-matter", "d": "M 254.2 188.3 A 32 17 -6 1 0 317.8 181.7 A 32 17 -6 1 0 254.2 188.3 Z"},
+        {"layer": "deep", "part": "brain-hypothalamus", "fill": "muscle-deep", "d": "M 222 206 C 229 203.7, 244.3 200.7, 250 204 C 255.7 207.3, 257 218.7, 256 226 C 255 233.3, 249.7 243.7, 244 248 C 238.3 252.3, 228.3 253.7, 222 252 C 215.7 250.3, 208.3 243.7, 206 238 C 203.7 232.3, 205.3 223.3, 208 218 C 210.7 212.7, 215 208.3, 222 206 Z"},
+        {"layer": "deep", "part": "brain-pituitary", "fill": "gland", "d": "M 218.5 247.4 C 217.1 249.2, 215.7 257.2, 216.5 259.4 C 217.4 261.6, 222 262.4, 223.5 260.6 C 224.9 258.8, 226.3 250.8, 225.5 248.6 C 224.6 246.4, 220 245.6, 218.5 247.4 Z M 204 272 A 15 11 0 1 0 234 272 A 15 11 0 1 0 204 272 Z"},
+        {"layer": "stem", "part": "brain-cerebellum", "fill": "grey-matter", "d": "M 318 300 C 317.3 288.3, 316.7 279.7, 322 274 C 327.3 268.3, 337.7 267, 350 266 C 362.3 265, 382.7 264.7, 396 268 C 409.3 271.3, 422.7 277.7, 430 286 C 437.3 294.3, 440.3 307, 440 318 C 439.7 329, 436 343.7, 428 352 C 420 360.3, 405 366, 392 368 C 379 370, 361 368, 350 364 C 339 360, 331.3 354.7, 326 344 C 320.7 333.3, 318.7 311.7, 318 300 Z"},
+        {"layer": "stem", "part": "brain-cerebellum", "fill": "white-matter", "line": 1.3, "d": "M 329.7 281 C 333.6 279.9, 342.8 275.2, 353.2 274.3 C 363.6 273.5, 380.6 273.2, 391.8 276 C 403 278.8, 414.2 284.1, 420.4 291.1 C 426.6 298.1, 429.1 308.8, 428.8 318 C 428.5 327.2, 425.4 339.6, 418.7 346.6 C 412 353.6, 399.4 358.3, 388.5 360 C 377.6 361.7, 359.1 357.2, 353.2 356.6 M 337.4 288.1 C 340.5 287.2, 348 283.3, 356.4 282.6 C 364.8 282, 378.6 281.7, 387.7 284 C 396.7 286.3, 405.8 290.6, 410.8 296.2 C 415.8 301.9, 417.8 310.5, 417.6 318 C 417.4 325.5, 414.9 335.5, 409.4 341.1 C 404 346.8, 393.8 350.6, 385 352 C 376.1 353.4, 361.2 349.7, 356.4 349.3"},
+        {"layer": "stem", "part": "brain-cerebellum", "fill": "white-matter", "line": 4.5, "d": "M 338 317 C 342 317.4, 350 317.6, 360 316 C 372 313.3, 388 306.3, 398 302 C 408 297.7, 416.3 292, 420 290 M 360 316 C 367 317, 390.7 321, 402 322 C 413.3 323, 423.7 322, 428 322 M 360 316 C 366.3 320, 388.3 334, 398 340 C 407.7 346, 414.7 350, 418 352 M 380 312 C 382 307.3, 388.7 290, 392 284 C 395.3 278, 398.7 277.3, 400 276 M 380 322 C 380.7 327, 384.3 345.7, 384 352 C 383.7 358.3, 379 358.7, 378 360"},
+        {"layer": "stem", "part": "brain-pons", "fill": "tissue-deep", "d": "M 256 252 C 266.3 247, 289 245.3, 300 246 C 311 246.7, 317.7 250.3, 322 256 C 326.3 261.7, 327.3 272.3, 326 280 C 324.7 287.7, 321.7 297, 314 302 C 306.3 307, 290.7 310.3, 280 310 C 269.3 309.7, 257 305.7, 250 300 C 243 294.3, 237 284, 238 276 C 239 268, 245.7 257, 256 252 Z"},
+        {"layer": "stem", "part": "brain-medulla", "fill": "lining", "d": "M 272 304 C 279.7 298, 306 292.7, 312 298 C 318 303.3, 310 324.7, 308 336 C 306 347.3, 305.7 361, 300 366 C 294.3 371, 279.7 371.3, 274 366 C 268.3 360.7, 266.3 344.3, 266 334 C 265.7 323.7, 264.3 310, 272 304 Z"},
+        {"layer": "stem", "part": "brain-spinal-cord", "fill": "white-matter", "d": "M 274 362 L 300 362 L 301 460 L 275 460 Z"},
+        {"layer": "ventricles", "part": "brain-cerebral-aqueduct", "fill": "clear-fluid", "tube": 4, "d": "M 285 207 C 291 208, 298 214, 303 222 C 309 232, 315 245, 320 258"},
+        {"layer": "ventricles", "part": "brain-fourth-ventricle", "fill": "clear-fluid", "tube": 3, "d": "M 304.5 336 C 304 347, 292 356, 289.5 370 L 288.5 460"},
+        {"layer": "ventricles", "part": "brain-third-ventricle", "fill": "clear-fluid", "d": "M 238 156 L 247 156 C 248 168, 249 180, 251 187 C 253 194, 258 199.5, 266 201.5 C 274 203, 282 203, 288 203.5 C 291.5 204, 291.5 209.5, 288 210 C 280 211.5, 264 211, 254 208 C 246 205, 243 197, 241 187 C 239 177, 238 166, 238 156 Z"},
+        {"layer": "ventricles", "part": "brain-lateral-ventricle", "fill": "clear-fluid", "d": "M 185.3 196.3 C 186.7 192.1, 176.8 181.2, 179 174.6 C 181.3 168.1, 186 161.5, 198.7 157 C 211.4 152.5, 235.7 148.1, 255.2 147.5 C 274.8 146.9, 300.8 149.3, 316.1 153.2 C 331.3 157.2, 341.1 165.5, 346.6 171.2 C 350 175, 348 182, 348.6 187.5 C 352 198, 352.5 212, 348 221 C 345 228, 339 230.5, 337 226.5 C 335 222.5, 339 216, 340 210 C 341 201, 338 192, 331 184.5 C 324 176.5, 312 167, 298 164.5 C 284 162, 262 162, 250 164 C 238 166, 226 170, 218 178 C 212 184, 208 192, 204 198 C 200 203.5, 190 202.5, 185.3 196.3 Z"},
+        {"layer": "ventricles", "part": "brain-fourth-ventricle", "fill": "clear-fluid", "d": "M 316 252 C 320 250.5, 324 251, 327 254 C 334 262, 342 276, 346 289 C 347.5 293.5, 345.5 297, 342 299.5 C 334 310, 320 326, 310 337 C 307 340.5, 303 341, 302 337.5 C 303.5 326, 308.5 312, 312.5 300 C 316.5 289, 319.5 278, 319 266 C 318.5 260, 317 255.5, 316 252 Z"},
+        {"layer": "ventricles", "fill": "clear-fluid", "edge": false, "d": "M 239.8 160 L 246.2 160 L 246.6 171 L 240 171 Z"},
+        {"layer": "ventricles", "fill": "clear-fluid", "edge": false, "d": "M 288 208.8 A 2 2 0 1 0 292 208.8 A 2 2 0 1 0 288 208.8 Z"},
+        {"layer": "ventricles", "fill": "clear-fluid", "edge": false, "d": "M 315.4 251.5 A 2 2 0 1 0 319.4 251.5 A 2 2 0 1 0 315.4 251.5 Z"},
+        {"layer": "ventricles", "fill": "clear-fluid", "edge": false, "d": "M 302.4 339.7 A 1.5 1.5 0 1 0 305.4 339.7 A 1.5 1.5 0 1 0 302.4 339.7 Z"}
+      ],
+      "flows": [
+        {"layer": "csf-flow", "fill": "ink", "d": "M 341 221 C 345.5 211, 345 196, 338 186 C 330 175, 318 163, 300 157 C 284 154, 262 154, 243 160 C 243 172, 244 186, 247 194 C 251 202, 262 205.5, 276 206.5 C 286 207, 296 213, 302 222 C 308 232, 314 243, 318 254 C 323 266, 322 282, 316 298 C 311 312, 306 324, 304 334 C 304 347, 292 356, 289.5 370 L 288.5 452"},
+        {"layer": "csf-flow", "fill": "ink", "d": "M 324 286 C 323 300, 320 316, 317 330 C 315 344, 317 360, 334 374"}
+      ],
+      "parts": [
+        {"id": "brain-cranium", "name": "Cranium (skull)", "layer": "skull", "at": [100, 58], "side": "left", "y": 40,
+          "note": "The bones of the skull that enclose the brain, joined at immovable joints (sutures). With the vertebral column round the spinal cord, it protects the central nervous system from injury.",
+          "ask": "Which bony case protects the brain?"},
+        {"id": "brain-cerebrum", "name": "Cerebrum", "layer": "cerebrum", "at": [210, 84], "side": "left", "y": 104,
+          "note": "The largest part of the brain: two cerebral hemispheres, their surface (the cortex, of grey matter) folded to give a large area. It is the seat of intelligence, memory, reasoning, thought and will (voluntary actions); it receives and interprets messages from the sense organs (sight, hearing, touch, taste, smell) and controls the voluntary muscles.",
+          "ask": "Which part of the brain controls thinking, memory and voluntary actions?"},
+        {"id": "brain-lateral-ventricle", "name": "Lateral ventricle", "layer": "ventricles", "at": [212, 176], "side": "left", "y": 160,
+          "note": "The largest of the four ventricles, the cavities in the brain filled with cerebrospinal fluid: one in each cerebral hemisphere, curved like a C under the corpus callosum. Choroid plexuses (tufts of capillaries) in its walls make the fluid from the blood; it flows on into the third ventricle.",
+          "ask": "Which C-shaped cavity, one in each cerebral hemisphere, lies just below the corpus callosum?"},
+        {"id": "brain-third-ventricle", "name": "Third ventricle", "layer": "ventricles", "at": [245, 186], "side": "left", "y": 206,
+          "note": "A narrow slit of a cavity in the middle of the forebrain, between the two thalami, with the hypothalamus below it. It receives cerebrospinal fluid from both lateral ventricles, and its own choroid plexus adds more. The fluid filling the ventricles cushions the brain from within against shocks.",
+          "ask": "Which narrow cavity lies between the two thalami, above the hypothalamus?"},
+        {"id": "brain-hypothalamus", "name": "Hypothalamus", "layer": "deep", "at": [230, 228], "side": "left", "y": 236,
+          "note": "A small region on the floor of the forebrain, above the pituitary gland. It controls body temperature, hunger, thirst and the water balance of the body, and it controls the pituitary gland by nerves and hormones (it makes ADH, which the pituitary releases): the link between the nervous and the endocrine systems.",
+          "ask": "Which region on the floor of the forebrain regulates body temperature, thirst and the pituitary gland?"},
+        {"id": "brain-pituitary", "name": "Pituitary gland", "layer": "deep", "at": [219, 274], "side": "left", "y": 270,
+          "note": "A pea-sized endocrine gland hanging from the hypothalamus by a stalk. It is called the master gland because its hormones (such as TSH, FSH, LH, growth hormone) control other endocrine glands; it also releases ADH.",
+          "ask": "Which gland, hanging below the brain, is called the master gland?"},
+        {"id": "brain-pons", "name": "Pons", "layer": "stem", "at": [262, 282], "side": "left", "y": 322,
+          "note": "A bulge of the brainstem in front of the cerebellum, between the midbrain and the medulla. It is a bridge of nerve fibres linking the two halves of the cerebellum and the cerebrum with the spinal cord, and it helps the medulla control breathing.",
+          "ask": "Which bulge of the hindbrain bridges the cerebellum and helps control breathing?"},
+        {"id": "brain-medulla", "name": "Medulla oblongata", "layer": "stem", "at": [288, 336], "side": "left", "y": 382,
+          "note": "The lowest part of the brain, continuous with the spinal cord. It controls the involuntary (automatic) activities essential to life: the heartbeat, breathing, the diameter of blood vessels (blood pressure), and reflexes such as swallowing, coughing, sneezing and vomiting. Nerve fibres cross from one side to the other here.",
+          "ask": "Which part of the hindbrain controls the heartbeat and breathing?"},
+        {"id": "brain-spinal-cord", "name": "Spinal cord", "layer": "stem", "at": [281, 425], "side": "left", "y": 432,
+          "note": "The cord of nerve tissue running from the medulla down the vertebral column, inside the neural canal. It carries impulses between the brain and the body, and it is the centre of the spinal reflexes. With the brain it makes up the central nervous system.",
+          "ask": "Which cord of nerve tissue, protected by the vertebral column, continues down from the brain?"},
+        {"id": "brain-meninges", "name": "Meninges", "layer": "skull", "at": [444, 104], "side": "right", "y": 60,
+          "note": "Three membranes (the dura mater, arachnoid and pia mater) that cover the brain and spinal cord. Cerebrospinal fluid between them cushions the brain against shocks and brings it food and oxygen. Their inflammation is meningitis.",
+          "ask": "Which membranes cover the brain and spinal cord, with fluid between them?"},
+        {"id": "brain-corpus-callosum", "name": "Corpus callosum", "layer": "deep", "at": [318, 146], "side": "right", "y": 122,
+          "note": "A thick band of white matter (nerve fibres) that joins the two cerebral hemispheres, so that each knows what the other is doing.",
+          "ask": "Which band of nerve fibres joins the left and right cerebral hemispheres?"},
+        {"id": "brain-thalamus", "name": "Thalamus", "layer": "deep", "at": [292, 186], "side": "right", "y": 176,
+          "note": "A mass of grey matter in the forebrain, under the cerebrum. It is a relay station: it receives impulses from the sense organs (except smell) and passes them on to the right areas of the cerebral cortex.",
+          "ask": "Which relay centre in the forebrain passes sensory impulses on to the cerebral cortex?"},
+        {"id": "brain-cerebral-aqueduct", "name": "Cerebral aqueduct", "layer": "ventricles", "at": [304, 225], "side": "right", "y": 210,
+          "note": "A narrow channel through the midbrain that carries cerebrospinal fluid from the third ventricle to the fourth. As the fluid moves through the brain it brings the nerve cells food (glucose) and oxygen and takes their wastes away. If the aqueduct is blocked, the fluid builds up in the ventricles above it (hydrocephalus).",
+          "ask": "Which narrow channel through the midbrain carries cerebrospinal fluid from the third ventricle to the fourth?"},
+        {"id": "brain-midbrain", "name": "Midbrain", "layer": "stem", "at": [266, 238], "side": "right", "y": 252,
+          "note": "The short part of the brainstem between the forebrain and the pons. It carries impulses between the forebrain and the hindbrain, and holds centres for reflexes of the eyes and ears, such as turning the head and eyes towards a sudden sound or light.",
+          "ask": "Which short part of the brainstem holds the reflex centres for sight and hearing?"},
+        {"id": "brain-fourth-ventricle", "name": "Fourth ventricle", "layer": "ventricles", "at": [330, 292], "side": "right", "y": 292,
+          "note": "A tent-shaped cavity in the hindbrain, between the pons and medulla in front and the cerebellum behind; below, it narrows into the central canal of the spinal cord. Openings in its roof let the cerebrospinal fluid out into the space between the meninges, where it cushions the brain and spinal cord against shocks and is at last absorbed back into the blood.",
+          "ask": "Which cavity lies between the pons and medulla in front and the cerebellum behind?"},
+        {"id": "brain-cerebellum", "name": "Cerebellum", "layer": "stem", "at": [404, 340], "side": "right", "y": 336,
+          "note": "The second largest part of the brain, at the back below the cerebrum, with grey matter outside and branched white matter inside. It controls balance and posture and coordinates the muscles so that movements such as walking, writing and riding a bicycle are smooth and precise.",
+          "ask": "Which part of the hindbrain controls balance and coordinates muscular movement?"}
+      ]
+    },
+    {
+      "id": "neurones",
+      "name": "Motor and sensory neurones",
+      "caption": "Above, a motor neurone: its cell body lies in the brain or spinal cord and its axon carries impulses out to a muscle. Below, a sensory neurone: it carries impulses from a receptor in to the spinal cord, its cell body on a short branch to one side. The arrows show the direction of the impulse.",
+      "size": [520, 430],
+      "labels": {"left": 250, "right": 780, "offset": 260},
+      "layers": [
+        {"id": "motor", "name": "Motor neurone"},
+        {"id": "sensory", "name": "Sensory neurone"},
+        {"id": "sheath", "name": "Myelin sheath"},
+        {"id": "muscle", "name": "Muscle"},
+        {"id": "impulse", "name": "Direction of the impulse", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "muscle", "part": "neurone-muscle", "fill": "muscle", "d": "M 460 52 L 488 52 Q 510 52 510 74 L 510 176 Q 510 198 488 198 L 460 198 Q 438 198 438 176 L 438 74 Q 438 52 460 52 Z"},
+        {"layer": "muscle", "part": "neurone-muscle", "fill": "muscle-deep", "line": 1.2, "d": "M 446 66 L 502 66 M 446 76 L 502 76 M 446 86 L 502 86 M 446 96 L 502 96 M 446 106 L 502 106 M 446 116 L 502 116 M 446 126 L 502 126 M 446 136 L 502 136 M 446 146 L 502 146 M 446 156 L 502 156 M 446 166 L 502 166 M 446 176 L 502 176 M 446 186 L 502 186"},
+        {"layer": "motor", "part": "neurone-dendrites", "fill": "cell", "tube": 5, "d": "M 62 96 C 59.3 92, 50.3 80, 46 72 C 41.7 64, 40 54.3, 36 48 C 32 41.7, 24.3 36.3, 22 34 M 46 72 L 60 44 M 36 48 L 14 52 M 84 92 C 86 87.7, 91.3 73.7, 96 66 C 100.7 58.3, 109.3 49.3, 112 46 M 96 66 L 88 40 M 56 140 C 52.3 143.3, 40 152, 34 160 C 28 168, 22.3 183.3, 20 188 M 34 160 L 10 156 M 84 148 C 85 152.7, 91.7 166.7, 90 176 C 88.3 185.3, 76.7 199.3, 74 204 M 90 176 L 110 198 M 52 118 C 47.7 117, 33.3 115.7, 26 112 C 18.7 108.3, 11 98.7, 8 96 M 26 112 L 10 124"},
+        {"layer": "motor", "part": "neurone-axon", "fill": "cell", "tube": 6, "d": "M 100 120 L 400 120 C 416 120, 422 90, 444 86 M 400 120 C 416 120, 422 150, 444 154"},
+        {"layer": "motor", "part": "neurone-cell-body", "fill": "cell", "d": "M 56 92 C 63.3 88.7, 78.7 83.7, 88 86 C 97.3 88.3, 107.7 98.3, 112 106 C 116.3 113.7, 117.3 124.3, 114 132 C 110.7 139.7, 100.7 149, 92 152 C 83.3 155, 69.7 153.7, 62 150 C 54.3 146.3, 49 137.3, 46 130 C 43 122.7, 42.3 112.3, 44 106 C 45.7 99.7, 48.7 95.3, 56 92 Z"},
+        {"layer": "motor", "part": "neurone-nucleus", "fill": "nucleus", "d": "M 66 118 A 14 12 0 1 0 94 118 A 14 12 0 1 0 66 118 Z"},
+        {"layer": "motor", "part": "neurone-end-plates", "fill": "nerve", "d": "M 443.5 86 A 3.5 11 0 1 0 450.5 86 A 3.5 11 0 1 0 443.5 86 Z M 443.5 154 A 3.5 11 0 1 0 450.5 154 A 3.5 11 0 1 0 443.5 154 Z"},
+        {"layer": "sheath", "part": "neurone-myelin", "fill": "myelin", "d": "M 132.5 111.5 L 171.5 111.5 Q 180 111.5 180 120 L 180 120 Q 180 128.5 171.5 128.5 L 132.5 128.5 Q 124 128.5 124 120 L 124 120 Q 124 111.5 132.5 111.5 Z M 198.5 111.5 L 237.5 111.5 Q 246 111.5 246 120 L 246 120 Q 246 128.5 237.5 128.5 L 198.5 128.5 Q 190 128.5 190 120 L 190 120 Q 190 111.5 198.5 111.5 Z M 264.5 111.5 L 303.5 111.5 Q 312 111.5 312 120 L 312 120 Q 312 128.5 303.5 128.5 L 264.5 128.5 Q 256 128.5 256 120 L 256 120 Q 256 111.5 264.5 111.5 Z M 330.5 111.5 L 369.5 111.5 Q 378 111.5 378 120 L 378 120 Q 378 128.5 369.5 128.5 L 330.5 128.5 Q 322 128.5 322 120 L 322 120 Q 322 111.5 330.5 111.5 Z"},
+        {"layer": "sheath", "part": "neurone-schwann", "fill": "nucleus", "d": "M 142 112.5 A 10 3.6 0 1 0 162 112.5 A 10 3.6 0 1 0 142 112.5 Z M 274 112.5 A 10 3.6 0 1 0 294 112.5 A 10 3.6 0 1 0 274 112.5 Z"},
+        {"layer": "sheath", "part": "neurone-node", "fill": "ink", "edge": false, "d": "M 181 120 A 4 4 0 1 0 189 120 A 4 4 0 1 0 181 120 Z M 247 120 A 4 4 0 1 0 255 120 A 4 4 0 1 0 247 120 Z M 313 120 A 4 4 0 1 0 321 120 A 4 4 0 1 0 313 120 Z M 127 340 A 4 4 0 1 0 135 340 A 4 4 0 1 0 127 340 Z M 183 340 A 4 4 0 1 0 191 340 A 4 4 0 1 0 183 340 Z M 323 340 A 4 4 0 1 0 331 340 A 4 4 0 1 0 323 340 Z M 379 340 A 4 4 0 1 0 387 340 A 4 4 0 1 0 379 340 Z"},
+        {"layer": "sensory", "part": "neurone-receptor", "fill": "cell", "tube": 3, "d": "M 64 340 C 60 338, 47.3 333, 40 328 C 32.7 323, 23.3 313, 20 310 M 40 328 L 16 334 M 64 340 C 60.3 342, 49 347, 42 352 C 35 357, 25.3 367, 22 370 M 42 352 L 14 352 M 64 340 L 30 341"},
+        {"layer": "sensory", "part": "neurone-dendron", "fill": "cell", "tube": 5, "d": "M 62 340 L 262 340"},
+        {"layer": "sensory", "part": "neurone-sensory-axon", "fill": "cell", "tube": 5, "d": "M 262 340 L 452 340 C 466 340, 470 318, 488 314 M 452 340 L 490 340 M 452 340 C 466 340, 470 362, 488 366"},
+        {"layer": "sensory", "part": "neurone-terminals", "fill": "cell", "d": "M 486 313 A 6 6 0 1 0 498 313 A 6 6 0 1 0 486 313 Z M 489 340 A 6 6 0 1 0 501 340 A 6 6 0 1 0 489 340 Z M 486 367 A 6 6 0 1 0 498 367 A 6 6 0 1 0 486 367 Z"},
+        {"layer": "sensory", "part": "neurone-sensory-body", "fill": "cell", "tube": 5, "d": "M 262 340 L 262 288"},
+        {"layer": "sensory", "part": "neurone-sensory-body", "fill": "cell", "d": "M 238 266 A 24 21 0 1 0 286 266 A 24 21 0 1 0 238 266 Z"},
+        {"layer": "sensory", "part": "neurone-sensory-body", "fill": "nucleus", "edge": false, "d": "M 252 266 A 10 9 0 1 0 272 266 A 10 9 0 1 0 252 266 Z"},
+        {"layer": "sheath", "part": "neurone-myelin", "fill": "myelin", "d": "M 88.5 331.5 L 117.5 331.5 Q 126 331.5 126 340 L 126 340 Q 126 348.5 117.5 348.5 L 88.5 348.5 Q 80 348.5 80 340 L 80 340 Q 80 331.5 88.5 331.5 Z M 144.5 331.5 L 173.5 331.5 Q 182 331.5 182 340 L 182 340 Q 182 348.5 173.5 348.5 L 144.5 348.5 Q 136 348.5 136 340 L 136 340 Q 136 331.5 144.5 331.5 Z M 200.5 331.5 L 229.5 331.5 Q 238 331.5 238 340 L 238 340 Q 238 348.5 229.5 348.5 L 200.5 348.5 Q 192 348.5 192 340 L 192 340 Q 192 331.5 200.5 331.5 Z"},
+        {"layer": "sheath", "part": "neurone-myelin", "fill": "myelin", "d": "M 284.5 331.5 L 313.5 331.5 Q 322 331.5 322 340 L 322 340 Q 322 348.5 313.5 348.5 L 284.5 348.5 Q 276 348.5 276 340 L 276 340 Q 276 331.5 284.5 331.5 Z M 340.5 331.5 L 369.5 331.5 Q 378 331.5 378 340 L 378 340 Q 378 348.5 369.5 348.5 L 340.5 348.5 Q 332 348.5 332 340 L 332 340 Q 332 331.5 340.5 331.5 Z M 396.5 331.5 L 425.5 331.5 Q 434 331.5 434 340 L 434 340 Q 434 348.5 425.5 348.5 L 396.5 348.5 Q 388 348.5 388 340 L 388 340 Q 388 331.5 396.5 331.5 Z"}
+      ],
+      "flows": [
+        {"layer": "impulse", "fill": "ink", "d": "M 124 96 L 380 96"},
+        {"layer": "impulse", "fill": "ink", "d": "M 82 362 L 236 362"},
+        {"layer": "impulse", "fill": "ink", "d": "M 288 362 L 440 362"}
+      ],
+      "parts": [
+        {"id": "neurone-dendrites", "name": "Dendrites", "layer": "motor", "at": [36, 48], "side": "left", "y": 46,
+          "note": "Short, branched fibres on the cell body. They receive impulses from other neurones (here, from relay neurones in the spinal cord) across synapses, and carry them towards the cell body.",
+          "ask": "Which short branched fibres carry impulses towards a cell body?"},
+        {"id": "neurone-nucleus", "name": "Nucleus", "layer": "motor", "at": [80, 118], "side": "left", "y": 100,
+          "note": "The nucleus of the neurone, in its cell body. It controls the activities of the cell. A neurone cannot divide, so one that dies is not replaced.",
+          "ask": "What controls the activities of the nerve cell from inside its cell body?"},
+        {"id": "neurone-cell-body", "name": "Cell body (motor)", "layer": "motor", "at": [60, 144], "side": "left", "y": 154,
+          "note": "The cell body (cyton) of the motor neurone, with the nucleus and most of the cytoplasm. It lies in the grey matter of the brain or of the spinal cord, at the start of the axon. It makes the materials the long fibres need.",
+          "ask": "Where is the nucleus of a motor neurone, in the grey matter of the spinal cord?"},
+        {"id": "neurone-receptor", "name": "Receptor (sensory endings)", "layer": "sensory", "at": [30, 352], "side": "left", "y": 330,
+          "note": "The fine endings of the sensory neurone, in a sense organ or the skin. A stimulus (heat, pressure, pain) starts an impulse here: the receptor changes the energy of the stimulus into a nerve impulse.",
+          "ask": "Where does a stimulus first start an impulse in the neurone below?"},
+        {"id": "neurone-dendron", "name": "Dendron", "layer": "sensory", "at": [108, 348], "side": "left", "y": 400,
+          "note": "The long fibre of the sensory neurone that carries the impulse from the receptor towards the cell body. It is myelinated like an axon; textbooks call it the dendron because it carries the impulse towards the cell body.",
+          "ask": "Which long fibre carries the impulse from the receptor towards the cell body?"},
+        {"id": "neurone-myelin", "name": "Myelin sheath", "layer": "sheath", "at": [225, 333], "side": "left", "y": 214,
+          "note": "A fatty, white insulating layer round the axon, made by Schwann cells wrapped round it. It insulates the fibre and makes the impulse travel much faster, jumping from node to node. Myelinated fibres make the white matter of the brain and spinal cord.",
+          "ask": "Which fatty insulating layer makes impulses travel faster along a fibre?"},
+        {"id": "neurone-node", "name": "Node of Ranvier", "layer": "sheath", "at": [187, 340], "side": "left", "y": 262,
+          "note": "A gap in the myelin sheath between two Schwann cells, where the axon is bare. The impulse jumps from one node to the next, which is why a myelinated fibre conducts so fast.",
+          "ask": "What is the gap in the myelin sheath between two Schwann cells called?"},
+        {"id": "neurone-axon", "name": "Axon", "layer": "motor", "at": [392, 120], "side": "right", "y": 110,
+          "note": "The long fibre that carries impulses away from the cell body. In a motor neurone it may be over a metre long, from the spinal cord to a muscle in the foot.",
+          "ask": "Which long fibre carries impulses away from the cell body?"},
+        {"id": "neurone-schwann", "name": "Schwann cell (nucleus)", "layer": "sheath", "at": [284, 112.5], "side": "right", "y": 60,
+          "note": "A cell wrapped many times round the axon; its layers of membrane form the myelin sheath. Its nucleus lies on the outside of the sheath.",
+          "ask": "Which cells wrap round the axon to form its sheath?"},
+        {"id": "neurone-end-plates", "name": "Motor end plates", "layer": "motor", "at": [447, 154], "side": "right", "y": 160,
+          "note": "The flattened endings of the axon on the muscle fibres. Here the impulse passes to the muscle (by a chemical transmitter, as at a synapse) and makes it contract.",
+          "ask": "Where do the endings of the motor axon pass the impulse to the muscle?"},
+        {"id": "neurone-muscle", "name": "Muscle (effector)", "layer": "muscle", "at": [484, 188], "side": "right", "y": 206,
+          "note": "The effector: the organ that responds to the impulse. A muscle contracts; the other kind of effector is a gland, which secretes.",
+          "ask": "What responds when the motor neurone carries an impulse to it?"},
+        {"id": "neurone-sensory-body", "name": "Cell body (sensory)", "layer": "sensory", "at": [262, 266], "side": "right", "y": 240,
+          "note": "The cell body of the sensory neurone. It lies to one side on a short branch, in the dorsal root ganglion just outside the spinal cord, so the impulse passes the cell body by without going through it.",
+          "ask": "In a sensory neurone, what lies on a short branch in the dorsal root ganglion?"},
+        {"id": "neurone-sensory-axon", "name": "Axon (sensory)", "layer": "sensory", "at": [360, 340], "side": "right", "y": 286,
+          "note": "The short fibre that carries the impulse on from the cell body into the spinal cord (or brain).",
+          "ask": "Which fibre of the sensory neurone carries the impulse into the spinal cord?"},
+        {"id": "neurone-terminals", "name": "Axon terminals", "layer": "sensory", "at": [495, 367], "side": "right", "y": 390,
+          "note": "The swollen endings of the axon (synaptic knobs). In the spinal cord they pass the impulse across synapses to a relay neurone.",
+          "ask": "Which swollen endings pass the impulse across a synapse to the next neurone?"}
+      ]
+    },
+    {
+      "id": "reflex-arc",
+      "name": "The reflex arc",
+      "caption": "A spinal reflex: the hand pulled away from a hot object. The spinal cord is cut across, its back (dorsal side) at the top. The impulse runs from the receptor in the skin along the sensory neurone (gold) into the spinal cord, across a relay neurone (purple) and out along the motor neurone (green) to the muscle.",
+      "size": [540, 460],
+      "labels": {"left": 240, "right": 800, "offset": 250},
+      "layers": [
+        {"id": "cord", "name": "Spinal cord"},
+        {"id": "nerve", "name": "Roots and spinal nerve"},
+        {"id": "neurones", "name": "Neurones"},
+        {"id": "organs", "name": "Receptor and effector"},
+        {"id": "impulse", "name": "Path of the impulse", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "cord", "part": "reflex-white-matter", "fill": "white-matter", "d": "M 250 150 A 110 88 0 1 0 470 150 A 110 88 0 1 0 250 150 Z"},
+        {"layer": "cord", "part": "reflex-grey-matter", "fill": "grey-matter", "d": "M 348 130 C 341 126.3, 335.3 117.3, 330 108 C 324.7 98.7, 320.7 78.7, 316 74 C 311.3 69.3, 303.3 72.7, 302 80 C 300.7 87.3, 309 107.3, 308 118 C 307 128.7, 301 134, 296 144 C 291 154, 280.3 167.3, 278 178 C 275.7 188.7, 276 202, 282 208 C 288 214, 305.3 216.7, 314 214 C 322.7 211.3, 328.3 198.7, 334 192 C 339.7 185.3, 341.7 177, 348 174 C 354.3 171, 365.7 171, 372 174 C 378.3 177, 380.3 185.3, 386 192 C 391.7 198.7, 397.3 211.3, 406 214 C 414.7 216.7, 432 214, 438 208 C 444 202, 444.3 188.7, 442 178 C 439.7 167.3, 429 154, 424 144 C 419 134, 413 128.7, 412 118 C 411 107.3, 419.3 87.3, 418 80 C 416.7 72.7, 408.7 69.3, 404 74 C 399.3 78.7, 395.3 98.7, 390 108 C 384.7 117.3, 379 126.3, 372 130 C 365 133.7, 355 133.7, 348 130 Z"},
+        {"layer": "cord", "fill": "ink", "line": 1.6, "d": "M 360 62 L 360 84 M 360 238 L 360 214"},
+        {"layer": "cord", "part": "reflex-central-canal", "fill": "clear-fluid", "d": "M 354.5 150 A 5.5 5.5 0 1 0 365.5 150 A 5.5 5.5 0 1 0 354.5 150 Z"},
+        {"layer": "nerve", "part": "reflex-spinal-nerve", "fill": "myelin", "tube": 14, "d": "M 107 280 C 105 320, 94 340, 82 362 M 107 280 C 124 316, 150 340, 186 364"},
+        {"layer": "nerve", "part": "reflex-ventral-root", "fill": "myelin", "tube": 18, "d": "M 288 212 C 240 210, 170 200, 132 184 C 118 178, 112 172, 110 170"},
+        {"layer": "nerve", "part": "reflex-dorsal-root", "fill": "myelin", "tube": 18, "d": "M 292 84 C 260 76, 236 70, 214 70 M 160 72 C 128 76, 110 120, 110 165"},
+        {"layer": "nerve", "part": "reflex-spinal-nerve", "fill": "myelin", "tube": 18, "d": "M 110 165 C 110 210, 107 250, 107 292"},
+        {"layer": "nerve", "part": "reflex-ganglion", "fill": "myelin", "d": "M 155 70 A 32 20 0 1 0 219 70 A 32 20 0 1 0 155 70 Z"},
+        {"layer": "organs", "fill": "fibrous", "d": "M 148 376 L 180 374 L 180 386 L 148 388 Z"},
+        {"layer": "organs", "fill": "fibrous", "d": "M 352 366 L 394 364 L 394 375 L 352 377 Z"},
+        {"layer": "organs", "part": "reflex-effector", "fill": "muscle", "d": "M 176 382 C 175.7 374, 209.3 357.3, 230 352 C 250.7 346.7, 279 346.7, 300 350 C 321 353.3, 356 364, 356 372 C 356 380, 320.7 393.3, 300 398 C 279.3 402.7, 252.7 402.7, 232 400 C 211.3 397.3, 176.3 390, 176 382 Z"},
+        {"layer": "organs", "part": "reflex-effector", "fill": "muscle-deep", "line": 1.2, "d": "M 196 376 L 338 372 M 206 386 L 330 384 M 214 366 L 320 360"},
+        {"layer": "organs", "fill": "skin", "d": "M 24 362 L 136 362 Q 146 362 146 372 L 146 398 Q 146 408 136 408 L 24 408 Q 14 408 14 398 L 14 372 Q 14 362 24 362 Z"},
+        {"layer": "organs", "fill": "skin-deep", "d": "M 20 396 L 140 396 Q 146 396 146 402 L 146 402 Q 146 408 140 408 L 20 408 Q 14 408 14 402 L 14 402 Q 14 396 20 396 Z"},
+        {"layer": "organs", "part": "reflex-receptor", "fill": "nerve", "line": 2.8, "d": "M 82 380 L 68 394 M 82 380 L 96 394 M 82 380 L 82 397"},
+        {"layer": "organs", "fill": "fat", "d": "M 70 452 C 65.7 451.7, 60.7 449, 58 446 C 55.3 443, 53.3 438, 54 434 C 54.7 430, 60 422.7, 62 422 C 64 421.3, 64.3 430.7, 66 430 C 67.7 429.3, 69.7 418.3, 72 418 C 74.3 417.7, 78 427.3, 80 428 C 82 428.7, 82.7 420.7, 84 422 C 85.3 423.3, 88 431.7, 88 436 C 88 440.3, 87 445.3, 84 448 C 81 450.7, 74.3 452.3, 70 452 Z"},
+        {"layer": "neurones", "part": "reflex-sensory-neurone", "fill": "nerve", "line": 3.6, "d": "M 82 380 C 86 360, 98 330, 103 290 C 105 250, 106 210, 106 165 C 106 120, 128 80, 160 74 L 214 74 C 250 76, 280 84, 300 92 C 312 98, 318 104, 320 110"},
+        {"layer": "neurones", "part": "reflex-sensory-neurone", "fill": "nerve", "line": 3.6, "d": "M 187 75 L 187 62"},
+        {"layer": "neurones", "part": "reflex-sensory-neurone", "fill": "nerve", "d": "M 179 58 A 8 8 0 1 0 195 58 A 8 8 0 1 0 179 58 Z"},
+        {"layer": "neurones", "part": "reflex-sensory-neurone", "fill": "nerve", "d": "M 316.4 113 A 3.6 3.6 0 1 0 323.6 113 A 3.6 3.6 0 1 0 316.4 113 Z"},
+        {"layer": "neurones", "part": "reflex-relay-neurone", "fill": "relay-neurone", "line": 3.6, "d": "M 326 120 C 336 140, 336 164, 318 182"},
+        {"layer": "neurones", "part": "reflex-relay-neurone", "fill": "relay-neurone", "d": "M 324 140 A 6 6 0 1 0 336 140 A 6 6 0 1 0 324 140 Z"},
+        {"layer": "neurones", "part": "reflex-relay-neurone", "fill": "relay-neurone", "d": "M 312.6 185 A 3.4 3.4 0 1 0 319.4 185 A 3.4 3.4 0 1 0 312.6 185 Z"},
+        {"layer": "neurones", "part": "reflex-motor-neurone", "fill": "motor-neurone", "line": 3.6, "d": "M 304 194 C 296 204, 290 208, 280 210 C 236 208, 170 198, 136 184 C 120 178, 114 186, 114 200 L 112 286 C 130 322, 160 346, 200 368"},
+        {"layer": "neurones", "part": "reflex-motor-neurone", "fill": "motor-neurone", "d": "M 300 192 A 8 8 0 1 0 316 192 A 8 8 0 1 0 300 192 Z"},
+        {"layer": "neurones", "part": "reflex-motor-neurone", "fill": "motor-neurone", "line": 3, "d": "M 200 368 L 212 362 M 200 368 L 210 378"}
+      ],
+      "flows": [
+        {"layer": "impulse", "fill": "ink", "d": "M 64 372 C 72 350, 86 330, 91 290 C 93 250, 95 210, 95 165 C 95 110, 130 62, 170 52"},
+        {"layer": "impulse", "fill": "ink", "d": "M 214 56 C 252 58, 300 70, 330 98"},
+        {"layer": "impulse", "fill": "ink", "d": "M 346 128 C 352 152, 346 176, 330 194"},
+        {"layer": "impulse", "fill": "ink", "d": "M 270 226 C 220 222, 170 212, 134 198 C 126 230, 126 260, 126 290 C 146 322, 170 340, 196 352"}
+      ],
+      "words": [
+        {"layer": "organs", "at": [116, 444], "text": "Heat"}
+      ],
+      "parts": [
+        {"id": "reflex-ganglion", "name": "Dorsal root ganglion", "layer": "nerve", "at": [187, 70], "side": "left", "y": 40,
+          "note": "A swelling on the dorsal root, just outside the spinal cord, that holds the cell bodies of the sensory neurones.",
+          "ask": "Which swelling on the dorsal root holds the cell bodies of sensory neurones?"},
+        {"id": "reflex-spinal-nerve", "name": "Spinal nerve", "layer": "nerve", "at": [110, 226], "side": "left", "y": 160,
+          "note": "A mixed nerve: a bundle of both sensory and motor fibres, formed where the dorsal and ventral roots join. There are 31 pairs, one leaving between each pair of vertebrae.",
+          "ask": "Which mixed nerve, carrying both sensory and motor fibres, joins the cord to the body?"},
+        {"id": "reflex-sensory-neurone", "name": "Sensory neurone", "layer": "neurones", "at": [103, 296], "side": "left", "y": 290,
+          "note": "It carries the impulse from the receptor to the spinal cord (it is an afferent neurone). It enters by the dorsal root, its cell body in the dorsal root ganglion.",
+          "ask": "Which neurone carries the impulse from the receptor into the spinal cord?"},
+        {"id": "reflex-receptor", "name": "Receptor", "layer": "organs", "at": [82, 390], "side": "left", "y": 360,
+          "note": "The nerve endings in the skin that detect the stimulus, here heat or pain, and start the impulse.",
+          "ask": "What in the skin detects the heat and starts the impulse?"},
+        {"id": "reflex-dorsal-root", "name": "Dorsal root", "layer": "nerve", "at": [134, 90], "side": "left", "y": 98,
+          "note": "The root by which the spinal nerve enters the back (dorsal side) of the spinal cord. It carries only sensory fibres, into the cord.",
+          "ask": "By which root do sensory fibres enter the back of the spinal cord?"},
+        {"id": "reflex-ventral-root", "name": "Ventral root", "layer": "nerve", "at": [230, 206], "side": "left", "y": 214,
+          "note": "The root by which motor fibres leave the front (ventral side) of the spinal cord. It carries only motor fibres, out of the cord.",
+          "ask": "By which root do motor fibres leave the front of the spinal cord?"},
+        {"id": "reflex-white-matter", "name": "White matter", "layer": "cord", "at": [450, 112], "side": "right", "y": 70,
+          "note": "The outer part of the spinal cord: myelinated nerve fibres running up to the brain and down from it. (In the brain it is the other way round: grey matter outside, white matter inside.)",
+          "ask": "Which outer region of the cord is made of myelinated fibres running to and from the brain?"},
+        {"id": "reflex-relay-neurone", "name": "Relay neurone", "layer": "neurones", "at": [330, 140], "side": "right", "y": 130,
+          "note": "A short neurone wholly inside the grey matter (also called the intermediate, association or connector neurone). It passes the impulse from the sensory neurone to the motor neurone, across a synapse at each end; it also sends impulses up to the brain, which becomes aware of the pain after the hand has moved.",
+          "ask": "Which short neurone in the grey matter links the sensory and motor neurones?"},
+        {"id": "reflex-central-canal", "name": "Central canal", "layer": "cord", "at": [360, 150], "side": "right", "y": 182,
+          "note": "The narrow canal in the middle of the spinal cord, full of cerebrospinal fluid. It is continuous with the cavities (ventricles) of the brain.",
+          "ask": "Which narrow channel of fluid runs down the middle of the cord?"},
+        {"id": "reflex-grey-matter", "name": "Grey matter", "layer": "cord", "at": [410, 190], "side": "right", "y": 236,
+          "note": "The inner, butterfly-shaped part of the spinal cord: the cell bodies of neurones, relay neurones and synapses. It is where the impulse is passed from the sensory to the motor neurone in a reflex.",
+          "ask": "Which butterfly-shaped inner region holds the cell bodies and synapses?"},
+        {"id": "reflex-motor-neurone", "name": "Motor neurone", "layer": "neurones", "at": [300, 194], "side": "right", "y": 290,
+          "note": "It carries the impulse from the spinal cord to the effector (an efferent neurone). Its cell body is in the ventral horn of the grey matter; its axon leaves by the ventral root.",
+          "ask": "Which neurone carries the impulse from the spinal cord to the muscle?"},
+        {"id": "reflex-effector", "name": "Effector (muscle)", "layer": "organs", "at": [270, 376], "side": "right", "y": 376,
+          "note": "The organ that responds: here a muscle of the arm, which contracts and pulls the hand away from the heat. In other reflexes the effector may be a gland.",
+          "ask": "Which organ responds by contracting to pull the hand away?"}
+      ]
+    },
+    {
+      "id": "synapse",
+      "name": "A synapse",
+      "caption": "The end of one neurone meets the next across a narrow gap. An impulse arriving at the synaptic knob makes vesicles release a transmitter substance, which diffuses across the gap and starts an impulse in the next neurone. Transmission is one way only, from top to bottom here.",
+      "size": [480, 430],
+      "labels": {"left": 240, "right": 740, "offset": 250},
+      "layers": [
+        {"id": "pre", "name": "First neurone"},
+        {"id": "post", "name": "Second neurone"},
+        {"id": "transmitter", "name": "Vesicles and transmitter"},
+        {"id": "impulse", "name": "Direction of the impulse", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "post", "part": "synapse-cleft", "fill": "clear-fluid", "edge": false, "d": "M 100 239.5 L 380 239.5 L 400 262 L 80 262 Z"},
+        {"layer": "post", "part": "synapse-post-neurone", "fill": "cell", "d": "M 0 430 C 10 340, 40 282, 100 271 C 160 264, 320 264, 380 271 C 440 282, 470 340, 480 430 Z"},
+        {"layer": "post", "part": "synapse-post-membrane", "fill": "tissue-deep", "line": 3.5, "d": "M 64 276 C 80 272, 90 271, 100 271 C 160 264, 320 264, 380 271 C 390 271, 400 272, 416 276"},
+        {"layer": "post", "part": "synapse-receptors", "fill": "nucleus", "d": "M 141 268 L 141 261 L 146 261 L 146 265 L 154 265 L 154 261 L 159 261 L 159 268 Z M 187 266 L 187 259 L 192 259 L 192 263 L 200 263 L 200 259 L 205 259 L 205 266 Z M 231 265 L 231 258 L 236 258 L 236 262 L 244 262 L 244 258 L 249 258 L 249 265 Z M 275 266 L 275 259 L 280 259 L 280 263 L 288 263 L 288 259 L 293 259 L 293 266 Z M 321 268 L 321 261 L 326 261 L 326 265 L 334 265 L 334 261 L 339 261 L 339 268 Z"},
+        {"layer": "pre", "part": "synapse-knob", "fill": "cell", "d": "M 212 0 L 212 70 C 200 92, 140 120, 116 160 C 100 190, 98 214, 102 238 L 378 238 C 382 214, 380 190, 364 160 C 340 120, 280 92, 268 70 L 268 0"},
+        {"layer": "pre", "part": "synapse-pre-membrane", "fill": "tissue-deep", "line": 3.5, "d": "M 104 238 L 376 238"},
+        {"layer": "pre", "part": "synapse-mitochondrion", "fill": "tissue-deep", "d": "M 134 201 A 30 13 -30 1 0 186 171 A 30 13 -30 1 0 134 201 Z M 303.1 163.9 A 28 12 35 1 0 348.9 196.1 A 28 12 35 1 0 303.1 163.9 Z M 230 80 A 10 22 0 1 0 250 80 A 10 22 0 1 0 230 80 Z"},
+        {"layer": "pre", "fill": "cell", "line": 1.5, "d": "M 144 196 L 150 178 L 158 192 L 166 174 L 174 184 M 312 170 L 320 186 L 326 168 L 334 186 L 340 176 M 236 64 L 244 74 L 236 84 L 244 94"},
+        {"layer": "transmitter", "part": "synapse-vesicle", "fill": "clear-fluid", "d": "M 200 140 A 10 10 0 1 0 220 140 A 10 10 0 1 0 200 140 Z M 248 132 A 10 10 0 1 0 268 132 A 10 10 0 1 0 248 132 Z M 222 168 A 10 10 0 1 0 242 168 A 10 10 0 1 0 222 168 Z M 272 166 A 10 10 0 1 0 292 166 A 10 10 0 1 0 272 166 Z M 186 200 A 10 10 0 1 0 206 200 A 10 10 0 1 0 186 200 Z M 240 206 A 10 10 0 1 0 260 206 A 10 10 0 1 0 240 206 Z M 290 204 A 10 10 0 1 0 310 204 A 10 10 0 1 0 290 204 Z M 162 222 A 10 10 0 1 0 182 222 A 10 10 0 1 0 162 222 Z M 320 220 A 10 10 0 1 0 340 220 A 10 10 0 1 0 320 220 Z M 214 226 A 10 10 0 1 0 234 226 A 10 10 0 1 0 214 226 Z"},
+        {"layer": "transmitter", "part": "synapse-vesicle", "fill": "nerve", "edge": false, "d": "M 205.1 137 A 1.9 1.9 0 1 0 208.9 137 A 1.9 1.9 0 1 0 205.1 137 Z M 211.1 142 A 1.9 1.9 0 1 0 214.9 142 A 1.9 1.9 0 1 0 211.1 142 Z M 206.1 144 A 1.9 1.9 0 1 0 209.9 144 A 1.9 1.9 0 1 0 206.1 144 Z M 253.1 129 A 1.9 1.9 0 1 0 256.9 129 A 1.9 1.9 0 1 0 253.1 129 Z M 259.1 134 A 1.9 1.9 0 1 0 262.9 134 A 1.9 1.9 0 1 0 259.1 134 Z M 254.1 136 A 1.9 1.9 0 1 0 257.9 136 A 1.9 1.9 0 1 0 254.1 136 Z M 227.1 165 A 1.9 1.9 0 1 0 230.9 165 A 1.9 1.9 0 1 0 227.1 165 Z M 233.1 170 A 1.9 1.9 0 1 0 236.9 170 A 1.9 1.9 0 1 0 233.1 170 Z M 228.1 172 A 1.9 1.9 0 1 0 231.9 172 A 1.9 1.9 0 1 0 228.1 172 Z M 277.1 163 A 1.9 1.9 0 1 0 280.9 163 A 1.9 1.9 0 1 0 277.1 163 Z M 283.1 168 A 1.9 1.9 0 1 0 286.9 168 A 1.9 1.9 0 1 0 283.1 168 Z M 278.1 170 A 1.9 1.9 0 1 0 281.9 170 A 1.9 1.9 0 1 0 278.1 170 Z M 191.1 197 A 1.9 1.9 0 1 0 194.9 197 A 1.9 1.9 0 1 0 191.1 197 Z M 197.1 202 A 1.9 1.9 0 1 0 200.9 202 A 1.9 1.9 0 1 0 197.1 202 Z M 192.1 204 A 1.9 1.9 0 1 0 195.9 204 A 1.9 1.9 0 1 0 192.1 204 Z M 245.1 203 A 1.9 1.9 0 1 0 248.9 203 A 1.9 1.9 0 1 0 245.1 203 Z M 251.1 208 A 1.9 1.9 0 1 0 254.9 208 A 1.9 1.9 0 1 0 251.1 208 Z M 246.1 210 A 1.9 1.9 0 1 0 249.9 210 A 1.9 1.9 0 1 0 246.1 210 Z M 295.1 201 A 1.9 1.9 0 1 0 298.9 201 A 1.9 1.9 0 1 0 295.1 201 Z M 301.1 206 A 1.9 1.9 0 1 0 304.9 206 A 1.9 1.9 0 1 0 301.1 206 Z M 296.1 208 A 1.9 1.9 0 1 0 299.9 208 A 1.9 1.9 0 1 0 296.1 208 Z M 167.1 219 A 1.9 1.9 0 1 0 170.9 219 A 1.9 1.9 0 1 0 167.1 219 Z M 173.1 224 A 1.9 1.9 0 1 0 176.9 224 A 1.9 1.9 0 1 0 173.1 224 Z M 168.1 226 A 1.9 1.9 0 1 0 171.9 226 A 1.9 1.9 0 1 0 168.1 226 Z M 325.1 217 A 1.9 1.9 0 1 0 328.9 217 A 1.9 1.9 0 1 0 325.1 217 Z M 331.1 222 A 1.9 1.9 0 1 0 334.9 222 A 1.9 1.9 0 1 0 331.1 222 Z M 326.1 224 A 1.9 1.9 0 1 0 329.9 224 A 1.9 1.9 0 1 0 326.1 224 Z M 219.1 223 A 1.9 1.9 0 1 0 222.9 223 A 1.9 1.9 0 1 0 219.1 223 Z M 225.1 228 A 1.9 1.9 0 1 0 228.9 228 A 1.9 1.9 0 1 0 225.1 228 Z M 220.1 230 A 1.9 1.9 0 1 0 223.9 230 A 1.9 1.9 0 1 0 220.1 230 Z"},
+        {"layer": "transmitter", "part": "synapse-vesicle", "fill": "clear-fluid", "d": "M 268 238 C 268 226, 276 220, 284 220 C 292 220, 300 226, 300 238"},
+        {"layer": "transmitter", "part": "synapse-transmitter", "fill": "nerve", "d": "M 147.4 249 A 2.6 2.6 0 1 0 152.6 249 A 2.6 2.6 0 1 0 147.4 249 Z M 169.4 254 A 2.6 2.6 0 1 0 174.6 254 A 2.6 2.6 0 1 0 169.4 254 Z M 193.4 248 A 2.6 2.6 0 1 0 198.6 248 A 2.6 2.6 0 1 0 193.4 248 Z M 219.4 254 A 2.6 2.6 0 1 0 224.6 254 A 2.6 2.6 0 1 0 219.4 254 Z M 245.4 250 A 2.6 2.6 0 1 0 250.6 250 A 2.6 2.6 0 1 0 245.4 250 Z M 273.4 247 A 2.6 2.6 0 1 0 278.6 247 A 2.6 2.6 0 1 0 273.4 247 Z M 289.4 254 A 2.6 2.6 0 1 0 294.6 254 A 2.6 2.6 0 1 0 289.4 254 Z M 311.4 249 A 2.6 2.6 0 1 0 316.6 249 A 2.6 2.6 0 1 0 311.4 249 Z M 335.4 254 A 2.6 2.6 0 1 0 340.6 254 A 2.6 2.6 0 1 0 335.4 254 Z M 259.4 255 A 2.6 2.6 0 1 0 264.6 255 A 2.6 2.6 0 1 0 259.4 255 Z M 203.4 255 A 2.6 2.6 0 1 0 208.6 255 A 2.6 2.6 0 1 0 203.4 255 Z"}
+      ],
+      "flows": [
+        {"layer": "impulse", "fill": "ink", "d": "M 240 4 L 240 50"},
+        {"layer": "impulse", "fill": "ink", "d": "M 120 300 L 120 400"},
+        {"layer": "impulse", "fill": "ink", "d": "M 360 300 L 360 400"}
+      ],
+      "parts": [
+        {"id": "synapse-mitochondrion", "name": "Mitochondrion", "layer": "pre", "at": [160, 186], "side": "left", "y": 120,
+          "note": "There are many mitochondria in the synaptic knob. They release the energy (ATP) needed to make the transmitter substance and to take it back up after use.",
+          "ask": "Which organelles supply the energy to make the transmitter substance?"},
+        {"id": "synapse-vesicle", "name": "Synaptic vesicle", "layer": "transmitter", "at": [232, 168], "side": "left", "y": 168,
+          "note": "A tiny sac holding the transmitter substance. When an impulse arrives, vesicles move to the membrane, fuse with it and release their contents into the cleft.",
+          "ask": "Which tiny sacs hold the transmitter substance?"},
+        {"id": "synapse-pre-membrane", "name": "Presynaptic membrane", "layer": "pre", "at": [140, 238], "side": "left", "y": 226,
+          "note": "The membrane of the synaptic knob facing the gap, where the vesicles release the transmitter.",
+          "ask": "Across which membrane is the transmitter released into the gap?"},
+        {"id": "synapse-cleft", "name": "Synaptic cleft", "layer": "post", "at": [390, 251], "side": "right", "y": 258,
+          "note": "The very narrow gap between the two neurones. An impulse cannot jump it as electricity; it is carried across by a chemical, the transmitter, by diffusion. This takes a little time, which is why a reflex with fewer synapses is faster.",
+          "ask": "What is the narrow gap between the two neurones called?"},
+        {"id": "synapse-post-membrane", "name": "Postsynaptic membrane", "layer": "post", "at": [110, 270], "side": "left", "y": 300,
+          "note": "The membrane of the next neurone (or of a muscle fibre), across the gap. It carries the receptor sites; when enough transmitter binds, a new impulse starts in this neurone.",
+          "ask": "On which membrane does the transmitter start a new impulse?"},
+        {"id": "synapse-post-neurone", "name": "Postsynaptic neurone", "layer": "post", "at": [150, 360], "side": "left", "y": 390,
+          "note": "The next neurone: a dendrite or cell body of a relay or motor neurone. Only this side has receptors, so impulses cross a synapse in one direction only.",
+          "ask": "Which cell does the impulse pass into across the gap?"},
+        {"id": "synapse-knob", "name": "Synaptic knob", "layer": "pre", "at": [290, 112], "side": "right", "y": 70,
+          "note": "The swollen end of the axon of the first neurone (the presynaptic neurone). The impulse arrives here along the axon.",
+          "ask": "What is the swollen end of an axon called?"},
+        {"id": "synapse-transmitter", "name": "Neurotransmitter", "layer": "transmitter", "at": [314, 249], "side": "right", "y": 214,
+          "note": "A chemical, such as acetylcholine, released into the cleft. It diffuses across, binds to the receptors on the next neurone and starts an impulse there; then it is broken down by an enzyme (cholinesterase), so the message does not go on and on.",
+          "ask": "Which chemical, such as acetylcholine, diffuses across the gap?"},
+        {"id": "synapse-receptors", "name": "Receptor sites", "layer": "post", "at": [240, 263], "side": "right", "y": 304,
+          "note": "Protein molecules on the postsynaptic membrane that the transmitter fits and binds to. Many drugs and poisons act here, blocking or copying the transmitter.",
+          "ask": "To what does the transmitter bind on the membrane of the next neurone?"}
+      ]
+    }
+  ],
+  "credits": []
+}

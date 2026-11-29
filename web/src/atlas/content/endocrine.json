@@ -1,0 +1,841 @@
+{
+  "format": 1,
+  "id": "endocrine",
+  "version": "2026-11-12.2",
+  "name": "Endocrine system",
+  "summary": "The ductless glands and their hormones, carried in the blood: what each gland makes and does, and how negative feedback keeps the blood glucose and thyroxine steady.",
+  "guide": {
+    "sections": [
+      {
+        "id": "hormones-and-glands",
+        "title": "Chemical messengers carried in the blood",
+        "cards": [
+          {
+            "title": "A hormone acts far from where it is made",
+            "text": "A hormone is a chemical substance made in small amounts by an endocrine gland and carried by the blood to another part of the body, its target organ, where it has its effect. That is why hormones are often called chemical messengers."
+          },
+          {
+            "title": "What hormones are made of, and how they are removed",
+            "text": "Most hormones are proteins (or made from amino acids) or steroids. Once they have acted they are broken down, mostly in the liver, and their remains are excreted by the kidneys."
+          },
+          {
+            "title": "Endocrine glands have no ducts",
+            "text": "Endocrine glands are ductless glands: they pour their hormones straight into the blood flowing through them. Exocrine glands have ducts that carry their secretions to where they are used, as the salivary glands send saliva to the mouth and the sweat glands send sweat to the skin.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Hormones do not travel along ducts or nerves. They leave the gland straight into the blood, which carries them to their target organs."
+            }
+          },
+          {
+            "title": "The pancreas is two glands in one",
+            "text": "The pancreas is both kinds of gland. Its acini are exocrine and send pancreatic juice down the pancreatic duct to the duodenum, while its islets of Langerhans are endocrine and pass their hormones into a blood capillary. The ovaries and testes, too, make both gametes and hormones.",
+            "links": [
+              {
+                "words": "pancreas",
+                "part": "pancreas-gland"
+              },
+              {
+                "words": "acini",
+                "part": "pancreas-acinus"
+              },
+              {
+                "words": "pancreatic duct",
+                "part": "pancreas-duct"
+              },
+              {
+                "words": "duodenum",
+                "part": "pancreas-duodenum"
+              },
+              {
+                "words": "islets of Langerhans",
+                "part": "islet-of-langerhans"
+              },
+              {
+                "words": "blood capillary",
+                "part": "islet-capillary"
+              },
+              {
+                "words": "ovaries",
+                "part": "endocrine-ovary"
+              },
+              {
+                "words": "testes",
+                "part": "endocrine-testis"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why is the thyroid called an endocrine gland?",
+            "options": [
+              "It has a duct that leads to the trachea",
+              "It releases its secretion straight into the blood",
+              "It is controlled by nerves alone",
+              "It makes an enzyme"
+            ],
+            "answer": 1,
+            "why": "Endocrine glands are ductless: their hormones pass straight into the blood flowing through them and are carried to the target organ."
+          },
+          {
+            "ask": "Which of these is both an exocrine and an endocrine gland?",
+            "options": [
+              "Pituitary gland",
+              "Salivary gland",
+              "Pancreas",
+              "Thyroid gland"
+            ],
+            "answer": 2,
+            "why": "The acini of the pancreas send pancreatic juice down a duct to the duodenum (exocrine), while its islets of Langerhans pass insulin and glucagon into the blood (endocrine)."
+          }
+        ]
+      },
+      {
+        "id": "pituitary",
+        "title": "The pituitary, the master gland",
+        "cards": [
+          {
+            "title": "Why the pituitary is the master gland",
+            "text": "The pituitary gland sits at the base of the brain, under the hypothalamus. It is called the master gland because many of its hormones control other endocrine glands.",
+            "links": [
+              {
+                "words": "pituitary gland",
+                "part": "endocrine-pituitary"
+              },
+              {
+                "words": "hypothalamus",
+                "part": "endocrine-hypothalamus"
+              }
+            ],
+            "callout": {
+              "kind": "tip",
+              "text": "The pituitary itself is controlled by the hypothalamus above it, so the hypothalamus is where the brain takes charge of the hormones."
+            }
+          },
+          {
+            "title": "What the front lobe makes",
+            "text": "The front (anterior) lobe of the pituitary makes growth hormone and thyroid-stimulating hormone (TSH), which works the thyroid. It also makes adrenocorticotrophic hormone (ACTH) for the adrenal cortex, follicle-stimulating hormone (FSH) and luteinising hormone (LH) for the ovaries and testes, and prolactin for milk."
+          },
+          {
+            "title": "Too much or too little growth hormone",
+            "text": "Too much growth hormone in childhood causes gigantism, and too little causes dwarfism. Too much in an adult, whose long bones have stopped growing, causes acromegaly."
+          },
+          {
+            "title": "What the back lobe releases",
+            "text": "The back (posterior) lobe releases antidiuretic hormone (ADH), which makes the kidney tubules reabsorb more water; a lack of it causes diabetes insipidus, with much dilute urine. It also releases oxytocin, which contracts the uterus in childbirth and lets milk flow.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Diabetes insipidus is a lack of ADH, with much dilute urine but no glucose in it. Diabetes mellitus is a failure of insulin, with glucose in the urine."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which hormone makes the kidney tubules reabsorb more water?",
+            "options": [
+              "Oxytocin",
+              "Antidiuretic hormone (ADH)",
+              "Aldosterone",
+              "Prolactin"
+            ],
+            "answer": 1,
+            "why": "ADH, released from the back lobe of the pituitary, makes the kidney tubules reabsorb more water, so less, more concentrated urine is made."
+          },
+          {
+            "ask": "What does too much growth hormone in an adult cause?",
+            "options": [
+              "acromegaly",
+              "gigantism",
+              "dwarfism",
+              "cretinism"
+            ],
+            "answer": 0,
+            "why": "Gigantism is too much growth hormone in childhood; in an adult the same excess causes acromegaly."
+          }
+        ]
+      },
+      {
+        "id": "thyroid-and-parathyroids",
+        "title": "The thyroid, iodine and calcium",
+        "cards": [
+          {
+            "title": "Thyroxine sets the pace of the body",
+            "text": "The thyroid gland in the neck makes thyroxine, which contains iodine. Thyroxine controls the rate of metabolism, growth and development.",
+            "links": [
+              {
+                "words": "thyroid gland",
+                "part": "endocrine-thyroid"
+              }
+            ]
+          },
+          {
+            "title": "Too little thyroxine: cretinism and myxoedema",
+            "text": "Too little thyroxine in childhood causes cretinism, a stunted body and mind. In adults it causes myxoedema: the person is slow, tired and overweight.",
+            "callout": {
+              "kind": "tip",
+              "text": "Cretinism is the child’s disease and myxoedema the adult’s; both come from too little thyroxine."
+            }
+          },
+          {
+            "title": "Why salt is iodised",
+            "text": "A diet short of iodine causes goitre, a swelling of the thyroid in the neck, because the gland cannot make enough thyroxine without it. This is why salt is iodised.",
+            "links": [
+              {
+                "words": "thyroid",
+                "part": "endocrine-thyroid"
+              }
+            ]
+          },
+          {
+            "title": "Too much thyroxine speeds everything up",
+            "text": "Too much thyroxine (hyperthyroidism) raises the metabolic rate. The person is thin, restless and nervous with a fast heart, sometimes with protruding eyes."
+          },
+          {
+            "title": "The parathyroids keep the blood calcium up",
+            "text": "The four parathyroid glands, on the back of the thyroid, make parathormone, which keeps the calcium in the blood up. Too little of it causes muscle spasms (tetany).",
+            "links": [
+              {
+                "words": "parathyroid glands",
+                "part": "endocrine-parathyroid"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "A goitre is most often caused by a diet short of what?",
+            "options": [
+              "calcium",
+              "iron",
+              "iodine",
+              "vitamin C"
+            ],
+            "answer": 2,
+            "why": "Thyroxine contains iodine; without enough iodine the thyroid swells into a goitre. Iodised salt prevents it."
+          },
+          {
+            "ask": "Which hormone keeps the calcium in the blood up?",
+            "options": [
+              "Thyroxine",
+              "Parathormone",
+              "Aldosterone",
+              "Cortisol"
+            ],
+            "answer": 1,
+            "why": "Parathormone from the four parathyroid glands keeps the blood calcium up; too little causes tetany."
+          }
+        ]
+      },
+      {
+        "id": "adrenals-and-others",
+        "title": "Adrenaline, the islets and the sex hormones",
+        "cards": [
+          {
+            "title": "Adrenaline readies the body for “fight or flight”",
+            "text": "The adrenal glands sit on top of the kidneys. Their medulla makes adrenaline, the hormone of fear, anger and excitement, which prepares the body for “fight or flight”.",
+            "links": [
+              {
+                "words": "adrenal glands",
+                "part": "endocrine-adrenal"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Adrenaline comes from the medulla, the inner part of the adrenal gland, not from its cortex."
+            }
+          },
+          {
+            "title": "What adrenaline does",
+            "text": "The heart beats faster and harder, and breathing becomes faster and deeper. The liver converts glycogen to glucose, so the blood glucose rises. Blood is diverted from the skin and gut to the muscles, the pupils widen and the hairs stand up."
+          },
+          {
+            "title": "Hormones of the adrenal cortex",
+            "text": "The outer cortex of the adrenal glands makes cortisol and aldosterone. Cortisol acts on the use of glucose and the response to long stress; aldosterone controls the sodium and water of the blood.",
+            "links": [
+              {
+                "words": "adrenal glands",
+                "part": "endocrine-adrenal"
+              }
+            ]
+          },
+          {
+            "title": "Two islet hormones that act against each other",
+            "text": "The pancreas's islets of Langerhans make two hormones that act against each other. Beta cells make insulin, which lowers the blood glucose; alpha cells make glucagon, which raises it.",
+            "links": [
+              {
+                "words": "islets of Langerhans",
+                "part": "islet-of-langerhans"
+              },
+              {
+                "words": "beta cells",
+                "part": "islet-beta-cell"
+              },
+              {
+                "words": "alpha cells",
+                "part": "islet-alpha-cell"
+              }
+            ]
+          },
+          {
+            "title": "The sex hormones",
+            "text": "The ovaries make oestrogen (the female secondary sexual characteristics, the repair of the uterus lining) and progesterone (keeping the lining for pregnancy). The testes make testosterone, for the male secondary sexual characteristics and the making of sperm.",
+            "links": [
+              {
+                "words": "ovaries",
+                "part": "endocrine-ovary"
+              },
+              {
+                "words": "testes",
+                "part": "endocrine-testis"
+              }
+            ]
+          },
+          {
+            "title": "The thymus works in childhood",
+            "text": "The thymus, in the chest, helps lymphocytes to mature in childhood. It is large in a child and shrinks after puberty.",
+            "links": [
+              {
+                "words": "thymus",
+                "part": "endocrine-thymus"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which of these is NOT an effect of adrenaline?",
+            "options": [
+              "The heart beats faster",
+              "The pupils widen",
+              "Blood is diverted to the gut",
+              "The liver converts glycogen to glucose"
+            ],
+            "answer": 2,
+            "why": "Adrenaline diverts blood away from the skin and gut to the muscles, which need it for fight or flight."
+          },
+          {
+            "ask": "Which cells of the pancreas make insulin?",
+            "options": [
+              "Alpha cells",
+              "Beta cells",
+              "Acini",
+              "Interstitial cells"
+            ],
+            "answer": 1,
+            "why": "Beta cells of the islets of Langerhans make insulin; alpha cells make glucagon and the acini make the enzymes of pancreatic juice."
+          }
+        ]
+      },
+      {
+        "id": "feedback",
+        "title": "How negative feedback keeps levels steady",
+        "cards": [
+          {
+            "title": "Negative feedback brings a level back",
+            "text": "The level of glucose in the blood is kept near a set value, about 90 mg in 100 cm³, or 4 to 6 mmol per litre. It is held there by negative feedback: a change away from the normal sets off a response that brings the level back.",
+            "callout": {
+              "kind": "tip",
+              "text": "To describe a feedback loop, give the change, what detects it, the hormone released and how its effect reverses the change."
+            },
+            "links": [
+              {
+                "words": "set value",
+                "part": "glucose-normal"
+              }
+            ]
+          },
+          {
+            "title": "After a meal, the beta cells release insulin",
+            "text": "After a meal rich in carbohydrate the blood glucose rises. The beta cells detect this and release insulin into the blood.",
+            "links": [
+              {
+                "words": "blood glucose",
+                "part": "glucose-blood"
+              },
+              {
+                "words": "beta cells",
+                "part": "glucose-beta-cells"
+              }
+            ]
+          },
+          {
+            "title": "How insulin brings the glucose down",
+            "text": "Insulin makes the liver and muscles take up glucose and store it as glycogen. It makes the cells respire more glucose and turns some of the excess into fat. So the level falls back to normal and less insulin is released.",
+            "callout": {
+              "kind": "mistake",
+              "text": "Glucagon is the hormone; glycogen is the store of carbohydrate in the liver and muscles. Insulin turns glucose into glycogen, and glucagon turns glycogen back into glucose."
+            },
+            "links": [
+              {
+                "words": "Insulin",
+                "part": "glucose-insulin"
+              },
+              {
+                "words": "liver",
+                "part": "glucose-liver"
+              },
+              {
+                "words": "muscles",
+                "part": "glucose-muscle"
+              },
+              {
+                "words": "glycogen",
+                "part": "glucose-glycogen"
+              }
+            ]
+          },
+          {
+            "title": "When glucose falls, glucagon raises it",
+            "text": "When the blood glucose falls, in fasting or hard exercise, the alpha cells release glucagon. Glucagon makes the liver break down glycogen to glucose and release it into the blood, so the level rises again. Adrenaline also raises the blood glucose in an emergency.",
+            "links": [
+              {
+                "words": "blood glucose",
+                "part": "glucose-blood"
+              },
+              {
+                "words": "alpha cells",
+                "part": "glucose-alpha-cells"
+              },
+              {
+                "words": "glucagon",
+                "part": "glucose-glucagon"
+              },
+              {
+                "words": "liver",
+                "part": "glucose-liver"
+              }
+            ]
+          },
+          {
+            "title": "Thyroxine is held steady the same way",
+            "text": "When the level of thyroxine in the blood falls, the hypothalamus and the pituitary detect it, and the pituitary releases more TSH, which makes the thyroid release more thyroxine. When the level of thyroxine rises, it inhibits the release of TSH, so the thyroid makes less.",
+            "links": [
+              {
+                "words": "hypothalamus",
+                "part": "endocrine-hypothalamus"
+              },
+              {
+                "words": "pituitary",
+                "part": "endocrine-pituitary"
+              },
+              {
+                "words": "thyroid",
+                "part": "endocrine-thyroid"
+              }
+            ]
+          },
+          {
+            "title": "Feedback in the menstrual cycle",
+            "text": "In the same way, FSH, LH, oestrogen and progesterone control one another in the menstrual cycle. Each hormone’s level changes how much of the others is released."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Just after a meal rich in carbohydrate, which hormone is released more?",
+            "options": [
+              "Glucagon",
+              "Insulin",
+              "Adrenaline",
+              "Thyroxine"
+            ],
+            "answer": 1,
+            "why": "The blood glucose rises after the meal; the beta cells detect it and release insulin, which makes the liver and muscles store the glucose as glycogen."
+          },
+          {
+            "ask": "What does a high level of thyroxine in the blood do?",
+            "options": [
+              "stimulates the release of more TSH",
+              "inhibits the release of TSH",
+              "makes the thyroid swell",
+              "has no effect on the pituitary"
+            ],
+            "answer": 1,
+            "why": "Negative feedback: more thyroxine inhibits the release of TSH from the pituitary, so the thyroid makes less thyroxine."
+          }
+        ]
+      },
+      {
+        "id": "diabetes",
+        "title": "When the blood glucose is not controlled",
+        "cards": [
+          {
+            "title": "Type 1 diabetes: little or no insulin",
+            "text": "Diabetes mellitus is the failure to control the blood glucose. In type 1 diabetes, which usually begins in childhood, the beta cells make little or no insulin. It is treated with injections of insulin.",
+            "links": [
+              {
+                "words": "beta cells",
+                "part": "islet-beta-cell"
+              }
+            ]
+          },
+          {
+            "title": "Type 2 diabetes: cells stop responding",
+            "text": "Type 2 diabetes is more common in older and overweight people. The cells stop responding properly to insulin, and it is controlled by diet, exercise and drugs."
+          },
+          {
+            "title": "The signs of diabetes",
+            "text": "The blood glucose rises so high that glucose appears in the urine, which is a test for diabetes. There is much thirst, much urine and loss of weight."
+          },
+          {
+            "title": "Too much insulin is dangerous too",
+            "text": "Too much insulin, on the other hand, lowers the glucose so far that the brain is starved of it. The person may faint or fall into a coma."
+          }
+        ],
+        "check": [
+          {
+            "ask": "Glucose in the urine is a sign of which condition?",
+            "options": [
+              "diabetes insipidus",
+              "diabetes mellitus",
+              "goitre",
+              "too much insulin"
+            ],
+            "answer": 1,
+            "why": "In diabetes mellitus the blood glucose rises so high that some passes into the urine; diabetes insipidus gives much dilute urine with no glucose."
+          }
+        ]
+      },
+      {
+        "id": "nerves-and-hormones",
+        "title": "Nerves and hormones compared",
+        "cards": [
+          {
+            "title": "Nervous coordination is fast and local",
+            "text": "The body is coordinated in two ways, by nerves and by hormones. Nervous coordination is fast (impulses travel in milliseconds), and its messages are electrical impulses carried along nerve fibres. Its effects are short-lived and localised to particular muscles or glands, and it controls quick responses such as reflexes.",
+            "callout": {
+              "kind": "tip",
+              "text": "Compare the two point by point: speed, kind of message, the path it takes, how long the effect lasts and how widespread it is."
+            }
+          },
+          {
+            "title": "Hormonal coordination is slow and widespread",
+            "text": "Hormonal coordination is slower, and its messages are chemicals carried in the blood. Its effects usually last longer and are often widespread, and it controls long-term processes such as growth, puberty, the menstrual cycle and the blood glucose."
+          },
+          {
+            "title": "Where the two systems meet",
+            "text": "The two are linked. The hypothalamus is part of the brain and controls the pituitary, and adrenaline is released by the adrenal medulla on a message from nerves.",
+            "links": [
+              {
+                "words": "hypothalamus",
+                "part": "endocrine-hypothalamus"
+              },
+              {
+                "words": "pituitary",
+                "part": "endocrine-pituitary"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which is true of hormonal coordination compared with nervous coordination?",
+            "options": [
+              "Its messages are electrical impulses",
+              "It is faster",
+              "Its effects usually last longer",
+              "Its effects are always localised"
+            ],
+            "answer": 2,
+            "why": "Hormones are chemicals carried in the blood: slower than nerve impulses, but their effects usually last longer and are often widespread."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "target organ",
+        "means": "The organ on which a hormone has its effect, reached by the hormone through the blood."
+      },
+      {
+        "term": "exocrine gland",
+        "means": "A gland that sends its secretion along a duct to where it is used, as the salivary glands do."
+      },
+      {
+        "term": "steroid",
+        "means": "A fat-like substance built on rings of carbon atoms; the sex hormones and cortisol are steroids."
+      },
+      {
+        "term": "metabolism",
+        "means": "All the chemical reactions that go on in the cells of the body, those that build substances up and those that break them down."
+      },
+      {
+        "term": "acromegaly",
+        "means": "Enlarged hands, feet, jaw and face caused by too much growth hormone in an adult."
+      },
+      {
+        "term": "cretinism",
+        "means": "Stunted growth of body and mind in a child whose thyroid makes too little thyroxine."
+      },
+      {
+        "term": "myxoedema",
+        "means": "The condition of an adult whose thyroid makes too little thyroxine: slow, tired and overweight, with puffy skin."
+      },
+      {
+        "term": "goitre",
+        "means": "A swelling of the thyroid gland in the neck, most often caused by too little iodine in the diet."
+      },
+      {
+        "term": "tetany",
+        "means": "Spasms of the muscles caused by too little calcium in the blood, as when the parathyroids make too little parathormone."
+      },
+      {
+        "term": "glycogen",
+        "means": "The carbohydrate that glucose is stored as in the liver and muscles; it is broken down to glucose when the body needs it."
+      },
+      {
+        "term": "negative feedback",
+        "means": "Control in which a change away from the normal sets off a response that brings the level back to normal."
+      },
+      {
+        "term": "diabetes insipidus",
+        "means": "A condition caused by a lack of ADH, in which much dilute urine is passed."
+      },
+      {
+        "term": "diabetes mellitus",
+        "means": "A condition in which the blood glucose is not controlled, because too little insulin is made or the cells stop responding to it."
+      },
+      {
+        "term": "secondary sexual characteristics",
+        "means": "The features that develop at puberty and mark a body as male or female, such as breasts and wider hips, or a beard and a deep voice."
+      },
+      {
+        "term": "lymphocyte",
+        "means": "A kind of white blood cell that makes antibodies or attacks infected cells, defending the body against disease."
+      },
+      {
+        "term": "reflex",
+        "means": "A quick, automatic response to a stimulus, made without thinking."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "endocrine-glands",
+      "name": "The endocrine glands",
+      "caption": "The main endocrine (ductless) glands, seen from the front. Each pours its hormones straight into the blood, which carries them to the organs they act on. The ovaries are drawn in the pelvis of a woman; beside the hips, the testes of a man in the scrotum. The parathyroid glands lie on the back of the thyroid.",
+      "size": [460, 630],
+      "labels": {"left": 240, "right": 720, "offset": 250},
+      "layers": [
+        {"id": "body", "name": "Body outline"},
+        {"id": "organs", "name": "Organs nearby"},
+        {"id": "glands", "name": "Endocrine glands"}
+      ],
+      "shapes": [
+        {"layer": "body", "fill": "skin", "d": "M 154 126 C 145 134.7, 157.7 167, 152 178 C 146.3 189, 131 187.7, 120 192 C 109 196.3, 94.3 197.7, 86 204 C 77.7 210.3, 73.7 216, 70 230 C 66.3 244, 65.7 265, 64 288 C 62.3 311, 61 341.7, 60 368 C 59 394.3, 57.7 423.3, 58 446 C 58.3 468.7, 59 491, 62 504 C 65 517, 71.3 523, 76 524 C 80.7 525, 87.3 523, 90 510 C 92.7 497, 91 469.7, 92 446 C 93 422.3, 94.3 394.3, 96 368 C 97.7 341.7, 100 308, 102 288 C 104 268, 105.7 245, 108 248 C 110.3 251, 113.7 286.3, 116 306 C 118.3 325.7, 122 346, 122 366 C 122 386, 119 406, 116 426 C 113 446, 106.7 463.7, 104 486 C 101.3 508.3, 100 539.7, 100 560 C 100 580.3, 97.3 599, 104 608 C 110.7 617, 129 615, 140 614 C 151 613, 163.3 604.7, 170 602 C 176.7 599.3, 176.7 598, 180 598 C 183.3 598, 183.3 599.3, 190 602 C 196.7 604.7, 209 613, 220 614 C 231 615, 249.3 617, 256 608 C 262.7 599, 260 580.3, 260 560 C 260 539.7, 258.7 508.3, 256 486 C 253.3 463.7, 247 446, 244 426 C 241 406, 238 386, 238 366 C 238 346, 241.7 325.7, 244 306 C 246.3 286.3, 249.7 251, 252 248 C 254.3 245, 256 268, 258 288 C 260 308, 262.3 341.7, 264 368 C 265.7 394.3, 267 422.3, 268 446 C 269 469.7, 267.3 497, 270 510 C 272.7 523, 279.3 525, 284 524 C 288.7 523, 295 517, 298 504 C 301 491, 301.7 468.7, 302 446 C 302.3 423.3, 301 394.3, 300 368 C 299 341.7, 297.7 311, 296 288 C 294.3 265, 293.7 244, 290 230 C 286.3 216, 282.3 210.3, 274 204 C 265.7 197.7, 251 196.3, 240 192 C 229 187.7, 213.7 189, 208 178 C 202.3 167, 215 134.7, 206 126 C 197 117.3, 163 117.3, 154 126 Z"},
+        {"layer": "body", "fill": "skin", "d": "M 126 74 A 54 66 0 1 0 234 74 A 54 66 0 1 0 126 74 Z"},
+        {"layer": "body", "fill": "cavity", "d": "M 339 528 A 56 56 0 1 0 451 528 A 56 56 0 1 0 339 528 Z"},
+        {"layer": "organs", "fill": "lining", "d": "M 136 58 A 44 38 0 1 0 224 58 A 44 38 0 1 0 136 58 Z"},
+        {"layer": "organs", "fill": "cartilage", "d": "M 177 132 L 183 132 Q 187 132 187 136 L 187 204 Q 187 208 183 208 L 177 208 Q 173 208 173 204 L 173 136 Q 173 132 177 132 Z"},
+        {"layer": "organs", "fill": "tissue", "d": "M 125 380 A 17 30 0 1 0 159 380 A 17 30 0 1 0 125 380 Z M 201 380 A 17 30 0 1 0 235 380 A 17 30 0 1 0 201 380 Z"},
+        {"layer": "organs", "fill": "tissue-deep", "line": 3.5, "d": "M 160 494 C 146 482, 132 482, 124 494 M 200 494 C 214 482, 228 482, 236 494"},
+        {"layer": "organs", "fill": "lining", "d": "M 160 488 C 167.7 485.7, 192.3 485.7, 200 488 C 207.7 490.3, 206.7 495.3, 206 502 C 205.3 508.7, 199 521, 196 528 C 193 535, 192 541.3, 188 544 C 184 546.7, 176 546.7, 172 544 C 168 541.3, 167 535, 164 528 C 161 521, 154.7 508.7, 154 502 C 153.3 495.3, 152.3 490.3, 160 488 Z"},
+        {"layer": "organs", "fill": "tissue-deep", "line": 3, "d": "M 384 522 C 380 502, 384 486, 388 474 M 406 522 C 410 502, 406 486, 402 474"},
+        {"layer": "organs", "fill": "skin", "d": "M 368 512 C 374.2 506, 386 504, 395 504 C 404 504, 415.8 506, 422 512 C 428.2 518, 432.3 530.7, 432 540 C 431.7 549.3, 426.2 562.3, 420 568 C 413.8 573.7, 403.3 574, 395 574 C 386.7 574, 376.2 573.7, 370 568 C 363.8 562.3, 358.3 549.3, 358 540 C 357.7 530.7, 361.8 518, 368 512 Z"},
+        {"layer": "glands", "part": "endocrine-hypothalamus", "fill": "gland", "d": "M 165 84 A 11 6 0 1 0 187 84 A 11 6 0 1 0 165 84 Z"},
+        {"layer": "glands", "part": "endocrine-pituitary", "fill": "gland", "line": 3, "d": "M 178 90 L 182 106"},
+        {"layer": "glands", "part": "endocrine-pituitary", "fill": "gland", "d": "M 175.5 113 A 7.5 7.5 0 1 0 190.5 113 A 7.5 7.5 0 1 0 175.5 113 Z"},
+        {"layer": "glands", "part": "endocrine-thyroid", "fill": "gland", "d": "M 156 168 A 11 18 0 1 0 178 168 A 11 18 0 1 0 156 168 Z M 182 168 A 11 18 0 1 0 204 168 A 11 18 0 1 0 182 168 Z M 173 170 L 187 170 Q 190 170 190 173 L 190 176 Q 190 179 187 179 L 173 179 Q 170 179 170 176 L 170 173 Q 170 170 173 170 Z"},
+        {"layer": "glands", "part": "endocrine-parathyroid", "fill": "tissue-deep", "d": "M 159.4 157 A 3.6 3.6 0 1 0 166.6 157 A 3.6 3.6 0 1 0 159.4 157 Z M 159.4 180 A 3.6 3.6 0 1 0 166.6 180 A 3.6 3.6 0 1 0 159.4 180 Z M 193.4 157 A 3.6 3.6 0 1 0 200.6 157 A 3.6 3.6 0 1 0 193.4 157 Z M 193.4 180 A 3.6 3.6 0 1 0 200.6 180 A 3.6 3.6 0 1 0 193.4 180 Z"},
+        {"layer": "glands", "part": "endocrine-thymus", "fill": "gland", "d": "M 178 210 C 176.5 206.3, 172.7 210.7, 170 214 C 167.3 217.3, 163 224, 162 230 C 161 236, 161.7 246, 164 250 C 166.3 254, 173.5 256.3, 176 254 C 178.5 251.7, 178.7 243.3, 179 236 C 179.3 228.7, 179.5 213.7, 178 210 Z M 182 210 C 183.5 206.3, 187.3 210.7, 190 214 C 192.7 217.3, 197 224, 198 230 C 199 236, 198.3 246, 196 250 C 193.7 254, 186.5 256.3, 184 254 C 181.5 251.7, 181.3 243.3, 181 236 C 180.7 228.7, 180.5 213.7, 182 210 Z"},
+        {"layer": "glands", "part": "endocrine-adrenal", "fill": "gland", "d": "M 128 354 C 126.3 352, 131 342, 134 338 C 137 334, 142.3 330, 146 330 C 149.7 330, 153.7 334, 156 338 C 158.3 342, 162 352, 160 354 C 158 356, 149.3 350, 144 350 C 138.7 350, 129.7 356, 128 354 Z M 232 354 C 233.7 352, 229 342, 226 338 C 223 334, 217.7 330, 214 330 C 210.3 330, 206.3 334, 204 338 C 201.7 342, 198 352, 200 354 C 202 356, 210.7 350, 216 350 C 221.3 350, 230.3 356, 232 354 Z"},
+        {"layer": "glands", "part": "endocrine-pancreas", "fill": "gland", "d": "M 136 306 C 137 302, 141.7 295.7, 148 294 C 154.3 292.3, 165.3 296.7, 174 296 C 182.7 295.3, 191.3 292.7, 200 290 C 208.7 287.3, 219.3 281, 226 280 C 232.7 279, 238.7 281.3, 240 284 C 241.3 286.7, 239.7 292.7, 234 296 C 228.3 299.3, 215 301.3, 206 304 C 197 306.7, 187.7 309.3, 180 312 C 172.3 314.7, 166.3 319, 160 320 C 153.7 321, 146 320.3, 142 318 C 138 315.7, 135 310, 136 306 Z"},
+        {"layer": "glands", "part": "endocrine-ovary", "fill": "gland", "d": "M 115.7 507.8 A 11 7 -20 1 0 136.3 500.2 A 11 7 -20 1 0 115.7 507.8 Z M 223.7 500.2 A 11 7 20 1 0 244.3 507.8 A 11 7 20 1 0 223.7 500.2 Z"},
+        {"layer": "glands", "part": "endocrine-testis", "fill": "gland", "d": "M 372 540 A 11 16 0 1 0 394 540 A 11 16 0 1 0 372 540 Z M 396 540 A 11 16 0 1 0 418 540 A 11 16 0 1 0 396 540 Z"}
+      ],
+      "flows": [],
+      "words": [
+        {"layer": "body", "at": [180, 590], "text": "in a woman"},
+        {"layer": "body", "at": [395, 458], "text": "in a man"}
+      ],
+      "parts": [
+        {"id": "endocrine-hypothalamus", "name": "Hypothalamus", "layer": "glands", "at": [172, 83], "side": "left", "y": 60,
+          "note": "A small part of the forebrain, just above the pituitary gland. It joins the nervous system to the endocrine system: it makes releasing hormones that control the pituitary, and it makes ADH, which is stored in and released from the pituitary. It also controls body temperature, thirst and hunger.",
+          "ask": "Which part of the brain controls the pituitary and joins the nervous system to the endocrine system?"},
+        {"id": "endocrine-pituitary", "name": "Pituitary gland", "layer": "glands", "at": [184, 115], "side": "left", "y": 112,
+          "note": "The \"master gland\", hanging from the base of the brain; many of its hormones control other glands. Its front lobe makes growth hormone (too much in childhood causes gigantism, too little dwarfism), TSH (to the thyroid), ACTH (to the adrenal cortex), FSH and LH (to the ovaries and testes) and prolactin (milk). Its back lobe releases ADH, which makes the kidney tubules reabsorb water, and oxytocin, which contracts the uterus at birth.",
+          "ask": "Which gland is called the master gland because its hormones control other glands?"},
+        {"id": "endocrine-thyroid", "name": "Thyroid gland", "layer": "glands", "at": [166, 172], "side": "left", "y": 168,
+          "note": "Two lobes in the neck, one on each side of the trachea just below the larynx. It makes thyroxine, which contains iodine and raises the rate of metabolism, and controls growth and development. Too little in a child causes cretinism, in an adult myxoedema; a diet short of iodine causes goitre, a swelling of the gland. Too much (hyperthyroidism) makes a person thin, restless and with a fast heart.",
+          "ask": "Which gland in the neck needs iodine to make its hormone?"},
+        {"id": "endocrine-parathyroid", "name": "Parathyroid glands", "layer": "glands", "at": [197, 180], "side": "right", "y": 172,
+          "note": "Four tiny glands on the back of the thyroid (drawn here as dots on it). They make parathormone, which raises the level of calcium in the blood by releasing it from the bones, increasing its absorption in the gut and keeping it in the kidneys. Too little lets the blood calcium fall, and the muscles go into spasms (tetany).",
+          "ask": "Which four small glands behind the thyroid control the calcium in the blood?"},
+        {"id": "endocrine-thymus", "name": "Thymus gland", "layer": "glands", "at": [172, 236], "side": "right", "y": 234,
+          "note": "A gland in the chest, behind the breastbone and above the heart. It is large in childhood and shrinks after puberty. Its hormone (thymosin) helps the lymphocytes called T cells to mature, so it matters for the body's defence against disease.",
+          "ask": "Which gland behind the breastbone helps lymphocytes to mature in childhood?"},
+        {"id": "endocrine-pancreas", "name": "Pancreas", "layer": "glands", "at": [204, 296], "side": "right", "y": 296,
+          "note": "Lies below the stomach in the loop of the duodenum. It is both an exocrine gland (pancreatic juice down its duct) and an endocrine gland: its islets of Langerhans make insulin, which lowers the blood glucose, and glucagon, which raises it. Too little insulin causes diabetes mellitus.",
+          "ask": "Which organ makes both a digestive juice and the hormones that control blood glucose?"},
+        {"id": "endocrine-adrenal", "name": "Adrenal glands", "layer": "glands", "at": [144, 341], "side": "left", "y": 340,
+          "note": "One on top of each kidney. The inner medulla makes adrenaline, the \"fight or flight\" hormone of fear, anger and excitement: the heart beats faster, breathing is deeper, the liver releases glucose and blood goes to the muscles. The outer cortex makes hormones such as cortisol (glucose and stress) and aldosterone (the salt and water of the blood).",
+          "ask": "Which glands sit on top of the kidneys?"},
+        {"id": "endocrine-ovary", "name": "Ovaries", "layer": "glands", "at": [126, 505], "side": "left", "y": 470,
+          "note": "The female gonads, one on each side of the uterus in the pelvis. Besides ova they make oestrogen, which brings about the female secondary sexual characteristics (breasts, wider hips) and repairs the lining of the uterus, and progesterone (from the corpus luteum), which keeps the lining ready for pregnancy. FSH and LH from the pituitary control them.",
+          "ask": "Which glands make oestrogen and progesterone?"},
+        {"id": "endocrine-testis", "name": "Testes", "layer": "glands", "at": [407, 543], "side": "right", "y": 542,
+          "note": "The male gonads, in the scrotum outside the body where it is cooler for making sperm. Between the sperm tubules, the interstitial cells make testosterone, which brings about the male secondary sexual characteristics (deep voice, beard, broad shoulders, larger muscles) and keeps sperm being made.",
+          "ask": "Which glands make testosterone?"}
+      ]
+    },
+    {
+      "id": "pancreas-islet",
+      "name": "The pancreas and an islet of Langerhans",
+      "caption": "The pancreas lies in the loop of the duodenum. Enlarged below: most of it is acini, clusters of cells that make digestive enzymes and send them down ducts to the duodenum. Scattered among them are the islets of Langerhans, which have no duct: their alpha and beta cells pass glucagon and insulin straight into the blood.",
+      "size": [520, 470],
+      "labels": {"left": 240, "right": 780, "offset": 250},
+      "layers": [
+        {"id": "organ", "name": "Pancreas and duodenum"},
+        {"id": "tissue", "name": "Acini"},
+        {"id": "islet", "name": "Islet of Langerhans"},
+        {"id": "blood", "name": "Blood capillary"},
+        {"id": "flow", "name": "Enzymes and hormones on their way", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "organ", "fill": "ink", "line": 1.2, "d": "M 300 96 L 166 286 M 316 96 L 434 286"},
+        {"layer": "organ", "part": "pancreas-duodenum", "fill": "tissue", "tube": 30, "d": "M 146 22 C 64 16, 34 66, 46 116 C 56 162, 100 184, 172 180"},
+        {"layer": "organ", "part": "pancreas-gland", "fill": "gland", "d": "M 92 84 C 98.3 72.3, 111.7 64.3, 128 62 C 144.3 59.7, 168 69.7, 190 70 C 212 70.3, 236.7 66.7, 260 64 C 283.3 61.3, 306.7 57.7, 330 54 C 353.3 50.3, 378.3 45, 400 42 C 421.7 39, 444.3 35, 460 36 C 475.7 37, 489 42, 494 48 C 499 54, 497 66.3, 490 72 C 483 77.7, 468.7 78.7, 452 82 C 435.3 85.3, 411.7 88.3, 390 92 C 368.3 95.7, 345 100.3, 322 104 C 299 107.7, 273 111, 252 114 C 231 117, 210 116, 196 122 C 182 128, 180.3 144.7, 168 150 C 155.7 155.3, 135 157, 122 154 C 109 151, 95 143.7, 90 132 C 85 120.3, 85.7 95.7, 92 84 Z"},
+        {"layer": "organ", "part": "pancreas-duct", "fill": "lining", "tube": 5, "d": "M 474 56 C 404 64, 332 76, 262 88 C 204 96, 156 104, 122 112 L 70 120"},
+        {"layer": "organ", "fill": "ink", "line": 1.5, "d": "M 295 86 A 13 13 0 1 0 321 86 A 13 13 0 1 0 295 86 Z"},
+        {"layer": "tissue", "fill": "cavity", "d": "M 164 330 A 136 136 0 1 0 436 330 A 136 136 0 1 0 164 330 Z"},
+        {"layer": "tissue", "part": "pancreas-acinus", "fill": "cell", "d": "M 412.6 388.3 A 21 21 0 0 1 405.5 402.9 L 394.6 390.6 A 4.5 4.5 0 0 0 396.1 387.5 Z M 403.8 404.3 A 21 21 0 0 1 388 407.9 L 390.8 391.7 A 4.5 4.5 0 0 0 394.2 390.9 Z M 385.9 407.4 A 21 21 0 0 1 373.2 397.3 L 387.6 389.4 A 4.5 4.5 0 0 0 390.4 391.6 Z M 372.2 395.3 A 21 21 0 0 1 372.2 379.1 L 387.4 385.5 A 4.5 4.5 0 0 0 387.4 389 Z M 373.2 377.1 A 21 21 0 0 1 385.9 367 L 390.4 382.9 A 4.5 4.5 0 0 0 387.6 385.1 Z M 388 366.5 A 21 21 0 0 1 403.8 370.2 L 394.2 383.6 A 4.5 4.5 0 0 0 390.8 382.8 Z M 405.5 371.5 A 21 21 0 0 1 412.6 386.1 L 396.1 387 A 4.5 4.5 0 0 0 394.6 383.9 Z M 357.9 432.6 A 21 21 0 0 1 350.9 447.2 L 339.9 434.9 A 4.5 4.5 0 0 0 341.4 431.7 Z M 349.2 448.6 A 21 21 0 0 1 333.3 452.2 L 336.2 435.9 A 4.5 4.5 0 0 0 339.6 435.1 Z M 331.2 451.7 A 21 21 0 0 1 318.5 441.6 L 333 433.6 A 4.5 4.5 0 0 0 335.7 435.8 Z M 317.6 439.6 A 21 21 0 0 1 317.6 423.4 L 332.8 429.7 A 4.5 4.5 0 0 0 332.8 433.2 Z M 318.5 421.4 A 21 21 0 0 1 331.2 411.3 L 335.7 427.2 A 4.5 4.5 0 0 0 333 429.3 Z M 333.3 410.8 A 21 21 0 0 1 349.2 414.4 L 339.6 427.8 A 4.5 4.5 0 0 0 336.2 427.1 Z M 350.9 415.8 A 21 21 0 0 1 357.9 430.4 L 341.4 431.3 A 4.5 4.5 0 0 0 339.9 428.1 Z M 284 432.6 A 21 21 0 0 1 277 447.2 L 266 434.9 A 4.5 4.5 0 0 0 267.6 431.7 Z M 275.3 448.6 A 21 21 0 0 1 259.5 452.2 L 262.3 435.9 A 4.5 4.5 0 0 0 265.7 435.1 Z M 257.3 451.7 A 21 21 0 0 1 244.6 441.6 L 259.1 433.6 A 4.5 4.5 0 0 0 261.8 435.8 Z M 243.7 439.6 A 21 21 0 0 1 243.7 423.4 L 258.9 429.7 A 4.5 4.5 0 0 0 258.9 433.2 Z M 244.6 421.4 A 21 21 0 0 1 257.3 411.3 L 261.8 427.2 A 4.5 4.5 0 0 0 259.1 429.3 Z M 259.5 410.8 A 21 21 0 0 1 275.3 414.4 L 265.7 427.8 A 4.5 4.5 0 0 0 262.3 427.1 Z M 277 415.8 A 21 21 0 0 1 284 430.4 L 267.6 431.3 A 4.5 4.5 0 0 0 266 428.1 Z M 229.4 388.3 A 21 21 0 0 1 222.3 402.9 L 211.4 390.6 A 4.5 4.5 0 0 0 212.9 387.5 Z M 220.6 404.3 A 21 21 0 0 1 204.8 407.9 L 207.6 391.7 A 4.5 4.5 0 0 0 211 390.9 Z M 202.7 407.4 A 21 21 0 0 1 190 397.3 L 204.5 389.4 A 4.5 4.5 0 0 0 207.2 391.6 Z M 189 395.3 A 21 21 0 0 1 189 379.1 L 204.3 385.5 A 4.5 4.5 0 0 0 204.3 389 Z M 190 377.1 A 21 21 0 0 1 202.7 367 L 207.2 382.9 A 4.5 4.5 0 0 0 204.5 385.1 Z M 204.8 366.5 A 21 21 0 0 1 220.6 370.2 L 211 383.6 A 4.5 4.5 0 0 0 207.6 382.8 Z M 222.3 371.5 A 21 21 0 0 1 229.4 386.1 L 212.9 387 A 4.5 4.5 0 0 0 211.4 383.9 Z M 229.4 273.9 A 21 21 0 0 1 222.3 288.5 L 211.4 276.1 A 4.5 4.5 0 0 0 212.9 273 Z M 220.6 289.8 A 21 21 0 0 1 204.8 293.5 L 207.6 277.2 A 4.5 4.5 0 0 0 211 276.4 Z M 202.7 293 A 21 21 0 0 1 190 282.9 L 204.5 274.9 A 4.5 4.5 0 0 0 207.2 277.1 Z M 189 280.9 A 21 21 0 0 1 189 264.7 L 204.3 271 A 4.5 4.5 0 0 0 204.3 274.5 Z M 190 262.7 A 21 21 0 0 1 202.7 252.6 L 207.2 268.4 A 4.5 4.5 0 0 0 204.5 270.6 Z M 204.8 252.1 A 21 21 0 0 1 220.6 255.7 L 211 269.1 A 4.5 4.5 0 0 0 207.6 268.3 Z M 222.3 257.1 A 21 21 0 0 1 229.4 271.7 L 212.9 272.5 A 4.5 4.5 0 0 0 211.4 269.4 Z M 284 229.6 A 21 21 0 0 1 277 244.2 L 266 231.9 A 4.5 4.5 0 0 0 267.6 228.7 Z M 275.3 245.6 A 21 21 0 0 1 259.5 249.2 L 262.3 232.9 A 4.5 4.5 0 0 0 265.7 232.2 Z M 257.3 248.7 A 21 21 0 0 1 244.6 238.6 L 259.1 230.7 A 4.5 4.5 0 0 0 261.8 232.8 Z M 243.7 236.6 A 21 21 0 0 1 243.7 220.4 L 258.9 226.8 A 4.5 4.5 0 0 0 258.9 230.3 Z M 244.6 218.4 A 21 21 0 0 1 257.3 208.3 L 261.8 224.2 A 4.5 4.5 0 0 0 259.1 226.4 Z M 259.5 207.8 A 21 21 0 0 1 275.3 211.4 L 265.7 224.9 A 4.5 4.5 0 0 0 262.3 224.1 Z M 277 212.8 A 21 21 0 0 1 284 227.4 L 267.6 228.3 A 4.5 4.5 0 0 0 266 225.1 Z M 357.9 229.6 A 21 21 0 0 1 350.9 244.2 L 339.9 231.9 A 4.5 4.5 0 0 0 341.4 228.7 Z M 349.2 245.6 A 21 21 0 0 1 333.3 249.2 L 336.2 232.9 A 4.5 4.5 0 0 0 339.6 232.2 Z M 331.2 248.7 A 21 21 0 0 1 318.5 238.6 L 333 230.7 A 4.5 4.5 0 0 0 335.7 232.8 Z M 317.6 236.6 A 21 21 0 0 1 317.6 220.4 L 332.8 226.8 A 4.5 4.5 0 0 0 332.8 230.3 Z M 318.5 218.4 A 21 21 0 0 1 331.2 208.3 L 335.7 224.2 A 4.5 4.5 0 0 0 333 226.4 Z M 333.3 207.8 A 21 21 0 0 1 349.2 211.4 L 339.6 224.9 A 4.5 4.5 0 0 0 336.2 224.1 Z M 350.9 212.8 A 21 21 0 0 1 357.9 227.4 L 341.4 228.3 A 4.5 4.5 0 0 0 339.9 225.1 Z M 412.6 273.9 A 21 21 0 0 1 405.5 288.5 L 394.6 276.1 A 4.5 4.5 0 0 0 396.1 273 Z M 403.8 289.8 A 21 21 0 0 1 388 293.5 L 390.8 277.2 A 4.5 4.5 0 0 0 394.2 276.4 Z M 385.9 293 A 21 21 0 0 1 373.2 282.9 L 387.6 274.9 A 4.5 4.5 0 0 0 390.4 277.1 Z M 372.2 280.9 A 21 21 0 0 1 372.2 264.7 L 387.4 271 A 4.5 4.5 0 0 0 387.4 274.5 Z M 373.2 262.7 A 21 21 0 0 1 385.9 252.6 L 390.4 268.4 A 4.5 4.5 0 0 0 387.6 270.6 Z M 388 252.1 A 21 21 0 0 1 403.8 255.7 L 394.2 269.1 A 4.5 4.5 0 0 0 390.8 268.3 Z M 405.5 257.1 A 21 21 0 0 1 412.6 271.7 L 396.1 272.5 A 4.5 4.5 0 0 0 394.6 269.4 Z"},
+        {"layer": "tissue", "part": "pancreas-acinus", "fill": "nucleus", "edge": false, "d": "M 401.7 393.5 A 3 3 0 1 0 407.7 393.5 A 3 3 0 1 0 401.7 393.5 Z M 391.8 401.4 A 3 3 0 1 0 397.8 401.4 A 3 3 0 1 0 391.8 401.4 Z M 379.5 398.6 A 3 3 0 1 0 385.5 398.6 A 3 3 0 1 0 379.5 398.6 Z M 374.1 387.2 A 3 3 0 1 0 380.1 387.2 A 3 3 0 1 0 374.1 387.2 Z M 379.5 375.9 A 3 3 0 1 0 385.5 375.9 A 3 3 0 1 0 379.5 375.9 Z M 391.8 373.1 A 3 3 0 1 0 397.8 373.1 A 3 3 0 1 0 391.8 373.1 Z M 401.7 380.9 A 3 3 0 1 0 407.7 380.9 A 3 3 0 1 0 401.7 380.9 Z M 347 437.8 A 3 3 0 1 0 353 437.8 A 3 3 0 1 0 347 437.8 Z M 337.2 445.6 A 3 3 0 1 0 343.2 445.6 A 3 3 0 1 0 337.2 445.6 Z M 324.9 442.8 A 3 3 0 1 0 330.9 442.8 A 3 3 0 1 0 324.9 442.8 Z M 319.4 431.5 A 3 3 0 1 0 325.4 431.5 A 3 3 0 1 0 319.4 431.5 Z M 324.9 420.2 A 3 3 0 1 0 330.9 420.2 A 3 3 0 1 0 324.9 420.2 Z M 337.2 417.4 A 3 3 0 1 0 343.2 417.4 A 3 3 0 1 0 337.2 417.4 Z M 347 425.2 A 3 3 0 1 0 353 425.2 A 3 3 0 1 0 347 425.2 Z M 273.1 437.8 A 3 3 0 1 0 279.1 437.8 A 3 3 0 1 0 273.1 437.8 Z M 263.3 445.6 A 3 3 0 1 0 269.3 445.6 A 3 3 0 1 0 263.3 445.6 Z M 251 442.8 A 3 3 0 1 0 257 442.8 A 3 3 0 1 0 251 442.8 Z M 245.6 431.5 A 3 3 0 1 0 251.6 431.5 A 3 3 0 1 0 245.6 431.5 Z M 251 420.2 A 3 3 0 1 0 257 420.2 A 3 3 0 1 0 251 420.2 Z M 263.3 417.4 A 3 3 0 1 0 269.3 417.4 A 3 3 0 1 0 263.3 417.4 Z M 273.1 425.2 A 3 3 0 1 0 279.1 425.2 A 3 3 0 1 0 273.1 425.2 Z M 218.5 393.5 A 3 3 0 1 0 224.5 393.5 A 3 3 0 1 0 218.5 393.5 Z M 208.6 401.4 A 3 3 0 1 0 214.6 401.4 A 3 3 0 1 0 208.6 401.4 Z M 196.4 398.6 A 3 3 0 1 0 202.4 398.6 A 3 3 0 1 0 196.4 398.6 Z M 190.9 387.2 A 3 3 0 1 0 196.9 387.2 A 3 3 0 1 0 190.9 387.2 Z M 196.4 375.9 A 3 3 0 1 0 202.4 375.9 A 3 3 0 1 0 196.4 375.9 Z M 208.6 373.1 A 3 3 0 1 0 214.6 373.1 A 3 3 0 1 0 208.6 373.1 Z M 218.5 380.9 A 3 3 0 1 0 224.5 380.9 A 3 3 0 1 0 218.5 380.9 Z M 218.5 279.1 A 3 3 0 1 0 224.5 279.1 A 3 3 0 1 0 218.5 279.1 Z M 208.6 286.9 A 3 3 0 1 0 214.6 286.9 A 3 3 0 1 0 208.6 286.9 Z M 196.4 284.1 A 3 3 0 1 0 202.4 284.1 A 3 3 0 1 0 196.4 284.1 Z M 190.9 272.8 A 3 3 0 1 0 196.9 272.8 A 3 3 0 1 0 190.9 272.8 Z M 196.4 261.4 A 3 3 0 1 0 202.4 261.4 A 3 3 0 1 0 196.4 261.4 Z M 208.6 258.6 A 3 3 0 1 0 214.6 258.6 A 3 3 0 1 0 208.6 258.6 Z M 218.5 266.5 A 3 3 0 1 0 224.5 266.5 A 3 3 0 1 0 218.5 266.5 Z M 273.1 234.8 A 3 3 0 1 0 279.1 234.8 A 3 3 0 1 0 273.1 234.8 Z M 263.3 242.6 A 3 3 0 1 0 269.3 242.6 A 3 3 0 1 0 263.3 242.6 Z M 251 239.8 A 3 3 0 1 0 257 239.8 A 3 3 0 1 0 251 239.8 Z M 245.6 228.5 A 3 3 0 1 0 251.6 228.5 A 3 3 0 1 0 245.6 228.5 Z M 251 217.2 A 3 3 0 1 0 257 217.2 A 3 3 0 1 0 251 217.2 Z M 263.3 214.4 A 3 3 0 1 0 269.3 214.4 A 3 3 0 1 0 263.3 214.4 Z M 273.1 222.2 A 3 3 0 1 0 279.1 222.2 A 3 3 0 1 0 273.1 222.2 Z M 347 234.8 A 3 3 0 1 0 353 234.8 A 3 3 0 1 0 347 234.8 Z M 337.2 242.6 A 3 3 0 1 0 343.2 242.6 A 3 3 0 1 0 337.2 242.6 Z M 324.9 239.8 A 3 3 0 1 0 330.9 239.8 A 3 3 0 1 0 324.9 239.8 Z M 319.4 228.5 A 3 3 0 1 0 325.4 228.5 A 3 3 0 1 0 319.4 228.5 Z M 324.9 217.2 A 3 3 0 1 0 330.9 217.2 A 3 3 0 1 0 324.9 217.2 Z M 337.2 214.4 A 3 3 0 1 0 343.2 214.4 A 3 3 0 1 0 337.2 214.4 Z M 347 222.2 A 3 3 0 1 0 353 222.2 A 3 3 0 1 0 347 222.2 Z M 401.7 279.1 A 3 3 0 1 0 407.7 279.1 A 3 3 0 1 0 401.7 279.1 Z M 391.8 286.9 A 3 3 0 1 0 397.8 286.9 A 3 3 0 1 0 391.8 286.9 Z M 379.5 284.1 A 3 3 0 1 0 385.5 284.1 A 3 3 0 1 0 379.5 284.1 Z M 374.1 272.8 A 3 3 0 1 0 380.1 272.8 A 3 3 0 1 0 374.1 272.8 Z M 379.5 261.4 A 3 3 0 1 0 385.5 261.4 A 3 3 0 1 0 379.5 261.4 Z M 391.8 258.6 A 3 3 0 1 0 397.8 258.6 A 3 3 0 1 0 391.8 258.6 Z M 401.7 266.5 A 3 3 0 1 0 407.7 266.5 A 3 3 0 1 0 401.7 266.5 Z"},
+        {"layer": "tissue", "fill": "lining", "tube": 5, "d": "M 263 229 Q 284 210 300 194 M 337 229 Q 316 210 300 194"},
+        {"layer": "islet", "fill": "lining", "d": "M 208 326 A 92 78 0 1 0 392 326 A 92 78 0 1 0 208 326 Z"},
+        {"layer": "islet", "part": "islet-beta-cell", "fill": "gland", "d": "M 266.3 281 A 8.2 8.2 0 1 0 282.7 281 A 8.2 8.2 0 1 0 266.3 281 Z M 283.3 281 A 8.2 8.2 0 1 0 299.7 281 A 8.2 8.2 0 1 0 283.3 281 Z M 300.3 281 A 8.2 8.2 0 1 0 316.7 281 A 8.2 8.2 0 1 0 300.3 281 Z M 317.3 281 A 8.2 8.2 0 1 0 333.7 281 A 8.2 8.2 0 1 0 317.3 281 Z M 257.8 296 A 8.2 8.2 0 1 0 274.2 296 A 8.2 8.2 0 1 0 257.8 296 Z M 274.8 296 A 8.2 8.2 0 1 0 291.2 296 A 8.2 8.2 0 1 0 274.8 296 Z M 291.8 296 A 8.2 8.2 0 1 0 308.2 296 A 8.2 8.2 0 1 0 291.8 296 Z M 308.8 296 A 8.2 8.2 0 1 0 325.2 296 A 8.2 8.2 0 1 0 308.8 296 Z M 325.8 296 A 8.2 8.2 0 1 0 342.2 296 A 8.2 8.2 0 1 0 325.8 296 Z M 249.3 341 A 8.2 8.2 0 1 0 265.7 341 A 8.2 8.2 0 1 0 249.3 341 Z M 266.3 341 A 8.2 8.2 0 1 0 282.7 341 A 8.2 8.2 0 1 0 266.3 341 Z M 283.3 341 A 8.2 8.2 0 1 0 299.7 341 A 8.2 8.2 0 1 0 283.3 341 Z M 300.3 341 A 8.2 8.2 0 1 0 316.7 341 A 8.2 8.2 0 1 0 300.3 341 Z M 317.3 341 A 8.2 8.2 0 1 0 333.7 341 A 8.2 8.2 0 1 0 317.3 341 Z M 334.3 341 A 8.2 8.2 0 1 0 350.7 341 A 8.2 8.2 0 1 0 334.3 341 Z M 257.8 356 A 8.2 8.2 0 1 0 274.2 356 A 8.2 8.2 0 1 0 257.8 356 Z M 274.8 356 A 8.2 8.2 0 1 0 291.2 356 A 8.2 8.2 0 1 0 274.8 356 Z M 291.8 356 A 8.2 8.2 0 1 0 308.2 356 A 8.2 8.2 0 1 0 291.8 356 Z M 308.8 356 A 8.2 8.2 0 1 0 325.2 356 A 8.2 8.2 0 1 0 308.8 356 Z M 325.8 356 A 8.2 8.2 0 1 0 342.2 356 A 8.2 8.2 0 1 0 325.8 356 Z M 266.3 371 A 8.2 8.2 0 1 0 282.7 371 A 8.2 8.2 0 1 0 266.3 371 Z M 283.3 371 A 8.2 8.2 0 1 0 299.7 371 A 8.2 8.2 0 1 0 283.3 371 Z M 300.3 371 A 8.2 8.2 0 1 0 316.7 371 A 8.2 8.2 0 1 0 300.3 371 Z M 317.3 371 A 8.2 8.2 0 1 0 333.7 371 A 8.2 8.2 0 1 0 317.3 371 Z"},
+        {"layer": "islet", "part": "islet-beta-cell", "fill": "nucleus", "edge": false, "d": "M 271.7 281 A 2.8 2.8 0 1 0 277.3 281 A 2.8 2.8 0 1 0 271.7 281 Z M 288.7 281 A 2.8 2.8 0 1 0 294.3 281 A 2.8 2.8 0 1 0 288.7 281 Z M 305.7 281 A 2.8 2.8 0 1 0 311.3 281 A 2.8 2.8 0 1 0 305.7 281 Z M 322.7 281 A 2.8 2.8 0 1 0 328.3 281 A 2.8 2.8 0 1 0 322.7 281 Z M 263.2 296 A 2.8 2.8 0 1 0 268.8 296 A 2.8 2.8 0 1 0 263.2 296 Z M 280.2 296 A 2.8 2.8 0 1 0 285.8 296 A 2.8 2.8 0 1 0 280.2 296 Z M 297.2 296 A 2.8 2.8 0 1 0 302.8 296 A 2.8 2.8 0 1 0 297.2 296 Z M 314.2 296 A 2.8 2.8 0 1 0 319.8 296 A 2.8 2.8 0 1 0 314.2 296 Z M 331.2 296 A 2.8 2.8 0 1 0 336.8 296 A 2.8 2.8 0 1 0 331.2 296 Z M 254.7 341 A 2.8 2.8 0 1 0 260.3 341 A 2.8 2.8 0 1 0 254.7 341 Z M 271.7 341 A 2.8 2.8 0 1 0 277.3 341 A 2.8 2.8 0 1 0 271.7 341 Z M 288.7 341 A 2.8 2.8 0 1 0 294.3 341 A 2.8 2.8 0 1 0 288.7 341 Z M 305.7 341 A 2.8 2.8 0 1 0 311.3 341 A 2.8 2.8 0 1 0 305.7 341 Z M 322.7 341 A 2.8 2.8 0 1 0 328.3 341 A 2.8 2.8 0 1 0 322.7 341 Z M 339.7 341 A 2.8 2.8 0 1 0 345.3 341 A 2.8 2.8 0 1 0 339.7 341 Z M 263.2 356 A 2.8 2.8 0 1 0 268.8 356 A 2.8 2.8 0 1 0 263.2 356 Z M 280.2 356 A 2.8 2.8 0 1 0 285.8 356 A 2.8 2.8 0 1 0 280.2 356 Z M 297.2 356 A 2.8 2.8 0 1 0 302.8 356 A 2.8 2.8 0 1 0 297.2 356 Z M 314.2 356 A 2.8 2.8 0 1 0 319.8 356 A 2.8 2.8 0 1 0 314.2 356 Z M 331.2 356 A 2.8 2.8 0 1 0 336.8 356 A 2.8 2.8 0 1 0 331.2 356 Z M 271.7 371 A 2.8 2.8 0 1 0 277.3 371 A 2.8 2.8 0 1 0 271.7 371 Z M 288.7 371 A 2.8 2.8 0 1 0 294.3 371 A 2.8 2.8 0 1 0 288.7 371 Z M 305.7 371 A 2.8 2.8 0 1 0 311.3 371 A 2.8 2.8 0 1 0 305.7 371 Z M 322.7 371 A 2.8 2.8 0 1 0 328.3 371 A 2.8 2.8 0 1 0 322.7 371 Z"},
+        {"layer": "islet", "part": "islet-alpha-cell", "fill": "tissue-deep", "d": "M 257.8 266 A 8.2 8.2 0 1 0 274.2 266 A 8.2 8.2 0 1 0 257.8 266 Z M 274.8 266 A 8.2 8.2 0 1 0 291.2 266 A 8.2 8.2 0 1 0 274.8 266 Z M 291.8 266 A 8.2 8.2 0 1 0 308.2 266 A 8.2 8.2 0 1 0 291.8 266 Z M 308.8 266 A 8.2 8.2 0 1 0 325.2 266 A 8.2 8.2 0 1 0 308.8 266 Z M 325.8 266 A 8.2 8.2 0 1 0 342.2 266 A 8.2 8.2 0 1 0 325.8 266 Z M 232.3 281 A 8.2 8.2 0 1 0 248.7 281 A 8.2 8.2 0 1 0 232.3 281 Z M 249.3 281 A 8.2 8.2 0 1 0 265.7 281 A 8.2 8.2 0 1 0 249.3 281 Z M 334.3 281 A 8.2 8.2 0 1 0 350.7 281 A 8.2 8.2 0 1 0 334.3 281 Z M 351.3 281 A 8.2 8.2 0 1 0 367.7 281 A 8.2 8.2 0 1 0 351.3 281 Z M 223.8 296 A 8.2 8.2 0 1 0 240.2 296 A 8.2 8.2 0 1 0 223.8 296 Z M 240.8 296 A 8.2 8.2 0 1 0 257.2 296 A 8.2 8.2 0 1 0 240.8 296 Z M 342.8 296 A 8.2 8.2 0 1 0 359.2 296 A 8.2 8.2 0 1 0 342.8 296 Z M 359.8 296 A 8.2 8.2 0 1 0 376.2 296 A 8.2 8.2 0 1 0 359.8 296 Z M 215.3 341 A 8.2 8.2 0 1 0 231.7 341 A 8.2 8.2 0 1 0 215.3 341 Z M 232.3 341 A 8.2 8.2 0 1 0 248.7 341 A 8.2 8.2 0 1 0 232.3 341 Z M 351.3 341 A 8.2 8.2 0 1 0 367.7 341 A 8.2 8.2 0 1 0 351.3 341 Z M 368.3 341 A 8.2 8.2 0 1 0 384.7 341 A 8.2 8.2 0 1 0 368.3 341 Z M 223.8 356 A 8.2 8.2 0 1 0 240.2 356 A 8.2 8.2 0 1 0 223.8 356 Z M 240.8 356 A 8.2 8.2 0 1 0 257.2 356 A 8.2 8.2 0 1 0 240.8 356 Z M 342.8 356 A 8.2 8.2 0 1 0 359.2 356 A 8.2 8.2 0 1 0 342.8 356 Z M 359.8 356 A 8.2 8.2 0 1 0 376.2 356 A 8.2 8.2 0 1 0 359.8 356 Z M 232.3 371 A 8.2 8.2 0 1 0 248.7 371 A 8.2 8.2 0 1 0 232.3 371 Z M 249.3 371 A 8.2 8.2 0 1 0 265.7 371 A 8.2 8.2 0 1 0 249.3 371 Z M 334.3 371 A 8.2 8.2 0 1 0 350.7 371 A 8.2 8.2 0 1 0 334.3 371 Z M 351.3 371 A 8.2 8.2 0 1 0 367.7 371 A 8.2 8.2 0 1 0 351.3 371 Z M 257.8 386 A 8.2 8.2 0 1 0 274.2 386 A 8.2 8.2 0 1 0 257.8 386 Z M 274.8 386 A 8.2 8.2 0 1 0 291.2 386 A 8.2 8.2 0 1 0 274.8 386 Z M 291.8 386 A 8.2 8.2 0 1 0 308.2 386 A 8.2 8.2 0 1 0 291.8 386 Z M 308.8 386 A 8.2 8.2 0 1 0 325.2 386 A 8.2 8.2 0 1 0 308.8 386 Z M 325.8 386 A 8.2 8.2 0 1 0 342.2 386 A 8.2 8.2 0 1 0 325.8 386 Z"},
+        {"layer": "islet", "part": "islet-alpha-cell", "fill": "nucleus", "edge": false, "d": "M 263.2 266 A 2.8 2.8 0 1 0 268.8 266 A 2.8 2.8 0 1 0 263.2 266 Z M 280.2 266 A 2.8 2.8 0 1 0 285.8 266 A 2.8 2.8 0 1 0 280.2 266 Z M 297.2 266 A 2.8 2.8 0 1 0 302.8 266 A 2.8 2.8 0 1 0 297.2 266 Z M 314.2 266 A 2.8 2.8 0 1 0 319.8 266 A 2.8 2.8 0 1 0 314.2 266 Z M 331.2 266 A 2.8 2.8 0 1 0 336.8 266 A 2.8 2.8 0 1 0 331.2 266 Z M 237.7 281 A 2.8 2.8 0 1 0 243.3 281 A 2.8 2.8 0 1 0 237.7 281 Z M 254.7 281 A 2.8 2.8 0 1 0 260.3 281 A 2.8 2.8 0 1 0 254.7 281 Z M 339.7 281 A 2.8 2.8 0 1 0 345.3 281 A 2.8 2.8 0 1 0 339.7 281 Z M 356.7 281 A 2.8 2.8 0 1 0 362.3 281 A 2.8 2.8 0 1 0 356.7 281 Z M 229.2 296 A 2.8 2.8 0 1 0 234.8 296 A 2.8 2.8 0 1 0 229.2 296 Z M 246.2 296 A 2.8 2.8 0 1 0 251.8 296 A 2.8 2.8 0 1 0 246.2 296 Z M 348.2 296 A 2.8 2.8 0 1 0 353.8 296 A 2.8 2.8 0 1 0 348.2 296 Z M 365.2 296 A 2.8 2.8 0 1 0 370.8 296 A 2.8 2.8 0 1 0 365.2 296 Z M 220.7 341 A 2.8 2.8 0 1 0 226.3 341 A 2.8 2.8 0 1 0 220.7 341 Z M 237.7 341 A 2.8 2.8 0 1 0 243.3 341 A 2.8 2.8 0 1 0 237.7 341 Z M 356.7 341 A 2.8 2.8 0 1 0 362.3 341 A 2.8 2.8 0 1 0 356.7 341 Z M 373.7 341 A 2.8 2.8 0 1 0 379.3 341 A 2.8 2.8 0 1 0 373.7 341 Z M 229.2 356 A 2.8 2.8 0 1 0 234.8 356 A 2.8 2.8 0 1 0 229.2 356 Z M 246.2 356 A 2.8 2.8 0 1 0 251.8 356 A 2.8 2.8 0 1 0 246.2 356 Z M 348.2 356 A 2.8 2.8 0 1 0 353.8 356 A 2.8 2.8 0 1 0 348.2 356 Z M 365.2 356 A 2.8 2.8 0 1 0 370.8 356 A 2.8 2.8 0 1 0 365.2 356 Z M 237.7 371 A 2.8 2.8 0 1 0 243.3 371 A 2.8 2.8 0 1 0 237.7 371 Z M 254.7 371 A 2.8 2.8 0 1 0 260.3 371 A 2.8 2.8 0 1 0 254.7 371 Z M 339.7 371 A 2.8 2.8 0 1 0 345.3 371 A 2.8 2.8 0 1 0 339.7 371 Z M 356.7 371 A 2.8 2.8 0 1 0 362.3 371 A 2.8 2.8 0 1 0 356.7 371 Z M 263.2 386 A 2.8 2.8 0 1 0 268.8 386 A 2.8 2.8 0 1 0 263.2 386 Z M 280.2 386 A 2.8 2.8 0 1 0 285.8 386 A 2.8 2.8 0 1 0 280.2 386 Z M 297.2 386 A 2.8 2.8 0 1 0 302.8 386 A 2.8 2.8 0 1 0 297.2 386 Z M 314.2 386 A 2.8 2.8 0 1 0 319.8 386 A 2.8 2.8 0 1 0 314.2 386 Z M 331.2 386 A 2.8 2.8 0 1 0 336.8 386 A 2.8 2.8 0 1 0 331.2 386 Z"},
+        {"layer": "islet", "part": "islet-of-langerhans", "fill": "ink", "line": 1.6, "d": "M 392 326 C 392 332.7, 390.9 339.7, 388.9 346.2 C 386.8 352.7, 383.6 359.2, 379.7 365 C 375.7 370.8, 370.7 376.4, 365.1 381.2 C 359.4 385.9, 352.9 390.2, 346 393.5 C 339.1 396.9, 331.5 399.6, 323.8 401.3 C 316.1 403.1, 307.9 404, 300 404 C 292.1 404, 283.9 403.1, 276.2 401.3 C 268.5 399.6, 260.9 396.9, 254 393.5 C 247.1 390.2, 240.6 385.9, 234.9 381.2 C 229.3 376.4, 224.3 370.8, 220.3 365 C 216.4 359.2, 213.2 352.7, 211.1 346.2 C 209.1 339.7, 208 332.7, 208 326 C 208 319.3, 209.1 312.3, 211.1 305.8 C 213.2 299.3, 216.4 292.8, 220.3 287 C 224.3 281.2, 229.3 275.6, 234.9 270.8 C 240.6 266.1, 247.1 261.8, 254 258.5 C 260.9 255.1, 268.5 252.4, 276.2 250.7 C 283.9 248.9, 292.1 248, 300 248 C 307.9 248, 316.1 248.9, 323.8 250.7 C 331.5 252.4, 339.1 255.1, 346 258.5 C 352.9 261.8, 359.4 266.1, 365.1 270.8 C 370.7 275.6, 375.7 281.2, 379.7 287 C 383.6 292.8, 386.8 299.3, 388.9 305.8 C 390.9 312.3, 392 319.3, 392 326 Z"},
+        {"layer": "blood", "part": "islet-capillary", "fill": "oxygenated", "tube": 12, "d": "M 166 332 C 214 332, 240 304, 300 318 C 360 332, 384 322, 434 322"}
+      ],
+      "flows": [
+        {"layer": "flow", "d": "M 300 214 L 300 198"},
+        {"layer": "flow", "fill": "ink", "d": "M 440 50 C 400 60, 332 74, 262 88 C 204 96, 156 104, 122 112 L 74 120"},
+        {"layer": "flow", "d": "M 174 332 C 214 332, 240 304, 300 318 C 360 332, 384 322, 428 322"},
+        {"layer": "flow", "fill": "ink", "d": "M 292 278 L 292 304"},
+        {"layer": "flow", "fill": "ink", "d": "M 322 360 L 322 334"}
+      ],
+      "parts": [
+        {"id": "pancreas-duodenum", "name": "Duodenum", "layer": "organ", "at": [46, 100], "side": "left", "y": 70,
+          "note": "The first part of the small intestine, curving round the head of the pancreas. The pancreatic juice made by the acini reaches it through the pancreatic duct, to digest starch, proteins and fats.",
+          "ask": "Into which part of the small intestine does the pancreatic juice flow?"},
+        {"id": "pancreas-gland", "name": "Pancreas", "layer": "organ", "at": [452, 62], "side": "right", "y": 48,
+          "note": "A soft, pale gland below the stomach, its head in the loop of the duodenum and its tail towards the spleen. It is an exocrine gland and an endocrine gland at once: most of it makes pancreatic juice, and the islets scattered through it make hormones.",
+          "ask": "Which organ is both an exocrine and an endocrine gland?"},
+        {"id": "pancreas-duct", "name": "Pancreatic duct", "layer": "organ", "at": [204, 98], "side": "left", "y": 124,
+          "note": "The tube that carries pancreatic juice (amylase, trypsin and lipase in an alkaline juice) from the acini to the duodenum. Only the juice uses it: the hormones of the islets never pass down a duct.",
+          "ask": "Which tube carries the digestive juice from the gland to the small intestine?"},
+        {"id": "pancreas-acinus", "name": "Acinus (enzyme cells)", "layer": "tissue", "at": [406.1, 387.2], "side": "right", "y": 404,
+          "note": "A cluster of cells round a tiny space, the unit of the exocrine pancreas. Its cells make the enzymes of the pancreatic juice and pour them into small ducts that join the pancreatic duct. Nearly all the pancreas is made of acini.",
+          "ask": "Which clusters of cells make the enzymes of pancreatic juice?"},
+        {"id": "islet-of-langerhans", "name": "Islet of Langerhans", "layer": "islet", "at": [256, 252], "side": "left", "y": 240,
+          "note": "A small group of endocrine cells among the acini; there are about a million in the pancreas. It has no duct but a rich supply of blood capillaries, so its hormones pass straight into the blood: that is what makes it an endocrine gland.",
+          "ask": "What are the groups of hormone-making cells scattered through the pancreas called?"},
+        {"id": "islet-alpha-cell", "name": "Alpha cell", "layer": "islet", "at": [368, 296], "side": "right", "y": 288,
+          "note": "A cell of the islet that makes glucagon when the blood glucose falls below normal, as in fasting or exercise. Glucagon makes the liver break down glycogen into glucose and release it, so the level rises again.",
+          "ask": "Which cells of the islet release glucagon?"},
+        {"id": "islet-beta-cell", "name": "Beta cell", "layer": "islet", "at": [283, 356], "side": "left", "y": 380,
+          "note": "The commonest cell of the islet, making insulin when the blood glucose rises above normal, as after a meal. Insulin makes the liver and muscles take up glucose and store it as glycogen and the cells respire more of it, so the level falls. If the beta cells make too little insulin, the result is diabetes mellitus.",
+          "ask": "Which cells of the islet release insulin?"},
+        {"id": "islet-capillary", "name": "Blood capillary", "layer": "blood", "at": [196, 330], "side": "left", "y": 320,
+          "note": "A fine blood vessel running through the islet. Insulin and glucagon pass from the cells straight into it and are carried by the blood, first to the liver by the hepatic portal vein, then all round the body.",
+          "ask": "Into what do the islet's hormones pass, since the islet has no duct?"}
+      ]
+    },
+    {
+      "id": "glucose-feedback",
+      "name": "Control of blood glucose",
+      "caption": "The blood glucose is held near a normal level by negative feedback. A rise, after a meal, is detected by the beta cells of the islets, which release insulin: the liver and muscles take up glucose and store it as glycogen, and the level falls back. A fall, in fasting or hard exercise, is detected by the alpha cells, which release glucagon: the liver breaks glycogen down to glucose and releases it, and the level rises back. One islet is drawn much enlarged in the pancreas; nothing is to scale.",
+      "size": [560, 456],
+      "labels": {"left": 240, "right": 810, "offset": 250},
+      "layers": [
+        {"id": "organs", "name": "Pancreas, liver and muscle"},
+        {"id": "blood", "name": "Blood glucose"},
+        {"id": "hormones", "name": "Insulin and glucagon in the blood"},
+        {"id": "insulin", "name": "Too high: insulin", "moving": true},
+        {"id": "glucagon", "name": "Too low: glucagon", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "organs", "part": "glucose-pancreas", "fill": "gland", "d": "M 16 242 Q 21.5 230 34 226 Q 43.7 218.2 56 220 Q 62.5 207.6 76 204 Q 85.6 193.2 100 193 Q 112.9 184.3 128 188 Q 142.9 183.8 156 192 Q 169.5 195.6 176 208 Q 187.3 217.4 188 232 Q 195.2 245.6 190 260 Q 192 274 183 285 Q 178.2 297.2 166 302 Q 154.8 311.7 140 310 Q 125 316.6 110 310 Q 96.2 311.3 86 302 Q 74 296.5 70 284 Q 57 279 52 266 Q 40.2 266.4 32 258 Q 20.5 253.5 16 242 Z"},
+        {"layer": "organs", "part": "glucose-pancreas", "fill": "cell", "d": "M 27 243 A 5 5 0 1 0 37 243 A 5 5 0 1 0 27 243 Z M 47 243 A 5 5 0 1 0 57 243 A 5 5 0 1 0 47 243 Z M 55 266 A 5 5 0 1 0 65 266 A 5 5 0 1 0 55 266 Z M 88 203 A 5 5 0 1 0 98 203 A 5 5 0 1 0 88 203 Z M 146 204 A 5 5 0 1 0 156 204 A 5 5 0 1 0 146 204 Z M 173 236 A 5 5 0 1 0 183 236 A 5 5 0 1 0 173 236 Z M 173 266 A 5 5 0 1 0 183 266 A 5 5 0 1 0 173 266 Z M 147 296 A 5 5 0 1 0 157 296 A 5 5 0 1 0 147 296 Z M 97 298 A 5 5 0 1 0 107 298 A 5 5 0 1 0 97 298 Z"},
+        {"layer": "organs", "part": "glucose-pancreas", "fill": "nucleus", "edge": false, "d": "M 30.4 243 A 1.6 1.6 0 1 0 33.6 243 A 1.6 1.6 0 1 0 30.4 243 Z M 50.4 243 A 1.6 1.6 0 1 0 53.6 243 A 1.6 1.6 0 1 0 50.4 243 Z M 58.4 266 A 1.6 1.6 0 1 0 61.6 266 A 1.6 1.6 0 1 0 58.4 266 Z M 91.4 203 A 1.6 1.6 0 1 0 94.6 203 A 1.6 1.6 0 1 0 91.4 203 Z M 149.4 204 A 1.6 1.6 0 1 0 152.6 204 A 1.6 1.6 0 1 0 149.4 204 Z M 176.4 236 A 1.6 1.6 0 1 0 179.6 236 A 1.6 1.6 0 1 0 176.4 236 Z M 176.4 266 A 1.6 1.6 0 1 0 179.6 266 A 1.6 1.6 0 1 0 176.4 266 Z M 150.4 296 A 1.6 1.6 0 1 0 153.6 296 A 1.6 1.6 0 1 0 150.4 296 Z M 100.4 298 A 1.6 1.6 0 1 0 103.6 298 A 1.6 1.6 0 1 0 100.4 298 Z"},
+        {"layer": "organs", "fill": "lining", "d": "M 76 249 A 46 40 0 1 0 168 249 A 46 40 0 1 0 76 249 Z"},
+        {"layer": "organs", "part": "glucose-beta-cells", "fill": "gland", "d": "M 95.5 223 A 6.4 6.4 0 1 0 108.3 223 A 6.4 6.4 0 1 0 95.5 223 Z M 108.9 223 A 6.4 6.4 0 1 0 121.7 223 A 6.4 6.4 0 1 0 108.9 223 Z M 122.3 223 A 6.4 6.4 0 1 0 135.1 223 A 6.4 6.4 0 1 0 122.3 223 Z M 135.7 223 A 6.4 6.4 0 1 0 148.5 223 A 6.4 6.4 0 1 0 135.7 223 Z M 88.8 236 A 6.4 6.4 0 1 0 101.6 236 A 6.4 6.4 0 1 0 88.8 236 Z M 102.2 236 A 6.4 6.4 0 1 0 115 236 A 6.4 6.4 0 1 0 102.2 236 Z M 115.6 236 A 6.4 6.4 0 1 0 128.4 236 A 6.4 6.4 0 1 0 115.6 236 Z M 129 236 A 6.4 6.4 0 1 0 141.8 236 A 6.4 6.4 0 1 0 129 236 Z M 142.4 236 A 6.4 6.4 0 1 0 155.2 236 A 6.4 6.4 0 1 0 142.4 236 Z M 82.1 249 A 6.4 6.4 0 1 0 94.9 249 A 6.4 6.4 0 1 0 82.1 249 Z M 95.5 249 A 6.4 6.4 0 1 0 108.3 249 A 6.4 6.4 0 1 0 95.5 249 Z M 108.9 249 A 6.4 6.4 0 1 0 121.7 249 A 6.4 6.4 0 1 0 108.9 249 Z M 122.3 249 A 6.4 6.4 0 1 0 135.1 249 A 6.4 6.4 0 1 0 122.3 249 Z M 135.7 249 A 6.4 6.4 0 1 0 148.5 249 A 6.4 6.4 0 1 0 135.7 249 Z M 149.1 249 A 6.4 6.4 0 1 0 161.9 249 A 6.4 6.4 0 1 0 149.1 249 Z"},
+        {"layer": "organs", "part": "glucose-beta-cells", "fill": "nucleus", "edge": false, "d": "M 99.7 223 A 2.2 2.2 0 1 0 104.1 223 A 2.2 2.2 0 1 0 99.7 223 Z M 113.1 223 A 2.2 2.2 0 1 0 117.5 223 A 2.2 2.2 0 1 0 113.1 223 Z M 126.5 223 A 2.2 2.2 0 1 0 130.9 223 A 2.2 2.2 0 1 0 126.5 223 Z M 139.9 223 A 2.2 2.2 0 1 0 144.3 223 A 2.2 2.2 0 1 0 139.9 223 Z M 93 236 A 2.2 2.2 0 1 0 97.4 236 A 2.2 2.2 0 1 0 93 236 Z M 106.4 236 A 2.2 2.2 0 1 0 110.8 236 A 2.2 2.2 0 1 0 106.4 236 Z M 119.8 236 A 2.2 2.2 0 1 0 124.2 236 A 2.2 2.2 0 1 0 119.8 236 Z M 133.2 236 A 2.2 2.2 0 1 0 137.6 236 A 2.2 2.2 0 1 0 133.2 236 Z M 146.6 236 A 2.2 2.2 0 1 0 151 236 A 2.2 2.2 0 1 0 146.6 236 Z M 86.3 249 A 2.2 2.2 0 1 0 90.7 249 A 2.2 2.2 0 1 0 86.3 249 Z M 99.7 249 A 2.2 2.2 0 1 0 104.1 249 A 2.2 2.2 0 1 0 99.7 249 Z M 113.1 249 A 2.2 2.2 0 1 0 117.5 249 A 2.2 2.2 0 1 0 113.1 249 Z M 126.5 249 A 2.2 2.2 0 1 0 130.9 249 A 2.2 2.2 0 1 0 126.5 249 Z M 139.9 249 A 2.2 2.2 0 1 0 144.3 249 A 2.2 2.2 0 1 0 139.9 249 Z M 153.3 249 A 2.2 2.2 0 1 0 157.7 249 A 2.2 2.2 0 1 0 153.3 249 Z"},
+        {"layer": "organs", "part": "glucose-alpha-cells", "fill": "tissue-deep", "d": "M 88.8 263 A 6.4 6.4 0 1 0 101.6 263 A 6.4 6.4 0 1 0 88.8 263 Z M 102.2 263 A 6.4 6.4 0 1 0 115 263 A 6.4 6.4 0 1 0 102.2 263 Z M 115.6 263 A 6.4 6.4 0 1 0 128.4 263 A 6.4 6.4 0 1 0 115.6 263 Z M 129 263 A 6.4 6.4 0 1 0 141.8 263 A 6.4 6.4 0 1 0 129 263 Z M 142.4 263 A 6.4 6.4 0 1 0 155.2 263 A 6.4 6.4 0 1 0 142.4 263 Z M 95.5 276 A 6.4 6.4 0 1 0 108.3 276 A 6.4 6.4 0 1 0 95.5 276 Z M 108.9 276 A 6.4 6.4 0 1 0 121.7 276 A 6.4 6.4 0 1 0 108.9 276 Z M 122.3 276 A 6.4 6.4 0 1 0 135.1 276 A 6.4 6.4 0 1 0 122.3 276 Z M 135.7 276 A 6.4 6.4 0 1 0 148.5 276 A 6.4 6.4 0 1 0 135.7 276 Z"},
+        {"layer": "organs", "part": "glucose-alpha-cells", "fill": "nucleus", "edge": false, "d": "M 93 263 A 2.2 2.2 0 1 0 97.4 263 A 2.2 2.2 0 1 0 93 263 Z M 106.4 263 A 2.2 2.2 0 1 0 110.8 263 A 2.2 2.2 0 1 0 106.4 263 Z M 119.8 263 A 2.2 2.2 0 1 0 124.2 263 A 2.2 2.2 0 1 0 119.8 263 Z M 133.2 263 A 2.2 2.2 0 1 0 137.6 263 A 2.2 2.2 0 1 0 133.2 263 Z M 146.6 263 A 2.2 2.2 0 1 0 151 263 A 2.2 2.2 0 1 0 146.6 263 Z M 99.7 276 A 2.2 2.2 0 1 0 104.1 276 A 2.2 2.2 0 1 0 99.7 276 Z M 113.1 276 A 2.2 2.2 0 1 0 117.5 276 A 2.2 2.2 0 1 0 113.1 276 Z M 126.5 276 A 2.2 2.2 0 1 0 130.9 276 A 2.2 2.2 0 1 0 126.5 276 Z M 139.9 276 A 2.2 2.2 0 1 0 144.3 276 A 2.2 2.2 0 1 0 139.9 276 Z"},
+        {"layer": "organs", "part": "glucose-muscle", "fill": "fibrous", "d": "M 396 56 L 420 53 L 420 63 L 396 64 Z M 534 52 L 556 50 L 556 58 L 534 62 Z"},
+        {"layer": "organs", "part": "glucose-muscle", "fill": "muscle", "d": "M 416 58 C 436 16, 516 14, 538 57 C 516 100, 436 100, 416 58 Z"},
+        {"layer": "organs", "part": "glucose-muscle", "fill": "muscle-deep", "line": 1.4, "d": "M 428 58 C 450 32, 504 30, 528 57 M 428 58 C 450 84, 504 84, 528 57 M 424 58 C 456 44, 498 43, 532 57 M 424 58 C 456 72, 498 72, 532 57"},
+        {"layer": "organs", "part": "glucose-liver", "fill": "liver", "d": "M 418 226 C 410 200, 436 186, 470 187 C 500 188, 532 188, 550 200 C 558 206, 553 218, 541 227 C 520 245, 492 269, 466 288 C 447 302, 428 310, 418 298 C 407 284, 421 254, 418 226 Z"},
+        {"layer": "organs", "part": "glucose-liver", "fill": "tissue-deep", "line": 1.6, "d": "M 482 188 C 486 210, 488 234, 484 264"},
+        {"layer": "organs", "part": "glucose-glycogen", "fill": "cell", "edge": false, "d": "M 443.4 226 A 2.6 2.6 0 1 0 448.6 226 A 2.6 2.6 0 1 0 443.4 226 Z M 449.3 226 A 2.3 2.3 0 1 0 453.9 226 A 2.3 2.3 0 1 0 449.3 226 Z M 445.4 231.3 A 2.3 2.3 0 1 0 450 231.3 A 2.3 2.3 0 1 0 445.4 231.3 Z M 439.2 229.3 A 2.3 2.3 0 1 0 443.8 229.3 A 2.3 2.3 0 1 0 439.2 229.3 Z M 439.2 222.7 A 2.3 2.3 0 1 0 443.8 222.7 A 2.3 2.3 0 1 0 439.2 222.7 Z M 445.4 220.7 A 2.3 2.3 0 1 0 450 220.7 A 2.3 2.3 0 1 0 445.4 220.7 Z M 449.4 256 A 2.6 2.6 0 1 0 454.6 256 A 2.6 2.6 0 1 0 449.4 256 Z M 455.3 256 A 2.3 2.3 0 1 0 459.9 256 A 2.3 2.3 0 1 0 455.3 256 Z M 451.4 261.3 A 2.3 2.3 0 1 0 456 261.3 A 2.3 2.3 0 1 0 451.4 261.3 Z M 445.2 259.3 A 2.3 2.3 0 1 0 449.8 259.3 A 2.3 2.3 0 1 0 445.2 259.3 Z M 445.2 252.7 A 2.3 2.3 0 1 0 449.8 252.7 A 2.3 2.3 0 1 0 445.2 252.7 Z M 451.4 250.7 A 2.3 2.3 0 1 0 456 250.7 A 2.3 2.3 0 1 0 451.4 250.7 Z M 427.4 270 A 2.6 2.6 0 1 0 432.6 270 A 2.6 2.6 0 1 0 427.4 270 Z M 433.3 270 A 2.3 2.3 0 1 0 437.9 270 A 2.3 2.3 0 1 0 433.3 270 Z M 429.4 275.3 A 2.3 2.3 0 1 0 434 275.3 A 2.3 2.3 0 1 0 429.4 275.3 Z M 423.2 273.3 A 2.3 2.3 0 1 0 427.8 273.3 A 2.3 2.3 0 1 0 423.2 273.3 Z M 423.2 266.7 A 2.3 2.3 0 1 0 427.8 266.7 A 2.3 2.3 0 1 0 423.2 266.7 Z M 429.4 264.7 A 2.3 2.3 0 1 0 434 264.7 A 2.3 2.3 0 1 0 429.4 264.7 Z M 507.4 214 A 2.6 2.6 0 1 0 512.6 214 A 2.6 2.6 0 1 0 507.4 214 Z M 513.3 214 A 2.3 2.3 0 1 0 517.9 214 A 2.3 2.3 0 1 0 513.3 214 Z M 509.4 219.3 A 2.3 2.3 0 1 0 514 219.3 A 2.3 2.3 0 1 0 509.4 219.3 Z M 503.2 217.3 A 2.3 2.3 0 1 0 507.8 217.3 A 2.3 2.3 0 1 0 503.2 217.3 Z M 503.2 210.7 A 2.3 2.3 0 1 0 507.8 210.7 A 2.3 2.3 0 1 0 503.2 210.7 Z M 509.4 208.7 A 2.3 2.3 0 1 0 514 208.7 A 2.3 2.3 0 1 0 509.4 208.7 Z M 467.4 236 A 2.6 2.6 0 1 0 472.6 236 A 2.6 2.6 0 1 0 467.4 236 Z M 473.3 236 A 2.3 2.3 0 1 0 477.9 236 A 2.3 2.3 0 1 0 473.3 236 Z M 469.4 241.3 A 2.3 2.3 0 1 0 474 241.3 A 2.3 2.3 0 1 0 469.4 241.3 Z M 463.2 239.3 A 2.3 2.3 0 1 0 467.8 239.3 A 2.3 2.3 0 1 0 463.2 239.3 Z M 463.2 232.7 A 2.3 2.3 0 1 0 467.8 232.7 A 2.3 2.3 0 1 0 463.2 232.7 Z M 469.4 230.7 A 2.3 2.3 0 1 0 474 230.7 A 2.3 2.3 0 1 0 469.4 230.7 Z"},
+        {"layer": "organs", "part": "glucose-glycogen", "fill": "cell", "edge": false, "d": "M 455.8 52 A 2.2 2.2 0 1 0 460.2 52 A 2.2 2.2 0 1 0 455.8 52 Z M 463.8 64 A 2.2 2.2 0 1 0 468.2 64 A 2.2 2.2 0 1 0 463.8 64 Z M 471.8 54 A 2.2 2.2 0 1 0 476.2 54 A 2.2 2.2 0 1 0 471.8 54 Z M 493.8 62 A 2.2 2.2 0 1 0 498.2 62 A 2.2 2.2 0 1 0 493.8 62 Z M 501.8 52 A 2.2 2.2 0 1 0 506.2 52 A 2.2 2.2 0 1 0 501.8 52 Z M 509.8 64 A 2.2 2.2 0 1 0 514.2 64 A 2.2 2.2 0 1 0 509.8 64 Z"},
+        {"layer": "blood", "fill": "tissue-deep", "d": "M 248 214 L 352 214 L 352 222 L 248 222 Z"},
+        {"layer": "blood", "fill": "ink", "line": 3, "d": "M 300 222 L 300 266"},
+        {"layer": "blood", "part": "glucose-normal", "fill": "enamel", "d": "M 254 214 A 46 46 0 0 1 346 214 Z"},
+        {"layer": "blood", "part": "glucose-normal", "fill": "glucagon", "line": 6, "d": "M 262.1 211.3 A 38 38 0 0 1 279.9 181.8"},
+        {"layer": "blood", "part": "glucose-normal", "fill": "insulin", "line": 6, "d": "M 320.1 181.8 A 38 38 0 0 1 337.9 211.3"},
+        {"layer": "blood", "part": "glucose-normal", "line": 6, "d": "M 283.3 179.8 A 38 38 0 0 1 316.7 179.8"},
+        {"layer": "blood", "part": "glucose-normal", "fill": "ink", "line": 1.4, "d": "M 324.2 200 L 327.7 198 M 314 189.8 L 316 186.3 M 300 186 L 300 182 M 286 189.8 L 284 186.3 M 275.8 200 L 272.3 198"},
+        {"layer": "blood", "part": "glucose-normal", "fill": "ink", "line": 2.8, "d": "M 300 214 L 300 181"},
+        {"layer": "blood", "part": "glucose-normal", "fill": "ink", "d": "M 296.4 213 A 3.6 3.6 0 1 0 303.6 213 A 3.6 3.6 0 1 0 296.4 213 Z"},
+        {"layer": "blood", "part": "glucose-blood", "fill": "oxygenated", "tube": 30, "d": "M 226 288 C 262 272, 338 300, 374 282"},
+        {"layer": "blood", "part": "glucose-blood", "fill": "glucose", "d": "M 248.8 288.8 L 244 291.6 L 239.2 288.8 L 239.2 283.2 L 244 280.4 L 248.8 283.2 Z M 272.8 275.8 L 268 278.6 L 263.2 275.8 L 263.2 270.2 L 268 267.4 L 272.8 270.2 Z M 298.8 289.8 L 294 292.6 L 289.2 289.8 L 289.2 284.2 L 294 281.4 L 298.8 284.2 Z M 322.8 280.8 L 318 283.6 L 313.2 280.8 L 313.2 275.2 L 318 272.4 L 322.8 275.2 Z M 346.8 293.8 L 342 296.6 L 337.2 293.8 L 337.2 288.2 L 342 285.4 L 346.8 288.2 Z M 366.8 280.8 L 362 283.6 L 357.2 280.8 L 357.2 275.2 L 362 272.4 L 366.8 275.2 Z"},
+        {"layer": "hormones", "part": "glucose-insulin", "fill": "insulin", "d": "M 157.7 106 A 4.6 4.6 0 1 0 166.9 106 A 4.6 4.6 0 1 0 157.7 106 Z M 178.9 102.2 A 4.6 4.6 0 1 0 188.1 102.2 A 4.6 4.6 0 1 0 178.9 102.2 Z M 185.6 81.5 A 4.6 4.6 0 1 0 194.8 81.5 A 4.6 4.6 0 1 0 185.6 81.5 Z M 207.8 81.1 A 4.6 4.6 0 1 0 217 81.1 A 4.6 4.6 0 1 0 207.8 81.1 Z M 218.7 61.3 A 4.6 4.6 0 1 0 227.9 61.3 A 4.6 4.6 0 1 0 218.7 61.3 Z M 241.4 64.2 A 4.6 4.6 0 1 0 250.6 64.2 A 4.6 4.6 0 1 0 241.4 64.2 Z M 256.1 46.2 A 4.6 4.6 0 1 0 265.3 46.2 A 4.6 4.6 0 1 0 256.1 46.2 Z"},
+        {"layer": "hormones", "part": "glucose-glucagon", "fill": "glucagon", "d": "M 199.6 367.2 A 4.6 4.6 0 1 0 208.8 367.2 A 4.6 4.6 0 1 0 199.6 367.2 Z M 217.9 384.6 A 4.6 4.6 0 1 0 227.1 384.6 A 4.6 4.6 0 1 0 217.9 384.6 Z M 242.8 376.5 A 4.6 4.6 0 1 0 252 376.5 A 4.6 4.6 0 1 0 242.8 376.5 Z M 266.1 390.2 A 4.6 4.6 0 1 0 275.3 390.2 A 4.6 4.6 0 1 0 266.1 390.2 Z M 290.7 377.7 A 4.6 4.6 0 1 0 299.9 377.7 A 4.6 4.6 0 1 0 290.7 377.7 Z M 317.2 387.1 A 4.6 4.6 0 1 0 326.4 387.1 A 4.6 4.6 0 1 0 317.2 387.1 Z M 340.3 370.4 A 4.6 4.6 0 1 0 349.5 370.4 A 4.6 4.6 0 1 0 340.3 370.4 Z"}
+      ],
+      "flows": [
+        {"layer": "insulin", "fill": "insulin", "d": "M 122 214 C 124 100, 262 10, 420 48"},
+        {"layer": "insulin", "fill": "insulin", "d": "M 122 214 C 140 114, 400 104, 470 183"},
+        {"layer": "insulin", "fill": "ink", "d": "M 255 200 C 228 188, 196 208, 168 230"},
+        {"layer": "insulin", "fill": "ink", "d": "M 414 218 C 392 204, 368 200, 348 204"},
+        {"layer": "glucagon", "fill": "glucagon", "d": "M 122 286 C 124 408, 404 432, 500 268"},
+        {"layer": "glucagon", "fill": "ink", "d": "M 226 294 C 206 300, 190 284, 168 272"},
+        {"layer": "glucagon", "fill": "ink", "d": "M 422 294 C 406 302, 392 298, 378 290"}
+      ],
+      "words": [
+        {"layer": "insulin", "at": [206, 170], "text": "Rise"},
+        {"layer": "insulin", "at": [206, 185], "text": "after a meal"},
+        {"layer": "insulin", "at": [384, 190], "text": "falls back"},
+        {"layer": "glucagon", "at": [196, 324], "text": "Fall"},
+        {"layer": "glucagon", "at": [196, 339], "text": "fasting, exercise"},
+        {"layer": "glucagon", "at": [400, 322], "text": "rises back"},
+        {"layer": "blood", "at": [304, 320], "text": "90 mg in 100 cm³"}
+      ],
+      "parts": [
+        {"id": "glucose-insulin", "name": "Insulin", "layer": "hormones", "at": [190.2, 81.5], "side": "left", "y": 34,
+          "note": "The hormone of the beta cells, carried in the blood to the liver, the muscles and the body's other cells. Insulin does not itself turn glucose into anything: it makes the liver and muscle cells take up glucose and store it as glycogen, makes the cells respire more glucose, and has some of the excess made into fat. So the blood glucose falls back to normal, and less insulin is released.",
+          "ask": "Which hormone makes the liver and muscles take up glucose from the blood?"},
+        {"id": "glucose-beta-cells", "name": "Beta cells", "layer": "organs", "at": [122, 236], "side": "left", "y": 200,
+          "note": "Most of the cells of an islet of Langerhans. They detect a rise in the blood glucose above normal, as after a meal rich in carbohydrate, and release insulin straight into the blood: they are both the detector and the gland of this loop. In type 1 diabetes they make little or no insulin, so the level stays high and glucose appears in the urine.",
+          "ask": "Which islet cells respond to a rise in the blood glucose?"},
+        {"id": "glucose-pancreas", "name": "Pancreas", "layer": "organs", "at": [32, 243], "side": "left", "y": 244,
+          "note": "The gland below the stomach. Most of it is acini that make pancreatic juice, but scattered through it are the islets of Langerhans, which pour insulin and glucagon into the blood (one islet is drawn here much enlarged). The blood from the pancreas reaches the liver first, by the hepatic portal vein.",
+          "ask": "In which organ are the cells that sense a change in the blood glucose?"},
+        {"id": "glucose-alpha-cells", "name": "Alpha cells", "layer": "organs", "at": [128, 270], "side": "left", "y": 282,
+          "note": "Cells of the islets that detect a fall in the blood glucose below normal, as in fasting or hard exercise, and release glucagon into the blood. As the level rises back to normal they release less. They and the beta cells work against each other, so the level is held from both sides.",
+          "ask": "Which islet cells respond when the blood glucose falls too low?"},
+        {"id": "glucose-glucagon", "name": "Glucagon", "layer": "hormones", "at": [295.3, 377.7], "side": "left", "y": 416,
+          "note": "The hormone of the alpha cells. Its target is the liver: it makes the liver cells break glycogen down to glucose and release it into the blood, so the level rises back to normal. Adrenaline does the same in an emergency. Spell it with care: glucagon is the hormone, glycogen the store, and examiners give no mark for one written for the other.",
+          "ask": "Which hormone makes the liver break down its store when the blood glucose is low?"},
+        {"id": "glucose-muscle", "name": "Muscle", "layer": "organs", "at": [478, 42], "side": "right", "y": 34,
+          "note": "Skeletal muscle takes up much of the glucose when insulin is in the blood, respires it and stores the rest as glycogen. That glycogen is used by the muscle itself in exercise and is not given back to the blood, so glucagon acts on the liver and not on the muscles.",
+          "ask": "Besides the liver, which tissue takes up much glucose under insulin and keeps its glycogen for its own use?"},
+        {"id": "glucose-normal", "name": "Normal level", "layer": "blood", "at": [300, 186], "side": "right", "y": 142,
+          "note": "The set value the blood glucose is held near: about 90 mg in 100 cm³ of blood (4 to 6 mmol per litre). A change away from it either way sets off the response that brings it back, and the response stops as it returns: that is negative feedback, a part of homeostasis.",
+          "ask": "Around what set value is the blood glucose kept by negative feedback?"},
+        {"id": "glucose-liver", "name": "Liver", "layer": "organs", "at": [530, 204], "side": "right", "y": 200,
+          "note": "The body's glucose store and the target of both hormones. With insulin it takes glucose from the blood and stores it as glycogen; with glucagon (or adrenaline) it breaks the glycogen down and releases glucose into the blood. When glycogen is full, it turns more glucose into fat.",
+          "ask": "Which organ stores glucose under one hormone and releases it under the other?"},
+        {"id": "glucose-glycogen", "name": "Glycogen", "layer": "organs", "at": [452, 256], "side": "right", "y": 256,
+          "note": "The animal's store of carbohydrate: a polysaccharide of many glucose units, drawn as granules in the liver and muscle cells. It is insoluble, so it can be stored without drawing water into the cells by osmosis, and it is quickly broken back down to glucose. It is to animals what starch is to plants.",
+          "ask": "In what form do the liver and muscles store glucose?"},
+        {"id": "glucose-blood", "name": "Blood glucose", "layer": "blood", "at": [342, 291], "side": "right", "y": 364,
+          "note": "Glucose dissolved in the plasma, carried to every cell for respiration; the brain depends on it most. It rises after a meal as glucose is absorbed from the small intestine, and falls in fasting and exercise as the cells use it. In diabetes it rises so high that glucose appears in the urine; too much insulin lowers it so far that a person may faint or fall into a coma.",
+          "ask": "What sugar, absorbed from the gut and carried in the plasma, does every cell respire?"}
+      ]
+    }
+  ],
+  "credits": []
+}

@@ -1,0 +1,983 @@
+{
+  "format": 1,
+  "id": "reproductive",
+  "version": "2026-11-12.2",
+  "name": "Reproductive system",
+  "summary": "The male and female organs, the menstrual cycle and its hormones, and the foetus in the uterus: how gametes are made, meet and grow into a baby.",
+  "guide": {
+    "sections": [
+      {
+        "id": "what-reproduction-is",
+        "title": "Making new individuals of the same kind",
+        "cards": [
+          {
+            "title": "One parent or two",
+            "text": "Reproduction is the making of new individuals of the same kind. In asexual reproduction one parent gives offspring identical to itself, without gametes. In sexual reproduction two gametes, a male and a female, fuse at fertilisation to form a zygote, so the offspring vary."
+          },
+          {
+            "title": "Humans reproduce sexually, inside the body",
+            "text": "Humans reproduce sexually: a sperm from the man fuses with an ovum from the woman. Fertilisation is internal, because the sperm are placed inside the female, where the ovum is.",
+            "links": [
+              {
+                "words": "ovum",
+                "part": "female-ovum"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Why do the offspring of sexual reproduction vary?",
+            "options": [
+              "They are made by mitosis from one parent",
+              "Two gametes from two parents fuse to form the zygote",
+              "They grow inside the uterus",
+              "They are made without gametes"
+            ],
+            "answer": 1,
+            "why": "Each offspring gets a mix of chromosomes from two different gametes, one from each parent, so no two are alike. Asexual reproduction, from one parent without gametes, gives identical offspring."
+          }
+        ]
+      },
+      {
+        "id": "male-organs",
+        "title": "The male organs, in the order the sperm pass",
+        "cards": [
+          {
+            "title": "The testes make sperm and testosterone",
+            "text": "The testes make sperm in their seminiferous tubules, by meiosis, and the hormone testosterone. They lie in the scrotum, outside the body, where it is cooler, the temperature at which sperm are made best.",
+            "links": [
+              {
+                "words": "testes",
+                "part": "male-testis"
+              },
+              {
+                "words": "scrotum",
+                "part": "male-scrotum"
+              }
+            ]
+          },
+          {
+            "title": "Stored, then carried in order to the urethra",
+            "text": "The epididymis stores the sperm while they mature. The sperm duct (vas deferens) carries them on, looping over the ureter, to the urethra. The urethra carries them out through the penis.",
+            "links": [
+              {
+                "words": "epididymis",
+                "part": "male-epididymis"
+              },
+              {
+                "words": "sperm duct",
+                "part": "male-sperm-duct"
+              },
+              {
+                "words": "ureter",
+                "part": "male-ureter"
+              },
+              {
+                "words": "urethra",
+                "part": "male-urethra"
+              },
+              {
+                "words": "penis",
+                "part": "male-penis"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The ureter carries urine from the kidney to the bladder; the urethra carries urine, and in the male semen too, out of the body. The two are often swapped."
+            }
+          },
+          {
+            "title": "Three glands add the seminal fluid",
+            "text": "On the way three glands add the seminal fluid: the seminal vesicles (fluid rich in fructose), the prostate gland (an alkaline fluid) and Cowper's glands (mucus). Sperm with these fluids is semen.",
+            "links": [
+              {
+                "words": "seminal vesicles",
+                "part": "male-seminal-vesicle"
+              },
+              {
+                "words": "prostate gland",
+                "part": "male-prostate"
+              },
+              {
+                "words": "Cowper's glands",
+                "part": "male-cowpers-gland"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "In which order do sperm pass on their way out of the body?",
+            "options": [
+              "Testis, sperm duct, epididymis, urethra",
+              "Testis, epididymis, sperm duct, urethra",
+              "Epididymis, testis, urethra, sperm duct",
+              "Testis, ureter, sperm duct, urethra"
+            ],
+            "answer": 1,
+            "why": "Sperm are made in the testis, stored to mature in the epididymis, carried by the sperm duct (vas deferens) to the urethra and out through the penis. The ureter carries urine, not sperm."
+          },
+          {
+            "ask": "Which gland adds a fluid rich in fructose to the semen?",
+            "options": [
+              "Prostate gland",
+              "Cowper's gland",
+              "Seminal vesicle",
+              "Epididymis"
+            ],
+            "answer": 2,
+            "why": "The seminal vesicles add a fluid rich in the sugar fructose, which gives the sperm energy; the prostate's fluid is alkaline and Cowper's glands add mucus."
+          }
+        ]
+      },
+      {
+        "id": "female-organs",
+        "title": "The female organs and what each does",
+        "cards": [
+          {
+            "title": "The ovaries make ova and two hormones",
+            "text": "The ovaries make ova and the hormones oestrogen and progesterone. There is one on each side, held beside the uterus.",
+            "links": [
+              {
+                "words": "ovaries",
+                "part": "female-ovary"
+              },
+              {
+                "words": "oestrogen",
+                "part": "cycle-oestrogen"
+              },
+              {
+                "words": "progesterone",
+                "part": "cycle-progesterone"
+              },
+              {
+                "words": "uterus",
+                "part": "female-uterus"
+              }
+            ]
+          },
+          {
+            "title": "The oviducts: where fertilisation happens",
+            "text": "The oviducts (Fallopian tubes) carry the ovum to the uterus. Fertilisation happens in them, not in the uterus.",
+            "links": [
+              {
+                "words": "oviducts",
+                "part": "female-oviduct"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "Fertilisation takes place in the oviduct; the uterus is where the embryo implants and grows."
+            }
+          },
+          {
+            "title": "The other female organs: uterus, cervix, vagina",
+            "text": "The uterus (womb) is where the embryo implants and grows. The cervix is its neck. The vagina receives the penis in intercourse and is the birth canal.",
+            "links": [
+              {
+                "words": "cervix",
+                "part": "female-cervix"
+              },
+              {
+                "words": "vagina",
+                "part": "female-vagina"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Where in the female does fertilisation normally take place?",
+            "options": [
+              "In the uterus",
+              "In the oviduct",
+              "In the ovary",
+              "In the vagina"
+            ],
+            "answer": 1,
+            "why": "The sperm meet the ovum in the oviduct (Fallopian tube); the zygote then moves down to the uterus, where it implants."
+          }
+        ]
+      },
+      {
+        "id": "gametes",
+        "title": "Sperm and ovum: two very different cells",
+        "cards": [
+          {
+            "title": "The sperm is built to swim and get in",
+            "text": "The sperm is very small and made in millions. It has a head with the nucleus (its haploid set of chromosomes) and an acrosome whose enzymes digest a way into the ovum. Its middle piece is packed with mitochondria to release energy, and it has a tail with which it swims."
+          },
+          {
+            "title": "The ovum compared with the sperm",
+            "text": "The ovum is much larger, made one at a time, and cannot move by itself. It has a store of food (yolk) in its cytoplasm. It is moved along the oviduct by cilia.",
+            "links": [
+              {
+                "words": "ovum",
+                "part": "female-ovum"
+              },
+              {
+                "words": "oviduct",
+                "part": "female-oviduct"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "What is the job of the many mitochondria in the middle piece of a sperm?",
+            "options": [
+              "To digest a way into the ovum",
+              "To carry the chromosomes",
+              "To release energy for swimming",
+              "To store food for the embryo"
+            ],
+            "answer": 2,
+            "why": "Mitochondria are where respiration releases energy, which the tail uses to swim. The enzymes of the acrosome, not the mitochondria, digest a way into the ovum."
+          }
+        ]
+      },
+      {
+        "id": "menstrual-cycle",
+        "title": "The monthly cycle and its four hormones",
+        "cards": [
+          {
+            "title": "FSH makes a follicle grow",
+            "text": "The menstrual cycle lasts about 28 days and is controlled by four hormones. FSH (follicle-stimulating hormone) from the anterior pituitary makes a follicle grow in the ovary. The follicle makes oestrogen.",
+            "links": [
+              {
+                "words": "FSH",
+                "part": "cycle-fsh"
+              },
+              {
+                "words": "follicle",
+                "part": "cycle-developing-follicle"
+              },
+              {
+                "words": "ovary",
+                "part": "female-ovary"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "FSH and LH are made by the pituitary gland, not the ovary. The ovary makes oestrogen and progesterone."
+            }
+          },
+          {
+            "title": "Oestrogen rebuilds the lining and sets off LH",
+            "text": "Oestrogen repairs and thickens the lining of the uterus. A high level of it causes the pituitary to release a surge of LH (luteinising hormone).",
+            "links": [
+              {
+                "words": "Oestrogen",
+                "part": "cycle-oestrogen"
+              },
+              {
+                "words": "lining",
+                "part": "cycle-lining"
+              },
+              {
+                "words": "LH",
+                "part": "cycle-lh"
+              }
+            ]
+          },
+          {
+            "title": "LH causes ovulation about day 14",
+            "text": "LH causes ovulation, the release of the ovum from the Graafian follicle, about day 14. It then turns the empty follicle into the corpus luteum.",
+            "links": [
+              {
+                "words": "ovulation",
+                "part": "cycle-ovulation"
+              },
+              {
+                "words": "Graafian follicle",
+                "part": "cycle-graafian-follicle"
+              },
+              {
+                "words": "corpus luteum",
+                "part": "cycle-corpus-luteum"
+              }
+            ]
+          },
+          {
+            "title": "Progesterone keeps the lining ready",
+            "text": "The corpus luteum makes progesterone. Progesterone keeps the lining thick and full of blood vessels, ready for an embryo. It also holds back FSH and LH, so no new follicle ripens.",
+            "links": [
+              {
+                "words": "progesterone",
+                "part": "cycle-progesterone"
+              }
+            ]
+          },
+          {
+            "title": "No fertilisation: the lining is shed",
+            "text": "If the ovum is not fertilised, the corpus luteum dies after about 10 to 12 days, and progesterone and oestrogen fall. The lining breaks down and is shed with some blood: menstruation, days 1 to 5 of the next cycle. With progesterone gone, FSH rises again and a new cycle begins.",
+            "links": [
+              {
+                "words": "corpus luteum",
+                "part": "cycle-corpus-albicans"
+              },
+              {
+                "words": "menstruation",
+                "part": "cycle-menstruation"
+              }
+            ]
+          },
+          {
+            "title": "Pregnancy: the corpus luteum is kept",
+            "text": "If the ovum is fertilised and the embryo implants, the corpus luteum is kept and goes on making progesterone, so there is no menstruation. From about the third month the placenta makes the progesterone instead.",
+            "links": [
+              {
+                "words": "placenta",
+                "part": "foetus-placenta"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which hormone causes ovulation?",
+            "options": [
+              "FSH",
+              "LH",
+              "Progesterone",
+              "Oestrogen"
+            ],
+            "answer": 1,
+            "why": "A surge of LH from the anterior pituitary, set off by a high level of oestrogen, makes the Graafian follicle release its ovum."
+          },
+          {
+            "ask": "Why does menstruation begin when the ovum is not fertilised?",
+            "options": [
+              "FSH rises and breaks down the lining",
+              "The corpus luteum dies and progesterone falls",
+              "LH surges and the follicle bursts",
+              "Oestrogen rises and thins the lining"
+            ],
+            "answer": 1,
+            "why": "Progesterone from the corpus luteum keeps the lining thick. When the corpus luteum dies after about 10 to 12 days, progesterone falls and the lining is shed."
+          }
+        ]
+      },
+      {
+        "id": "fertilisation-implantation",
+        "title": "Fertile days, fertilisation and implantation",
+        "cards": [
+          {
+            "title": "The fertile window",
+            "text": "Ovulation is about 14 days before the next period: about day 14 in a regular 28-day cycle. Sperm can live in the female for up to about 3 to 5 days, and the ovum for only about a day. So intercourse from about day 10 to about day 17 of a regular 28-day cycle may lead to pregnancy."
+          },
+          {
+            "title": "Why the safe period is not safe",
+            "text": "The days outside the fertile window are the so-called safe period. They are unreliable for avoiding pregnancy, because cycles vary and ovulation can come early or late.",
+            "callout": {
+              "kind": "tip",
+              "text": "Count ovulation as about 14 days before the next period, not always day 14: only in a regular 28-day cycle are the two the same."
+            }
+          },
+          {
+            "title": "Fertilisation in the oviduct",
+            "text": "Fertilisation takes place in the oviduct. One sperm enters the ovum and their nuclei fuse, forming a diploid zygote."
+          },
+          {
+            "title": "Cleavage and implantation",
+            "text": "As it moves down the oviduct the zygote divides by mitosis (cleavage) into a ball of cells. This reaches the uterus and sinks into its thick lining about a week after fertilisation (implantation)."
+          },
+          {
+            "title": "From embryo to foetus",
+            "text": "The embryo grows the amnion round itself, and the placenta and the umbilical cord form. From about eight weeks it is called a foetus; birth is at about 40 weeks.",
+            "links": [
+              {
+                "words": "amnion",
+                "part": "foetus-amnion"
+              },
+              {
+                "words": "umbilical cord",
+                "part": "foetus-cord"
+              },
+              {
+                "words": "foetus",
+                "part": "foetus-foetus"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "In a regular 28-day cycle, on which days may intercourse lead to pregnancy?",
+            "options": [
+              "Days 1 to 5",
+              "About days 10 to 17",
+              "About days 20 to 28",
+              "Only on day 14"
+            ],
+            "answer": 1,
+            "why": "Ovulation is about day 14; sperm live up to about 3 to 5 days and the ovum about a day, so the fertile window runs from about day 10 to about day 17."
+          },
+          {
+            "ask": "By what kind of division does the zygote divide as it moves down the oviduct?",
+            "options": [
+              "Meiosis",
+              "Mitosis",
+              "Budding",
+              "Binary fission"
+            ],
+            "answer": 1,
+            "why": "Cleavage is by mitosis, so every cell of the ball has the same diploid set of chromosomes as the zygote."
+          }
+        ]
+      },
+      {
+        "id": "placenta-and-birth",
+        "title": "The placenta, the amnion and birth",
+        "cards": [
+          {
+            "title": "The placenta: the organ of exchange",
+            "text": "The placenta is the organ of exchange between the mother and the foetus. Oxygen, glucose, amino acids, fats, water, salts, vitamins and antibodies diffuse from the mother's blood into the foetus's; carbon dioxide and urea pass the other way. The placenta also makes hormones, chiefly progesterone, that maintain the pregnancy.",
+            "links": [
+              {
+                "words": "placenta",
+                "part": "foetus-placenta"
+              },
+              {
+                "words": "foetus",
+                "part": "foetus-foetus"
+              }
+            ]
+          },
+          {
+            "title": "The two bloods never mix",
+            "text": "The two bloods never mix: they are kept apart by the thin walls of the villi, which come close to the mother's blood vessels. This protects the foetus from the mother's higher blood pressure and from many germs. Some substances still cross: alcohol, nicotine, some drugs, and viruses such as HIV and rubella.",
+            "links": [
+              {
+                "words": "mother's blood vessels",
+                "part": "foetus-mother-vessels"
+              }
+            ],
+            "callout": {
+              "kind": "mistake",
+              "text": "The mother's blood does not flow into the foetus. Substances diffuse across the thin walls between the two bloods, which never mix."
+            }
+          },
+          {
+            "title": "The amnion cushions the foetus",
+            "text": "The amnion is a membrane round the foetus filled with amniotic fluid. The fluid supports it, lets it move, protects it from shocks and keeps its temperature steady.",
+            "links": [
+              {
+                "words": "amnion",
+                "part": "foetus-amnion"
+              },
+              {
+                "words": "amniotic fluid",
+                "part": "foetus-amniotic-fluid"
+              }
+            ]
+          },
+          {
+            "title": "Birth: labour, then the afterbirth",
+            "text": "At birth the uterus contracts strongly (labour), the amnion bursts and the cervix widens. The baby is pushed out head first through the vagina. The cord is tied and cut, and the placenta (the afterbirth) is pushed out after it.",
+            "links": [
+              {
+                "words": "uterus",
+                "part": "foetus-uterus-wall"
+              },
+              {
+                "words": "cervix",
+                "part": "foetus-cervix"
+              },
+              {
+                "words": "cord",
+                "part": "foetus-cord"
+              }
+            ]
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which substance passes from the foetus's blood to the mother's across the placenta?",
+            "options": [
+              "Glucose",
+              "Oxygen",
+              "Urea",
+              "Antibodies"
+            ],
+            "answer": 2,
+            "why": "Urea and carbon dioxide, the foetus's wastes, pass to the mother's blood. Glucose, oxygen and antibodies pass the other way, from mother to foetus."
+          },
+          {
+            "ask": "Which of these is NOT a function of the amniotic fluid?",
+            "options": [
+              "Protecting the foetus from shocks",
+              "Supplying the foetus with oxygen",
+              "Keeping the foetus's temperature steady",
+              "Letting the foetus move"
+            ],
+            "answer": 1,
+            "why": "Oxygen reaches the foetus from the mother's blood across the placenta and along the umbilical cord. The amniotic fluid supports and cushions the foetus, lets it move and keeps its temperature steady."
+          }
+        ]
+      },
+      {
+        "id": "family-planning-and-infections",
+        "title": "Family planning and sexually transmitted infections",
+        "cards": [
+          {
+            "title": "Natural methods are the least reliable",
+            "text": "Family planning (birth control) spaces or limits births. Natural methods are abstinence and the rhythm (safe period) method, the least reliable."
+          },
+          {
+            "title": "Barrier methods stop sperm reaching the ovum",
+            "text": "Barrier methods are the male and female condom and the diaphragm, which stop sperm reaching the ovum. The condom also protects against sexually transmitted infections."
+          },
+          {
+            "title": "Hormones stop ovulation; the coil stops implantation",
+            "text": "Hormonal methods, the pill, injections and implants, stop ovulation. The intra-uterine device (IUD, the coil) stops implantation."
+          },
+          {
+            "title": "Sterilisation is permanent",
+            "text": "Sterilisation is permanent: vasectomy in the man, cutting and tying the sperm ducts, and tying the oviducts in the woman. It does not stop the man making semen, only sperm reaching it.",
+            "links": [
+              {
+                "words": "sperm ducts",
+                "part": "male-sperm-duct"
+              },
+              {
+                "words": "oviducts",
+                "part": "female-oviduct"
+              }
+            ]
+          },
+          {
+            "title": "Gonorrhoea and syphilis: bacteria, curable",
+            "text": "Sexually transmitted infections are passed on mainly by sexual intercourse. Gonorrhoea and syphilis are caused by bacteria and can be cured with antibiotics if treated early. Untreated, they can cause infertility, and syphilis can damage the heart and nervous system and pass to the foetus."
+          },
+          {
+            "title": "HIV: a virus with no cure",
+            "text": "HIV, a virus, destroys the lymphocytes of the immune system and leads to AIDS; it has no cure, but drugs control it. All of these infections are prevented by abstinence, faithfulness to one uninfected partner and the use of condoms.",
+            "callout": {
+              "kind": "mistake",
+              "text": "HIV is the virus; AIDS is the condition it leads to when the immune system has been destroyed. Antibiotics do not cure HIV, because they act on bacteria, not viruses."
+            }
+          }
+        ],
+        "check": [
+          {
+            "ask": "Which method of family planning also protects against sexually transmitted infections?",
+            "options": [
+              "The pill",
+              "The intra-uterine device",
+              "The condom",
+              "The rhythm method"
+            ],
+            "answer": 2,
+            "why": "The condom stops sperm, and the germs in body fluids, passing between partners. The pill and the IUD prevent pregnancy only, and the rhythm method is the least reliable."
+          },
+          {
+            "ask": "Why can gonorrhoea be cured with antibiotics but HIV cannot?",
+            "options": [
+              "Gonorrhoea is caused by a bacterium, HIV by a virus",
+              "HIV is passed on by blood, gonorrhoea is not",
+              "Gonorrhoea attacks lymphocytes, HIV does not",
+              "HIV is a fungus"
+            ],
+            "answer": 0,
+            "why": "Antibiotics kill bacteria such as those that cause gonorrhoea and syphilis. HIV is a virus, which antibiotics do not affect; drugs can control it but not cure it."
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "term": "gamete",
+        "means": "A sex cell (a sperm or an ovum) with half the number of chromosomes; two gametes fuse at fertilisation."
+      },
+      {
+        "term": "zygote",
+        "means": "The single diploid cell formed when the nuclei of a male and a female gamete fuse at fertilisation."
+      },
+      {
+        "term": "asexual reproduction",
+        "means": "Reproduction by one parent without gametes, giving offspring identical to the parent."
+      },
+      {
+        "term": "meiosis",
+        "means": "Cell division that halves the number of chromosomes, giving haploid gametes that differ from one another."
+      },
+      {
+        "term": "mitosis",
+        "means": "Cell division that gives two cells with the same number and kind of chromosomes as the parent cell; it is how the zygote grows."
+      },
+      {
+        "term": "haploid",
+        "means": "Having one set of chromosomes (n), as a gamete has: 23 in a human sperm or ovum."
+      },
+      {
+        "term": "diploid",
+        "means": "Having two sets of chromosomes (2n), one from each parent, as the zygote and body cells have: 46 in humans."
+      },
+      {
+        "term": "seminiferous tubules",
+        "means": "The fine coiled tubes inside each testis in which sperm are made."
+      },
+      {
+        "term": "testosterone",
+        "means": "The male sex hormone made by the testes; it brings about the male secondary sexual characteristics at puberty."
+      },
+      {
+        "term": "semen",
+        "means": "Sperm with the fluids of the seminal vesicles, the prostate gland and Cowper's glands."
+      },
+      {
+        "term": "acrosome",
+        "means": "A cap on the head of the sperm holding enzymes that digest a way through the covering of the ovum."
+      },
+      {
+        "term": "cleavage",
+        "means": "The repeated mitotic divisions of the zygote into a ball of cells, without the cells growing in between."
+      },
+      {
+        "term": "implantation",
+        "means": "The sinking of the ball of cells (the young embryo) into the thick lining of the uterus, about a week after fertilisation."
+      },
+      {
+        "term": "villi",
+        "means": "Finger-like projections of the placenta, grown from the embryo, whose thin walls give a large surface for exchange with the mother's blood."
+      },
+      {
+        "term": "lymphocyte",
+        "means": "A white blood cell of the immune system that makes antibodies or attacks infected cells."
+      },
+      {
+        "term": "vasectomy",
+        "means": "Cutting and tying both sperm ducts, so that no sperm reach the semen: a permanent method of family planning."
+      },
+      {
+        "term": "infertility",
+        "means": "Being unable to produce offspring, as when scarred tubes stop the sperm reaching the ovum."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "male-reproductive",
+      "name": "The male reproductive system",
+      "caption": "The organs of a man seen from the side, cut down the middle, the front of the body to the right. Sperm are made in the testis, stored in the epididymis, carried up the sperm duct, over the ureter and behind the bladder, and mixed with the fluids of the glands to leave by the urethra.",
+      "size": [480, 500],
+      "labels": {"left": 230, "right": 730, "offset": 240},
+      "layers": [
+        {"id": "urinary", "name": "Bladder and ureter"},
+        {"id": "organs", "name": "Testis and ducts"},
+        {"id": "glands", "name": "Glands"},
+        {"id": "penis", "name": "Penis and scrotum"},
+        {"id": "sperm", "name": "Path of the sperm", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "urinary", "part": "male-ureter", "fill": "fluid", "tube": 9, "d": "M 150 6 C 151 13, 152.3 33.7, 156 48 C 159.7 62.3, 165.3 78.7, 172 92 C 178.7 105.3, 192 122, 196 128"},
+        {"layer": "urinary", "part": "male-bladder", "fill": "muscle", "d": "M 250 40 C 266.7 39.7, 290.8 41.7, 305 50 C 319.2 58.3, 330.8 75, 335 90 C 339.2 105, 335.8 126.7, 330 140 C 324.2 153.3, 310.3 163, 300 170 C 289.7 177, 278 180, 268 182 C 258 184, 250.5 184.3, 240 182 C 229.5 179.7, 215 175.8, 205 168 C 195 160.2, 183.8 148.8, 180 135 C 176.2 121.2, 177.8 98.8, 182 85 C 186.2 71.2, 193.7 59.5, 205 52 C 216.3 44.5, 233.3 40.3, 250 40 Z"},
+        {"layer": "urinary", "part": "male-bladder", "fill": "fluid", "d": "M 251.8 55.8 C 264.8 55.6, 283.6 57.1, 294.7 63.6 C 305.7 70.1, 314.8 83.1, 318.1 94.8 C 321.3 106.5, 318.7 123.4, 314.2 133.8 C 309.6 144.2, 298.8 151.8, 290.8 157.2 C 282.7 162.7, 273.6 165, 265.8 166.6 C 258 168.2, 252.2 168.4, 244 166.6 C 235.8 164.8, 224.5 161.8, 216.7 155.7 C 208.9 149.6, 200.2 140.7, 197.2 129.9 C 194.2 119.1, 195.5 101.7, 198.7 90.9 C 202 80.1, 207.8 71, 216.7 65.2 C 225.5 59.3, 238.8 56.1, 251.8 55.8 Z"},
+        {"layer": "penis", "part": "male-scrotum", "fill": "skin", "d": "M 255 300 C 266.7 294, 285.8 291, 300 294 C 314.2 297, 330.7 304, 340 318 C 349.3 332, 355 357, 356 378 C 357 399, 354.3 427.3, 346 444 C 337.7 460.7, 321 472.3, 306 478 C 291 483.7, 269.7 483.3, 256 478 C 242.3 472.7, 230.3 462, 224 446 C 217.7 430, 217 401.3, 218 382 C 219 362.7, 223.8 343.7, 230 330 C 236.2 316.3, 243.3 306, 255 300 Z"},
+        {"layer": "organs", "part": "male-testis", "fill": "cell", "d": "M 256.8 399.5 A 36 48 -12 1 0 327.2 384.5 A 36 48 -12 1 0 256.8 399.5 Z"},
+        {"layer": "organs", "part": "male-testis", "fill": "tissue-deep", "line": 1.4, "d": "M 262 392 Q 302 357.4 308 353.9 M 262 392 Q 309.3 372 319.7 370 M 262 392 Q 312 392 324 392 M 262 392 Q 309.3 412 319.7 414 M 262 392 Q 302 426.6 308 430.1"},
+        {"layer": "organs", "part": "male-epididymis", "fill": "tissue-deep", "d": "M 267.6 333.9 C 263.6 333.8, 256.2 339.5, 251.9 345.6 C 247.6 351.7, 243.5 360.8, 241.6 370.6 C 239.7 380.4, 239.8 394.2, 240.5 404.5 C 241.2 414.9, 242.8 424.5, 246 432.7 C 249.2 441, 255.3 451.9, 259.7 454.1 C 264.1 456.3, 272.2 450.4, 272.3 445.9 C 272.3 441.4, 262.8 434.3, 260 427.3 C 257.2 420.2, 256.1 412.5, 255.5 403.5 C 254.9 394.5, 254.9 381.6, 256.4 373.4 C 257.8 365.2, 260.8 358.9, 264.1 354.4 C 267.4 349.8, 275.8 349.5, 276.4 346.1 C 277 342.7, 271.7 334, 267.6 333.9 Z"},
+        {"layer": "glands", "part": "male-seminal-vesicle", "fill": "gland", "d": "M 176 118 C 179 113.3, 187.3 109.3, 192 110 C 196.7 110.7, 200.3 117.3, 204 122 C 207.7 126.7, 210.5 132, 214 138 C 217.5 144, 221.7 151, 225 158 C 228.3 165, 233.7 174.2, 234 180 C 234.3 185.8, 230.7 191.5, 227 193 C 223.3 194.5, 216.7 192.5, 212 189 C 207.3 185.5, 203.5 177.5, 199 172 C 194.5 166.5, 189.2 161.7, 185 156 C 180.8 150.3, 175.5 144.3, 174 138 C 172.5 131.7, 173 122.7, 176 118 Z"},
+        {"layer": "glands", "part": "male-seminal-vesicle", "fill": "tissue-deep", "line": 1.3, "d": "M 186 128 Q 198 136, 194 148 M 204 150 Q 214 158, 211 170 M 218 172 Q 226 178, 222 186"},
+        {"layer": "glands", "part": "male-prostate", "fill": "gland", "d": "M 221 212 A 31 25 0 1 0 283 212 A 31 25 0 1 0 221 212 Z"},
+        {"layer": "glands", "part": "male-cowpers-gland", "fill": "gland", "d": "M 216 254 A 10 10 0 1 0 236 254 A 10 10 0 1 0 216 254 Z"},
+        {"layer": "glands", "part": "male-cowpers-gland", "fill": "gland", "line": 3, "d": "M 235 254 L 252 251"},
+        {"layer": "penis", "part": "male-penis", "fill": "skin", "d": "M 260.7 275 C 265.8 283.5, 284.4 274.2, 293.9 276.3 C 303.5 278.3, 311.2 281.5, 318.1 287.3 C 325 293, 330.8 300.2, 335.4 310.6 C 339.9 320.9, 342.9 334.9, 345.4 349.4 C 347.9 363.9, 348.8 383.6, 350.1 397.3 C 351.4 411.1, 344.3 427, 353.1 432.1 C 361.9 437.2, 395.1 434.4, 402.9 427.9 C 410.7 421.3, 401.3 407.2, 399.9 392.7 C 398.5 378.1, 397.8 357.8, 394.6 340.6 C 391.4 323.4, 388.1 304.7, 380.6 289.4 C 373.2 274.1, 362.4 259, 349.9 248.7 C 337.5 238.5, 320.5 231.7, 306.1 227.7 C 291.6 223.8, 270.9 217.2, 263.3 225 C 255.8 232.9, 255.6 266.4, 260.7 275 Z"},
+        {"layer": "penis", "part": "male-penis", "fill": "tissue-deep", "d": "M 261.1 268 C 266.5 274.2, 285.4 267.1, 295.6 269.5 C 305.9 271.8, 314.8 275.5, 322.5 281.9 C 330.2 288.2, 336.7 296.6, 341.7 307.6 C 346.7 318.7, 349.7 333.3, 352.3 348.2 C 354.8 363, 355.9 383.7, 357.1 396.6 C 358.2 409.4, 352.7 420.9, 359 425.2 C 365.4 429.6, 389.3 428.1, 395 422.8 C 400.6 417.5, 394.1 406.9, 392.9 393.4 C 391.7 379.9, 390.8 358.7, 387.7 341.8 C 384.6 325, 381.3 307, 374.3 292.4 C 367.3 277.8, 357.1 263.8, 345.5 254.1 C 333.8 244.5, 318.1 238.2, 304.4 234.5 C 290.6 230.9, 270.2 226.5, 262.9 232 C 255.7 237.6, 255.6 261.7, 261.1 268 Z"},
+        {"layer": "penis", "part": "male-foreskin", "fill": "skin", "d": "M 352 414 C 342.8 420.3, 347.3 441.5, 349 452 C 350.7 462.5, 357.2 472, 362 477 C 366.8 482, 372.7 482, 378 482 C 383.3 482, 389.2 482, 394 477 C 398.8 472, 405.3 462.5, 407 452 C 408.7 441.5, 413.2 420.3, 404 414 C 394.8 407.7, 361.2 407.7, 352 414 Z"},
+        {"layer": "penis", "part": "male-penis", "fill": "tissue", "d": "M 359 448 A 19 25 0 1 0 397 448 A 19 25 0 1 0 359 448 Z"},
+        {"layer": "glands", "part": "male-urethra", "fill": "lining", "tube": 6, "d": "M 250 176 L 250 236 C 250 250, 256 252, 268 252 L 300 252 C 305.7 254.7, 324.3 260, 334 268 C 343.7 276, 352 287.2, 358 300 C 364 312.8, 367.2 329.2, 370 345 C 372.8 360.8, 373.7 380.8, 375 395 C 376.3 409.2, 377.5 417.2, 378 430 C 378.5 442.8, 378 465, 378 472"},
+        {"layer": "organs", "part": "male-sperm-duct", "fill": "muscle-deep", "tube": 6, "d": "M 266 452 C 246 470, 226 446, 229 410 C 232 370, 240 330, 258 302 C 278 272, 318 250, 340 222 C 362 192, 366 130, 352 78 C 340 36, 296 12, 252 14 C 210 16, 176 38, 168 72 C 162 104, 172 128, 190 150 C 206 172, 226 196, 248 206"}
+      ],
+      "flows": [
+        {"layer": "sperm", "d": "M 266 452 C 246 470, 226 446, 229 410 C 232 370, 240 330, 258 302 C 278 272, 318 250, 340 222 C 362 192, 366 130, 352 78 C 340 36, 296 12, 252 14 C 210 16, 176 38, 168 72 C 162 104, 172 128, 190 150 C 206 172, 226 196, 248 206"},
+        {"layer": "sperm", "d": "M 250 214 L 250 236 C 250 250, 256 252, 268 252 L 300 252 C 305.7 254.7, 324.3 260, 334 268 C 343.7 276, 352 287.2, 358 300 C 364 312.8, 367.2 329.2, 370 345 C 372.8 360.8, 373.7 380.8, 375 395 C 376.3 409.2, 377.5 416.8, 378 430 C 378.5 443.2, 378 466.7, 378 474"}
+      ],
+      "parts": [
+        {"id": "male-ureter", "name": "Ureter", "layer": "urinary", "at": [156, 40], "side": "left", "y": 30,
+          "note": "The tube that carries urine from the kidney to the bladder. It belongs to the urinary system, but it is drawn here because the sperm duct loops over it on the way to the urethra.",
+          "ask": "Which tube brings urine down from the kidney to the bladder?"},
+        {"id": "male-seminal-vesicle", "name": "Seminal vesicle", "layer": "glands", "at": [203, 152], "side": "left", "y": 120,
+          "note": "A gland behind the bladder whose duct joins the sperm duct. It adds a thick fluid rich in the sugar fructose, which gives the sperm the energy to swim. Most of the volume of the semen comes from it.",
+          "ask": "Which gland behind the bladder adds a fluid rich in fructose to the sperm?"},
+        {"id": "male-prostate", "name": "Prostate gland", "layer": "glands", "at": [234, 216], "side": "left", "y": 190,
+          "note": "A gland round the urethra just below the bladder. It adds an alkaline fluid to the semen, which neutralises the acid of the urethra and of the vagina and helps the sperm to swim.",
+          "ask": "Which gland, wrapped round the urethra below the bladder, adds an alkaline fluid to the semen?"},
+        {"id": "male-cowpers-gland", "name": "Cowper's gland", "layer": "glands", "at": [224, 256], "side": "left", "y": 250,
+          "note": "A small gland beside the urethra below the prostate (the bulbo-urethral gland). Before ejaculation it releases a clear mucus that lubricates the urethra and neutralises any traces of acid urine in it.",
+          "ask": "Which small gland below the prostate releases mucus that lubricates the urethra?"},
+        {"id": "male-epididymis", "name": "Epididymis", "layer": "organs", "at": [248, 386], "side": "left", "y": 360,
+          "note": "A long, tightly coiled tube lying along the back of the testis. Sperm made in the testis are stored in it while they mature and become able to swim.",
+          "ask": "Where are sperm stored to mature after they leave the testis?"},
+        {"id": "male-testis", "name": "Testis", "layer": "organs", "at": [296, 404], "side": "left", "y": 420,
+          "note": "The male gonad, one of a pair, held in the scrotum. Its coiled seminiferous tubules make sperm by meiosis, and the cells between the tubules make the hormone testosterone, which brings about the male secondary sexual characteristics at puberty.",
+          "ask": "Which organ makes the sperm and testosterone?"},
+        {"id": "male-sperm-duct", "name": "Sperm duct", "layer": "organs", "at": [300, 14], "side": "right", "y": 26,
+          "note": "The vas deferens: a muscular tube that carries sperm from the epididymis to the urethra. It runs up out of the scrotum, loops over the ureter and passes behind the bladder, where the duct of the seminal vesicle joins it. Cutting and tying both ducts (vasectomy) is a permanent method of family planning.",
+          "ask": "Which tube carries sperm from the epididymis to the urethra?"},
+        {"id": "male-bladder", "name": "Urinary bladder", "layer": "urinary", "at": [282, 104], "side": "right", "y": 104,
+          "note": "The muscular bag that stores urine. Its opening into the urethra is closed by a ring of muscle (a sphincter) during ejaculation, so urine and semen never pass at the same time.",
+          "ask": "Which organ stores urine above the prostate?"},
+        {"id": "male-urethra", "name": "Urethra", "layer": "glands", "at": [334, 268], "side": "right", "y": 236,
+          "note": "The tube from the bladder to the tip of the penis. In the male it carries both urine and semen (sperm with the fluids of the glands), but never at the same time.",
+          "ask": "Which tube in the male carries both urine and semen?"},
+        {"id": "male-penis", "name": "Penis", "layer": "penis", "at": [368, 332], "side": "right", "y": 320,
+          "note": "The male organ that places the semen in the vagina during sexual intercourse. It is made largely of spongy erectile tissue: when this fills with blood the penis becomes stiff and erect. The tip (glans) is very sensitive.",
+          "ask": "Which organ, made of erectile tissue, places sperm in the vagina?"},
+        {"id": "male-foreskin", "name": "Foreskin", "layer": "penis", "at": [403, 444], "side": "right", "y": 420,
+          "note": "The fold of skin that covers the tip (glans) of the penis. It is removed in circumcision. Washing under it keeps the area clean.",
+          "ask": "Which fold of skin covers the tip of the penis?"},
+        {"id": "male-scrotum", "name": "Scrotum", "layer": "penis", "at": [322, 462], "side": "right", "y": 470,
+          "note": "The bag of skin that holds the testes outside the abdomen. There they are kept about 2 to 3 °C cooler than the body, the temperature at which sperm are made best.",
+          "ask": "Why are the testes held in a bag of skin outside the body, and what is it called?"}
+      ]
+    },
+    {
+      "id": "female-reproductive",
+      "name": "The female reproductive system",
+      "caption": "The organs of a woman seen from the front, cut through. An ovum released from an ovary is caught by the funnel of the oviduct and moved along it towards the uterus; fertilisation, if it happens, is in the oviduct.",
+      "size": [520, 460],
+      "labels": {"left": 230, "right": 780, "offset": 240},
+      "layers": [
+        {"id": "uterus", "name": "Uterus, cervix and vagina"},
+        {"id": "tubes", "name": "Oviducts and ovaries"},
+        {"id": "ovum", "name": "The ovum’s path", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "tubes", "part": "female-oviduct", "fill": "muscle", "tube": 14, "d": "M 196 122 C 190 119.3, 172.3 109.7, 160 106 C 147.7 102.3, 132.7 98.7, 122 100 C 111.3 101.3, 103 108, 96 114 C 89 120, 83.3 128.3, 80 136 C 76.7 143.7, 76.7 156, 76 160"},
+        {"layer": "tubes", "part": "female-oviduct", "fill": "cavity", "line": 3.5, "d": "M 196 122 C 190 119.3, 172.3 109.7, 160 106 C 147.7 102.3, 132.7 98.7, 122 100 C 111.3 101.3, 103 108, 96 114 C 89 120, 83.3 128.3, 80 136 C 76.7 143.7, 76.7 156, 76 160"},
+        {"layer": "tubes", "part": "female-funnel", "fill": "muscle", "d": "M 60 156 C 64.3 153.3, 72 151, 78 152 C 84 153, 92.3 157.3, 96 162 C 99.7 166.7, 100.7 175.3, 100 180 C 99.3 184.7, 96.7 188.3, 92 190 C 87.3 191.7, 78 191, 72 190 C 66 189, 59.3 187.7, 56 184 C 52.7 180.3, 51.3 172.7, 52 168 C 52.7 163.3, 55.7 158.7, 60 156 Z"},
+        {"layer": "tubes", "part": "female-funnel", "fill": "muscle-deep", "line": 5, "d": "M 58 184 L 52 200 M 68 189 L 66 206 M 80 190 L 84 207 M 92 187 L 100 202"},
+        {"layer": "tubes", "part": "female-ovary", "fill": "tissue", "d": "M 81.4 236.9 A 42 27 -15 1 0 162.6 215.1 A 42 27 -15 1 0 81.4 236.9 Z"},
+        {"layer": "tubes", "fill": "fibrous", "d": "M 157.1 219.8 C 160.9 220.1, 170.5 215.8, 177.1 213.8 C 183.8 211.8, 194.2 210.1, 197.1 207.8 C 200.1 205.6, 198.6 200.4, 194.9 200.2 C 191.1 199.9, 181.5 204.2, 174.9 206.2 C 168.2 208.2, 157.8 209.9, 154.9 212.2 C 151.9 214.4, 153.4 219.6, 157.1 219.8 Z"},
+        {"layer": "tubes", "part": "female-oviduct", "fill": "muscle", "tube": 14, "d": "M 324 122 C 330 119.3, 347.7 109.7, 360 106 C 372.3 102.3, 387.3 98.7, 398 100 C 408.7 101.3, 417 108, 424 114 C 431 120, 436.7 128.3, 440 136 C 443.3 143.7, 443.3 156, 444 160"},
+        {"layer": "tubes", "part": "female-oviduct", "fill": "cavity", "line": 3.5, "d": "M 324 122 C 330 119.3, 347.7 109.7, 360 106 C 372.3 102.3, 387.3 98.7, 398 100 C 408.7 101.3, 417 108, 424 114 C 431 120, 436.7 128.3, 440 136 C 443.3 143.7, 443.3 156, 444 160"},
+        {"layer": "tubes", "part": "female-funnel", "fill": "muscle", "d": "M 460 156 C 455.7 153.3, 448 151, 442 152 C 436 153, 427.7 157.3, 424 162 C 420.3 166.7, 419.3 175.3, 420 180 C 420.7 184.7, 423.3 188.3, 428 190 C 432.7 191.7, 442 191, 448 190 C 454 189, 460.7 187.7, 464 184 C 467.3 180.3, 468.7 172.7, 468 168 C 467.3 163.3, 464.3 158.7, 460 156 Z"},
+        {"layer": "tubes", "part": "female-funnel", "fill": "muscle-deep", "line": 5, "d": "M 462 184 L 468 200 M 452 189 L 454 206 M 440 190 L 436 207 M 428 187 L 420 202"},
+        {"layer": "tubes", "part": "female-ovary", "fill": "tissue", "d": "M 357.4 215.1 A 42 27 15 1 0 438.6 236.9 A 42 27 15 1 0 357.4 215.1 Z"},
+        {"layer": "tubes", "part": "female-ligament", "fill": "fibrous", "d": "M 365.1 212.2 C 362.2 209.9, 351.8 208.2, 345.1 206.2 C 338.5 204.2, 328.9 199.9, 325.1 200.2 C 321.4 200.4, 319.9 205.6, 322.9 207.8 C 325.8 210.1, 336.2 211.8, 342.9 213.8 C 349.5 215.8, 359.1 220.1, 362.9 219.8 C 366.6 219.6, 368.1 214.4, 365.1 212.2 Z"},
+        {"layer": "tubes", "part": "female-ovary", "fill": "clear-fluid", "d": "M 102 236 A 6 6 0 1 0 114 236 A 6 6 0 1 0 102 236 Z M 129 214 A 5 5 0 1 0 139 214 A 5 5 0 1 0 129 214 Z M 133 238 A 7 7 0 1 0 147 238 A 7 7 0 1 0 133 238 Z M 94 214 A 4 4 0 1 0 102 214 A 4 4 0 1 0 94 214 Z"},
+        {"layer": "tubes", "part": "female-ovary", "fill": "clear-fluid", "d": "M 77 226 A 11 11 0 1 0 99 226 A 11 11 0 1 0 77 226 Z"},
+        {"layer": "tubes", "part": "female-ovary", "fill": "cell", "d": "M 81 230 A 3 3 0 1 0 87 230 A 3 3 0 1 0 81 230 Z M 137.8 240 A 2.2 2.2 0 1 0 142.2 240 A 2.2 2.2 0 1 0 137.8 240 Z M 106 238 A 2 2 0 1 0 110 238 A 2 2 0 1 0 106 238 Z"},
+        {"layer": "uterus", "part": "female-vagina", "fill": "muscle", "d": "M 228 330 C 240.3 321, 279.7 321, 292 330 C 304.3 339, 299.3 364.7, 302 384 C 304.7 403.3, 323 435.7, 308 446 C 293 456.3, 227 456.3, 212 446 C 197 435.7, 215.3 403.3, 218 384 C 220.7 364.7, 215.7 339, 228 330 Z"},
+        {"layer": "uterus", "part": "female-vagina", "fill": "lining", "d": "M 250 334 C 254.7 325.7, 265.3 325.7, 270 334 C 274.7 342.3, 275.7 365.3, 278 384 C 280.3 402.7, 291 435.7, 284 446 C 277 456.3, 243 456.3, 236 446 C 229 435.7, 239.7 402.7, 242 384 C 244.3 365.3, 245.3 342.3, 250 334 Z"},
+        {"layer": "uterus", "part": "female-cervix", "fill": "muscle-deep", "d": "M 234 272 L 286 272 L 291 300 L 294 334 L 226 334 L 229 300 Z"},
+        {"layer": "uterus", "part": "female-myometrium", "fill": "muscle", "d": "M 260 92 C 279.3 92, 303.7 93.3, 318 100 C 332.3 106.7, 342 117.8, 346 132 C 350 146.2, 346 167.7, 342 185 C 338 202.3, 329.7 221.2, 322 236 C 314.3 250.8, 306.3 265.3, 296 274 C 285.7 282.7, 272 288, 260 288 C 248 288, 234.3 282.7, 224 274 C 213.7 265.3, 205.7 250.8, 198 236 C 190.3 221.2, 182 202.3, 178 185 C 174 167.7, 170 146.2, 174 132 C 178 117.8, 187.7 106.7, 202 100 C 216.3 93.3, 240.7 92, 260 92 Z"},
+        {"layer": "uterus", "part": "female-endometrium", "fill": "lining", "d": "M 260 116 C 274.7 116, 293.3 117, 304 122 C 314.7 127, 322.3 135.3, 324 146 C 325.7 156.7, 319.3 172.7, 314 186 C 308.7 199.3, 299.3 214, 292 226 C 284.7 238, 275.3 251.7, 270 258 C 264.7 264.3, 263.3 264, 260 264 C 256.7 264, 255.3 264.3, 250 258 C 244.7 251.7, 235.3 238, 228 226 C 220.7 214, 211.3 199.3, 206 186 C 200.7 172.7, 194.3 156.7, 196 146 C 197.7 135.3, 205.3 127, 216 122 C 226.7 117, 245.3 116, 260 116 Z"},
+        {"layer": "uterus", "part": "female-uterus", "fill": "cavity", "d": "M 260 134 C 272 134, 288.7 135.3, 296 138 C 303.3 140.7, 305.7 141.3, 304 150 C 302.3 158.7, 292.2 176.3, 286 190 C 279.8 203.7, 271.3 223, 267 232 C 262.7 241, 262.3 244, 260 244 C 257.7 244, 257.3 241, 253 232 C 248.7 223, 240.2 203.7, 234 190 C 227.8 176.3, 217.7 158.7, 216 150 C 214.3 141.3, 216.7 140.7, 224 138 C 231.3 135.3, 248 134, 260 134 Z"},
+        {"layer": "uterus", "part": "female-cervix", "fill": "cavity", "line": 4, "d": "M 260 242 L 260 336"},
+        {"layer": "tubes", "part": "female-ovum", "fill": "cell", "d": "M 124.5 101 A 7.5 7.5 0 1 0 139.5 101 A 7.5 7.5 0 1 0 124.5 101 Z"},
+        {"layer": "tubes", "part": "female-ovum", "fill": "nucleus", "edge": false, "d": "M 129.4 101 A 2.6 2.6 0 1 0 134.6 101 A 2.6 2.6 0 1 0 129.4 101 Z"}
+      ],
+      "flows": [
+        {"layer": "ovum", "d": "M 90 216 C 80 206, 74 194, 76 176 C 74 150, 80 128, 96 114 C 120 98, 160 104, 196 122 L 238 146"}
+      ],
+      "parts": [
+        {"id": "female-ovum", "name": "Ovum (egg cell)", "layer": "tubes", "at": [132, 101], "side": "left", "y": 70,
+          "note": "The female gamete, released from the ovary at ovulation. It is much larger than a sperm, cannot move by itself and has a store of food (yolk) in its cytoplasm. It is moved along the oviduct by cilia and by waves of muscle contraction, and lives only about a day if it is not fertilised.",
+          "ask": "Which cell does the ovary release at ovulation?"},
+        {"id": "female-funnel", "name": "Funnel and fimbriae", "layer": "tubes", "at": [66, 182], "side": "left", "y": 160,
+          "note": "The open, funnel-shaped end of the oviduct, fringed with finger-like fimbriae that lie over the ovary. They sweep the ovum released at ovulation into the oviduct.",
+          "ask": "What catches the ovum as it leaves the ovary?"},
+        {"id": "female-ovary", "name": "Ovary", "layer": "tubes", "at": [122, 230], "side": "left", "y": 226,
+          "note": "The female gonad, one on each side. It holds thousands of follicles, each with an immature ovum; from puberty about one ripens each month into a Graafian follicle and releases its ovum (ovulation). The ovary makes the hormones oestrogen and progesterone.",
+          "ask": "Which organ releases ova and makes oestrogen and progesterone?"},
+        {"id": "female-endometrium", "name": "Endometrium", "layer": "uterus", "at": [246, 242], "side": "left", "y": 300,
+          "note": "The lining of the uterus, soft and rich in blood vessels and glands. It thickens each month under oestrogen and progesterone, ready to receive an embryo; if no embryo implants, it breaks down and is shed in menstruation.",
+          "ask": "Which layer of the uterus thickens each month and is shed in menstruation?"},
+        {"id": "female-oviduct", "name": "Oviduct", "layer": "tubes", "at": [398, 102], "side": "right", "y": 60,
+          "note": "The Fallopian tube, one from each ovary to the uterus. Fertilisation takes place in it, and the ovum or the young embryo is moved along it to the uterus by cilia and by waves of muscle contraction. Tying or cutting both tubes is a permanent method of family planning.",
+          "ask": "In which tube does fertilisation take place?"},
+        {"id": "female-myometrium", "name": "Muscular wall", "layer": "uterus", "at": [330, 120], "side": "right", "y": 110,
+          "note": "The thick wall of smooth muscle (myometrium) of the uterus. It stretches as the foetus grows, and at birth its strong contractions (labour) push the baby out through the cervix and vagina.",
+          "ask": "Which layer of the uterus contracts to push the baby out at birth?"},
+        {"id": "female-ligament", "name": "Ovarian ligament", "layer": "tubes", "at": [344, 210], "side": "right", "y": 240,
+          "note": "A cord of fibrous tissue that holds the ovary in place against the side of the uterus, near the open end of the oviduct.",
+          "ask": "What holds each ovary in place beside the uterus?"},
+        {"id": "female-uterus", "name": "Uterus (womb)", "layer": "uterus", "at": [260, 186], "side": "right", "y": 186,
+          "note": "A hollow, muscular, pear-shaped organ in which the embryo implants and grows into a foetus, nourished through the placenta. Its cavity is drawn here larger than it is: when not pregnant it is only a narrow slit.",
+          "ask": "In which organ does the embryo implant and develop?"},
+        {"id": "female-cervix", "name": "Cervix", "layer": "uterus", "at": [278, 304], "side": "right", "y": 300,
+          "note": "The narrow neck of the uterus, a ring of muscle with a small canal through it into the vagina. Sperm swim up through it; it is closed by a plug of mucus during pregnancy and widens greatly at birth.",
+          "ask": "What is the neck of the uterus that opens into the vagina called?"},
+        {"id": "female-vagina", "name": "Vagina", "layer": "uterus", "at": [294, 412], "side": "right", "y": 400,
+          "note": "A muscular tube from the cervix to the outside. It receives the penis and the semen during sexual intercourse, and it is the birth canal through which the baby is born. Menstrual blood also leaves through it.",
+          "ask": "Which muscular tube receives the sperm and is the birth canal?"}
+      ]
+    },
+    {
+      "id": "menstrual-cycle",
+      "name": "The menstrual cycle",
+      "caption": "A cycle of 28 days, from the first day of menstruation. Top: what happens in the ovary. Middle: the hormones from the pituitary gland (FSH, LH) and from the ovary (oestrogen, progesterone). Bottom: the lining of the uterus. Ovulation is about day 14, the dashed line.",
+      "size": [560, 540],
+      "labels": {"left": 240, "right": 810, "offset": 250},
+      "layers": [
+        {"id": "ovary", "name": "Events in the ovary"},
+        {"id": "pituitary", "name": "Hormones from the pituitary"},
+        {"id": "ovarian", "name": "Hormones from the ovary"},
+        {"id": "lining", "name": "Lining of the uterus"},
+        {"id": "release", "name": "The ovum released", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "lining", "fill": "ink", "line": 1.2, "d": "M 30 498 L 530 498 M 30 498 L 30 492 M 48.5 498 L 48.5 492 M 67 498 L 67 492 M 85.6 498 L 85.6 492 M 104.1 498 L 104.1 492 M 122.6 498 L 122.6 492 M 141.1 498 L 141.1 492 M 159.6 498 L 159.6 492 M 178.1 498 L 178.1 492 M 196.7 498 L 196.7 492 M 215.2 498 L 215.2 492 M 233.7 498 L 233.7 492 M 252.2 498 L 252.2 492 M 270.7 498 L 270.7 492 M 289.3 498 L 289.3 492 M 307.8 498 L 307.8 492 M 326.3 498 L 326.3 492 M 344.8 498 L 344.8 492 M 363.3 498 L 363.3 492 M 381.9 498 L 381.9 492 M 400.4 498 L 400.4 492 M 418.9 498 L 418.9 492 M 437.4 498 L 437.4 492 M 455.9 498 L 455.9 492 M 474.4 498 L 474.4 492 M 493 498 L 493 492 M 511.5 498 L 511.5 492 M 530 498 L 530 492"},
+        {"layer": "pituitary", "fill": "ink", "line": 1, "d": "M 30 240 L 530 240"},
+        {"layer": "ovarian", "fill": "ink", "line": 1, "d": "M 30 352 L 530 352"},
+        {"layer": "pituitary", "part": "cycle-fsh", "fill": "fsh", "line": 3.5, "d": "M 30 209.9 C 36.2 208.5, 54.7 202, 67 201.3 C 79.4 200.6, 88.6 203.2, 104.1 205.6 C 119.5 208, 144.2 214.1, 159.6 215.9 C 175.1 217.8, 184.3 219.2, 196.7 216.8 C 209 214.3, 224.4 206, 233.7 201.3 C 243 196.6, 246 189.1, 252.2 188.4 C 258.4 187.7, 264.6 192.7, 270.7 197 C 276.9 201.3, 280 209.9, 289.3 214.2 C 298.5 218.5, 310.9 220.8, 326.3 222.8 C 341.7 224.8, 363.3 225.5, 381.9 226.2 C 400.4 227, 422 227.7, 437.4 227.1 C 452.8 226.5, 462.1 225, 474.4 222.8 C 486.8 220.7, 502.2 216.3, 511.5 214.2 C 520.7 212, 526.9 210.6, 530 209.9"},
+        {"layer": "pituitary", "part": "cycle-lh", "fill": "lh", "line": 3.5, "d": "M 30 229.7 C 42.3 229.7, 79.4 230, 104.1 229.7 C 128.8 229.4, 159.6 229.1, 178.1 228 C 196.7 226.8, 205.9 227.2, 215.2 222.8 C 224.4 218.4, 227.5 212.1, 233.7 201.3 C 239.9 190.6, 246 161.9, 252.2 158.3 C 258.4 154.7, 264.6 169.8, 270.7 179.8 C 276.9 189.8, 283.1 210.5, 289.3 218.5 C 295.4 226.5, 292.3 226.1, 307.8 228 C 323.2 229.8, 357.2 229.1, 381.9 229.7 C 406.5 230.3, 431.2 231.4, 455.9 231.4 C 480.6 231.4, 517.7 230, 530 229.7"},
+        {"layer": "ovarian", "part": "cycle-oestrogen", "fill": "oestrogen", "line": 3.5, "d": "M 30 341.7 C 39.3 341.2, 67 341.7, 85.6 339.1 C 104.1 336.5, 122.6 332.9, 141.1 326.2 C 159.6 319.5, 181.2 307.3, 196.7 298.7 C 212.1 290.1, 224.4 277.2, 233.7 274.6 C 243 272, 246 277.5, 252.2 283.2 C 258.4 288.9, 264.6 303, 270.7 309 C 276.9 315, 280 318.6, 289.3 319.3 C 298.5 320, 310.9 316.2, 326.3 313.3 C 341.7 310.4, 366.4 304, 381.9 302.1 C 397.3 300.3, 406.5 300.3, 418.9 302.1 C 431.2 304, 443.6 308.6, 455.9 313.3 C 468.3 318, 480.6 325.8, 493 330.5 C 505.3 335.2, 523.8 339.8, 530 341.7"},
+        {"layer": "ovarian", "part": "cycle-progesterone", "fill": "progesterone", "line": 3.5, "d": "M 30 346.8 C 57.8 346.8, 159.6 347, 196.7 346.8 C 233.7 346.7, 239.9 346.6, 252.2 346 C 264.6 345.4, 261.5 346.7, 270.7 343.4 C 280 340.1, 292.3 335.9, 307.8 326.2 C 323.2 316.5, 347.9 293.5, 363.3 284.9 C 378.8 276.3, 388 275.2, 400.4 274.6 C 412.7 274, 425.1 275.7, 437.4 281.5 C 449.8 287.2, 462.1 299.4, 474.4 309 C 486.8 318.6, 502.2 333.1, 511.5 339.1 C 520.7 345.1, 526.9 344.1, 530 345.1"},
+        {"layer": "lining", "fill": "muscle", "d": "M 30 488 L 530 488 L 530 470 L 30 470 Z"},
+        {"layer": "lining", "part": "cycle-lining", "fill": "lining", "d": "M 30 470 L 30 448 C 33.1 449, 42.3 452.2, 48.5 454 C 54.7 455.8, 60.9 457.7, 67 459 C 73.2 460.3, 79.4 461.5, 85.6 462 C 91.7 462.5, 94.8 463, 104.1 462 C 113.3 461, 125.7 459.7, 141.1 456 C 156.5 452.3, 181.2 444.3, 196.7 440 C 212.1 435.7, 221.4 433, 233.7 430 C 246 427, 255.3 425.3, 270.7 422 C 286.2 418.7, 307.8 413.7, 326.3 410 C 344.8 406.3, 363.3 402.5, 381.9 400 C 400.4 397.5, 418.9 395.7, 437.4 395 C 455.9 394.3, 479.4 394.5, 493 396 C 506.5 397.5, 512.7 399.3, 518.9 404 C 525.1 408.7, 528.1 420.7, 530 424 L 530 470 Z"},
+        {"layer": "lining", "part": "cycle-lining", "fill": "tissue-deep", "line": 1.6, "d": "M 307.8 468 Q 302.8 456 307.8 444 Q 312.8 432 307.8 424.8 M 344.8 468 Q 339.8 453.5 344.8 439 Q 349.8 424.5 344.8 415.8 M 381.9 468 Q 376.9 453.5 381.9 439 Q 386.9 424.5 381.9 415.8 M 418.9 468 Q 413.9 452.2 418.9 436.5 Q 423.9 420.8 418.9 411.3 M 455.9 468 Q 450.9 452.2 455.9 436.5 Q 460.9 420.8 455.9 411.3 M 493 468 Q 488 452.5 493 437 Q 498 421.5 493 412.2"},
+        {"layer": "lining", "part": "cycle-lining", "fill": "oxygenated", "line": 1.6, "d": "M 326.3 470 Q 332.3 455 326.3 442.5 Q 320.3 430 326.3 420 M 363.3 470 Q 369.3 455 363.3 442.5 Q 357.3 430 363.3 420 M 400.4 470 Q 406.4 455 400.4 442.5 Q 394.4 430 400.4 420 M 437.4 470 Q 443.4 455 437.4 442.5 Q 431.4 430 437.4 420 M 474.4 470 Q 480.4 455 474.4 442.5 Q 468.4 430 474.4 420"},
+        {"layer": "lining", "part": "cycle-menstruation", "fill": "oxygenated", "d": "M 30 470 C 15.2 466, 28.1 451, 30 446 C 31.9 441, 37.4 439.7, 41.1 440 C 44.8 440.3, 48.5 447.3, 52.2 448 C 55.9 448.7, 59.6 443.3, 63.3 444 C 67 444.7, 70.7 450, 74.4 452 C 78.1 454, 81.2 455, 85.6 456 C 89.9 457, 95.4 457, 100.4 458 C 105.3 459, 112.1 460, 115.2 462 C 118.3 464, 133.1 468.7, 118.9 470 C 104.7 471.3, 44.8 474, 30 470 Z"},
+        {"layer": "lining", "part": "cycle-menstruation", "fill": "oxygenated", "d": "M 35.5 427.9 A 6 4 20 1 0 46.7 432.1 A 6 4 20 1 0 35.5 427.9 Z M 56.7 433.3 A 5 3.5 -15 1 0 66.3 430.7 A 5 3.5 -15 1 0 56.7 433.3 Z M 74.2 439.3 A 4 3 10 1 0 82.1 440.7 A 4 3 10 1 0 74.2 439.3 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "tissue", "d": "M 38.5 70 A 10 10 0 1 0 58.5 70 A 10 10 0 1 0 38.5 70 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "cell", "d": "M 44 70 A 4.5 4.5 0 1 0 53 70 A 4.5 4.5 0 1 0 44 70 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "nucleus", "edge": false, "d": "M 46.8 70 A 1.7 1.7 0 1 0 50.2 70 A 1.7 1.7 0 1 0 46.8 70 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "tissue", "d": "M 103.6 70 A 19 19 0 1 0 141.6 70 A 19 19 0 1 0 103.6 70 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "clear-fluid", "d": "M 116.6 67 A 10 10 0 1 0 136.6 67 A 10 10 0 1 0 116.6 67 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "cell", "d": "M 109.1 76 A 5.5 5.5 0 1 0 120.1 76 A 5.5 5.5 0 1 0 109.1 76 Z"},
+        {"layer": "ovary", "part": "cycle-developing-follicle", "fill": "nucleus", "edge": false, "d": "M 112.5 76 A 2.1 2.1 0 1 0 116.7 76 A 2.1 2.1 0 1 0 112.5 76 Z"},
+        {"layer": "ovary", "part": "cycle-graafian-follicle", "fill": "tissue", "d": "M 174.9 70 A 31 31 0 1 0 236.9 70 A 31 31 0 1 0 174.9 70 Z"},
+        {"layer": "ovary", "part": "cycle-graafian-follicle", "fill": "clear-fluid", "d": "M 184.9 68 A 24 24 0 1 0 232.9 68 A 24 24 0 1 0 184.9 68 Z"},
+        {"layer": "ovary", "part": "cycle-graafian-follicle", "fill": "cell", "d": "M 182.9 78 A 7 7 0 1 0 196.9 78 A 7 7 0 1 0 182.9 78 Z"},
+        {"layer": "ovary", "part": "cycle-graafian-follicle", "fill": "nucleus", "edge": false, "d": "M 187.3 78 A 2.7 2.7 0 1 0 192.6 78 A 2.7 2.7 0 1 0 187.3 78 Z"},
+        {"layer": "ovary", "part": "cycle-ovulation", "fill": "tissue", "d": "M 262.7 52 A 22 22 0 1 0 278.7 52 L 274.7 60 A 13 13 0 1 1 266.7 60 Z"},
+        {"layer": "ovary", "part": "cycle-ovulation", "fill": "cell", "d": "M 285.7 26 A 7 7 0 1 0 299.7 26 A 7 7 0 1 0 285.7 26 Z"},
+        {"layer": "ovary", "part": "cycle-ovulation", "fill": "nucleus", "edge": false, "d": "M 290.1 26 A 2.6 2.6 0 1 0 295.3 26 A 2.6 2.6 0 1 0 290.1 26 Z"},
+        {"layer": "ovary", "part": "cycle-ovulation", "fill": "ink", "line": 1.4, "d": "M 270.7 108 L 270.7 116 M 270.7 124 L 270.7 132 M 270.7 140 L 270.7 148 M 270.7 156 L 270.7 164 M 270.7 172 L 270.7 180 M 270.7 188 L 270.7 196 M 270.7 204 L 270.7 212 M 270.7 220 L 270.7 228 M 270.7 236 L 270.7 244 M 270.7 252 L 270.7 260 M 270.7 268 L 270.7 276 M 270.7 284 L 270.7 292 M 270.7 300 L 270.7 308 M 270.7 316 L 270.7 324 M 270.7 332 L 270.7 340 M 270.7 348 L 270.7 356 M 270.7 364 L 270.7 372 M 270.7 380 L 270.7 388 M 270.7 396 L 270.7 404 M 270.7 412 L 270.7 420 M 270.7 428 L 270.7 436 M 270.7 444 L 270.7 452 M 270.7 460 L 270.7 468 M 270.7 476 L 270.7 484"},
+        {"layer": "ovary", "part": "cycle-corpus-luteum", "fill": "gland", "d": "M 343.6 70 A 29 29 0 1 0 401.6 70 A 29 29 0 1 0 343.6 70 Z"},
+        {"layer": "ovary", "part": "cycle-corpus-luteum", "fill": "tissue-deep", "line": 1.3, "d": "M 380.6 70 L 396.6 70 M 379.1 74.7 L 392 84.1 M 375.1 77.6 L 380 92.8 M 370.1 77.6 L 365.2 92.8 M 366.1 74.7 L 353.2 84.1 M 364.6 70 L 348.6 70 M 366.1 65.3 L 353.2 55.9 M 370.1 62.4 L 365.2 47.2 M 375.1 62.4 L 380 47.2 M 379.1 65.3 L 392 55.9"},
+        {"layer": "ovary", "part": "cycle-corpus-albicans", "fill": "tissue", "d": "M 479 64 C 480.3 59.7, 484.6 55, 489 54 C 493.3 53, 501.8 55, 505 58 C 508.1 61, 509.3 67.7, 508 72 C 506.6 76.3, 501.5 82.7, 497 84 C 492.5 85.3, 484 83.3, 481 80 C 478 76.7, 477.6 68.3, 479 64 Z"},
+        {"layer": "ovary", "part": "cycle-corpus-albicans", "fill": "tissue-deep", "line": 1.3, "d": "M 487 64 L 499 76 M 499 63 L 489 76"}
+      ],
+      "flows": [
+        {"layer": "release", "fill": "ink", "d": "M 270.7 56 C 270.7 40, 276.7 30, 284.7 28"}
+      ],
+      "words": [
+        {"layer": "lining", "at": [30.0, 516], "text": "Day 1"},
+        {"layer": "lining", "at": [141.1, 516], "text": "Day 7"},
+        {"layer": "lining", "at": [270.7, 516], "text": "Day 14"},
+        {"layer": "lining", "at": [400.4, 516], "text": "Day 21"},
+        {"layer": "lining", "at": [530.0, 516], "text": "Day 28"},
+        {"layer": "lining", "at": [113.3, 536], "text": "Follicular phase"},
+        {"layer": "lining", "at": [400.4, 536], "text": "Luteal phase"},
+        {"layer": "pituitary", "at": [84.0, 150], "text": "Pituitary"},
+        {"layer": "ovarian", "at": [68.0, 262], "text": "Ovary"}
+      ],
+      "parts": [
+        {"id": "cycle-developing-follicle", "name": "Developing follicle", "layer": "ovary", "at": [122.6, 60], "side": "left", "y": 40,
+          "note": "A follicle is a ball of cells round an immature ovum. In the first days of the cycle FSH from the pituitary makes several grow; their cells make oestrogen as they grow, and usually only one goes on to ripen.",
+          "ask": "What grows round an ovum in the ovary in the first days of the cycle?"},
+        {"id": "cycle-graafian-follicle", "name": "Graafian follicle", "layer": "ovary", "at": [211.9, 90], "side": "left", "y": 104,
+          "note": "The ripe follicle, a large fluid-filled bubble on the surface of the ovary with the ovum on a mound of cells at its side. It makes much oestrogen, and the surge of LH makes it burst and release its ovum.",
+          "ask": "What is the ripe, fluid-filled follicle that bursts at ovulation called?"},
+        {"id": "cycle-fsh", "name": "FSH", "layer": "pituitary", "at": [67.0, 201.3], "side": "left", "y": 190,
+          "note": "Follicle-stimulating hormone, made by the anterior pituitary gland. It makes the follicles in the ovary grow and their cells make oestrogen. Rising oestrogen holds FSH back (negative feedback), so normally only one follicle ripens.",
+          "ask": "Which pituitary hormone makes the follicles grow at the start of the cycle?"},
+        {"id": "cycle-oestrogen", "name": "Oestrogen", "layer": "ovarian", "at": [233.7, 274.6], "side": "left", "y": 280,
+          "note": "Made by the growing follicles in the ovary. It repairs and thickens the lining of the uterus after menstruation, and its high level just before mid-cycle sets off the surge of LH. It also brings about the female secondary sexual characteristics at puberty.",
+          "ask": "Which hormone from the follicles rebuilds the lining of the uterus after menstruation?"},
+        {"id": "cycle-menstruation", "name": "Menstruation", "layer": "lining", "at": [67.0, 452], "side": "left", "y": 440,
+          "note": "The monthly period, about days 1 to 5: the thickened lining of the uterus breaks down and leaves through the vagina with some blood. It happens because progesterone falls when the corpus luteum dies, as no embryo has implanted.",
+          "ask": "What is the shedding of the lining of the uterus with blood at the start of each cycle called?"},
+        {"id": "cycle-ovulation", "name": "Ovulation", "layer": "ovary", "at": [292.7, 26], "side": "right", "y": 22,
+          "note": "The release of the ovum from the Graafian follicle, about day 14 of a 28-day cycle (about 14 days before the next period, whatever the cycle’s length). It is brought about by the sudden surge of LH.",
+          "ask": "What is the release of the ovum from the ovary called, and on about which day does it happen?"},
+        {"id": "cycle-corpus-albicans", "name": "Degenerating corpus luteum", "layer": "ovary", "at": [493.0, 70], "side": "right", "y": 62,
+          "note": "If no embryo implants, the corpus luteum shrinks and dies after about 10 to 12 days and becomes a small white scar. Its progesterone and oestrogen fall, the lining of the uterus is no longer kept, and menstruation begins.",
+          "ask": "What happens to the yellow body in the ovary when there is no pregnancy?"},
+        {"id": "cycle-corpus-luteum", "name": "Corpus luteum", "layer": "ovary", "at": [372.6, 82], "side": "right", "y": 112,
+          "note": "The yellow body: the empty follicle after ovulation, which LH turns into a gland. It makes progesterone (and some oestrogen). If an embryo implants it is kept for the first months of pregnancy, until the placenta takes over.",
+          "ask": "What does the empty follicle become after ovulation?"},
+        {"id": "cycle-lh", "name": "LH", "layer": "pituitary", "at": [252.2, 158.3], "side": "right", "y": 164,
+          "note": "Luteinising hormone, made by the anterior pituitary gland. A sharp surge of it just before mid-cycle, set off by high oestrogen, causes ovulation; it then turns the empty follicle into the corpus luteum.",
+          "ask": "Which pituitary hormone surges just before mid-cycle and causes ovulation?"},
+        {"id": "cycle-progesterone", "name": "Progesterone", "layer": "ovarian", "at": [400.4, 274.6], "side": "right", "y": 276,
+          "note": "Made by the corpus luteum after ovulation (and later in pregnancy by the placenta). It keeps the lining of the uterus thick, glandular and full of blood vessels, ready for an embryo, and holds back FSH and LH. When it falls, the lining is shed.",
+          "ask": "Which hormone from the corpus luteum keeps the lining of the uterus ready for an embryo?"},
+        {"id": "cycle-lining", "name": "Uterine lining", "layer": "lining", "at": [418.9, 432], "side": "right", "y": 420,
+          "note": "The endometrium. Shed in menstruation, then rebuilt under oestrogen in the first half of the cycle, and after ovulation made thick, soft, glandular and rich in coiled blood vessels by progesterone: ready for an embryo to implant about a week after ovulation.",
+          "ask": "Which part of the uterus is shed, rebuilt and thickened in each cycle?"}
+      ]
+    },
+    {
+      "id": "foetus-uterus",
+      "name": "The foetus in the uterus",
+      "caption": "A foetus late in pregnancy, head down, in its bag of amniotic fluid. The umbilical cord joins it to the placenta on the wall of the uterus: the umbilical vein (red) brings food and oxygen; the umbilical arteries (blue) take away carbon dioxide and urea.",
+      "size": [480, 520],
+      "labels": {"left": 230, "right": 730, "offset": 240},
+      "layers": [
+        {"id": "uterus", "name": "Uterus and cervix"},
+        {"id": "membranes", "name": "Placenta and membranes"},
+        {"id": "foetus", "name": "Foetus and cord"},
+        {"id": "blood", "name": "Blood in the cord", "moving": true}
+      ],
+      "shapes": [
+        {"layer": "uterus", "fill": "muscle", "d": "M 210 470 L 270 470 L 278 512 L 202 512 Z"},
+        {"layer": "uterus", "fill": "lining", "d": "M 232 470 L 248 470 L 254 512 L 226 512 Z"},
+        {"layer": "uterus", "part": "foetus-cervix", "fill": "muscle-deep", "d": "M 210 412 L 270 412 L 274 446 L 272 476 L 208 476 L 206 446 Z"},
+        {"layer": "uterus", "part": "foetus-uterus-wall", "fill": "muscle", "d": "M 58 236 A 182 196 0 1 0 422 236 A 182 196 0 1 0 58 236 Z"},
+        {"layer": "uterus", "part": "foetus-uterus-wall", "fill": "lining", "d": "M 83.5 236 A 156.5 168.6 0 1 0 396.5 236 A 156.5 168.6 0 1 0 83.5 236 Z"},
+        {"layer": "uterus", "part": "foetus-cervix", "fill": "cavity", "line": 5, "d": "M 240 404 L 240 478"},
+        {"layer": "uterus", "part": "foetus-mucus-plug", "fill": "mucus", "d": "M 239 412 L 241 412 Q 247 412 247 418 L 247 438 Q 247 444 241 444 L 239 444 Q 233 444 233 438 L 233 418 Q 233 412 239 412 Z"},
+        {"layer": "membranes", "part": "foetus-mother-vessels", "fill": "oxygenated", "tube": 7, "d": "M 419.6 149.9 C 416.4 152.6, 406.7 160.6, 400.3 166.2 C 393.9 171.9, 384.3 180.8, 381.1 183.7"},
+        {"layer": "membranes", "part": "foetus-mother-vessels", "fill": "deoxygenated", "tube": 7, "d": "M 388.9 247.2 C 392.7 248.6, 404.3 252.4, 412 255.5 C 419.6 258.5, 430.9 263.8, 434.6 265.5"},
+        {"layer": "membranes", "part": "foetus-placenta", "fill": "tissue-deep", "d": "M 345.3 100.9 C 347.4 102.1, 352.5 107.6, 355.8 111.3 C 359.2 114.9, 362.4 118.7, 365.5 122.6 C 368.5 126.5, 371.4 130.6, 374.2 134.8 C 376.9 139, 379.5 143.4, 381.9 147.8 C 384.2 152.2, 386.4 156.8, 388.5 161.5 C 390.5 166.1, 392.3 170.9, 393.9 175.7 C 395.5 180.5, 397 185.4, 398.2 190.3 C 399.5 195.3, 400.5 200.3, 401.3 205.4 C 402.1 210.4, 402.8 215.5, 403.2 220.6 C 403.6 225.7, 403.8 230.9, 403.8 236 C 403.8 241.1, 403.6 246.3, 403.2 251.4 C 402.8 256.5, 402.1 261.6, 401.3 266.6 C 400.5 271.7, 399.5 276.7, 398.2 281.7 C 397 286.6, 395.5 291.5, 393.9 296.3 C 392.3 301.1, 390.5 305.9, 388.5 310.5 C 386.4 315.2, 383.5 322.3, 381.9 324.2 C 380.2 326.1, 379.8 325.6, 378.7 322.2 C 377.6 318.9, 376.8 309.9, 375.5 304 C 374.2 298.2, 372.5 292.6, 370.9 287.3 C 369.2 282, 367.3 276.9, 365.4 272.2 C 363.5 267.4, 361.6 263, 359.7 258.7 C 357.9 254.5, 356 250.6, 354.3 246.8 C 352.7 243, 351.1 239.5, 349.7 236 C 348.4 232.5, 347.2 229.3, 346.2 226 C 345.2 222.7, 344.5 219.5, 344 216.3 C 343.4 213, 343.1 209.7, 343 206.3 C 342.8 202.8, 342.9 199.3, 343.1 195.6 C 343.3 191.8, 343.6 187.9, 344 183.8 C 344.4 179.6, 344.9 175.2, 345.3 170.5 C 345.7 165.9, 346.1 161, 346.3 155.8 C 346.6 150.6, 346.8 145.2, 346.7 139.6 C 346.6 134, 346.3 128.1, 345.7 122.1 C 345.1 116.2, 343 107.4, 342.9 103.9 C 342.9 100.3, 343.1 99.6, 345.3 100.9 Z"},
+        {"layer": "membranes", "part": "foetus-placenta", "fill": "oxygenated", "line": 1.6, "d": "M 350.8 152.4 L 369.7 138.2 M 349.2 178.7 L 382.3 161.2 M 348.1 200.4 L 391.4 186.1 M 350.1 219.3 L 396.8 212.3 M 356 238.2 L 398.3 239 M 365.1 259.8 L 395.9 265.6 M 375 286.1 L 389.7 291.5"},
+        {"layer": "membranes", "part": "foetus-amniotic-fluid", "fill": "clear-fluid", "d": "M 345.2 236 C 346.8 240, 348.8 244.1, 350.8 248.5 C 352.9 253, 355.3 257.7, 357.5 262.9 C 359.8 268.1, 362.3 273.6, 364.4 279.5 C 366.6 285.5, 370.5 292.9, 370.5 298.6 C 370.5 304.2, 366.9 308.7, 364.5 313.4 C 362.2 318.2, 359.3 322.6, 356.3 327 C 353.4 331.4, 350.2 335.6, 346.8 339.6 C 343.5 343.6, 339.9 347.5, 336.2 351.1 C 332.5 354.7, 328.6 358.1, 324.5 361.3 C 320.5 364.4, 316.2 367.4, 311.9 370.1 C 307.6 372.8, 303.1 375.3, 298.5 377.5 C 293.9 379.6, 289.2 381.6, 284.4 383.3 C 279.7 384.9, 274.8 386.3, 269.9 387.5 C 265 388.6, 260 389.4, 255 390 C 250 390.6, 245 390.8, 240 390.8 C 235 390.8, 230 390.6, 225 390 C 220 389.4, 215 388.6, 210.1 387.5 C 205.2 386.3, 200.3 384.9, 195.6 383.3 C 190.8 381.6, 186.1 379.6, 181.5 377.5 C 176.9 375.3, 172.4 372.8, 168.1 370.1 C 163.8 367.4, 159.5 364.4, 155.5 361.3 C 151.4 358.1, 147.5 354.7, 143.8 351.1 C 140.1 347.5, 136.5 343.6, 133.2 339.6 C 129.8 335.6, 126.6 331.4, 123.7 327 C 120.7 322.6, 118 318.1, 115.5 313.4 C 113 308.7, 110.7 303.9, 108.7 299 C 106.6 294.1, 104.8 289, 103.3 283.8 C 101.7 278.7, 100.4 273.5, 99.4 268.2 C 98.3 262.9, 97.5 257.6, 97 252.2 C 96.5 246.8, 96.2 241.4, 96.2 236 C 96.2 230.6, 96.5 225.2, 97 219.8 C 97.5 214.4, 98.3 209.1, 99.4 203.8 C 100.4 198.5, 101.7 193.3, 103.3 188.2 C 104.8 183, 106.6 177.9, 108.7 173 C 110.7 168.1, 113 163.3, 115.5 158.6 C 118 153.9, 120.7 149.4, 123.7 145 C 126.6 140.6, 129.8 136.4, 133.2 132.4 C 136.5 128.4, 140.1 124.5, 143.8 120.9 C 147.5 117.3, 151.4 113.9, 155.5 110.7 C 159.5 107.6, 163.8 104.6, 168.1 101.9 C 172.4 99.2, 176.9 96.7, 181.5 94.5 C 186.1 92.4, 190.8 90.4, 195.6 88.7 C 200.3 87.1, 205.2 85.7, 210.1 84.5 C 215 83.4, 220 82.6, 225 82 C 230 81.4, 235 81.2, 240 81.2 C 245 81.2, 250 81.4, 255 82 C 260 82.6, 265 83.4, 269.9 84.5 C 274.8 85.7, 279.7 87.1, 284.4 88.7 C 289.2 90.4, 293.9 92.4, 298.5 94.5 C 303.1 96.7, 307.6 99.2, 311.9 101.9 C 316.2 104.6, 320.5 107.6, 324.5 110.7 C 328.6 113.9, 333.1 116.7, 336.2 120.9 C 339.3 125.1, 342 130.3, 343.1 136 C 344.2 141.8, 343.1 149.4, 342.8 155.6 C 342.5 161.7, 341.9 167.6, 341.3 173 C 340.8 178.4, 340.1 183.5, 339.6 188.2 C 339.2 193, 338.7 197.3, 338.6 201.5 C 338.5 205.7, 338.5 209.5, 339 213.3 C 339.4 217.2, 340.1 220.8, 341.1 224.6 C 342.2 228.3, 343.5 232, 345.2 236 Z"},
+        {"layer": "membranes", "part": "foetus-amnion", "fill": "tissue-deep", "line": 3, "d": "M 345.2 236 C 346.8 240, 348.8 244.1, 350.8 248.5 C 352.9 253, 355.3 257.7, 357.5 262.9 C 359.8 268.1, 362.3 273.6, 364.4 279.5 C 366.6 285.5, 370.5 292.9, 370.5 298.6 C 370.5 304.2, 366.9 308.7, 364.5 313.4 C 362.2 318.2, 359.3 322.6, 356.3 327 C 353.4 331.4, 350.2 335.6, 346.8 339.6 C 343.5 343.6, 339.9 347.5, 336.2 351.1 C 332.5 354.7, 328.6 358.1, 324.5 361.3 C 320.5 364.4, 316.2 367.4, 311.9 370.1 C 307.6 372.8, 303.1 375.3, 298.5 377.5 C 293.9 379.6, 289.2 381.6, 284.4 383.3 C 279.7 384.9, 274.8 386.3, 269.9 387.5 C 265 388.6, 260 389.4, 255 390 C 250 390.6, 245 390.8, 240 390.8 C 235 390.8, 230 390.6, 225 390 C 220 389.4, 215 388.6, 210.1 387.5 C 205.2 386.3, 200.3 384.9, 195.6 383.3 C 190.8 381.6, 186.1 379.6, 181.5 377.5 C 176.9 375.3, 172.4 372.8, 168.1 370.1 C 163.8 367.4, 159.5 364.4, 155.5 361.3 C 151.4 358.1, 147.5 354.7, 143.8 351.1 C 140.1 347.5, 136.5 343.6, 133.2 339.6 C 129.8 335.6, 126.6 331.4, 123.7 327 C 120.7 322.6, 118 318.1, 115.5 313.4 C 113 308.7, 110.7 303.9, 108.7 299 C 106.6 294.1, 104.8 289, 103.3 283.8 C 101.7 278.7, 100.4 273.5, 99.4 268.2 C 98.3 262.9, 97.5 257.6, 97 252.2 C 96.5 246.8, 96.2 241.4, 96.2 236 C 96.2 230.6, 96.5 225.2, 97 219.8 C 97.5 214.4, 98.3 209.1, 99.4 203.8 C 100.4 198.5, 101.7 193.3, 103.3 188.2 C 104.8 183, 106.6 177.9, 108.7 173 C 110.7 168.1, 113 163.3, 115.5 158.6 C 118 153.9, 120.7 149.4, 123.7 145 C 126.6 140.6, 129.8 136.4, 133.2 132.4 C 136.5 128.4, 140.1 124.5, 143.8 120.9 C 147.5 117.3, 151.4 113.9, 155.5 110.7 C 159.5 107.6, 163.8 104.6, 168.1 101.9 C 172.4 99.2, 176.9 96.7, 181.5 94.5 C 186.1 92.4, 190.8 90.4, 195.6 88.7 C 200.3 87.1, 205.2 85.7, 210.1 84.5 C 215 83.4, 220 82.6, 225 82 C 230 81.4, 235 81.2, 240 81.2 C 245 81.2, 250 81.4, 255 82 C 260 82.6, 265 83.4, 269.9 84.5 C 274.8 85.7, 279.7 87.1, 284.4 88.7 C 289.2 90.4, 293.9 92.4, 298.5 94.5 C 303.1 96.7, 307.6 99.2, 311.9 101.9 C 316.2 104.6, 320.5 107.6, 324.5 110.7 C 328.6 113.9, 333.1 116.7, 336.2 120.9 C 339.3 125.1, 342 130.3, 343.1 136 C 344.2 141.8, 343.1 149.4, 342.8 155.6 C 342.5 161.7, 341.9 167.6, 341.3 173 C 340.8 178.4, 340.1 183.5, 339.6 188.2 C 339.2 193, 338.7 197.3, 338.6 201.5 C 338.5 205.7, 338.5 209.5, 339 213.3 C 339.4 217.2, 340.1 220.8, 341.1 224.6 C 342.2 228.3, 343.5 232, 345.2 236 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 170 294 C 152.3 290, 148.3 268, 142 252 C 135.7 236, 132.3 215, 132 198 C 131.7 181, 134.7 163.7, 140 150 C 145.3 136.3, 154 124.7, 164 116 C 174 107.3, 187.7 101, 200 98 C 212.3 95, 227.3 95.3, 238 98 C 248.7 100.7, 257 104, 264 114 C 271 124, 277.3 141.7, 280 158 C 282.7 174.3, 282 196.3, 280 212 C 278 227.7, 273.3 241.3, 268 252 C 262.7 262.7, 264.3 269, 248 276 C 231.7 283, 187.7 298, 170 294 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 220.8 140.1 C 223.1 149.5, 245.6 155.7, 256.6 168 C 267.6 180.3, 277 209.7, 287 214 C 297.1 218.3, 317.6 205.7, 317 194 C 316.4 182.3, 295.7 157.7, 283.4 144 C 271.1 130.3, 253.6 112.5, 243.2 111.9 C 232.7 111.2, 218.6 130.8, 220.8 140.1 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 319 212 C 323.3 203.6, 321.9 177.3, 318.7 161.5 C 315.6 145.6, 307.1 122.6, 299.9 116.9 C 292.8 111.2, 277.2 118.8, 276.1 127.1 C 274.9 135.4, 290.4 152.4, 293.3 166.5 C 296.1 180.7, 288.7 204.4, 293 212 C 297.3 219.6, 314.7 220.4, 319 212 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 256 113.8 A 17 8 -20 1 0 288 102.2 A 17 8 -20 1 0 256 113.8 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 162 318 A 58 58 0 1 0 278 318 A 58 58 0 1 0 162 318 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin-deep", "line": 1.8, "d": "M 262 278 Q 276 290, 272 300 Q 282 306, 276 314 Q 282 320, 276 326 Q 280 334, 272 344"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin-deep", "line": 1.8, "d": "M 248 300 Q 255 306, 262 302"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin-deep", "line": 1.8, "d": "M 206 304 Q 192 312, 204 326 M 204 310 Q 199 314, 204 320"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 239.8 255.9 C 243.8 261.4, 262 271.4, 272.3 272.8 C 282.6 274.3, 295.5 269.8, 301.9 264.8 C 308.2 259.8, 311.9 247.5, 310.5 242.8 C 309.1 238.2, 296.9 235.8, 293.5 237.2 C 290.1 238.5, 293.1 248.2, 290.1 251.2 C 287.2 254.2, 282.7 257, 275.7 255.2 C 268.7 253.3, 254.2 239.9, 248.2 240.1 C 242.2 240.2, 235.8 250.5, 239.8 255.9 Z"},
+        {"layer": "foetus", "part": "foetus-foetus", "fill": "skin", "d": "M 298.9 224.5 A 9 7 70 1 0 305.1 241.5 A 9 7 70 1 0 298.9 224.5 Z"},
+        {"layer": "foetus", "part": "foetus-cord", "fill": "cell", "tube": 13, "d": "M 280 244 C 284.3 245, 299.3 244.7, 306 250 C 312.7 255.3, 314 272.7, 320 276 C 326 279.3, 338.7 275.7, 342 270 C 345.3 264.3, 339.3 250.7, 340 242 C 340.7 233.3, 345 222, 346 218"},
+        {"layer": "foetus", "part": "foetus-cord", "fill": "oxygenated", "line": 2.6, "d": "M 279.3 246.9 C 283.5 247.8, 297.6 247.1, 304.1 252.3 C 310.7 257.6, 311.8 275.4, 318.5 278.6 C 325.3 281.8, 340.5 277.6, 344.6 271.5 C 348.7 265.5, 342.3 251, 343 242.2 C 343.7 233.4, 347.9 222.6, 348.9 218.7"},
+        {"layer": "foetus", "part": "foetus-cord", "fill": "deoxygenated", "line": 2.6, "d": "M 280.7 241.1 C 285.2 242.2, 301.1 242.3, 307.9 247.7 C 314.7 253, 316.2 269.9, 321.5 273.4 C 326.7 276.8, 336.8 273.7, 339.4 268.5 C 342 263.2, 336.4 250.3, 337 241.8 C 337.6 233.2, 342.1 221.4, 343.1 217.3"}
+      ],
+      "flows": [
+        {"layer": "blood", "d": "M 348.9 218.7 C 347.9 222.6, 343.7 233.4, 343 242.2 C 342.3 251, 348.7 265.5, 344.6 271.5 C 340.5 277.6, 325.3 281.8, 318.5 278.6 C 311.8 275.4, 310.7 257.6, 304.1 252.3 C 297.6 247.1, 283.5 247.8, 279.3 246.9"},
+        {"layer": "blood", "d": "M 280.7 241.1 C 285.2 242.2, 301.1 242.3, 307.9 247.7 C 314.7 253, 316.2 269.9, 321.5 273.4 C 326.7 276.8, 336.8 273.7, 339.4 268.5 C 342 263.2, 336.4 250.3, 337 241.8 C 337.6 233.2, 342.1 221.4, 343.1 217.3"}
+      ],
+      "parts": [
+        {"id": "foetus-uterus-wall", "name": "Wall of the uterus", "layer": "uterus", "at": [120.3, 107.1], "side": "left", "y": 90,
+          "note": "Thick smooth muscle, lined on the inside by the endometrium in which the embryo implanted and the placenta grew. It stretches as the foetus grows; at birth (labour) its strong, regular contractions push the baby out head first.",
+          "ask": "Which muscular wall contracts in labour to push the baby out?"},
+        {"id": "foetus-amnion", "name": "Amnion", "layer": "membranes", "at": [109.7, 170.6], "side": "left", "y": 170,
+          "note": "A thin, tough membrane that forms a bag round the foetus and holds the amniotic fluid. It bursts at the start of labour (\"the waters break\").",
+          "ask": "Which membrane forms the bag that holds the fluid round the foetus?"},
+        {"id": "foetus-foetus", "name": "Foetus", "layer": "foetus", "at": [186, 196], "side": "left", "y": 230,
+          "note": "The developing baby, called a foetus from about eight weeks, when all its main organs have formed. Near the end of the pregnancy (about 40 weeks, nine months) it usually lies head down, ready to be born. It does not breathe or eat: the placenta supplies everything it needs.",
+          "ask": "What is the developing baby called from about eight weeks after fertilisation?"},
+        {"id": "foetus-amniotic-fluid", "name": "Amniotic fluid", "layer": "membranes", "at": [128, 300], "side": "left", "y": 300,
+          "note": "The watery fluid inside the amnion. It supports the foetus and lets it move, protects it from bumps and jolts (a shock absorber), keeps its temperature steady, and helps to ease the birth.",
+          "ask": "What liquid round the foetus protects it from mechanical shock?"},
+        {"id": "foetus-mucus-plug", "name": "Mucus plug", "layer": "uterus", "at": [240, 418], "side": "left", "y": 410,
+          "note": "A plug of thick mucus that seals the canal of the cervix through the pregnancy, keeping germs out of the uterus. It comes away at the start of labour.",
+          "ask": "What seals the canal of the cervix during pregnancy?"},
+        {"id": "foetus-mother-vessels", "name": "Mother's blood vessels", "layer": "membranes", "at": [408.2, 166.5], "side": "right", "y": 120,
+          "note": "Arteries and veins in the wall of the uterus bring the mother’s blood into spaces in the placenta and take it away. The mother’s blood and the foetus’s blood never mix: they are kept apart by the thin walls of the villi, across which substances diffuse.",
+          "ask": "Whose blood flows through the wall of the uterus into the placenta?"},
+        {"id": "foetus-placenta", "name": "Placenta", "layer": "membranes", "at": [371.7, 205.8], "side": "right", "y": 194,
+          "note": "A disc of tissue on the wall of the uterus, grown partly from the embryo (its finger-like villi) and partly from the mother. Across it oxygen, glucose, amino acids, water, salts and antibodies pass from the mother’s blood to the foetus, and carbon dioxide and urea pass back. It also makes hormones, chiefly progesterone, which keep the pregnancy going.",
+          "ask": "Through which organ do food and oxygen pass from the mother to the foetus?"},
+        {"id": "foetus-cord", "name": "Umbilical cord", "layer": "foetus", "at": [322, 276], "side": "right", "y": 280,
+          "note": "The cord that joins the foetus to the placenta. The umbilical vein brings oxygenated blood with food from the placenta to the foetus; two umbilical arteries take its blood, with carbon dioxide and urea, back to the placenta. It is cut and tied after birth, leaving the navel.",
+          "ask": "What joins the foetus to the placenta?"},
+        {"id": "foetus-cervix", "name": "Cervix", "layer": "uterus", "at": [262, 462], "side": "right", "y": 456,
+          "note": "The neck of the uterus. It stays tightly closed through the pregnancy, then widens (dilates) to about 10 cm in the first stage of labour so the head can pass into the vagina.",
+          "ask": "Which part of the uterus widens during labour to let the baby pass?"}
+      ]
+    }
+  ],
+  "credits": []
+}

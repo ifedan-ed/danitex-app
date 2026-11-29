@@ -1,0 +1,204 @@
+# Store builds of danitex Prep and danitex School: an iPhone build on
+# macOS, an Android bundle on Linux, each signed with the apps' store keys
+# and, when asked, uploaded (TestFlight; a Google Play track). Started by
+# hand only (Actions, "Phone apps", Run workflow); nothing runs on a push.
+#
+# The steps are the ones an EAS build took: install, compute the runtime
+# version (the Expo fingerprint, which over-the-air updates are matched
+# on), expo prebuild, then mobile/fastlane/Fastfile's lane for the
+# platform, which picks the build number from the store, writes the
+# update channel, signs, builds and uploads.
+#
+# Secrets (repository secrets; never in this repository):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8      App Store Connect API key
+#   IOS_DIST_P12_BASE64, IOS_DIST_P12_PASSWORD the distribution certificate
+#   IOS_PROFILE_PREP_BASE64, IOS_PROFILE_SCHOOL_BASE64
+#                                              the App Store profiles
+#   ANDROID_KEYSTORE_<APP>_BASE64, ANDROID_KEYSTORE_<APP>_PASSWORD,
+#   ANDROID_KEY_<APP>_ALIAS, ANDROID_KEY_<APP>_PASSWORD
+#                                              each app's Play upload key
+#   PLAY_SERVICE_ACCOUNT_JSON                  Google Play's API key
+#   GOOGLE_SERVICES_JSON                       Firebase (Android push)
+name: Phone apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Which app
+        type: choice
+        options: [prep, school, both]
+        default: prep
+      platform:
+        description: Which platform
+        type: choice
+        options: [ios, android, both]
+        default: both
+      upload:
+        description: Upload to the store (TestFlight; the Play track below)
+        type: boolean
+        default: true
+      android_track:
+        description: Google Play track
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      android_release_status:
+        description: Google Play release status (draft waits in Play Console)
+        type: choice
+        options: [draft, completed]
+        default: draft
+
+permissions:
+  contents: read
+
+# One run at a time: two runs for the same app would both read the store's
+# highest build number and pick the same next one.
+concurrency:
+  group: phone-apps
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          APP: ${{ inputs.app }}
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          apps = ["prep", "school"] if os.environ["APP"] == "both" else [os.environ["APP"]]
+          platforms = ["ios", "android"] if os.environ["PLATFORM"] == "both" else [os.environ["PLATFORM"]]
+          runner = {"ios": "macos-26", "android": "ubuntu-24.04"}
+          include = [{"app": a, "key": a.upper(), "platform": p, "runner": runner[p]} for a in apps for p in platforms]
+          print("matrix=" + json.dumps({"include": include}))
+          PY
+
+  build:
+    needs: plan
+    name: ${{ matrix.app }} ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      APP_VARIANT: ${{ matrix.app }}
+      UPLOAD: ${{ inputs.upload }}
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: mobile
+
+      - run: npm ci
+
+      # Keys as files in the runner's temporary folder, readable by this
+      # user only; the runner and the folder are thrown away after the job.
+      - name: Keys
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          IOS_PROFILE_BASE64: ${{ secrets[format('IOS_PROFILE_{0}_BASE64', matrix.key)] }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets[format('ANDROID_KEYSTORE_{0}_BASE64', matrix.key)] }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          umask 077
+          keys="$RUNNER_TEMP/keys"
+          mkdir -p "$keys"
+          # iOS needs the App Store Connect key, the certificate and the
+          # profile; Android the upload key, Play's key and Firebase's file.
+          if [ "$PLATFORM" = ios ]; then
+            printf '%s\n' "$ASC_KEY_P8" > "$keys/asc.p8"
+            printf '%s' "$IOS_DIST_P12_BASE64" | base64 --decode > "$keys/dist.p12"
+            printf '%s' "$IOS_PROFILE_BASE64" | base64 --decode > "$keys/appstore.mobileprovision"
+            {
+              echo "ASC_KEY_PATH=$keys/asc.p8"
+              echo "IOS_P12_PATH=$keys/dist.p12"
+              echo "IOS_PROFILE_PATH=$keys/appstore.mobileprovision"
+            } >> "$GITHUB_ENV"
+          else
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keys/upload.jks"
+            printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$keys/play.json"
+            # Where EAS Build puts a file variable (eas-environment-secrets/),
+            # which mobile/fingerprint.config.js leaves out of the runtime
+            # version, so this build's matches the one updates are made for.
+            mkdir -p "$RUNNER_TEMP/eas-environment-secrets"
+            printf '%s' "$GOOGLE_SERVICES" > "$RUNNER_TEMP/eas-environment-secrets/google-services.json"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$keys/upload.jks"
+              echo "PLAY_JSON_KEY_PATH=$keys/play.json"
+              echo "GOOGLE_SERVICES_JSON=$RUNNER_TEMP/eas-environment-secrets/google-services.json"
+            } >> "$GITHUB_ENV"
+          fi
+
+      # The runtime version, computed before prebuild makes the native
+      # folder (which would otherwise count), and handed to expo-updates'
+      # build step the way EAS Build hands it.
+      - name: Runtime version
+        id: fingerprint
+        run: |
+          hash=$(npx expo-updates fingerprint:generate --platform "${{ matrix.platform }}" |
+            node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).hash))')
+          echo "EXPO_UPDATES_FINGERPRINT_OVERRIDE=$hash" >> "$GITHUB_ENV"
+          echo "runtime=$hash" >> "$GITHUB_OUTPUT"
+          echo "Runtime version: $hash"
+
+      - run: npx expo prebuild --platform "${{ matrix.platform }}" --clean
+
+      - name: Build and upload (fastlane)
+        id: lane
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          IOS_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets[format('ANDROID_KEYSTORE_{0}_PASSWORD', matrix.key)] }}
+          ANDROID_KEY_ALIAS: ${{ secrets[format('ANDROID_KEY_{0}_ALIAS', matrix.key)] }}
+          ANDROID_KEY_PASSWORD: ${{ secrets[format('ANDROID_KEY_{0}_PASSWORD', matrix.key)] }}
+          PLAY_TRACK: ${{ inputs.android_track }}
+          PLAY_RELEASE_STATUS: ${{ inputs.android_release_status }}
+        run: bundle exec fastlane "${{ matrix.platform }}" release
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.app }} ${{ matrix.platform }}"
+            echo "- build number: ${{ steps.lane.outputs.build_number || 'none' }}"
+            echo "- runtime version: ${{ steps.fingerprint.outputs.runtime || 'none' }}"
+            echo "- uploaded: ${{ inputs.upload && steps.lane.outcome == 'success' }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A build that was not uploaded is kept for three days, to install by
+      # hand; an uploaded one is in the store already.
+      - if: ${{ !inputs.upload }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-${{ matrix.platform }}
+          path: mobile/build/
+          retention-days: 3

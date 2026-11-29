@@ -1,0 +1,242 @@
+# Store builds of danitex Prep and danitex School, made on GitHub's runners
+# (.github/workflows/phone-apps.yml in the public copy of the apps; how it is
+# made and run: docs/mobile-apps.md, "Store builds on GitHub").
+#
+#   APP_VARIANT=prep bundle exec fastlane ios release
+#   APP_VARIANT=school bundle exec fastlane android release
+#
+# Each lane expects `npx expo prebuild` to have made the native folder
+# already (the workflow does it), and then does what an EAS build did:
+#
+#   1. picks the next build number from the store itself: one above the
+#      highest the store has ever seen for the app (App Store Connect's
+#      builds, every Google Play bundle and track), so a number is never
+#      reused whichever machine made the last build. EAS's own counter
+#      (eas.json, appVersionSource "remote") is not read or raised: an EAS
+#      build after these would start from its old number and be refused.
+#   2. writes the over-the-air update channel into the native config
+#      (<app>-production, as the EAS store profiles set), since only EAS
+#      Build does that by itself. The runtime version is not written here:
+#      the workflow computes the fingerprint before prebuild and hands it in
+#      as EXPO_UPDATES_FINGERPRINT_OVERRIDE, exactly as EAS Build does.
+#   3. signs with the keys EAS made and kept (the App Store distribution
+#      certificate and profile; the Play upload key), so these builds are
+#      the same apps to the stores and to phones.
+#   4. with UPLOAD=true, uploads: TestFlight (nothing is sent for App
+#      Review), or the Google Play track PLAY_TRACK as PLAY_RELEASE_STATUS.
+#
+# Every setting is read from one environment variable, and a missing one
+# stops the lane with its name (need!): no defaults that could build the
+# wrong app or upload somewhere unintended.
+
+require "json"
+
+# The two apps (app.config.ts, VARIANTS): store identifiers only.
+APPS = {
+  "prep" => { id: "org.danitex.prep" },
+  "school" => { id: "org.danitex.school" },
+}.freeze
+TEAM_ID = "BCNM824X74"
+MOBILE = File.expand_path("..", __dir__)
+
+def need!(name)
+  value = ENV[name].to_s
+  UI.user_error!("#{name} is not set") if value.empty?
+  value
+end
+
+def variant!
+  app = need!("APP_VARIANT")
+  UI.user_error!("APP_VARIANT must be prep or school, not #{app}") unless APPS.key?(app)
+  app
+end
+
+def upload?
+  case need!("UPLOAD")
+  when "true" then true
+  when "false" then false
+  else UI.user_error!("UPLOAD must be true or false")
+  end
+end
+
+# The channel the store builds ask for their updates (eas.json's
+# <app>-production profiles; scripts/safe-update.mjs publishes to it).
+def channel(app)
+  "#{app}-production"
+end
+
+# Writes "build_number=N" to the job's outputs, so the run's summary shows
+# which number each app got.
+def report(key, value)
+  out = ENV["GITHUB_OUTPUT"].to_s
+  File.open(out, "a") { |f| f.puts("#{key}=#{value}") } unless out.empty?
+  UI.message("#{key}: #{value}")
+end
+
+platform :ios do
+  desc "Build the iPhone app (App Store signing) and, with UPLOAD=true, upload it to TestFlight"
+  lane :release do
+    app = variant!
+    bundle_id = APPS.fetch(app)[:id]
+    api_key = app_store_connect_api_key(
+      key_id: need!("ASC_KEY_ID"),
+      issuer_id: need!("ASC_ISSUER_ID"),
+      key_filepath: need!("ASC_KEY_PATH"),
+    )
+
+    # 1. One above every build App Store Connect has for this app, of any
+    # version: Apple refuses a number already used, and builds of an older
+    # version still count for a reader comparing numbers.
+    asc_app = Spaceship::ConnectAPI::App.find(bundle_id) || UI.user_error!("no App Store Connect app #{bundle_id}")
+    builds = Spaceship::ConnectAPI::Build.all(app_id: asc_app.id, sort: "-uploadedDate", limit: 200)
+    build_number = (builds.map { |b| b.version.to_i }.max || 0) + 1
+    report("build_number", build_number)
+
+    ios_dir = File.join(MOBILE, "ios")
+    workspace = Dir[File.join(ios_dir, "*.xcworkspace")].first || UI.user_error!("no workspace: run expo prebuild first")
+    scheme = File.basename(workspace, ".xcworkspace")
+    project = File.join(ios_dir, "#{scheme}.xcodeproj")
+    info_plist = File.join(ios_dir, scheme, "Info.plist")
+    expo_plist = File.join(ios_dir, scheme, "Supporting", "Expo.plist")
+
+    set_info_plist_value(path: info_plist, key: "CFBundleVersion", value: build_number.to_s)
+    # 2. The update channel, as EAS Build writes it (EXUpdatesRequestHeaders).
+    plist = Xcodeproj::Plist.read_from_path(expo_plist)
+    plist["EXUpdatesRequestHeaders"] = { "expo-channel-name" => channel(app) }
+    Xcodeproj::Plist.write_to_path(plist, expo_plist)
+
+    # 3. Signing: a keychain of the run's own (setup_ci) with the
+    # distribution certificate, the App Store profile installed, and the
+    # project switched to manual signing with that profile.
+    setup_ci(force: true)
+    import_certificate(
+      certificate_path: need!("IOS_P12_PATH"),
+      certificate_password: need!("IOS_P12_PASSWORD"),
+      keychain_name: ENV.fetch("MATCH_KEYCHAIN_NAME"),
+      keychain_password: ENV.fetch("MATCH_KEYCHAIN_PASSWORD"),
+    )
+    install_provisioning_profile(path: need!("IOS_PROFILE_PATH"))
+    profile = FastlaneCore::ProvisioningProfile.parse(need!("IOS_PROFILE_PATH"))
+    UI.user_error!("the profile is for #{profile['Entitlements']['application-identifier']}, not #{bundle_id}") unless
+      profile["Entitlements"]["application-identifier"] == "#{TEAM_ID}.#{bundle_id}"
+    update_code_signing_settings(
+      path: project,
+      use_automatic_signing: false,
+      team_id: TEAM_ID,
+      targets: [scheme],
+      bundle_identifier: bundle_id,
+      code_sign_identity: "iPhone Distribution",
+      profile_name: profile["Name"],
+    )
+
+    ipa = gym(
+      workspace: workspace,
+      scheme: scheme,
+      configuration: "Release",
+      export_method: "app-store",
+      export_team_id: TEAM_ID,
+      export_options: {
+        signingStyle: "manual",
+        provisioningProfiles: { bundle_id => profile["Name"] },
+      },
+      output_directory: File.join(MOBILE, "build"),
+      output_name: "#{app}.ipa",
+      clean: false,
+    )
+
+    # 4. TestFlight only: the build lands in App Store Connect and is
+    # offered to no tester group and sent for no review.
+    if upload?
+      upload_to_testflight(
+        api_key: api_key,
+        ipa: ipa,
+        app_identifier: bundle_id,
+        skip_waiting_for_build_processing: true,
+        skip_submission: true,
+        distribute_external: false,
+      )
+    end
+  end
+end
+
+platform :android do
+  desc "Build the Android app bundle (upload key) and, with UPLOAD=true, upload it to Google Play"
+  lane :release do
+    app = variant!
+    package = APPS.fetch(app)[:id]
+    json_key = need!("PLAY_JSON_KEY_PATH")
+
+    # 1. One above every version code Google Play has for this app: every
+    # bundle and APK ever uploaded (a code is never accepted twice, even one
+    # in no release) and every track's releases, drafts included. A Play
+    # edit is opened only to read and is thrown away.
+    Supply.config = FastlaneCore::Configuration.create(Supply::Options.available_options,
+                                                       package_name: package, json_key: json_key)
+    client = Supply::Client.make_from_config
+    client.begin_edit(package_name: package)
+    codes = client.aab_version_codes + client.apks_version_codes
+    client.tracks.each { |t| codes += client.track_version_codes(t.track) }
+    client.abort_current_edit
+    version_code = (codes.map(&:to_i).max || 0) + 1
+    report("build_number", version_code)
+
+    android_dir = File.join(MOBILE, "android")
+    gradle_file = File.join(android_dir, "app", "build.gradle")
+    text = File.read(gradle_file)
+    UI.user_error!("build.gradle: expected one versionCode line") unless text.scan(/^\s*versionCode \d+$/).length == 1
+    File.write(gradle_file, text.sub(/^(\s*)versionCode \d+$/) { "#{$1}versionCode #{version_code}" })
+
+    # 2. The update channel, as EAS Build writes it (the request-headers
+    # meta-data of the application element).
+    manifest = File.join(android_dir, "app", "src", "main", "AndroidManifest.xml")
+    xml = File.read(manifest)
+    key = "expo.modules.updates.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY"
+    headers = { "expo-channel-name" => channel(app) }.to_json.gsub('"', "&quot;")
+    UI.user_error!("AndroidManifest.xml already has #{key}") if xml.include?(key)
+    xml = xml.sub(/(<application\b[^>]*>)/) { "#{$1}\n    <meta-data android:name=\"#{key}\" android:value=\"#{headers}\"/>" }
+    UI.user_error!("AndroidManifest.xml: no <application> element") unless xml.include?(key)
+    File.write(manifest, xml)
+
+    # Gradle's own memory: the template's 2 GB is short for a release
+    # bundle of four architectures on a 16 GB runner.
+    props = File.join(android_dir, "gradle.properties")
+    File.write(props, File.read(props).gsub(/^org\.gradle\.jvmargs=.*$/, "org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g"))
+
+    # 3. Signed with the upload key through Android Gradle's injected
+    # signing properties, which take the place of the template's debug
+    # signing for this build without editing build.gradle further.
+    gradle(
+      project_dir: android_dir,
+      task: "bundle",
+      build_type: "Release",
+      properties: {
+        "android.injected.signing.store.file" => need!("ANDROID_KEYSTORE_PATH"),
+        "android.injected.signing.store.password" => need!("ANDROID_KEYSTORE_PASSWORD"),
+        "android.injected.signing.key.alias" => need!("ANDROID_KEY_ALIAS"),
+        "android.injected.signing.key.password" => need!("ANDROID_KEY_PASSWORD"),
+      },
+      print_command: false, # the command line carries the passwords
+    )
+    aab = lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    built = File.join(MOBILE, "build", "#{app}.aab")
+    FileUtils.mkdir_p(File.dirname(built))
+    FileUtils.cp(aab, built)
+
+    # 4. One release on the track, holding only this bundle; the store
+    # listing, screenshots and release notes are left as they are.
+    if upload?
+      upload_to_play_store(
+        package_name: package,
+        json_key: json_key,
+        aab: built,
+        track: need!("PLAY_TRACK"),
+        release_status: need!("PLAY_RELEASE_STATUS"),
+        skip_upload_metadata: true,
+        skip_upload_changelogs: true,
+        skip_upload_images: true,
+        skip_upload_screenshots: true,
+        skip_upload_apk: true,
+      )
+    end
+  end
+end

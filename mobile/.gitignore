@@ -1,0 +1,62 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+# The update-signing certificate is public and every build needs it
+# (docs/mobile-apps.md, "Update signing"); its private key never comes here.
+!certs/certificate.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+.world/
+.world-bin/
+.world-*-tmp/
+.world-requests
+
+# Screenshots taken while working (scripts/shots.mjs); the kept ones are
+# copied to docs/ or the shots folder outside the repo.
+shots/
+
+# Expo Simulators session file (eas simulator:start writes it; holds a session id)
+.env.eas-simulator
+
+# fastlane (fastlane/Fastfile): bundler's gems on a build machine, the built
+# .ipa/.aab, and fastlane's own reports.
+vendor/bundle/
+build/
+fastlane/report.xml
+fastlane/README.md
