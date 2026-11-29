@@ -1,0 +1,11 @@
+# gitleaks' settings for this repository (the public-safety check reads
+# .gitleaks.toml at the root): its default rules, less the computer lab's
+# practice passwords, which are part of a lesson
+# (src/features/labs/computer/linux/tasks.ts: "A password for Tunde:
+# Ogun-River-19") and of its tests, not anybody's secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "the Linux lab's practice passwords"
+regexes = ['''Ogun-River-\d+''']

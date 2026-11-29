@@ -14,7 +14,7 @@
     "gen:golab": "node scripts/gen-golab.mjs",
     "gen:mathlive": "node scripts/gen-mathlive.mjs",
     "test:school": "APP_VARIANT=school jest",
-    "test:scripts": "node --test scripts/safe-update.test.cjs",
+    "test:scripts": "node --test scripts/safe-update.test.cjs scripts/github-builds.test.cjs",
     "update:safe": "node scripts/safe-update.mjs",
     "shots:build": "mkdir -p .world/tmp-prep .world/tmp-school && TMPDIR=$PWD/.world/tmp-prep APP_VARIANT=prep DANITEX_ORIGIN='http://{host}:8790' EXPO_PUBLIC_E2E=1 expo export --clear --platform web --output-dir dist/prep && TMPDIR=$PWD/.world/tmp-school APP_VARIANT=school DANITEX_ORIGIN='http://{host}:8790' EXPO_PUBLIC_E2E=1 expo export --clear --platform web --output-dir dist/school",
     "postinstall": "patch-package --error-on-fail"

@@ -19,6 +19,11 @@
 #      Build does that by itself. The runtime version is not written here:
 #      the workflow computes the fingerprint before prebuild and hands it in
 #      as EXPO_UPDATES_FINGERPRINT_OVERRIDE, exactly as EAS Build does.
+#      With STORE_VERSION set, the store version (CFBundleShortVersionString,
+#      versionName) becomes that instead of the app config's: a new
+#      TestFlight build of the same native layer once the config's version
+#      is out in the App Store, whose train is closed to new builds. The
+#      runtime is untouched by it, since it was computed before.
 #   3. signs with the keys EAS made and kept (the App Store distribution
 #      certificate and profile; the Play upload key), so these builds are
 #      the same apps to the stores and to phones.
@@ -27,7 +32,8 @@
 #
 # Every setting is read from one environment variable, and a missing one
 # stops the lane with its name (need!): no defaults that could build the
-# wrong app or upload somewhere unintended.
+# wrong app or upload somewhere unintended. STORE_VERSION alone may be
+# empty, and then means the app config's version.
 
 require "json"
 
@@ -65,8 +71,16 @@ def channel(app)
   "#{app}-production"
 end
 
-# Writes "build_number=N" to the job's outputs, so the run's summary shows
-# which number each app got.
+# The store version to write, or nil to keep the app config's.
+def store_version
+  v = ENV["STORE_VERSION"].to_s.strip
+  return nil if v.empty?
+  UI.user_error!("STORE_VERSION must look like 1.2.3, not #{v}") unless v.match?(/\A\d+\.\d+\.\d+\z/)
+  v
+end
+
+# Writes "key=value" to the job's outputs, so the run's summary and the
+# build's record show what each app got.
 def report(key, value)
   out = ENV["GITHUB_OUTPUT"].to_s
   File.open(out, "a") { |f| f.puts("#{key}=#{value}") } unless out.empty?
@@ -100,6 +114,10 @@ platform :ios do
     expo_plist = File.join(ios_dir, scheme, "Supporting", "Expo.plist")
 
     set_info_plist_value(path: info_plist, key: "CFBundleVersion", value: build_number.to_s)
+    if (v = store_version)
+      set_info_plist_value(path: info_plist, key: "CFBundleShortVersionString", value: v)
+    end
+    report("version", get_info_plist_value(path: info_plist, key: "CFBundleShortVersionString"))
     # 2. The update channel, as EAS Build writes it (EXUpdatesRequestHeaders).
     plist = Xcodeproj::Plist.read_from_path(expo_plist)
     plist["EXUpdatesRequestHeaders"] = { "expo-channel-name" => channel(app) }
@@ -142,6 +160,10 @@ platform :ios do
       output_directory: File.join(MOBILE, "build"),
       output_name: "#{app}.ipa",
       clean: false,
+      # Xcode prints the signing identity (the signer's name): kept out of
+      # the public log, in gym's own log file instead.
+      suppress_xcode_output: true,
+      buildlog_path: File.join(ENV.fetch("RUNNER_TEMP", File.join(MOBILE, "build")), "gym-logs"),
     )
 
     # 4. TestFlight only: the build lands in App Store Connect and is
@@ -184,7 +206,13 @@ platform :android do
     gradle_file = File.join(android_dir, "app", "build.gradle")
     text = File.read(gradle_file)
     UI.user_error!("build.gradle: expected one versionCode line") unless text.scan(/^\s*versionCode \d+$/).length == 1
-    File.write(gradle_file, text.sub(/^(\s*)versionCode \d+$/) { "#{$1}versionCode #{version_code}" })
+    text = text.sub(/^(\s*)versionCode \d+$/) { "#{$1}versionCode #{version_code}" }
+    if (v = store_version)
+      UI.user_error!("build.gradle: expected one versionName line") unless text.scan(/^\s*versionName "[^"]*"$/).length == 1
+      text = text.sub(/^(\s*)versionName "[^"]*"$/) { "#{$1}versionName \"#{v}\"" }
+    end
+    File.write(gradle_file, text)
+    report("version", text[/^\s*versionName "([^"]*)"$/, 1])
 
     # 2. The update channel, as EAS Build writes it (the request-headers
     # meta-data of the application element).
