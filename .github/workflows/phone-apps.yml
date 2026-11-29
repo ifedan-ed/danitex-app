@@ -105,11 +105,6 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
-      # Before anything can print it: the signer's name (Xcode prints it).
-      - uses: ifedan-ed/app-release/actions/mask@dd4bcdffd704a13172c86bc7d3cb04f936803504
-        with:
-          words: ${{ secrets.MASK_WORDS }}
-
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -138,6 +133,11 @@ jobs:
       STORE_VERSION: ${{ inputs.version }}
       EXPO_NO_TELEMETRY: "1"
     steps:
+      # Before anything can print it: the signer's name (Xcode prints it).
+      - uses: ifedan-ed/app-release/actions/mask@dd4bcdffd704a13172c86bc7d3cb04f936803504
+        with:
+          words: ${{ secrets.MASK_WORDS }}
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
