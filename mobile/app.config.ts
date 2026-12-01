@@ -204,15 +204,27 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       origin: process.env.DANITEX_ORIGIN || "https://{host}",
       eas: { projectId: v.projectId },
     },
-    // Over-the-air updates from the app's own EAS project, for builds whose
-    // fingerprint matches (each eas.json profile's channel). Not signed
-    // yet: EAS publishes signed updates only on its Production or
-    // Enterprise plan, and the account is on Starter (2026-11-29), while
-    // eas-cli publishes nothing unsigned to an app with a certificate. A
-    // build carrying codeSigningCertificate would therefore never take
-    // another update. The certificate, key and steps to switch it back on
-    // are in docs/mobile-apps.md, "Update signing".
-    updates: { url: `https://u.expo.dev/${v.projectId}` },
+    // Over-the-air updates from danitex's own server (the API's
+    // internal/appupdates, since 2026-12-01; no longer Expo's), for builds
+    // whose fingerprint matches, on the channel the build carries (the
+    // fastlane lane writes it: <app>-production, <app>-preview). Every
+    // update is signed with danitex's key, and the app refuses one whose
+    // signature does not check against this certificate
+    // (docs/mobile-apps.md, "Over-the-air updates"). Both apps share the
+    // one server, key and certificate; channels keep them apart.
+    //
+    // EXPO_UPDATES_LINE=1 gives back the config the store builds up to
+    // 1.1.0 were made with (Expo's server, no certificate), and with it
+    // their fingerprint: only for publishing to those builds through
+    // `eas update` (scripts/safe-update.mjs, release-apps.sh step 1b)
+    // until they are replaced. Never set for a build.
+    updates: process.env.EXPO_UPDATES_LINE === "1"
+      ? { url: `https://u.expo.dev/${v.projectId}` }
+      : {
+          url: `https://${PLATFORM_HOST}/api/v1/app-updates/manifest`,
+          codeSigningCertificate: "./certs/certificate.pem",
+          codeSigningMetadata: { keyid: "main", alg: "rsa-v1_5-sha256" },
+        },
     runtimeVersion: { policy: "fingerprint" },
   };
 };
