@@ -80,7 +80,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     // The store version (App Store and Google Play). The build numbers are
     // not here: eas.json's appVersionSource "remote" keeps them on EAS, and
     // each production build raises them (autoIncrement).
-    version: "1.1.0",
+    version: "1.1.1",
     orientation: "portrait",
     icon: `./assets/${variant}/icon.png`,
     // Light or dark as the phone is set (lib/theme.ts); expo-system-ui
