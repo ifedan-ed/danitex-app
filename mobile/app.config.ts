@@ -17,6 +17,9 @@ type Variant = "prep" | "school";
 // platform's own address, where danitex Prep signs in.
 const BASE_DOMAIN = "danitex.org";
 const PLATFORM_HOST = "app.danitex.org";
+// The store version of the last builds that ask Expo for updates (Prep and
+// School 1.1.0); every build from 1.1.1 on asks danitex's own server.
+const EXPO_LINE_VERSION = "1.1.0";
 
 
 const VARIANTS: Record<Variant, { name: string; slug: string; id: string; scheme: string; colour: string; tagline: string; projectId: string }> = {
@@ -80,7 +83,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     // The store version (App Store and Google Play). The build numbers are
     // not here: eas.json's appVersionSource "remote" keeps them on EAS, and
     // each production build raises them (autoIncrement).
-    version: "1.1.1",
+    // The old builds' store version under EXPO_UPDATES_LINE (below): the
+    // version counts in the fingerprint, so their runtime needs theirs.
+    version: process.env.EXPO_UPDATES_LINE === "1" ? EXPO_LINE_VERSION : "1.1.1",
     orientation: "portrait",
     icon: `./assets/${variant}/icon.png`,
     // Light or dark as the phone is set (lib/theme.ts); expo-system-ui
