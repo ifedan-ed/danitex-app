@@ -95,7 +95,7 @@ export default function TheoryQuestion() {
           <View style={{ paddingHorizontal: gutter, gap: 14 }}>
             <Card style={{ gap: 8 }}>
               {worked ? <Text style={text.label}>{`${worked.marks} marks`}</Text> : q.data.points > 0 ? <Text style={text.label}>{`${q.data.points} point${q.data.points === 1 ? "" : "s"}${drawingMarked ? " · drawing marked" : ""}`}</Text> : null}
-              <MathText text={q.data.stem} style={{ fontSize: 17.5, lineHeight: 26, color: colors.text }} />
+              <MathText text={q.data.stem} style={{ fontSize: 17.5, lineHeight: 26, color: colors.text }} selectable />
               <QuestionImage imageKey={q.data.stem_image_key} alt="The question's picture" />
             </Card>
             {/* A question with worked parts is marked on them alone, one
@@ -130,7 +130,7 @@ export default function TheoryQuestion() {
                     <View key={i} style={st.point}>
                       <Icon name={k.made ? "tickFill" : "x"} size={20} color={k.made ? colors.ok : colors.subtle} />
                       <View style={{ flex: 1 }}>
-                        <MathText text={k.text} style={{ fontSize: 15.5, lineHeight: 22, color: k.made ? colors.text : colors.muted }} />
+                        <MathText text={k.text} style={{ fontSize: 15.5, lineHeight: 22, color: k.made ? colors.text : colors.muted }} selectable />
                         {drawingDone && k.made ? <Text style={text.small}>{found[k.by]}</Text> : null}
                       </View>
                     </View>
@@ -141,7 +141,7 @@ export default function TheoryQuestion() {
                 </Card> : null}
                 <Card style={{ gap: 8 }}>
                   <Text style={text.label}>Model answer</Text>
-                  <MathText text={m.model_answer} style={{ fontSize: 15.5, lineHeight: 23, color: colors.text }} />
+                  <MathText text={m.model_answer} style={{ fontSize: 15.5, lineHeight: 23, color: colors.text }} selectable />
                 </Card>
                 {drawings.length > 0 ? (
                   <Card style={{ gap: 8 }} testID="theory-your-drawings">

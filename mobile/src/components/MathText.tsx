@@ -16,11 +16,19 @@
 // paragraph, not a view. A block is drawn again only when the stretches that
 // touch it change, so the read-along moving from one sentence to the next
 // redraws two paragraphs, not the chapter.
+//
+// With `selectable` (reading text: a lesson, a question being practised, an
+// explanation, a tutor answer, a message or notice) each paragraph's words
+// may be selected in part with the phone's own long press
+// (components/ReadingText.tsx). Labels and option rows leave it off; a
+// chapter with marks keeps its own selection for highlights; an exam being
+// sat (NoTextSelection) turns it off whatever is asked.
 import { memo, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Platform, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 
 import { DisplayFormula, Formula } from "@/components/Formula";
 import { Markdown, type PictureRule } from "@/components/Markdown";
+import { ReadingText, useSelectable } from "@/components/ReadingText";
 import { useBrand } from "@/lib/brand";
 import { openLink } from "@/lib/links";
 import { pieces, sameStretches, touching, type Marks, type Stretch } from "@/lib/math/marks";
@@ -47,14 +55,17 @@ type Props = {
   pictures?: PictureRule;
   /** A link's colour, where the brand's would not show (a bubble in it). */
   linkColour?: string;
+  /** Reading text: its paragraphs may be selected in part. Not with marks. */
+  selectable?: boolean;
 };
 
 /** One block's share of the marks: its parts' places in the text the
  * stretches count in, and the stretches that touch it. */
 type BlockMarks = Omit<Marks, "base" | "stretches"> & { at: readonly number[]; stretches: readonly Stretch[] };
 
-function MathTextInner({ text, style, gap = 8, containerStyle, testID, marks, breaks, pictures, linkColour }: Props) {
+function MathTextInner({ text, style, gap = 8, containerStyle, testID, marks, breaks, pictures, linkColour, selectable }: Props) {
   const st = useSt();
+  const sel = useSelectable(selectable);
   // A new `flat` when the scheme changes, so every block below is drawn again.
   const flat = useMemo(() => StyleSheet.flatten([st.base, style]) as TextStyle, [st, style]);
   // Text with maths is drawn word by word (Line, Markdown's Flow): the words
@@ -80,9 +91,9 @@ function MathTextInner({ text, style, gap = 8, containerStyle, testID, marks, br
     // always has. They keep the container's padding and margins too:
     // dropped here, an event's description ran to the screen's very edges.
     if (isPlain(tidy)) return containerStyle
-      ? <View style={containerStyle} testID={testID}><Text style={flat}>{tidy}</Text></View>
-      : <Text style={flat} testID={testID}>{tidy}</Text>;
-    return <Markdown text={tidy} style={words} gap={gap} breaks={breaks} pictures={pictures} linkColour={linkColour} containerStyle={box} testID={testID} />;
+      ? <View style={containerStyle} testID={testID}><ReadingText style={flat} selectable={sel}>{tidy}</ReadingText></View>
+      : <ReadingText style={flat} testID={testID} selectable={sel}>{tidy}</ReadingText>;
+    return <Markdown text={tidy} style={words} gap={gap} breaks={breaks} pictures={pictures} linkColour={linkColour} containerStyle={box} testID={testID} selectable={sel} />;
   }
   if (!blocks) return null;
   return (

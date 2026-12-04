@@ -54,7 +54,7 @@ export function Notices() {
           {list.map((a) => (
             <Card key={a.id} style={{ marginHorizontal: gutter, marginBottom: 12, gap: 6 }}>
               <Text style={st.title}>{a.title}</Text>
-              {a.body ? <MathText text={a.body} style={{ fontSize: 15.5, lineHeight: 22, color: colors.text }} /> : null}
+              {a.body ? <MathText text={a.body} style={{ fontSize: 15.5, lineHeight: 22, color: colors.text }} selectable /> : null}
               <View style={st.metaRow}>
                 <Text style={st.meta}>{`${a.posted_by} · ${shortDate(a.posted_at)}`}</Text>
                 {roles.office ? <Text style={st.meta}>{(a.audience ?? []).map((x) => AUDIENCE[x] ?? x).join(", ")}</Text> : null}
@@ -99,7 +99,7 @@ export function EventDetail({ id }: { id: number }) {
       {e ? (
         <>
           <Text style={[st.meta, { paddingHorizontal: gutter }]}>{shortDate(e.held_on)}</Text>
-          {e.description ? <MathText text={e.description} style={{ fontSize: 16, lineHeight: 23, color: colors.text }} containerStyle={{ paddingHorizontal: gutter, marginTop: 8 }} /> : null}
+          {e.description ? <MathText text={e.description} style={{ fontSize: 16, lineHeight: 23, color: colors.text }} containerStyle={{ paddingHorizontal: gutter, marginTop: 8 }} selectable /> : null}
           {photos.length ? (
             <View style={st.grid}>
               {photos.map((f) => {

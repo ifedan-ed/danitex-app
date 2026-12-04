@@ -147,7 +147,7 @@ export default function Ask() {
           ) : null}
           {items.map((it, i) => (
             <View key={i} style={[st.bubble, it.kind === "you" ? [st.me, { backgroundColor: b.primary }] : st.them]}>
-              {it.kind === "you" ? <Text style={{ color: b.onPrimary, fontSize: 16 }}>{it.text}</Text> : <MathText text={it.text} style={{ fontSize: 16, lineHeight: 23 }} />}
+              {it.kind === "you" ? <Text style={{ color: b.onPrimary, fontSize: 16 }}>{it.text}</Text> : <MathText text={it.text} style={{ fontSize: 16, lineHeight: 23 }} selectable />}
               {(it.cited ?? []).map((c) => (
                 <Pressable key={c.slug} onPress={() => router.push(`/help/article/${c.slug}`)} accessibilityRole="link" style={st.cite}>
                   <Icon name="doc" size={16} color={b.primary} /><Text style={{ color: b.primary, fontWeight: "600", flex: 1 }}>{c.title}</Text>
@@ -255,7 +255,7 @@ function LiveChatView({ chat, onEmail, onLeave }: { chat: LiveChat; onEmail: () 
         : m.author === "support" ? (
           <View key={m.id} style={[st.bubble, st.them]}>
             <Text style={{ color: b.primary, fontWeight: "700", fontSize: 13.5 }}>{m.name || "danitex support"}</Text>
-            <MathText text={m.body} style={{ fontSize: 16, lineHeight: 23 }} />
+            <MathText text={m.body} style={{ fontSize: 16, lineHeight: 23 }} selectable />
           </View>
         ) : (
           <View key={m.id} style={[st.bubble, st.me, { backgroundColor: b.primary }]}><Text style={{ color: b.onPrimary, fontSize: 16 }}>{m.body}</Text></View>

@@ -25,6 +25,7 @@ import { Button, Chip, ErrorBox, Loading, useText, useToast } from "@/components
 import { useBrand } from "@/lib/brand";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 import { bodyOf, prefill, type About } from "./ask";
+import { CopyAnswer, hasCopyableParts } from "./CopyAnswer";
 import { TutorPartView } from "./TutorParts";
 import { applyEvent, askTutor, Cut, cutMessage, startDraft, type Ask, type Draft } from "./tutorStream";
 import { useVoice } from "./useVoice";
@@ -316,9 +317,13 @@ function Bubble({ m }: { m: TutorMessage }) {
   return (
     <View style={[st.bubble, mine ? [st.me, { backgroundColor: b.primary }] : st.them]}>
       {/* The learner's own words often hold maths too ("$\frac{1}{2}$"):
-          drawn the same way as the tutor's, in the bubble's own text colour. */}
-      <MathText text={m.content} style={mine ? [st.msg, { color: b.onPrimary }] : st.msg} linkColour={mine ? b.onPrimary : undefined} />
+          drawn the same way as the tutor's, in the bubble's own text colour.
+          Both are selectable in part (a long press); a tutor answer also
+          has Copy for the whole of it, in words, with the worked maths and
+          practice question drawn under it. */}
+      <MathText text={m.content} style={mine ? [st.msg, { color: b.onPrimary }] : st.msg} linkColour={mine ? b.onPrimary : undefined} selectable />
       {parts.map((p, i) => <TutorPartView key={i} part={p} />)}
+      {!mine && (m.content.trim() || hasCopyableParts(parts)) ? <CopyAnswer text={m.content} parts={parts} /> : null}
     </View>
   );
 }

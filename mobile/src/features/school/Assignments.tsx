@@ -49,7 +49,7 @@ function AssignmentCard({ a, children }: { a: Assignment; children?: React.React
         {a.due_on ? <Badge label={`Due ${shortDate(a.due_on)}`} tone={overdue ? "danger" : "neutral"} /> : null}
       </View>
       <Text style={st.title}>{a.title}</Text>
-      {a.body ? <MathText text={a.body} style={{ fontSize: 15, lineHeight: 21, color: colors.text }} /> : null}
+      {a.body ? <MathText text={a.body} style={{ fontSize: 15, lineHeight: 21, color: colors.text }} selectable /> : null}
       <Text style={st.meta}>{`${a.posted_by} · ${shortDate(a.posted_at)}${a.out_of ? ` · out of ${a.out_of}` : ""}`}</Text>
       {children}
     </Card>

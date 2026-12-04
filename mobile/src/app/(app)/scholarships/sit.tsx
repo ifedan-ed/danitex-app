@@ -21,6 +21,7 @@ import { router, useLocalSearchParams } from "expo-router";
 
 import { api, ApiError } from "@/api/client";
 import { MathText } from "@/components/MathText";
+import { NoTextSelection } from "@/components/ReadingText";
 import { Screen } from "@/components/Screen";
 import { Button, Card, ErrorBox, Note, useText } from "@/components/ui";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
@@ -136,7 +137,13 @@ function ResultButton({ k, label, onHandedIn }: { k: Key; label: string; onHande
   );
 }
 
-function Sitting({ paper, k, answers, setAnswers, onDone }: {
+/** The paper being sat: nothing on it may be selected or copied, as in a
+ * school exam (components/ReadingText.tsx, NoTextSelection). */
+function Sitting(props: Parameters<typeof SittingPaper>[0]) {
+  return <NoTextSelection><SittingPaper {...props} /></NoTextSelection>;
+}
+
+function SittingPaper({ paper, k, answers, setAnswers, onDone }: {
   paper: Paper; k: Key; answers: Record<string, string>; setAnswers: (f: (a: Record<string, string>) => Record<string, string>) => void; onDone: () => void;
 }) {
   const st = useSt();

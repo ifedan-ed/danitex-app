@@ -21,6 +21,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { HoldScrollView } from "@/components/ScrollHold";
 import { MathText } from "@/components/MathText";
+import { NoTextSelection } from "@/components/ReadingText";
 import NetInfo from "@react-native-community/netinfo";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
@@ -66,7 +67,15 @@ const EVENTS_MS = 5_000;
 
 const OFFLINE = "You're offline. Your answers are kept on this phone and will be sent when you're back online. Keep going.";
 
-export function ExamPlayer({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
+/** The paper being sat. Nothing on it may be selected or copied (the
+ * stem, a passage, instructions, code): copying a question out would help
+ * cheating, so the whole player is under NoTextSelection
+ * (components/ReadingText.tsx), whatever any part of it asks for. */
+export function ExamPlayer(props: { paper: ExamPaper; deviceKey: string }) {
+  return <NoTextSelection><Paper {...props} /></NoTextSelection>;
+}
+
+function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   const qc = useQueryClient();
   const store = answerStore();
   const drawingsWaiting = drawingStore();

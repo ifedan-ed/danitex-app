@@ -121,7 +121,7 @@ export function MessageThread({ studentId, name }: { studentId: number; name: st
             <View style={[st.bubble, m.mine ? [st.mine, { backgroundColor: b.primary }] : st.theirs]}>
               {!m.mine ? <Text style={st.sender}>{m.sender}</Text> : null}
               {/* Markdown, as on the website; on their own bubble links take its text colour. */}
-              <MathText text={m.body} style={m.mine ? [st.body, { color: b.onPrimary }] : st.body} linkColour={m.mine ? b.onPrimary : undefined} gap={6} />
+              <MathText text={m.body} style={m.mine ? [st.body, { color: b.onPrimary }] : st.body} linkColour={m.mine ? b.onPrimary : undefined} gap={6} selectable />
               <Text style={[st.time, m.mine && { color: b.onPrimary, opacity: 0.8 }]}>{whenShort(m.sent_at)}</Text>
             </View>
           )} />

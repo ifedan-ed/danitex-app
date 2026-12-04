@@ -67,6 +67,7 @@ import { api, ApiError, request } from "@/api/client";
 import type { AnswerOut, ImageSize, Session } from "@/api/prep";
 import { Icon, type IconName } from "@/components/Icon";
 import { MathText } from "@/components/MathText";
+import { NoTextSelection } from "@/components/ReadingText";
 import { Badge, Bar, Button, Note, tap, useToast } from "@/components/ui";
 import { useBrand } from "@/lib/brand";
 import { contrast, gutter, makeStyles, useColors } from "@/lib/theme";
@@ -409,7 +410,10 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   const counter = cbt ? `${answered} of ${questions.length} answered`
     : `Question ${index + 1} of ${questions.length} · ${answered} answered${!mock && answered ? ` · ${rightCount} right` : ""}`;
 
+  // A mock or a CBT is sat as an exam: nothing in it may be selected or
+  // copied (components/ReadingText.tsx). Practice is read and selectable.
   return (
+    <NoTextSelection on={mock}>
     <SafeAreaView style={st.safe} edges={["top", "left", "right", "bottom"]}>
       <View style={st.top}>
         <Pressable onPress={exit} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Exit and carry on later" hitSlop={6}>
@@ -612,6 +616,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
         </View>
       </Modal>
     </SafeAreaView>
+    </NoTextSelection>
   );
 }
 
@@ -714,7 +719,8 @@ export function PassageCard({ title, content, imageKey, imageSize, kind, span }:
       <QuestionImage imageKey={imageKey} size={imageSize} alt={`The picture for ${plainTitle(title) || "the passage"}`} />
       {foldable ? (
         <View style={open ? null : { maxHeight: 110, overflow: "hidden" }}>
-          <MathText text={content} style={{ fontSize: 15.5, lineHeight: 23, color: colors.text }} />
+          {/* Selectable, except while a mock or an exam is sat (its lock). */}
+          <MathText text={content} style={{ fontSize: 15.5, lineHeight: 23, color: colors.text }} selectable />
         </View>
       ) : null}
       {!shown ? <Text style={st.more} onPress={() => setOpen(true)}>Read all</Text> : null}

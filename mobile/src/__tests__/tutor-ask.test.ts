@@ -1,7 +1,6 @@
-// What the tutor is asked from "Ask about this" and a long-pressed
-// paragraph: the website's wording and limits (web/src/tutor/ask.test.ts),
-// and how a text is cut into the paragraphs a long press picks from.
-import { aboutQuestion, bodyOf, maxQuote, paragraphs, prefill, tidyQuote } from "@/features/learn/ask";
+// What the tutor is asked from "Ask about this" (with or without a quote):
+// the website's wording and limits (web/src/tutor/ask.test.ts).
+import { aboutQuestion, bodyOf, maxQuote, prefill, tidyQuote } from "@/features/learn/ask";
 
 test("fills the box with a question the learner can send or change", () => {
   expect(prefill({ questionId: 12 })).toMatch(/^Can you explain this question further\?/);
@@ -31,12 +30,6 @@ test("keeps a passage to one line, cut on a word at the API's limit", () => {
   expect(long.endsWith("word…")).toBe(true);
 });
 
-test("cuts a text into paragraphs, keeping a display formula whole", () => {
-  expect(paragraphs("One.\n\nTwo\nlines.\n\n\nThree.")).toEqual(["One.", "Two\nlines.", "Three."]);
-  expect(paragraphs("Before.\n\n$$\na = b\n\nc = d\n$$\n\nAfter.")).toEqual(["Before.", "$$\na = b\n\nc = d\n$$", "After."]);
-  expect(paragraphs("- a\n- b")).toEqual(["- a\n- b"]);
-  expect(paragraphs("  \n\n")).toEqual([]);
-});
 
 test("describes a bank question for the API and the sheet", () => {
   expect(aboutQuestion(5, { stem: "What is 2 + 2?", subject_id: 7 }, "3", "4"))

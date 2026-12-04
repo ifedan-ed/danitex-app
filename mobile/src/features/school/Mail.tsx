@@ -16,6 +16,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tansta
 
 import { mailApi, type Folder, type ListFolder, type MailItem } from "@/api/webmail";
 import { Icon, type IconName } from "@/components/Icon";
+import { ReadingText } from "@/components/ReadingText";
 import { Screen, usePullRefresh } from "@/components/Screen";
 import { Badge, Button, Chip, Empty, ErrorBox, Group, Loading, Note, Row, SectionTitle, useToast } from "@/components/ui";
 import { useBrand } from "@/lib/brand";
@@ -267,7 +268,8 @@ export function MailRead({ id }: { id: number }) {
   ) : (
     <Screen title={folderName(m.folder)} footer={bar}>
       {head}
-      <Text style={[st.text, m.broken && st.mono]} selectable testID="mail-text">{m.text}</Text>
+      {/* A text view on the iPhone, so part of the message can be chosen. */}
+      <ReadingText style={[st.text, m.broken && st.mono]} selectable testID="mail-text">{m.text}</ReadingText>
     </Screen>
   );
 }

@@ -1,10 +1,10 @@
 // Asking the tutor from a question's explanation, against a stand-in API:
 // "Ask about this" opens the sheet with the box filled in, nothing is
 // started until the learner sends, the first message carries the
-// question's id (and a long-pressed paragraph), the conversation joins the
-// Tutor tab's list and carries on there; and nothing is offered where the
-// tutor is off or the learner is sitting an exam. A lesson's paragraph asks
-// in the same way. The tutor is danitex Prep's alone (AskTutor.tsx): in
+// question's id, the conversation joins the Tutor tab's list and carries on
+// there; and nothing is offered where the tutor is off or the learner is
+// sitting an exam. A lesson's button asks about the lesson. Since
+// 2026-12-04 a long press selects words instead of asking. The tutor is danitex Prep's alone (AskTutor.tsx): in
 // danitex School the same screens offer nothing and never ask about it.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
@@ -17,7 +17,7 @@ import { VARIANT } from "@/lib/config";
 import type { Reveal } from "@/api/prep";
 import { aboutQuestion } from "@/features/learn/ask";
 import { AskTutorProvider } from "@/features/learn/AskTutor";
-import { ReadingView } from "@/features/learn/ReadingView";
+import { AskButton } from "@/features/learn/askControls";
 import { RevealPanel } from "@/features/prep/QuestionView";
 
 const slow = { timeout: 8000 };
@@ -103,26 +103,22 @@ prepTest("opens the tutor with the question in the box, and sends the question's
   expect(router.push).toHaveBeenCalledWith("/tutor/9");
 });
 
-prepTest("a long press on a paragraph of the explanation asks about that paragraph", async () => {
+prepTest("an explanation's paragraphs are selectable words now, not long-press askers (2026-12-04)", async () => {
   await render(wrap(<RevealPanel reveal={reveal} correct={false} given="A" about={about} />));
   await screen.findByTestId("ask-tutor", {}, slow);
-  // The learner's option's reason, then the explanation's two paragraphs.
-  const paras = screen.getAllByTestId("askable");
-  expect(paras).toHaveLength(3);
-  await fireEvent(paras[2], "longPress");
-  expect(screen.getByTestId("tutor-box").props.value).toBe("Can you explain this part of the explanation more simply: “So read the slope.”?");
-  expect(screen.getByTestId("tutor-about")).toBeTruthy();
-  await fireEvent.press(screen.getByTestId("tutor-send"));
-  await waitFor(() => expect(sent.find((s) => s.url.endsWith("/messages"))?.body).toMatchObject({ question_id: 12, quote: "So read the slope." }), slow);
+  // A long press selects words: no paragraph holds a long press of its own.
+  expect(screen.queryAllByTestId("askable")).toHaveLength(0);
+  let node = screen.getByText(/So read the slope\./);
+  while (node.parent && node.parent.type === node.type) node = node.parent;
+  expect(node.props.selectable).toBe(true);
 });
 
-prepTest("a lesson's paragraph asks the tutor about itself", async () => {
-  await render(wrap(<ReadingView body={"Fractions are parts of a whole.\n\nA half is one of two equal parts."} ask={{ where: "the lesson “Fractions”", subjectId: 2 }} />));
-  await waitFor(() => expect(screen.getAllByTestId("askable")).toHaveLength(2), slow);
-  await fireEvent(screen.getAllByTestId("askable")[1], "longPress");
-  expect(screen.getByTestId("tutor-box").props.value).toBe("Can you explain this in the lesson “Fractions” more simply: “A half is one of two equal parts.”?");
+prepTest("a lesson's Ask about this asks about the lesson", async () => {
+  await render(wrap(<AskButton about={{ where: "the lesson “Fractions”", subjectId: 2 }} />));
+  await fireEvent.press(await screen.findByTestId("ask-tutor", {}, slow));
+  expect(screen.getByTestId("tutor-box").props.value).toBe("Can you explain this in the lesson “Fractions” more simply?");
   await fireEvent.press(screen.getByTestId("tutor-send"));
-  await waitFor(() => expect(sent.find((s) => s.url.endsWith("/messages"))?.body).toMatchObject({ quote: "A half is one of two equal parts." }), slow);
+  await waitFor(() => expect(sent.find((s) => s.url.endsWith("/messages"))).toBeTruthy(), slow);
   expect(sent.find((s) => s.url.endsWith("/api/v1/tutor/conversations"))?.body).toEqual({ subject_id: 2, targets: [] });
 });
 
@@ -133,7 +129,6 @@ prepTest("nothing is offered while the tutor is off or the learner sits an exam"
     await waitFor(() => expect(sent.some((s) => s.url.endsWith("/api/v1/tutor"))).toBe(true));
     await new Promise((r) => setTimeout(r, 50));
     expect(screen.queryByTestId("ask-tutor")).toBeNull();
-    expect(screen.queryAllByTestId("askable")).toHaveLength(0);
     // The explanation is still there, drawn as before.
     expect(screen.getByText("So read the slope.", { exact: false })).toBeTruthy();
     await view.unmount();
@@ -146,10 +141,9 @@ prepTest("nothing is offered while the tutor is off or the learner sits an exam"
   expect(await screen.findByText("So read the slope.", { exact: false }, slow)).toBeTruthy();
   await new Promise((r) => setTimeout(r, 50));
   expect(screen.queryByTestId("ask-tutor")).toBeNull();
-  expect(screen.queryAllByTestId("askable")).toHaveLength(0);
   await view.unmount();
-  await render(wrap(<ReadingView body={"Fractions are parts of a whole.\n\nA half is one of two equal parts."} ask={{ where: "the lesson “Fractions”", subjectId: 2 }} />));
-  expect(await screen.findByText("A half is one of two equal parts.", { exact: false }, slow)).toBeTruthy();
-  expect(screen.queryAllByTestId("askable")).toHaveLength(0);
+  await render(wrap(<AskButton about={{ where: "the lesson “Fractions”", subjectId: 2 }} />));
+  await new Promise((r) => setTimeout(r, 50));
+  expect(screen.queryByTestId("ask-tutor")).toBeNull();
   expect(sent.some((s) => s.url.includes("/api/v1/tutor"))).toBe(false);
 });

@@ -90,7 +90,7 @@ function Programme({ p, org, slug }: { p: PublicProgramme; org: string; slug: st
         </>
       ) : null}
 
-      {p.intro ? <Card style={[st.card, { marginTop: 14 }]}><MathText text={p.intro} style={text.body} /></Card> : null}
+      {p.intro ? <Card style={[st.card, { marginTop: 14 }]}><MathText text={p.intro} style={text.body} selectable /></Card> : null}
 
       {(p.sections ?? []).map((sec) => <SectionCard key={sec.key} sec={sec} p={p} />)}
 
@@ -129,7 +129,7 @@ function SectionCard({ sec, p }: { sec: ProgrammeSection; p: PublicProgramme }) 
     <>
       <SectionTitle title={sec.heading} />
       <Card style={[st.card, { gap: 8 }]} testID={`section-${sec.key}`}>
-        {sec.body ? <MathText text={sec.body} style={text.body} /> : null}
+        {sec.body ? <MathText text={sec.body} style={text.body} selectable /> : null}
         {awards.map((a) => (
           <View key={a.title} style={st.award}>
             <View style={{ flex: 1 }}>

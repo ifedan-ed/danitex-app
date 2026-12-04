@@ -37,7 +37,7 @@ export function PostBody({ body, cards }: { body: string; cards: Cards }) {
     <View style={{ gap: 10 }}>
       {segments.map((s, i) =>
         // The blank lines round a card are the card's own spacing here.
-        s.kind === "text" ? <MathText key={i} text={s.text.replace(/^\n+|\n+$/g, "")} />
+        s.kind === "text" ? <MathText key={i} text={s.text.replace(/^\n+|\n+$/g, "")} selectable />
           : s.kind === "question" ? <QuestionEmbed key={i} card={cards.questions?.[String(s.id)]} />
             : s.kind === "reading" ? <ReadingEmbed key={i} id={s.id} card={cards.readings?.[String(s.id)]} />
               : s.kind === "youtube" ? <YouTubeEmbed key={i} id={s.id} />

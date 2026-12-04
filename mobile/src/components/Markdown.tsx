@@ -18,6 +18,13 @@
 // page or the chat bubble. While it scrolls, its first column (the row
 // names: x, y) stays where it is, unless it is too wide to spare the room.
 //
+// Selection (`selectable`, components/ReadingText.tsx): a paragraph, a
+// heading, a list item's words and a code block are each one block a
+// learner may select part of. A paragraph with maths in it is a row of
+// words and drawn formulas (Flow) and stays as it is, as do tables,
+// pictures and display maths. Under an exam being sat (NoTextSelection)
+// nothing is selectable, code included.
+//
 // Fast on long text: the text is parsed once per change, and each top-level
 // block is drawn again only when its own source changes, so a streamed
 // answer redraws its last paragraph, not all of it. Formulas are cached by
@@ -29,6 +36,7 @@ import { Image } from "expo-image";
 import { currentOrigin, headersFor, urlOf } from "@/api/client";
 import { DisplayFormula, Formula } from "@/components/Formula";
 import { Icon } from "@/components/Icon";
+import { ReadingText, useSelectable } from "@/components/ReadingText";
 import { useBrand, type Brand } from "@/lib/brand";
 import { openLink } from "@/lib/links";
 import { parseMarkdown, runsText, type Align, type MdBlock, type MdInline } from "@/lib/math/markdown";
@@ -63,20 +71,26 @@ type Props = {
   linkColour?: string;
   containerStyle?: StyleProp<ViewStyle>;
   testID?: string;
+  /** Reading text: each block of words may be selected in part (lesson,
+   * explanation, tutor answer, message). Off for labels and option rows. */
+  selectable?: boolean;
 };
 
 /** What every block of one text is drawn with; one object while the text's
  * style and the scheme stand, so unchanged blocks are skipped (and every
  * block is drawn again when the phone turns dark or light). */
-type Ctx = { style: TextStyle; size: number; colour: string; gap: number; brand: Brand; link: string; pictures: PictureRule; c: Palette; st: Styles };
+type Ctx = { style: TextStyle; size: number; colour: string; gap: number; brand: Brand; link: string; pictures: PictureRule; c: Palette; st: Styles;
+  /** The words' `selectable` (useSelectable): true, false under an exam, else unset. */
+  sel: boolean | undefined };
 
-export function Markdown({ text, style, gap = 8, breaks = true, pictures = ownPictures, linkColour, containerStyle, testID }: Props) {
+export function Markdown({ text, style, gap = 8, breaks = true, pictures = ownPictures, linkColour, containerStyle, testID, selectable }: Props) {
   const brand = useBrand();
+  const sel = useSelectable(selectable);
   const c = useColors();
   const st = useSt();
   const tops = useMemo(() => parseMarkdown(text, { breaks }), [text, breaks]);
   const ctx = useMemo<Ctx>(() => ({ style, size: style.fontSize ?? 16, colour: String(style.color ?? c.text), gap, brand,
-    link: linkColour ?? brand.primary, pictures, c, st }), [style, gap, brand, linkColour, pictures, c, st]);
+    link: linkColour ?? brand.primary, pictures, c, st, sel }), [style, gap, brand, linkColour, pictures, c, st, sel]);
   return (
     <View style={[{ gap }, containerStyle]} testID={testID}>
       {tops.map((t, i) => <Top key={i} src={t.src} block={t.block} ctx={ctx} />)}
@@ -134,7 +148,9 @@ function BlockView({ b, ctx, depth }: { b: MdBlock; ctx: Ctx; depth: number }): 
     case "code":
       return (
         <ScrollView horizontal style={ctx.st.codeBlock} contentContainerStyle={{ padding: 10 }}>
-          <Text style={[ctx.st.codeText, { fontSize: Math.round(ctx.size * 0.85) }]} selectable>{b.s}</Text>
+          {/* Code was always selectable (copied into the computer labs);
+              never under an exam. */}
+          <ReadingText style={[ctx.st.codeText, { fontSize: Math.round(ctx.size * 0.85) }]} selectable={ctx.sel !== false}>{b.s}</ReadingText>
         </ScrollView>
       );
     case "rule":
@@ -142,7 +158,9 @@ function BlockView({ b, ctx, depth }: { b: MdBlock; ctx: Ctx; depth: number }): 
     case "math":
       return <DisplayMaths tex={b.tex} ctx={ctx} />;
     case "table":
-      return <TableView head={b.head} rows={b.rows} align={b.align} ctx={ctx} />;
+      // A table's cells are not selectable: tables stay as they are drawn
+      // (under an exam they stay refused, as everything is).
+      return <TableView head={b.head} rows={b.rows} align={b.align} ctx={ctx.sel ? { ...ctx, sel: undefined } : ctx} />;
   }
 }
 
@@ -174,11 +192,13 @@ function tapProps(p: MdInline) {
  * words and formulas with display maths and pictures between them. */
 function Inlines({ parts, style, ctx }: { parts: MdInline[]; style: TextStyle; ctx: Ctx }) {
   if (!parts.some((p) => p.t === "math" || p.t === "display" || p.t === "image")) {
+    // One block of words: selectable when the text is (ReadingText), its
+    // runs nested in it so they select and wrap with the words.
     return (
-      <Text style={style}>
+      <ReadingText style={style} selectable={ctx.sel}>
         {parts.map((p, i) => (p.t === "break" ? "\n"
-          : <Text key={i} style={pieceStyle(p, ctx)} {...tapProps(p)}>{p.t === "text" || p.t === "code" ? p.s : ""}</Text>))}
-      </Text>
+          : <ReadingText key={i} style={pieceStyle(p, ctx)} {...tapProps(p)}>{p.t === "text" || p.t === "code" ? p.s : ""}</ReadingText>))}
+      </ReadingText>
     );
   }
   // Cut into lines at each break, with display maths and pictures as lines
@@ -207,10 +227,15 @@ function Flow({ parts, style, ctx }: { parts: MdInline[]; style: TextStyle; ctx:
   const size = style.fontSize ?? ctx.size;
   const colour = String(style.color ?? ctx.colour);
   if (!parts.some((p) => p.t === "math")) {
-    return <Text style={style}>{parts.map((p, i) => <Text key={i} style={pieceStyle(p, ctx)} {...tapProps(p)}>{p.t === "text" || p.t === "code" ? p.s : ""}</Text>)}</Text>;
+    return (
+      <ReadingText style={style} selectable={ctx.sel}>
+        {parts.map((p, i) => <ReadingText key={i} style={pieceStyle(p, ctx)} {...tapProps(p)}>{p.t === "text" || p.t === "code" ? p.s : ""}</ReadingText>)}
+      </ReadingText>
+    );
   }
   // Each word is its own <Text> (with the space after it) so a line breaks
-  // between words as text would. Every word gets the same line height; the
+  // between words as text would. Not selectable: a word on its own is all a
+  // hold could choose, and the formulas stay exactly as they are drawn. Every word gets the same line height; the
   // row lines words and formulas up on their baseline.
   const lineHeight = style.lineHeight ?? Math.round(size * 1.4);
   const lineStyle: TextStyle = { ...style, lineHeight };

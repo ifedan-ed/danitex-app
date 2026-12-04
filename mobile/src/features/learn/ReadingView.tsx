@@ -8,6 +8,12 @@
 // painted over the words and pressable (features/learn/marking.ts). A
 // lesson passes onHeadingAt and learns where each heading is drawn, so its
 // contents scroll to them.
+//
+// Without marks (a lesson, a help article) every paragraph, heading, list
+// and quote may be selected in part with the phone's long press
+// (components/ReadingText.tsx; the owner, 2026-12-04). The tables, pictures
+// and formulas stay as they are. A chapter with marks keeps its own long
+// press, which selects words to highlight.
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent, type StyleProp, type ViewStyle,
@@ -16,13 +22,12 @@ import { Image } from "expo-image";
 
 import { Icon } from "@/components/Icon";
 import { MathText } from "@/components/MathText";
+import { ReadingText } from "@/components/ReadingText";
 import { plainMath } from "@/features/shared/plainMath";
 import { drawTex, EX_PER_EM } from "@/lib/math/tex";
 import { useBrand } from "@/lib/brand";
 import type { Marks } from "@/lib/math/marks";
 import { makeStyles, useColors } from "@/lib/theme";
-import type { About } from "./ask";
-import { AskableText } from "./askControls";
 import type { DrawnStart } from "./marking";
 import { atHeadings, readingKey, segments, type Segment } from "./reading";
 import { ZoomView, type Zoomed } from "./ZoomView";
@@ -44,17 +49,13 @@ type Props = {
    * help centre passes its own rule (its articles' pictures/<name>). */
   trusted?: (key: string) => boolean;
   marks?: ReadingMarks;
-  /** A lesson: a long press on a paragraph asks the tutor about it, as
-   * selecting words does on the website's lesson page. Not with marks: a
-   * library chapter's long press selects words to highlight. */
-  ask?: Omit<About, "quote">;
   /** Where heading k (in headings() order) is drawn, down from the top of
    * the reading, as it is laid out. Not with marks: they count the pieces
    * as segments() gives them. */
   onHeadingAt?: (k: number, y: number) => void;
 };
 
-function ReadingViewInner({ body, images, sizes, size = 17, trusted = readingKey, marks, ask, onHeadingAt }: Props) {
+function ReadingViewInner({ body, images, sizes, size = 17, trusted = readingKey, marks, onHeadingAt }: Props) {
   const measured = !!onHeadingAt && !marks;
   // With headings measured, each heading starts a piece of its own, which
   // is laid out (and so measured) by itself; `heading` says which it is.
@@ -74,7 +75,7 @@ function ReadingViewInner({ body, images, sizes, size = 17, trusted = readingKey
       {parts.map((p, i) => {
         const piece = (
           <Piece key={i} p={p} text={text} images={images} sizes={sizes} trusted={trusted} onZoom={setZoom}
-            marks={marks} ask={marks ? undefined : ask} start={marks ? marks.starts[i] ?? null : null} />
+            marks={marks} start={marks ? marks.starts[i] ?? null : null} />
         );
         const k = heading.get(i);
         return k === undefined ? piece : <View key={i} onLayout={(e) => onHeadingAt?.(k, e.nativeEvent.layout.y)}>{piece}</View>;
@@ -86,9 +87,9 @@ function ReadingViewInner({ body, images, sizes, size = 17, trusted = readingKey
 
 export const ReadingView = memo(ReadingViewInner);
 
-function Piece({ p, text, images, sizes, trusted, onZoom, marks, start, ask }: {
+function Piece({ p, text, images, sizes, trusted, onZoom, marks, start }: {
   p: Segment; trusted: (key: string) => boolean; text: { fontSize: number; lineHeight: number; color: string }; images?: Record<string, string>;
-  sizes?: Props["sizes"]; onZoom: (z: Zoomed) => void; marks?: ReadingMarks; start: DrawnStart; ask?: Omit<About, "quote">;
+  sizes?: Props["sizes"]; onZoom: (z: Zoomed) => void; marks?: ReadingMarks; start: DrawnStart;
 }) {
   const b = useBrand();
   const st = useSt();
@@ -100,19 +101,19 @@ function Piece({ p, text, images, sizes, trusted, onZoom, marks, start, ask }: {
     case "text":
       // Links are drawn tappable by MathText (lib/links decides where they open).
       // A lesson's single line breaks are spaces, as on the website's lesson page.
-      return ask ? <AskableText text={p.s} about={ask} style={text} gap={12} breaks={false} />
-        : <MathText text={p.s} style={text} gap={12} marks={whole} breaks={false} />;
+      // Selectable unless the reader paints marks (whole) over it.
+      return <MathText text={p.s} style={text} gap={12} marks={whole} breaks={false} selectable={!marks} />;
     case "quote":
       return (
         <View style={[st.quote, { borderLeftColor: b.primary, backgroundColor: b.soft }]}>
-          {ask ? <AskableText text={p.s} about={ask} style={{ ...text, fontSize: text.fontSize - 1 }} gap={8} breaks={false} />
-            : <MathText text={p.s} style={{ ...text, fontSize: text.fontSize - 1 }} gap={8} marks={whole} breaks={false} />}
+          <MathText text={p.s} style={{ ...text, fontSize: text.fontSize - 1 }} gap={8} marks={whole} breaks={false} selectable={!marks} />
         </View>
       );
     case "code":
       return (
         <ScrollView horizontal style={st.code} contentContainerStyle={{ padding: 12 }}>
-          <Text style={st.codeText} selectable>{p.s}</Text>
+          {/* A text view on the iPhone, so part of the code can be chosen. */}
+          <ReadingText style={st.codeText} selectable>{p.s}</ReadingText>
         </ScrollView>
       );
     case "picture": {

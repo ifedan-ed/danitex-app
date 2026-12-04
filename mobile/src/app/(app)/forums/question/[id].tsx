@@ -33,7 +33,7 @@ export default function QuestionThreads() {
       {q.isPending ? <Loading /> : q.error || !d ? <ErrorBox message={q.error?.message ?? "These discussions could not be opened."} onRetry={() => q.refetch()} /> : (
         <View style={{ paddingHorizontal: gutter, gap: 12 }}>
           <Text style={text.muted}>{`${threads.length} thread${threads.length === 1 ? "" : "s"} about this question: explanations, videos and other ways to see it.`}</Text>
-          {d.question ? <Card><Text style={[text.label, { marginBottom: 6 }]}>The question</Text><MathText text={d.question.stem} style={{ color: colors.text, fontSize: 16.5, lineHeight: 24 }} /></Card> : null}
+          {d.question ? <Card><Text style={[text.label, { marginBottom: 6 }]}>The question</Text><MathText text={d.question.stem} style={{ color: colors.text, fontSize: 16.5, lineHeight: 24 }} selectable /></Card> : null}
           {start ? <Button kind="primary" icon="plus" label="Start a discussion" onPress={start} style={{ alignSelf: "flex-start" }} /> : null}
           {(videos.data ?? []).map((v) => (
             <View key={v.id} style={{ gap: 8 }}>

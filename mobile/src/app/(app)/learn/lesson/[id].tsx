@@ -3,8 +3,8 @@
 // topic and exams, how long it takes, its contents (a tap scrolls to the
 // heading), its first video playable inline before the notes and any others
 // as small cards (the "N videos" badge jumps to them), the text drawn natively
-// (ReadingView; a long press on a paragraph asks the tutor about it), its
-// worked problems, then
+// (ReadingView; a long press selects words, and "Ask about this" under it
+// asks the tutor about the lesson), its worked problems, then
 // "Practise this topic" with the questions the topic really has, and the
 // lessons before and after it. The head's menu opens the subject's lessons
 // (a level's scheme of work, term by term, when the lesson is in one) with
@@ -37,6 +37,7 @@ import { headingIndex, placeAt, PRACTISE_COUNT, practiseOffer, practiseRequest, 
 import { useReading } from "@/features/learn/queries";
 import { headings, readingMinutes } from "@/features/learn/reading";
 import { ReadingView } from "@/features/learn/ReadingView";
+import { AskButton } from "@/features/learn/askControls";
 import { LessonVideos } from "@/features/learn/LessonVideos";
 import { QuestionImage } from "@/features/prep/QuestionImage";
 import { answerLine, optionLetter } from "../../../../../../web/src/readings/worked";
@@ -150,8 +151,8 @@ export default function Lesson() {
       {reading.isPending ? <Loading /> : reading.error || !r ? <ErrorBox message={reading.error?.message ?? "This lesson could not be opened."} onRetry={() => reading.refetch()} /> : (
         <View style={{ paddingHorizontal: gutter, gap: 16 }} onLayout={(e) => { at.current.body = e.nativeEvent.layout.y; }} testID="lesson-body">
           <View style={{ gap: 8 }}>
-            <MathText text={r.title} style={{ ...text.h1, fontSize: 26, lineHeight: 32 }} />
-            {r.summary ? <MathText text={r.summary} style={text.muted} /> : null}
+            <MathText text={r.title} style={{ ...text.h1, fontSize: 26, lineHeight: 32 }} selectable />
+            {r.summary ? <MathText text={r.summary} style={text.muted} selectable /> : null}
             <View style={st.pills}>
               <Badge tone="brand" label={`${readingMinutes(r.body)} min read`} />
               {r.videos?.length ? (
@@ -187,8 +188,12 @@ export default function Lesson() {
           ) : null}
           <View onLayout={(e) => { at.current.reader = e.nativeEvent.layout.y; keepPlace(e.nativeEvent.layout.height); }} testID="lesson-reader">
             <ReadingView body={r.body} images={r.images as Record<string, string>} sizes={r.image_sizes as Record<string, { width?: number; height?: number }>} size={size}
-              ask={{ where: `the lesson “${r.title}”`, subjectId: r.subject_id }} onHeadingAt={onHeadingAt} />
+              onHeadingAt={onHeadingAt} />
           </View>
+          {/* A long press on the text now selects words (the owner, 2026-12-04),
+              so the tutor is asked about the lesson from here, as under an
+              explanation. Drawn only where the tutor is offered. */}
+          <AskButton about={{ where: `the lesson “${r.title}”`, subjectId: r.subject_id }} />
         </View>
       )}
       {r?.worked_problems?.length ? (
@@ -283,7 +288,7 @@ function Worked({ n, problem }: { n: number; problem: WorkedProblem }) {
   return (
     <Card style={{ gap: 10 }} testID={`worked-${problem.id}`}>
       <Text style={text.label}>{`Problem ${n}`}</Text>
-      <MathText text={q.stem} />
+      <MathText text={q.stem} selectable />
       <QuestionImage imageKey={q.stem_image_key} size={q.stem_image_size} alt={`The diagram for problem ${n}`} />
       {options.map((o, i) => {
         const right = open && o === w.correct_answer;
@@ -304,21 +309,21 @@ function Worked({ n, problem }: { n: number; problem: WorkedProblem }) {
           {answer ? (
             <View style={st.answerRow}>
               <Text style={st.answerLabel}>The answer:</Text>
-              <View style={{ flex: 1 }}><MathText text={answer} style={st.answerText} /></View>
+              <View style={{ flex: 1 }}><MathText text={answer} style={st.answerText} selectable /></View>
             </View>
           ) : null}
           {problem.model_answer ? (
             <View style={{ gap: 4 }}>
               <Text style={text.label}>Model answer</Text>
-              <MathText text={problem.model_answer} style={st.body} />
+              <MathText text={problem.model_answer} style={st.body} selectable />
             </View>
           ) : null}
-          {w.explanation ? <MathText text={w.explanation} style={st.body} /> : null}
+          {w.explanation ? <MathText text={w.explanation} style={st.body} selectable /> : null}
           <QuestionImage imageKey={w.explanation_image_key} size={w.explanation_image_size} alt={`The diagram for the working of problem ${n}`} />
           {points.map((k) => (
             <View key={k} style={st.point}>
               <View style={[st.dot, { backgroundColor: b.primary }]} />
-              <View style={{ flex: 1 }}><MathText text={k} style={st.body} /></View>
+              <View style={{ flex: 1 }}><MathText text={k} style={st.body} selectable /></View>
             </View>
           ))}
         </View>

@@ -59,3 +59,12 @@ jest.mock('expo-video', () => {
 // The gesture handlers (components/StrokeSurface.tsx) are native too: the
 // package's own set-up stands in for them.
 require('react-native-gesture-handler/jestSetup');
+// The iPhone's selectable text view (components/ReadingText.tsx) as React
+// Native's Text, so a test finds its words as it finds any Text's; its
+// props (uiTextView, selectable) stay on the element.
+// src/__tests__/reading-text.test.tsx runs the library's real JavaScript.
+jest.mock('@bsky.app/react-native-uitextview', () => {
+  const { createElement } = require('react');
+  const { Text } = require('react-native');
+  return { UITextView: ({ onSelectionChange: _onSelectionChange, ...props }) => createElement(Text, props) };
+});

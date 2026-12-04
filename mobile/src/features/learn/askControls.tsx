@@ -1,15 +1,16 @@
 // The parts of "Ask the tutor about this" that screens draw (AskTutor.tsx
-// has the sheet): how to open the tutor, the "Ask about this" button and
-// text whose paragraphs ask about themselves on a long press. Apart from
-// the sheet so a question view does not load the conversation, its camera
-// and its recorder until the provider over the app does.
-import { createContext, useContext, useMemo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+// has the sheet): how to open the tutor and the "Ask about this" button.
+// Apart from the sheet so a question view does not load the conversation,
+// its camera and its recorder until the provider over the app does.
+//
+// A long press on a paragraph used to ask about it; since 2026-12-04 a long
+// press selects words (components/ReadingText.tsx: the owner "can't copy
+// well"), and the two can't share one gesture, so the button is the way in,
+// under an explanation and under a lesson.
+import { createContext, useContext } from "react";
 
-import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui";
-import { useColors } from "@/lib/theme";
-import { paragraphs, tidyQuote, type About } from "./ask";
+import type { About } from "./ask";
 
 export type Open = (about: About) => void;
 export const AskCtx = createContext<Open | null>(null);
@@ -25,30 +26,3 @@ export function AskButton({ about }: { about: About }) {
   if (!ask) return null;
   return <Button small icon="sparkles" label="Ask about this" onPress={() => ask(about)} style={{ alignSelf: "flex-start" }} testID="ask-tutor" />;
 }
-
-/** A text whose paragraphs each ask the tutor about themselves on a long
- * press, with a light tick and a tint under the finger; drawn as plain
- * MathText where the tutor is not offered, so nothing changes there. */
-export function AskableText({ text, about, style, gap = 8, breaks }: { text: string; about: Omit<About, "quote">; style?: Parameters<typeof MathText>[0]["style"]; gap?: number;
-  /** As MathText's: false for a lesson's paragraphs. */
-  breaks?: boolean }) {
-  const ask = useAskTutor();
-  const colors = useColors();
-  const parts = useMemo(() => (ask ? paragraphs(text) : []), [ask, text]);
-  if (!ask) return <MathText text={text} style={style} gap={gap} breaks={breaks} />;
-  return (
-    <View style={{ gap }}>
-      {parts.map((p, i) => (
-        <Pressable key={i} onLongPress={() => ask({ ...about, quote: tidyQuote(p) })} delayLongPress={350}
-          style={({ pressed }) => [st.para, pressed && { backgroundColor: colors.well }]}
-          accessibilityHint="Long press to ask the tutor about this" testID="askable">
-          <MathText text={p} style={style} gap={gap} breaks={breaks} />
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
-const st = StyleSheet.create({
-  para: { borderRadius: 8, marginHorizontal: -4, paddingHorizontal: 4 },
-});

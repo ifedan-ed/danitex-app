@@ -65,7 +65,7 @@ export function Announcement({ a, from, onFrom, last }: {
       </View>
       <Text style={st.newsTitle}>{a.title}</Text>
       {/* Written by the programme, in Markdown as on the website. */}
-      {a.body ? <MathText text={a.body} style={tx.body} /> : null}
+      {a.body ? <MathText text={a.body} style={tx.body} selectable /> : null}
     </View>
   );
 }

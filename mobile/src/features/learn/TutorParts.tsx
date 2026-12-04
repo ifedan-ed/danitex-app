@@ -23,6 +23,7 @@ import { contrast, makeStyles, palettes, useColors } from "@/lib/theme";
 
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 
+import { PRACTICE_LABEL } from "./CopyAnswer";
 import { figureRatio, svgFromBase64 } from "./tutorFigure";
 import { sizeText } from "./tutorAttach";
 import { ZoomView, type Zoomed } from "./ZoomView";
@@ -66,7 +67,7 @@ export function TutorPartView({ part }: { part: TutorPart }) {
             <View key={i} style={{ flexDirection: "row", gap: 8 }}>
               <Text style={st.stepN}>{i + 1}.</Text>
               <View style={{ flex: 1, gap: 4 }}>
-                <MathText text={s.text} style={st.small} />
+                <MathText text={s.text} style={st.small} selectable />
                 {s.latex ? <MathText text={`$$${s.latex}$$`} style={st.small} /> : null}
               </View>
             </View>
@@ -83,15 +84,15 @@ export function TutorPartView({ part }: { part: TutorPart }) {
       if (!w) return null;
       return (
         <View style={[st.box, { gap: 8 }]}>
-          <Text style={st.label}>Practice question written by the tutor · not a past paper</Text>
-          <MathText text={w.stem} style={st.small} />
+          <Text style={st.label}>{PRACTICE_LABEL}</Text>
+          <MathText text={w.stem} style={st.small} selectable />
           {(w.options ?? []).map((o, i) => (
             <View key={i} style={{ flexDirection: "row", gap: 8 }}>
               <Text style={st.stepN}>{String.fromCharCode(65 + i)}.</Text>
               <View style={{ flex: 1 }}><MathText text={o} style={st.small} /></View>
             </View>
           ))}
-          {shown ? <MathText text={`**${w.correct_answer}**\n\n${w.explanation}`} style={st.small} /> : null}
+          {shown ? <MathText text={`**${w.correct_answer}**\n\n${w.explanation}`} style={st.small} selectable /> : null}
           <Pressable onPress={() => setShown(!shown)} accessibilityRole="button" hitSlop={6}>
             <Text style={{ color: b.primary, fontWeight: "700" }}>{shown ? "Hide the answer" : "Show the answer"}</Text>
           </Pressable>
@@ -191,7 +192,7 @@ function Attachment({ part }: { part: TutorPart }) {
             <Icon name={open ? "up" : "down"} size={14} color={b.primary} />
             <Text style={{ color: b.primary, fontWeight: "700", fontSize: 13.5 }}>{audio ? "What the tutor heard" : "What the tutor read"}</Text>
           </Pressable>
-          {open ? <MathText text={part.read} style={[st.small, { fontSize: 14 }]} /> : null}
+          {open ? <MathText text={part.read} style={[st.small, { fontSize: 14 }]} selectable /> : null}
         </>
       ) : null}
       <ZoomView zoom={zoom} onClose={() => setZoom(null)} />

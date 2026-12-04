@@ -7,6 +7,12 @@
 // SAT-style module an option can be crossed out (the SAT's answer
 // eliminator, web/src/prep/sat/SatPlayer.tsx): `striking` shows a cross-out
 // button on each option, and a crossed-out option stays dimmed and struck.
+//
+// Selection (components/ReadingText.tsx): the stem and the explanation may
+// be selected in part in practice, a review, a saved question and a pack;
+// never in a mock or a CBT (`mock`, `changeable`), and never under the
+// player's NoTextSelection while one is sat. The options are buttons and are
+// never selectable.
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
@@ -20,7 +26,7 @@ import { shownAnswer } from "./player";
 import { gridInClean, gridInMax, gridInPreview } from "./sat";
 import { QuestionImage } from "./QuestionImage";
 import type { About } from "@/features/learn/ask";
-import { AskableText, AskButton } from "@/features/learn/askControls";
+import { AskButton } from "@/features/learn/askControls";
 import { BAR_TEXT_SCALE } from "@/lib/largeText";
 import { optionMaths } from "@/lib/math/option";
 
@@ -90,7 +96,7 @@ export function QuestionView({ question, label, given, correct, reveal, locked, 
     <View style={st.card} testID={testID}>
       {/* A one-question session has no number to show (Player). */}
       {label ? <Text style={st.label}>{label}</Text> : null}
-      <MathText text={question.stem} style={st.stem} />
+      <MathText text={question.stem} style={st.stem} selectable={!mock && !changeable} />
       <QuestionImage imageKey={question.stem_image_key} size={question.stem_image_size} alt="The question's picture" />
       {question.type === "fill_blank" && gridIn && changeable ? (
         <GridIn value={chosenNow ?? ""} locked={locked} onAnswer={(v) => onAnswer?.(v)} />
@@ -184,9 +190,9 @@ export function keyPoint(k: string): string {
 
 /** What the answer was and why: the correct answer, the explanation, why
  * each wrong option is wrong, and the key points, as the website's
- * RevealPanel says them. With `about` (a bank question), the tutor is
- * offered as on the website: "Ask about this", and a long press on any
- * paragraph of the explanation asks about that paragraph (AskTutor.tsx). */
+ * RevealPanel says them, each selectable in part. With `about` (a bank
+ * question), the tutor is offered as on the website: "Ask about this"
+ * (AskTutor.tsx). */
 export function RevealPanel({ reveal, correct, given, about }: { reveal: Reveal; correct: boolean | null; given: string | null; about?: About }) {
   const colors = useColors();
   const st = useSt();
@@ -197,9 +203,9 @@ export function RevealPanel({ reveal, correct, given, about }: { reveal: Reveal;
       <Text style={[st.verdict, { color: correct === true ? colors.okFg : correct === false ? colors.dangerFg : colors.text }]}>
         {correct === true ? "Right" : correct === false ? "Not quite" : "The answer"}
       </Text>
-      {correct !== true ? <MathText text={`Answer: ${shownAnswer(reveal.correct_answer)}`} style={st.revealAnswer} /> : null}
-      {mineWhy ? <Explained text={mineWhy} about={about} /> : null}
-      {reveal.explanation ? <Explained text={reveal.explanation} about={about} /> : null}
+      {correct !== true ? <MathText text={`Answer: ${shownAnswer(reveal.correct_answer)}`} style={st.revealAnswer} selectable /> : null}
+      {mineWhy ? <MathText text={mineWhy} style={st.revealText} selectable /> : null}
+      {reveal.explanation ? <MathText text={reveal.explanation} style={st.revealText} selectable /> : null}
       <QuestionImage imageKey={reveal.explanation_image_key} size={reveal.explanation_image_size} alt="The explanation's picture" />
       {(reveal.key_points ?? []).length ? (
         <View style={{ gap: 4, marginTop: 4 }}>
@@ -210,7 +216,7 @@ export function RevealPanel({ reveal, correct, given, about }: { reveal: Reveal;
             // showed the dash while one with maths got a bullet.
             <View key={i} style={st.kp} testID="key-point">
               <Text style={[st.revealText, st.kpDot]}>•</Text>
-              <View style={{ flex: 1 }}><Explained text={keyPoint(k)} about={about} /></View>
+              <View style={{ flex: 1 }}><MathText text={keyPoint(k)} style={st.revealText} selectable /></View>
             </View>
           ))}
         </View>
@@ -218,13 +224,6 @@ export function RevealPanel({ reveal, correct, given, about }: { reveal: Reveal;
       {about ? <AskButton about={about} /> : null}
     </View>
   );
-}
-
-/** A piece of the explanation: long-pressable to ask about it when the
- * question is a bank question, plain otherwise. */
-function Explained({ text, about }: { text: string; about?: About }) {
-  const st = useSt();
-  return about ? <AskableText text={text} about={about} style={st.revealText} /> : <MathText text={text} style={st.revealText} />;
 }
 
 const useSt = makeStyles((colors) => ({
