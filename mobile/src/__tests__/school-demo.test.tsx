@@ -3,6 +3,7 @@
 // session is an access token alone, marked demo, that registers no phone
 // for notices, exits without asking the server anything, and ends itself
 // when the token runs out.
+import { useEffect } from "react";
 import { Text } from "react-native";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
@@ -59,11 +60,13 @@ beforeEach(async () => {
 });
 
 // What the session says, shown as text, with the session itself kept for
-// the test to call.
+// the test to call. It is handed out after each commit (an effect), not
+// written to the test's variable while the probe draws.
 let session: ReturnType<typeof useSession>;
 function Probe() {
-  session = useSession();
-  return <Text testID="probe">{`${session.ready ? "ready" : "starting"} ${session.signedIn ? "in" : "out"} ${session.demo ? "demo" : "person"}`}</Text>;
+  const now = useSession();
+  useEffect(() => { session = now; });
+  return <Text testID="probe">{`${now.ready ? "ready" : "starting"} ${now.signedIn ? "in" : "out"} ${now.demo ? "demo" : "person"}`}</Text>;
 }
 const mount = async (children = <Probe />) => {
   await render(<SessionProvider>{children}</SessionProvider>);

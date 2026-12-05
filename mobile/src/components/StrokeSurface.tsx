@@ -18,7 +18,7 @@
 //
 // Either way the caller is handed the same events, shaped as the
 // responder system's, so its drawing code is the same on every platform.
-import { useMemo, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { Platform, View, type GestureResponderEvent, type StyleProp, type ViewStyle } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
@@ -26,6 +26,16 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 export function asResponderEvent(e: { x: number; y: number; absoluteX: number; absoluteY: number; numberOfPointers?: number }): GestureResponderEvent {
   const touch = { locationX: e.x, locationY: e.y, pageX: e.absoluteX, pageY: e.absoluteY };
   return { nativeEvent: { ...touch, touches: Array.from({ length: e.numberOfPointers ?? 1 }, () => touch) } } as unknown as GestureResponderEvent;
+}
+
+type StrokeHandlers = { onStart: (e: GestureResponderEvent) => void; onMove: (e: GestureResponderEvent) => void; onEnd: () => void };
+
+/** The surface's handlers as of the last committed render, kept for the
+ * pan's callbacks (StrokeSurface). */
+class Handlers {
+  constructor(private current: StrokeHandlers) {}
+  get(): StrokeHandlers { return this.current; }
+  set(next: StrokeHandlers) { this.current = next; }
 }
 
 export function StrokeSurface({ onStart, onMove, onEnd, style, testID, pointerEvents, children }: {
@@ -38,16 +48,22 @@ export function StrokeSurface({ onStart, onMove, onEnd, style, testID, pointerEv
   children?: ReactNode;
 }) {
   // The latest handlers, read when the pan reports: the pan itself is made
-  // once, not again on every render of a stroke.
-  const on = useRef({ onStart, onMove, onEnd });
-  on.current = { onStart, onMove, onEnd };
+  // once, not again on every render of a stroke. They are handed over once
+  // each render is committed (a layout effect, before the next touch can be
+  // reported), never during the render: a render React set aside would
+  // otherwise have left its handlers behind. A Handlers box rather than a
+  // ref: the pan's callbacks are given to the gesture while it is built
+  // during the render, and a ref read inside them looks to React's rules
+  // like a ref read while drawing, though they only run on a touch.
+  const [latest] = useState(() => new Handlers({ onStart, onMove, onEnd }));
+  useLayoutEffect(() => { latest.set({ onStart, onMove, onEnd }); });
   // From the first touch (no distance to travel before it is the pan's),
   // one finger, on the JavaScript thread where the drawing code is.
   const pan = useMemo(() => Gesture.Pan().minDistance(0).maxPointers(1).shouldCancelWhenOutside(false).runOnJS(true)
-    .onBegin((e) => on.current.onStart(asResponderEvent(e)))
-    .onUpdate((e) => on.current.onMove(asResponderEvent(e)))
-    .onFinalize(() => on.current.onEnd())
-    .withTestId(testID ? `${testID}-pan` : "stroke-pan"), [testID]);
+    .onBegin((e) => latest.get().onStart(asResponderEvent(e)))
+    .onUpdate((e) => latest.get().onMove(asResponderEvent(e)))
+    .onFinalize(() => latest.get().onEnd())
+    .withTestId(testID ? `${testID}-pan` : "stroke-pan"), [latest, testID]);
   if (Platform.OS === "android") {
     return (
       <GestureDetector gesture={pan}>

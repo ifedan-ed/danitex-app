@@ -3,60 +3,54 @@
 // Share), within one paragraph at a time. the owner, 2026-12-04: "can't copy
 // well" in the apps.
 //
-// Why a component of its own: on the iPhone React Native's Text is drawn
-// like a UILabel, and `selectable` there offers only Copy of the whole block
-// on a long press, with no handles, so part of a paragraph could never be
-// chosen. A selectable block on the iPhone is therefore a UITextView
-// (@bsky.app/react-native-uitextview, the Bluesky app's text view; Soloclef's
-// app does the same, soloclef_mobile/src/ui/ReadingText.tsx). It keeps React
-// Native's layout, nested styled runs and taps on nested runs (links).
-// Android keeps React Native's Text: a selectable TextView there already has
-// handles and partial selection. The web build selects text natively.
+// On the phones a selectable block is danitex's own native text view
+// (modules/rich-text: a UITextView on the iPhone, a TextView on Android),
+// for three reasons React Native's Text and the library used before it
+// could not meet together:
+// - selecting part of a paragraph on the iPhone (Text there is drawn like
+//   a UILabel: Copy of the whole block, no handles);
+// - a paragraph with formulas in it is one text, selectable across its
+//   formulas, and Copy gives each formula as text ("x²"); before, such a
+//   paragraph was a row of separate words and drawn formulas that could
+//   not be selected at all;
+// - VoiceOver and TalkBack find and open its links as the system's own
+//   text views' links, with nothing added (Bluesky's text view had no
+//   accessibility, so VoiceOver lost a block's links).
+// The web build draws React Native's Text, whose words the browser selects.
 //
 // The rules for a caller:
 // - The block is `<ReadingText selectable>`; every run nested in it (bold,
-//   a link, inline code) is a `<ReadingText>` too. A react-native Text
-//   nested inside would become a box in the line on the iPhone, which can't
-//   be selected and doesn't wrap with the words.
-// - Only words go in a block. A paragraph with a formula in it is drawn as
-//   a row of words and drawn formulas (components/Markdown.tsx, Flow) and
-//   is not a ReadingText: the formulas stay exactly as they are drawn.
+//   a link, inline code) is a `<ReadingText>` (or a Text) with a style and,
+//   for a link, an onPress. On the phones the block reads them as the
+//   paragraph's runs (runsOf); they are never drawn as views of their own.
+// - A paragraph with formulas is a ReadingParagraph given its runs
+//   (components/Markdown.tsx builds them; lib/math/formulaRun.ts makes a
+//   formula one).
 // - The block is the unit of selection: a selection can't run from one
 //   paragraph into the next (each is its own text view).
+// - Its width is its parent's, as a paragraph in a column; in a box that
+//   shrinks to its words (a chat bubble, a code block scrolling sideways)
+//   it is `fit` (modules/rich-text, fitContent).
+// - A heading (accessibilityRole "header", or ReadingParagraph's `header`)
+//   is a heading to VoiceOver and TalkBack: the text view's own heading
+//   trait, so a reader can move from heading to heading. No other
+//   accessibility prop reaches the text view: its links are the system's.
 //
 // Exams: while an exam or a timed test is being sat, nothing may be
 // selected, or copying a question out would help cheating. The screen that
 // sits one wraps itself in <NoTextSelection>; under it every ReadingText is
-// plain and unselectable whatever its caller asked (useSelectable). On the
-// web build, where any text is selectable unless told otherwise, the lock
-// is also a box round the whole screen saying so (user-select: none), which
-// reaches the words that are not ReadingText too: a formula's row of words,
-// a table's cells, the options.
-//
-// VoiceOver: the library's text view has no accessibility of its own, so a
-// link inside a selectable block lost its "link" role and could be neither
-// found nor opened. While a screen reader is on (lib/screenReader.ts), every
-// ReadingText is React Native's own Text, as before selection came in: the
-// links are links again, and only selecting part of a paragraph is given up
-// (VoiceOver has its own way of reading and copying text).
-//
-// Font: a run in the library's text view takes only the style it is given
-// (flattened with its block's), never one inherited from a Text around it,
-// and the native side reads a missing font size as 0 (systemFontOfSize:0),
-// a missing colour as black. So a block's style is completed here (font
-// size, line height, colour: blockStyle) before the library sees it, and
-// every run and bare string inside it (a soft line break "\n") draws at
-// the block's size and colour.
-import { UITextView } from "@bsky.app/react-native-uitextview";
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+// plain React Native Text, unselectable whatever its caller asked
+// (useSelectable), and a ReadingParagraph's text view is not selectable. On
+// the web build, where any text is selectable unless told otherwise, the
+// lock is also a box round the whole screen saying so (user-select: none),
+// which reaches the words that are not ReadingText too: a formula's row of
+// words, a table's cells, the options.
+import { Children, createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, type ReactElement, type ReactNode } from "react";
 import { Platform, StyleSheet, Text as RNText, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 
-import { useScreenReader } from "@/lib/screenReader";
+import { RichTextView, type ParagraphStyle, type RichRun, type TextRun } from "../../modules/rich-text";
+import { splitTextStyle } from "@/lib/math/textStyle";
 import { useColors } from "@/lib/theme";
-
-/** Inside a selectable block's text view on the iPhone (its runs must be
- * text-view runs too). */
-const InBlock = createContext(false);
 
 /** True under <NoTextSelection>: an exam or timed test being sat. */
 const Locked = createContext(false);
@@ -120,44 +114,134 @@ export function useSelectable(asked: boolean | undefined): boolean | undefined {
   return asked ? true : undefined;
 }
 
-/** Where a ReadingText draws on the iPhone: a selectable block, a run inside
- * one, or plain React Native Text (Android, the web, and any phone while a
- * screen reader is on). Pure, so tests hold it. */
-export function readingRole(os: string, insideBlock: boolean, selectable: boolean | undefined, screenReader = false): "block" | "run" | "plain" {
-  if (os !== "ios" || screenReader) return "plain";
-  if (insideBlock) return "run";
-  return selectable === true ? "block" : "plain";
+/** Whether this build draws reading text with the native text view: the
+ * phones, not the web build. */
+export const NATIVE_TEXT = Platform.OS === "ios" || Platform.OS === "android";
+
+/** Where a ReadingText draws: danitex's text view (a selectable block on a
+ * phone) or React Native's Text (anything else). Pure, so tests hold it. */
+export function readingRole(os: string, selectable: boolean | undefined): "block" | "plain" {
+  return (os === "ios" || os === "android") && selectable === true ? "block" : "plain";
 }
 
-/** React Native Text's own size on the iPhone, for a block given none. */
+/** React Native Text's own size, for a block given none. */
 const DEFAULT_SIZE = 14;
 
-/** A selectable block's style, flattened, with a font size, a line height
- * and a colour always set (the text view reads a missing one as 0 or
- * black; see the top of this file). What the caller gave is kept; a missing
- * line height is 1.4 times the size, as Markdown's lines of words. Pure. */
-export function blockStyle(style: StyleProp<TextStyle>, colour: string): TextStyle {
+/** A block's style, flattened, as the paragraph's text style (with a font
+ * size and colour always set: the text view never draws at a size nobody
+ * chose) and the box's style (margins, padding, flex: the view's own).
+ * Pure. */
+export function blockStyle(style: StyleProp<TextStyle>, colour: string): { text: ParagraphStyle; box: ViewStyle | undefined } {
   const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
-  const fontSize = flat.fontSize || DEFAULT_SIZE;
-  return { ...flat, fontSize, lineHeight: flat.lineHeight || Math.round(fontSize * 1.4), color: flat.color ?? colour };
+  const { words, box } = splitTextStyle(flat);
+  return {
+    text: { ...words, fontSize: words.fontSize || DEFAULT_SIZE, color: words.color ?? colour } as ParagraphStyle,
+    box,
+  };
 }
 
-export function ReadingText(props: TextProps) {
-  const inside = useContext(InBlock);
-  const locked = useContext(Locked);
-  const screenReader = useScreenReader();
+/** A run's style from a React Native text style: the keys the text view
+ * draws. The family is the system's, or monospaced for code (the app has no
+ * fonts of its own). */
+export function runStyle(style: StyleProp<TextStyle>): Omit<TextRun, "text"> {
+  const s = (StyleSheet.flatten(style) ?? {}) as TextStyle;
+  const deco = s.textDecorationLine ?? "";
+  const out: Omit<TextRun, "text"> = {};
+  if (s.fontSize !== undefined) out.fontSize = s.fontSize;
+  if (s.fontWeight !== undefined) out.fontWeight = s.fontWeight;
+  if (s.fontStyle !== undefined) out.fontStyle = s.fontStyle;
+  if (s.fontFamily && /mono|menlo|courier/i.test(s.fontFamily)) out.monospace = true;
+  if (s.color !== undefined) out.color = s.color;
+  if (s.backgroundColor !== undefined) out.backgroundColor = s.backgroundColor;
+  if (deco.includes("underline")) out.underline = true;
+  if (deco.includes("line-through")) out.strike = true;
+  if (s.letterSpacing !== undefined) out.letterSpacing = s.letterSpacing;
+  return out;
+}
+
+/** A block's children as its runs: strings as words in the style around
+ * them, each nested <ReadingText> or <Text> adding its own style, and its
+ * onPress making its words a link (the link's id is its place in `presses`).
+ * Anything else in a block is a mistake in the caller and throws. Pure but
+ * for filling `presses`. */
+export function runsOf(children: ReactNode, presses: (() => void)[], around: Omit<TextRun, "text"> = {}, link?: string): TextRun[] {
+  const out: TextRun[] = [];
+  Children.forEach(children, (child) => {
+    if (child === null || child === undefined || typeof child === "boolean") return;
+    if (typeof child === "string" || typeof child === "number") {
+      const text = String(child);
+      if (text) out.push({ ...around, text, ...(link ? { link } : {}) });
+      return;
+    }
+    if (isValidElement(child) && (child.type === ReadingText || child.type === RNText)) {
+      const props = (child as ReactElement<TextProps>).props;
+      let id = link;
+      if (props.onPress) {
+        id = String(presses.length);
+        presses.push(() => props.onPress?.(undefined as never));
+      }
+      out.push(...runsOf(props.children, presses, { ...around, ...runStyle(props.style) }, id));
+      return;
+    }
+    throw new Error("ReadingText: a selectable block holds only words and nested ReadingText or Text runs");
+  });
+  return out;
+}
+
+/** A selectable paragraph from its runs (words, formulas): danitex's text
+ * view. Links are opened by `onLink` with the run's link id. */
+export function ReadingParagraph({ runs, style, selectable, header = false, onLink, fit, testID }: {
+  runs: readonly RichRun[];
+  style: StyleProp<TextStyle>;
+  selectable: boolean;
+  /** A heading's words: the text view carries the heading trait itself
+   * (a wrapping View's role never reaches VoiceOver: the text view is the
+   * element it reads). */
+  header?: boolean;
+  onLink?: (id: string) => void;
+  /** Its width from its words (a chat bubble, a code block that scrolls
+   * sideways), not its parent's. */
+  fit?: boolean;
+  testID?: string;
+}) {
   const colours = useColors();
-  // Under an exam a block never becomes a text view, whatever was passed.
-  const selectable = locked ? false : props.selectable;
-  const role = readingRole(Platform.OS, inside, selectable, screenReader);
-  // Worked out for a block only, and once per style and scheme.
-  const style = useMemo(() => (role === "block" ? blockStyle(props.style, colours.text) : undefined), [role, props.style, colours.text]);
-  if (role === "plain") return <RNText {...props} selectable={selectable} />;
-  // A run takes the block's selection; the library's runs are its own views.
-  if (role === "run") return <UITextView {...props} />;
+  const locked = useContext(Locked);
+  // The same objects while the style and the scheme stand, whatever new
+  // array a caller writes its style in on each draw, so the native view
+  // is not given its paragraph again for nothing.
+  const key = JSON.stringify(StyleSheet.flatten(style) ?? null) + colours.text;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by content
+  const { text, box } = useMemo(() => blockStyle(style, colours.text), [key]);
   return (
-    <InBlock.Provider value={true}>
-      <UITextView uiTextView {...props} style={style} selectable />
-    </InBlock.Provider>
+    <RichTextView runs={runs} textStyle={text} style={box} selectable={selectable && !locked} header={header} onLinkPress={onLink}
+      fitContent={fit} testID={testID} />
   );
+}
+
+/** Text that is selectable when asked (and no exam forbids it); see the top
+ * of this file. `fit`: a block whose width is its words' (ReadingParagraph). */
+export function ReadingText(props: TextProps & { fit?: boolean }) {
+  const locked = useContext(Locked);
+  // Under an exam a block is plain Text, whatever was passed.
+  const selectable = locked ? false : props.selectable;
+  const { fit, ...rest } = props;
+  if (readingRole(Platform.OS, selectable) === "plain") return <RNText {...rest} selectable={selectable} />;
+  return <ReadingBlock {...rest} fit={fit} />;
+}
+
+/** A ReadingText block on a phone: its children read as runs. */
+function ReadingBlock({ children, style, testID, fit, accessibilityRole }: TextProps & { fit?: boolean }) {
+  // The press handlers change on every draw; the runs only when the words
+  // or their styles do, so the native view is given a new paragraph only
+  // then. The handlers are read at the moment of a press.
+  const presses = useRef<(() => void)[]>([]);
+  const now: (() => void)[] = [];
+  const built = runsOf(children, now);
+  // The handlers of the draw on screen, kept for a press.
+  useEffect(() => { presses.current = now; });
+  const key = JSON.stringify(built);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by content
+  const runs = useMemo(() => built, [key]);
+  const onLink = useCallback((id: string) => presses.current[Number(id)]?.(), []);
+  return <ReadingParagraph runs={runs} style={style} selectable header={accessibilityRole === "header"} onLink={now.length ? onLink : undefined} fit={fit} testID={testID} />;
 }

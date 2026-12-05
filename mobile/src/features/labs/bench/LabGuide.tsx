@@ -9,7 +9,7 @@
 // inside a line of tappable words, so the terms a sentence uses are offered
 // as small chips under it instead: the maths stays right, and a thumb has a
 // target bigger than one word.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { Circle, Line, Path } from "react-native-svg";
 
@@ -257,8 +257,12 @@ export function StepBar({ guide, procedure, at, onAt, met, teach }: {
   const note = teach ? met[0] : undefined;
   const [open, setOpen] = useState(false);
   const [fold, setFold] = useState<"why" | "all" | null>(null);
-  // A new step starts folded: its note is not the last step's.
-  useEffect(() => { setFold(null); }, [at]);
+  // A new step starts folded: its note is not the last step's. Reset as the
+  // step changes, during the render that shows it (React's "adjusting state
+  // when a prop changes"), not in an effect after it: the effect drew the
+  // new step once with the last step's note still open, then again folded.
+  const [foldAt, setFoldAt] = useState(at);
+  if (foldAt !== at) { setFoldAt(at); setFold(null); }
   const toggle = (which: "why" | "all") => { tap(); setFold(fold === which ? null : which); };
   const words = step ? step.text : "The construction is finished. Answer the questions underneath.";
   return (

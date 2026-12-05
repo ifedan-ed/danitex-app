@@ -59,12 +59,27 @@ jest.mock('expo-video', () => {
 // The gesture handlers (components/StrokeSurface.tsx) are native too: the
 // package's own set-up stands in for them.
 require('react-native-gesture-handler/jestSetup');
-// The iPhone's selectable text view (components/ReadingText.tsx) as React
-// Native's Text, so a test finds its words as it finds any Text's; its
-// props (uiTextView, selectable) stay on the element.
-// src/__tests__/reading-text.test.tsx runs the library's real JavaScript.
-jest.mock('@bsky.app/react-native-uitextview', () => {
+// The native text view of reading text (modules/rich-text, used by
+// components/ReadingText.tsx) as React Native's Text holding the paragraph's
+// words, each formula as its copy text, in its first run's colour and size,
+// so a test finds the words and their colour as it does any Text's; the props
+// the native view gets (paragraph, selectable, header, onLinkPress) stay on
+// the element for a test to read or call.
+jest.mock('./modules/rich-text/src/native', () => {
   const { createElement } = require('react');
   const { Text } = require('react-native');
-  return { UITextView: ({ onSelectionChange: _onSelectionChange, ...props }) => createElement(Text, props) };
+  // ARGB as #rrggbb (opaque) or rgba(), as a style would write it.
+  const colour = (n) => {
+    const a = (n >>> 24) & 255;
+    const rgb = (n & 0xffffff).toString(16).padStart(6, '0');
+    return a === 255 ? `#${rgb}` : `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a / 255})`;
+  };
+  return {
+    NativeRichText: (props) => {
+      const first = props.paragraph.runs[0];
+      const style = first ? { color: colour(first.color), fontSize: first.size } : undefined;
+      return createElement(Text, { ...props, style: [style, props.style], testID: props.testID ?? 'rich-text' },
+        props.paragraph.runs.map((r) => r.text).join(''));
+    },
+  };
 });

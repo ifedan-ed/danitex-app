@@ -32,19 +32,22 @@ async function choose(from: "camera" | "library"): Promise<Chosen | null> {
 
 /** `conversation` gives the conversation's id, making it first when the
  * screen is a new one (Ask the tutor about this): a picture can be the
- * first thing sent. */
-export function useTutorPicture(conversation: () => Promise<number>, maxBytes: number) {
+ * first thing sent. `onProblem` is told, as it happens, why a picture was
+ * not attached (no permission, too big, not a picture, the upload failed).
+ * It is a callback rather than state the screen watches with an effect:
+ * the screen says it in its own place (a toast, or the sheet's line), and
+ * an effect that copied this hook's state into the screen's drew the
+ * screen twice for every problem. */
+export function useTutorPicture(conversation: () => Promise<number>, maxBytes: number, onProblem: (message: string) => void) {
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState<string | null>(null);
 
   const attach = useCallback(async (from: "camera" | "library") => {
-    setProblem(null);
     let c: Chosen | null;
-    try { c = await choose(from); } catch (e) { setProblem((e as Error).message); return; }
+    try { c = await choose(from); } catch (e) { onProblem((e as Error).message); return; }
     if (!c) return;
     const no = refusal(c, maxBytes);
-    if (no) { setProblem(no); return; }
+    if (no) { onProblem(no); return; }
     setBusy(true);
     try {
       // The attachment routes are the API's own (not in its OpenAPI
@@ -54,18 +57,17 @@ export function useTutorPicture(conversation: () => Promise<number>, maxBytes: n
       const attachment = await request<TutorAttachment>({ method: "POST", path: `/api/v1/tutor/conversations/${id}/attachments`, form: await fileForm(c) });
       setPending({ attachment, preview: c.uri });
     } catch (e) {
-      setProblem((e as Error).message);
+      onProblem((e as Error).message);
     }
     setBusy(false);
-  }, [conversation, maxBytes]);
+  }, [conversation, maxBytes, onProblem]);
 
   const remove = useCallback(async () => {
     const id = pending?.attachment.id;
     setPending(null);
-    setProblem(null);
     // Off the question either way; the server deletes the file too.
     if (id) await request({ method: "DELETE", path: `/api/v1/tutor/attachments/${id}` }).catch(() => {});
   }, [pending]);
 
-  return { pending, busy, problem, attach, remove, sent: () => setPending(null) };
+  return { pending, busy, attach, remove, sent: () => setPending(null) };
 }

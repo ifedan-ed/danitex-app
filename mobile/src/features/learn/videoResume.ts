@@ -33,6 +33,7 @@ import type { VideoPlayer } from "expo-video";
 import { api } from "@/api/client";
 import type { Video } from "@/api/learn";
 import { notePlace, placeOf, type Place } from "./videoPlaces";
+import { seekTo } from "./playerControls";
 
 /** One save at most this often while playing. */
 export const SAVE_EVERY_MS = 10_000;
@@ -103,7 +104,7 @@ export function useVideoResume(player: VideoPlayer, v: Video) {
   const seek = useCallback(() => {
     const at = s.current.seekTo;
     s.current.seekTo = 0;
-    if (at > 0) player.currentTime = at;
+    if (at > 0) seekTo(player, at);
   }, [player]);
   useEffect(() => {
     if (s.current.started) s.current.seekTo = s.current.at;

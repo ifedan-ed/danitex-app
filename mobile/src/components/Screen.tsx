@@ -1,7 +1,7 @@
 // A screen's frame: the safe area, a pushed screen's Back and title (or a
 // tab's large title), and a scrolling body that refreshes on a pull. Every
 // screen uses it, so they all start, scroll and refresh the same way.
-import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { Pressable, RefreshControl, ScrollView, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -40,7 +40,16 @@ export function ScreenHead({ title, right, back = true }: { title: string; right
  * follows `refreshing` only from a pull until that refetch ends. */
 export function usePullRefresh(refreshing: boolean | undefined, onRefresh: (() => void) | undefined) {
   const [pulled, setPulled] = useState(false);
-  useEffect(() => { if (!refreshing) setPulled(false); }, [refreshing]);
+  // The pull ends when `refreshing` turns false. That is noticed in the
+  // render that sees the change (React's "adjusting state when a prop
+  // changes"), not in an effect after it, which drew the wheel once more
+  // and then again without it. Only a change counts: a pull made while
+  // `refreshing` is still false stands until its refetch starts and ends.
+  const [was, setWas] = useState(refreshing);
+  if (was !== refreshing) {
+    setWas(refreshing);
+    if (!refreshing) setPulled(false);
+  }
   const pull = useCallback(() => { setPulled(true); onRefresh?.(); }, [onRefresh]);
   return { refreshing: pulled && !!refreshing, onRefresh: pull };
 }
@@ -60,18 +69,20 @@ export function Screen({ title, back = true, right, children, refreshing, onRefr
   // (Delete my account, under its DELETE box) sat behind the keyboard, found
   // recording the App Review video (2026-11-13).
   const own = useRef<ScrollView>(null);
-  const setScroll = useCallback((v: ScrollView | null) => {
-    own.current = v;
-    if (typeof scrollRef === "function") scrollRef(v);
-    else if (scrollRef) (scrollRef as { current: ScrollView | null }).current = v;
-  }, [scrollRef]);
+  // The caller's scrollRef is handed the same scroller, through React's own
+  // way of giving a ref to a parent (set as the screen is committed, cleared
+  // as it goes), rather than by writing into the caller's ref by hand. A
+  // screen that does not scroll has no scroller to give (null). No list of
+  // dependencies: it is handed again after every commit, so a scroller
+  // that comes or goes (scroll switched) is never missed.
+  useImperativeHandle(scrollRef, () => own.current as ScrollView);
   const field = useFieldInView(own, { below: 72 });
   return (
     <SafeAreaView style={st.safe} edges={["top", "left", "right"]} testID={testID}>
       {title ? <ScreenHead title={title} back={back} right={right} /> : null}
       {scroll ? (
         <KeyboardRoom>
-          <HoldScrollView ref={setScroll} contentContainerStyle={[st.body, contentStyle]} keyboardShouldPersistTaps="handled"
+          <HoldScrollView ref={own} contentContainerStyle={[st.body, contentStyle]} keyboardShouldPersistTaps="handled"
             {...field}
             onScroll={(e) => { field.onScroll(e); onScrollY?.(e.nativeEvent.contentOffset.y); }} scrollEventThrottle={16}
             refreshControl={onRefresh ? <RefreshControl refreshing={wheel.refreshing} onRefresh={wheel.onRefresh} tintColor={b.primary} /> : undefined}>

@@ -112,8 +112,9 @@ function Piece({ p, text, images, sizes, trusted, onZoom, marks, start }: {
     case "code":
       return (
         <ScrollView horizontal style={st.code} contentContainerStyle={{ padding: 12 }}>
-          {/* A text view on the iPhone, so part of the code can be chosen. */}
-          <ReadingText style={st.codeText} selectable>{p.s}</ReadingText>
+          {/* A text view on the phones, so part of the code can be chosen;
+              as wide as its longest line, which scrolls sideways (fit). */}
+          <ReadingText style={st.codeText} selectable fit>{p.s}</ReadingText>
         </ScrollView>
       );
     case "picture": {

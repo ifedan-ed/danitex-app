@@ -130,6 +130,8 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   const [strikes, setStrikes] = useState<Strikes>({});
   const [striking, setStriking] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  // Practicals filled in but not yet sent, counted as Finish is pressed (askFinish).
+  const [unsentAtAsk, setUnsentAtAsk] = useState(0);
   const [finishing, setFinishing] = useState(false);
   const [sending, setSending] = useState(false);
   // Whether the phone is online, for a CBT's save state (NetInfo; unknown
@@ -389,7 +391,10 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   // it stands, so that every box filled is marked (the walkthrough of
   // 2026-11-22 was told "1 question is not answered" with every box filled).
   const unsent = () => questions.filter((q) => q.question.practical && !given.has(q.id) && (drafts.current.get(q.id) ?? "") !== "");
-  const notAnswered = unanswered - unsent().length;
+  // The dialog's count uses how many were unsent when Finish was pressed
+  // (unsentAtAsk): the drafts are a ref, read in the handler, never while
+  // drawing, so a draw cannot show a count older than the drafts.
+  const notAnswered = unanswered - unsentAtAsk;
   const finishAll = async () => {
     for (const q of unsent()) await keep(q.id, drafts.current.get(q.id) ?? "", secondsShown());
     await finish();
@@ -398,7 +403,11 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   // a mock only when something is left unanswered.
   // Counted when asked, not when last drawn: typing into a practical does
   // not draw the player again.
-  const askFinish = () => (cbt || unanswered - unsent().length > 0 ? setConfirming(true) : void finishAll());
+  const askFinish = () => {
+    const waitingToSend = unsent().length;
+    if (cbt || unanswered - waitingToSend > 0) { setUnsentAtAsk(waitingToSend); setConfirming(true); }
+    else void finishAll();
+  };
   // A CBT's answers wait on the phone in batches (shouldSend), sent five at
   // a time and at the end: "Saving…" there stood for minutes as if stuck,
   // so what waits is said as it is, kept on the phone.

@@ -57,6 +57,7 @@ import { cueAt, languageName, languageOf, parseVtt, SPEEDS, speedLabel, startLan
 import { duration, linksExpired, qualities, sourceFor, type Quality } from "./video";
 import { plainTitle } from "@/features/shared/plainMath";
 import { useVideoResume } from "./videoResume";
+import { applySpeed, applySubtitles, applyTimeUpdates } from "./playerControls";
 import { loadPlaces } from "./videoPlaces";
 
 /** A video by its id, fetched for fresh links and played. `inline` is the
@@ -114,7 +115,7 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
 
   const [speed, setSpeed] = useState(1);
   // A new quality is a new source; the speed chosen carries over to it.
-  useEffect(() => { player.playbackRate = speed; }, [player, speed, url]);
+  useEffect(() => { applySpeed(player, speed); }, [player, speed, url]);
 
   const tracks = useMemo(() => v.caption_tracks ?? [], [v.caption_tracks]);
   const languages = useMemo(() => tracks.map((c) => c.language), [tracks]);
@@ -134,7 +135,7 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
   useEffect(() => {
     if (!inStream || !streamTracks.length) return;
     onPlayer.current = { url, lang };
-    player.subtitleTrack = subtitleFor(streamTracks, lang);
+    applySubtitles(player, subtitleFor(streamTracks, lang));
   }, [player, inStream, streamTracks, lang, url]);
   useEventListener(player, "subtitleTrackChange", ({ subtitleTrack }) => {
     if (onPlayer.current?.url !== url) return;
@@ -160,12 +161,18 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
     meta: { noPersist: true },
   });
   const cues = useMemo(() => (track ? vtt.data ?? [] : []), [track, vtt.data]);
-  const [line, setLine] = useState("");
   // The player says where it is four times a second only while captions
   // are on; the line is set only when it changes, so the screen is drawn
-  // again only then.
-  useEffect(() => { player.timeUpdateEventInterval = cues.length ? 0.25 : 0; if (!cues.length) setLine(""); }, [player, cues]);
-  useEventListener(player, "timeUpdate", ({ currentTime }) => { setLine(cueAt(cues, currentTime)?.text ?? ""); });
+  // again only then. The line is kept with the cues it came from, so other
+  // cues (captions switched off, another language) show no stale line
+  // until the player next reports: nothing has to clear it.
+  const [said, setSaid] = useState<{ cues: typeof cues; text: string }>({ cues, text: "" });
+  const line = said.cues === cues ? said.text : "";
+  useEffect(() => { applyTimeUpdates(player, cues.length ? 0.25 : 0); }, [player, cues]);
+  useEventListener(player, "timeUpdate", ({ currentTime }) => {
+    const text = cueAt(cues, currentTime)?.text ?? "";
+    setSaid((was) => (was.cues === cues && was.text === text ? was : { cues, text }));
+  });
 
   // Inline the picture is rounded inside the lesson's margins and the title
   // lines up with the text; on the video screen it runs edge to edge.

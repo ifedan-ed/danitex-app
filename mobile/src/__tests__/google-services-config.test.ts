@@ -4,26 +4,26 @@
 // path that a build would then fail on).
 import appConfig from "../../app.config";
 
-const KEY = "GOOGLE_SERVICES_JSON";
-
 function android() {
   return (appConfig({ config: {} } as never).android ?? {}) as { googleServicesFile?: string };
 }
 
 describe("android.googleServicesFile", () => {
-  const saved = process.env[KEY];
+  // Named in full each time: Expo inlines process.env.NAME only when the
+  // name is written out, so app.config.ts reads it that way too.
+  const saved = process.env.GOOGLE_SERVICES_JSON;
   afterEach(() => {
-    if (saved === undefined) delete process.env[KEY];
-    else process.env[KEY] = saved;
+    if (saved === undefined) delete process.env.GOOGLE_SERVICES_JSON;
+    else process.env.GOOGLE_SERVICES_JSON = saved;
   });
 
   it("is the EAS file variable's path when it is set", () => {
-    process.env[KEY] = "/home/expo/workingdir/env/google-services.json";
+    process.env.GOOGLE_SERVICES_JSON = "/home/expo/workingdir/env/google-services.json";
     expect(android().googleServicesFile).toBe("/home/expo/workingdir/env/google-services.json");
   });
 
   it("is left out when the variable is not set", () => {
-    delete process.env[KEY];
+    delete process.env.GOOGLE_SERVICES_JSON;
     expect("googleServicesFile" in android()).toBe(false);
   });
 });

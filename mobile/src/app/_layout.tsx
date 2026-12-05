@@ -155,6 +155,7 @@ function RootNavigator() {
       </Stack.Protected>
       <Stack.Protected guard={E2E}>
         <Stack.Screen name="e2e-signin" />
+        <Stack.Screen name="e2e-richtext" />
       </Stack.Protected>
     </Stack>
   );

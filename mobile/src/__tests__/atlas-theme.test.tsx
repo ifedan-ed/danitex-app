@@ -29,7 +29,13 @@ jest.mock("@/features/labs/atlas/systems", () => {
 // be read back (the real library turns them into native colour numbers).
 jest.mock("react-native-svg", () => {
   const React = require("react");
-  const mk = (name: string) => (p: { children?: unknown }) => React.createElement(name, p, p.children);
+  // Each stand-in carries the name of the mark it stands for, so a failing
+  // render names it (React's display name) rather than "Anonymous".
+  const mk = (name: string) => {
+    const Mark = (p: { children?: unknown }) => React.createElement(name, p, p.children);
+    Mark.displayName = name;
+    return Mark;
+  };
   return { __esModule: true, default: mk("Svg"), Svg: mk("Svg"), G: mk("G"), Path: mk("Path"), Circle: mk("Circle"), Text: (p: { children?: unknown }) => React.createElement(require("react-native").Text, p, p.children), SvgXml: mk("SvgXml") };
 });
 

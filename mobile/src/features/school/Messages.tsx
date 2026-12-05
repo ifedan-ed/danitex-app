@@ -24,6 +24,8 @@ import { whenShort } from "./calendar";
 import { errText } from "./hooks";
 
 type Threads = Answer<"/api/v1/school/messages", "get">;
+/** One message of a thread with a student's school. */
+export type ThreadMessage = NonNullable<Answer<"/api/v1/school/messages/students/{id}", "get">["messages"]>[number];
 
 /** The list as the view sees it (lib/roles.ts): in Parent, the person's
  * children's threads and writing to the form teacher; in the office's or
@@ -117,14 +119,7 @@ export function MessageThread({ studentId, name }: { studentId: number; name: st
         <FlatList ref={list} data={msgs} keyExtractor={(m) => String(m.id)} contentContainerStyle={{ padding: gutter, gap: 8, flexGrow: 1 }}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: false })}
           ListEmptyComponent={q.data ? <Empty icon="chat" title="No messages yet" /> : null}
-          renderItem={({ item: m }) => (
-            <View style={[st.bubble, m.mine ? [st.mine, { backgroundColor: b.primary }] : st.theirs]}>
-              {!m.mine ? <Text style={st.sender}>{m.sender}</Text> : null}
-              {/* Markdown, as on the website; on their own bubble links take its text colour. */}
-              <MathText text={m.body} style={m.mine ? [st.body, { color: b.onPrimary }] : st.body} linkColour={m.mine ? b.onPrimary : undefined} gap={6} selectable />
-              <Text style={[st.time, m.mine && { color: b.onPrimary, opacity: 0.8 }]}>{whenShort(m.sent_at)}</Text>
-            </View>
-          )} />
+          renderItem={({ item: m }) => <MessageBubble m={m} />} />
         <View style={[st.compose, { paddingBottom: composeBottom }]}>
           <TextInput value={text} onChangeText={setText} placeholder="Write a message" placeholderTextColor={colors.subtle} multiline style={st.input} accessibilityLabel="Message" />
           <Pressable onPress={() => send.mutate()} disabled={!text.trim() || send.isPending} style={[st.send, { backgroundColor: b.primary }, (!text.trim() || send.isPending) && { opacity: 0.5 }]}
@@ -132,6 +127,22 @@ export function MessageThread({ studentId, name }: { studentId: number; name: st
         </View>
       </KeyboardRoom>
     </Screen>
+  );
+}
+
+/** One message of a thread. Exported for the test builds' text screen
+ * (app/e2e-richtext.tsx), whose walkthrough checks that a bubble, which
+ * takes its words' width, shows them. */
+export function MessageBubble({ m }: { m: ThreadMessage }) {
+  const st = useSt();
+  const b = useBrand();
+  return (
+    <View style={[st.bubble, m.mine ? [st.mine, { backgroundColor: b.primary }] : st.theirs]}>
+      {!m.mine ? <Text style={st.sender}>{m.sender}</Text> : null}
+      {/* Markdown, as on the website; on their own bubble links take its text colour. */}
+      <MathText text={m.body} style={m.mine ? [st.body, { color: b.onPrimary }] : st.body} linkColour={m.mine ? b.onPrimary : undefined} gap={6} selectable fit />
+      <Text style={[st.time, m.mine && { color: b.onPrimary, opacity: 0.8 }]}>{whenShort(m.sent_at)}</Text>
+    </View>
   );
 }
 

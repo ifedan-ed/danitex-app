@@ -53,9 +53,13 @@ test("a school message is drawn as Markdown", async () => {
       <QueryClientProvider client={qc}><ToastHost><MessageThread studentId={11} name="Pupil" /></ToastHost></QueryClientProvider>
     </SafeAreaProvider>,
   );
-  const ada = await screen.findByText("Ada", {}, slow); // the bold word in the message
-  expect(ada).toHaveStyle({ fontWeight: "700" });
+  // Message text is reading text: each paragraph one native text view
+  // (jest.setup.js's stand-in), its bold word and link runs of it.
+  const item = await screen.findByText("Ada is unwell", {}, slow);
+  type Run = { text: string; weight: number; underline: boolean };
+  expect((item.props.paragraph.runs as Run[]).find((r) => r.text === "Ada")).toMatchObject({ weight: 700 });
   expect(screen.getAllByText("•")).toHaveLength(2);
   expect(screen.queryByText(/\*\*/)).toBeNull();
-  expect(screen.getByText("the policy")).toHaveStyle({ textDecorationLine: "underline" });
+  const policy = screen.getByText("Thank you, see the policy.");
+  expect((policy.props.paragraph.runs as Run[]).find((r) => r.text === "the policy")).toMatchObject({ underline: true });
 });

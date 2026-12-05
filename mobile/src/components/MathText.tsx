@@ -18,8 +18,8 @@
 // redraws two paragraphs, not the chapter.
 //
 // With `selectable` (reading text: a lesson, a question being practised, an
-// explanation, a tutor answer, a message or notice) each paragraph's words
-// may be selected in part with the phone's own long press
+// explanation, a tutor answer, a message or notice) each paragraph may be
+// selected in part with the phone's own long press, formulas and all
 // (components/ReadingText.tsx). Labels and option rows leave it off; a
 // chapter with marks keeps its own selection for highlights; an exam being
 // sat (NoTextSelection) turns it off whatever is asked.
@@ -57,13 +57,16 @@ type Props = {
   linkColour?: string;
   /** Reading text: its paragraphs may be selected in part. Not with marks. */
   selectable?: boolean;
+  /** In a box that shrinks to its words (a chat bubble): the reading text's
+   * paragraphs take their words' width (ReadingText's `fit`). */
+  fit?: boolean;
 };
 
 /** One block's share of the marks: its parts' places in the text the
  * stretches count in, and the stretches that touch it. */
 type BlockMarks = Omit<Marks, "base" | "stretches"> & { at: readonly number[]; stretches: readonly Stretch[] };
 
-function MathTextInner({ text, style, gap = 8, containerStyle, testID, marks, breaks, pictures, linkColour, selectable }: Props) {
+function MathTextInner({ text, style, gap = 8, containerStyle, testID, marks, breaks, pictures, linkColour, selectable, fit }: Props) {
   const st = useSt();
   const sel = useSelectable(selectable);
   // A new `flat` when the scheme changes, so every block below is drawn again.
@@ -91,9 +94,9 @@ function MathTextInner({ text, style, gap = 8, containerStyle, testID, marks, br
     // always has. They keep the container's padding and margins too:
     // dropped here, an event's description ran to the screen's very edges.
     if (isPlain(tidy)) return containerStyle
-      ? <View style={containerStyle} testID={testID}><ReadingText style={flat} selectable={sel}>{tidy}</ReadingText></View>
-      : <ReadingText style={flat} testID={testID} selectable={sel}>{tidy}</ReadingText>;
-    return <Markdown text={tidy} style={words} gap={gap} breaks={breaks} pictures={pictures} linkColour={linkColour} containerStyle={box} testID={testID} selectable={sel} />;
+      ? <View style={containerStyle} testID={testID}><ReadingText style={flat} selectable={sel} fit={fit}>{tidy}</ReadingText></View>
+      : <ReadingText style={flat} testID={testID} selectable={sel} fit={fit}>{tidy}</ReadingText>;
+    return <Markdown text={tidy} style={words} gap={gap} breaks={breaks} pictures={pictures} linkColour={linkColour} containerStyle={box} testID={testID} selectable={sel} fit={fit} />;
   }
   if (!blocks) return null;
   return (

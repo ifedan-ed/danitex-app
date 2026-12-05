@@ -20,10 +20,13 @@
 //
 // Selection (`selectable`, components/ReadingText.tsx): a paragraph, a
 // heading, a list item's words and a code block are each one block a
-// learner may select part of. A paragraph with maths in it is a row of
-// words and drawn formulas (Flow) and stays as it is, as do tables,
-// pictures and display maths. Under an exam being sat (NoTextSelection)
-// nothing is selectable, code included.
+// learner may select part of. On the phones a paragraph with maths in it
+// is one block too, its formulas drawn in its lines by the native text
+// view (Selectable): selected across them, copied with each formula as
+// text, read by VoiceOver and TalkBack. Tables, pictures and display maths
+// stay as they are. Text that is not reading text (a label, an option row)
+// and the web build keep the row of words and drawn formulas (Flow). Under
+// an exam being sat (NoTextSelection) nothing is selectable, code included.
 //
 // Fast on long text: the text is parsed once per change, and each top-level
 // block is drawn again only when its own source changes, so a streamed
@@ -36,11 +39,14 @@ import { Image } from "expo-image";
 import { currentOrigin, headersFor, urlOf } from "@/api/client";
 import { DisplayFormula, Formula } from "@/components/Formula";
 import { Icon } from "@/components/Icon";
-import { ReadingText, useSelectable } from "@/components/ReadingText";
+import { NATIVE_TEXT, ReadingParagraph, ReadingText, runStyle, useSelectable } from "@/components/ReadingText";
 import { useBrand, type Brand } from "@/lib/brand";
 import { openLink } from "@/lib/links";
+import { formulaRun } from "@/lib/math/formulaRun";
 import { parseMarkdown, runsText, type Align, type MdBlock, type MdInline } from "@/lib/math/markdown";
 import { makeStyles, useColors, type Palette } from "@/lib/theme";
+
+import type { RichRun } from "../../modules/rich-text";
 
 /** Which picture addresses are fetched: the address to fetch, or null to
  * show the picture's description instead. */
@@ -74,6 +80,9 @@ type Props = {
   /** Reading text: each block of words may be selected in part (lesson,
    * explanation, tutor answer, message). Off for labels and option rows. */
   selectable?: boolean;
+  /** In a box that shrinks to its words (a chat bubble): each block of
+   * reading text takes its words' width (ReadingText's `fit`). */
+  fit?: boolean;
 };
 
 /** What every block of one text is drawn with; one object while the text's
@@ -81,16 +90,17 @@ type Props = {
  * block is drawn again when the phone turns dark or light). */
 type Ctx = { style: TextStyle; size: number; colour: string; gap: number; brand: Brand; link: string; pictures: PictureRule; c: Palette; st: Styles;
   /** The words' `selectable` (useSelectable): true, false under an exam, else unset. */
-  sel: boolean | undefined };
+  sel: boolean | undefined;
+  fit: boolean };
 
-export function Markdown({ text, style, gap = 8, breaks = true, pictures = ownPictures, linkColour, containerStyle, testID, selectable }: Props) {
+export function Markdown({ text, style, gap = 8, breaks = true, pictures = ownPictures, linkColour, containerStyle, testID, selectable, fit = false }: Props) {
   const brand = useBrand();
   const sel = useSelectable(selectable);
   const c = useColors();
   const st = useSt();
   const tops = useMemo(() => parseMarkdown(text, { breaks }), [text, breaks]);
   const ctx = useMemo<Ctx>(() => ({ style, size: style.fontSize ?? 16, colour: String(style.color ?? c.text), gap, brand,
-    link: linkColour ?? brand.primary, pictures, c, st, sel }), [style, gap, brand, linkColour, pictures, c, st, sel]);
+    link: linkColour ?? brand.primary, pictures, c, st, sel, fit }), [style, gap, brand, linkColour, pictures, c, st, sel, fit]);
   return (
     <View style={[{ gap }, containerStyle]} testID={testID}>
       {tops.map((t, i) => <Top key={i} src={t.src} block={t.block} ctx={ctx} />)}
@@ -114,7 +124,10 @@ function BlockView({ b, ctx, depth }: { b: MdBlock; ctx: Ctx; depth: number }): 
       const fontSize = ctx.size * HEADING_SCALE[Math.min(5, Math.max(0, b.level - 1))];
       const h: TextStyle = { ...ctx.style, fontSize, lineHeight: Math.round(fontSize * 1.3), fontWeight: "800",
         ...(b.level >= 6 ? { color: ctx.c.muted } : {}) };
-      return <View accessibilityRole="header"><Inlines parts={b.parts} style={h} ctx={ctx} /></View>;
+      // The heading role on the words themselves (Inlines' `header`): on a
+      // phone they are a native text view, which VoiceOver reads as its own
+      // element, so a role on a View round it was never heard.
+      return <Inlines parts={b.parts} style={h} ctx={ctx} header />;
     }
     case "list":
       return (
@@ -150,7 +163,7 @@ function BlockView({ b, ctx, depth }: { b: MdBlock; ctx: Ctx; depth: number }): 
         <ScrollView horizontal style={ctx.st.codeBlock} contentContainerStyle={{ padding: 10 }}>
           {/* Code was always selectable (copied into the computer labs);
               never under an exam. */}
-          <ReadingText style={[ctx.st.codeText, { fontSize: Math.round(ctx.size * 0.85) }]} selectable={ctx.sel !== false}>{b.s}</ReadingText>
+          <ReadingText style={[ctx.st.codeText, { fontSize: Math.round(ctx.size * 0.85) }]} selectable={ctx.sel !== false} fit>{b.s}</ReadingText>
         </ScrollView>
       );
     case "rule":
@@ -190,17 +203,24 @@ function tapProps(p: MdInline) {
 
 /** A paragraph's runs: one <Text> when it is only words, otherwise lines of
  * words and formulas with display maths and pictures between them. */
-function Inlines({ parts, style, ctx }: { parts: MdInline[]; style: TextStyle; ctx: Ctx }) {
+function Inlines({ parts, style, ctx, header = false }: { parts: MdInline[]; style: TextStyle; ctx: Ctx; header?: boolean }) {
+  // A heading's role: on the block of words (ReadingText: React Native's
+  // Text, or the native text view's own trait), or on the column of rows
+  // when its words are cut into rows round display maths or a picture.
+  const role = header ? ("header" as const) : undefined;
   if (!parts.some((p) => p.t === "math" || p.t === "display" || p.t === "image")) {
     // One block of words: selectable when the text is (ReadingText), its
     // runs nested in it so they select and wrap with the words.
     return (
-      <ReadingText style={style} selectable={ctx.sel}>
+      <ReadingText style={style} selectable={ctx.sel} fit={ctx.fit} accessibilityRole={role}>
         {parts.map((p, i) => (p.t === "break" ? "\n"
           : <ReadingText key={i} style={pieceStyle(p, ctx)} {...tapProps(p)}>{p.t === "text" || p.t === "code" ? p.s : ""}</ReadingText>))}
       </ReadingText>
     );
   }
+  // Reading text on a phone: the words and formulas between display maths
+  // and pictures are one selectable paragraph each, line breaks and all.
+  if (NATIVE_TEXT && ctx.sel !== undefined) return <SelectableInlines parts={parts} style={style} ctx={ctx} header={header} />;
   // Cut into lines at each break, with display maths and pictures as lines
   // of their own.
   const rows: ({ k: "line"; parts: MdInline[] } | { k: "display"; tex: string } | { k: "image"; src: string; alt: string })[] = [];
@@ -214,12 +234,57 @@ function Inlines({ parts, style, ctx }: { parts: MdInline[]; style: TextStyle; c
   }
   end();
   return (
-    <View style={{ gap: 2 }}>
+    <View style={{ gap: 2 }} accessibilityRole={role}>
       {rows.map((r, i) => r.k === "display" ? <DisplayMaths key={i} tex={r.tex} ctx={ctx} size={style.fontSize} />
         : r.k === "image" ? <Picture key={i} src={r.src} alt={r.alt} ctx={ctx} />
           : <Flow key={i} parts={r.parts} style={style} ctx={ctx} />)}
     </View>
   );
+}
+
+/** A paragraph's runs for the native text view: words in their styles,
+ * links by their address, formulas as pictures (lib/math/formulaRun.ts),
+ * line breaks as line breaks. Display maths and pictures are not runs: the
+ * caller draws them between paragraphs. */
+export function mdRuns(parts: readonly MdInline[], style: TextStyle, ctx: Pick<Ctx, "size" | "link" | "st">): RichRun[] {
+  const size = style.fontSize ?? ctx.size;
+  const out: RichRun[] = [];
+  for (const p of parts) {
+    if (p.t === "math") out.push(formulaRun(p.tex, size, ctx.st.code));
+    else if (p.t === "break") out.push({ text: "\n" });
+    else if ((p.t === "text" || p.t === "code") && p.s) {
+      out.push({ text: p.s, ...runStyle(pieceStyle(p, ctx as Ctx)), ...(p.href ? { link: p.href } : {}) });
+    }
+  }
+  return out;
+}
+
+/** A paragraph with formulas as selectable paragraphs (ReadingParagraph),
+ * cut only where display maths or a picture stands on a line of its own. */
+function SelectableInlines({ parts, style, ctx, header }: { parts: MdInline[]; style: TextStyle; ctx: Ctx; header: boolean }) {
+  const rows = useMemo(() => {
+    const out: ({ k: "text"; runs: RichRun[] } | { k: "display"; tex: string } | { k: "image"; src: string; alt: string })[] = [];
+    let line: MdInline[] = [];
+    const end = () => {
+      // A break where display maths or a picture follows is that row's own.
+      while (line.length && line[line.length - 1].t === "break") line.pop();
+      while (line.length && line[0].t === "break") line.shift();
+      if (line.length) out.push({ k: "text", runs: mdRuns(line, style, ctx) });
+      line = [];
+    };
+    for (const p of parts) {
+      if (p.t === "display") { end(); out.push({ k: "display", tex: p.tex }); }
+      else if (p.t === "image") { end(); out.push({ k: "image", src: p.src, alt: p.alt }); }
+      else line.push(p);
+    }
+    end();
+    return out;
+  }, [parts, style, ctx]);
+  const rowsOnly = rows.length === 1 && rows[0].k === "text";
+  const drawn = rows.map((r, i) => r.k === "display" ? <DisplayMaths key={i} tex={r.tex} ctx={ctx} size={style.fontSize} />
+    : r.k === "image" ? <Picture key={i} src={r.src} alt={r.alt} ctx={ctx} />
+      : <ReadingParagraph key={i} runs={r.runs} style={style} selectable={ctx.sel === true} header={header} onLink={openLink} fit={ctx.fit} />);
+  return rowsOnly ? drawn[0] : <View style={{ gap: 2 }}>{drawn}</View>;
 }
 
 /** One line of words and formulas, wrapping between words. */

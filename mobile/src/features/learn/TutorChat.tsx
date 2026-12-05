@@ -86,8 +86,7 @@ export function TutorChat({ id, start, onStarted, about, header, bottom, inline 
     making.current ??= start().then((c) => { made.current = c; return c; }).finally(() => { making.current = null; });
     return making.current;
   }, [id, start]);
-  const picture = useTutorPicture(conversation, site.data?.limits?.tutor_max_upload_bytes ?? 0);
-  useEffect(() => { if (picture.problem) say(picture.problem); }, [picture.problem, say]);
+  const picture = useTutorPicture(conversation, site.data?.limits?.tutor_max_upload_bytes ?? 0, say);
   // Camera or library: the iPhone's own action sheet, Android's dialog.
   const choosePicture = () => {
     const options = ["Take a photo", "Choose from photos", "Cancel"];
@@ -309,7 +308,10 @@ function isRetryOf(m: TutorMessage, question: string): boolean {
   return m.role === "user" && m.content === question;
 }
 
-function Bubble({ m }: { m: TutorMessage }) {
+/** One message of the tutor chat. Exported for the test builds' text
+ * screen (app/e2e-richtext.tsx), whose walkthrough checks that a bubble,
+ * which takes its words' width, shows them. */
+export function Bubble({ m }: { m: TutorMessage }) {
   const b = useBrand();
   const st = useSt();
   const mine = m.role === "user";
@@ -321,7 +323,7 @@ function Bubble({ m }: { m: TutorMessage }) {
           Both are selectable in part (a long press); a tutor answer also
           has Copy for the whole of it, in words, with the worked maths and
           practice question drawn under it. */}
-      <MathText text={m.content} style={mine ? [st.msg, { color: b.onPrimary }] : st.msg} linkColour={mine ? b.onPrimary : undefined} selectable />
+      <MathText text={m.content} style={mine ? [st.msg, { color: b.onPrimary }] : st.msg} linkColour={mine ? b.onPrimary : undefined} selectable fit />
       {parts.map((p, i) => <TutorPartView key={i} part={p} />)}
       {!mine && (m.content.trim() || hasCopyableParts(parts)) ? <CopyAnswer text={m.content} parts={parts} /> : null}
     </View>

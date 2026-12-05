@@ -17,7 +17,7 @@
 // sends what waits and asks the server for the attempt again, since a
 // phone's clock may have stood still while it slept and the server may have
 // closed the attempt meanwhile.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { HoldScrollView } from "@/components/ScrollHold";
 import { MathText } from "@/components/MathText";
@@ -252,6 +252,9 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   // A failed ask is simply missed until the next: a weak connection loses
   // nothing, the messages wait on the server.
   const wasPaused = useRef(paused !== null);
+  // Moving on to the next section's paper (nextPaper, set further down):
+  // declared here because check, just below, calls it.
+  const nextPaper = useRef<(from?: number, endBreak?: boolean) => Promise<void>>(async () => undefined);
   const check = useCallback(async (): Promise<number | undefined> => {
     try {
       const live = (await exams.live(examId, deviceKey, after.current)) as ExamLive;
@@ -389,8 +392,11 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   // (from), or as its time ends. Put in the paper's place, so SitExam opens
   // the player again on it (keyed by section).
   // On a break, endBreak starts the next section sooner.
-  const nextPaper = useRef<(from?: number, endBreak?: boolean) => Promise<void>>(async () => undefined);
-  nextPaper.current = async (from?: number, endBreak?: boolean) => {
+  // The ref holds this render's version (it reads moving, save and the
+  // rest as they are now) and is brought up to date once the render is
+  // committed, before any effect or tap can call it; set during the render
+  // itself, a render React threw away would have left its version behind.
+  useLayoutEffect(() => { nextPaper.current = async (from?: number, endBreak?: boolean) => {
     if (moving || submitted.current) return;
     setMoving(true);
     typed.current?.();
@@ -405,7 +411,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
     } finally {
       setMoving(false);
     }
-  };
+  }; });
   useEffect(() => {
     if (timed && sectionLeft === 0 && left > 0 && !paused && !lastSection) void nextPaper.current();
   }, [timed, sectionLeft, left, paused, lastSection]);
