@@ -251,7 +251,7 @@ export function plainMessage(e: unknown, fallback: string = PLAIN.server): strin
   return e instanceof ApiError && e.message ? e.message : fallback;
 }
 
-type Sent = { method: string; path: string; body?: unknown; form?: FormData; headers?: Record<string, string>; public?: boolean };
+type Sent = { method: string; path: string; body?: unknown; form?: FormData; headers?: Record<string, string>; public?: boolean; signal?: AbortSignal; keepalive?: boolean };
 
 /** One request: the token, a renewal first when it is nearly out, a single
  * retry after a refresh on a 401, and problem+json turned into ApiError. */
@@ -278,7 +278,8 @@ export async function request<T>(sent: Sent, retried = false): Promise<T> {
   }
   let res: Response;
   try {
-    res = await fetch(`${origin}${sent.path}`, { method: sent.method, headers, body });
+    res = await fetch(`${origin}${sent.path}`, { method: sent.method, headers, body, signal: sent.signal,
+      ...(Platform.OS === "web" && sent.keepalive ? { keepalive: true } : {}) });
   } catch (e) {
     throw sendFailure(e, { method: sent.method, path: sent.path, file: !!sent.form });
   }
@@ -328,23 +329,23 @@ export async function request<T>(sent: Sent, retried = false): Promise<T> {
 
 export const api = {
   get<P extends PathsWith<"get">>(path: P, ...[args]: Rest<P, "get">): Promise<Answer<P, "get">> {
-    return request({ method: "GET", path: fillPath(path, args?.params as never) + queryString(args?.query as never), headers: args?.headers, public: args?.public });
+    return request({ method: "GET", path: fillPath(path, args?.params as never) + queryString(args?.query as never), headers: args?.headers, public: args?.public, signal: args?.signal });
   },
   post<P extends PathsWith<"post">>(path: P, body: BodyOf<P, "post"> | undefined, ...[args]: Rest<P, "post">): Promise<Answer<P, "post">> {
-    return request({ method: "POST", path: fillPath(path, args?.params as never) + queryString(args?.query as never), body: body ?? {}, headers: args?.headers, public: args?.public });
+    return request({ method: "POST", path: fillPath(path, args?.params as never) + queryString(args?.query as never), body: body ?? {}, headers: args?.headers, public: args?.public, signal: args?.signal, keepalive: args?.keepalive });
   },
   put<P extends PathsWith<"put">>(path: P, body: BodyOf<P, "put">, ...[args]: Rest<P, "put">): Promise<Answer<P, "put">> {
-    return request({ method: "PUT", path: fillPath(path, args?.params as never) + queryString(args?.query as never), body, headers: args?.headers, public: args?.public });
+    return request({ method: "PUT", path: fillPath(path, args?.params as never) + queryString(args?.query as never), body, headers: args?.headers, public: args?.public, signal: args?.signal });
   },
   patch<P extends PathsWith<"patch">>(path: P, body: BodyOf<P, "patch">, ...[args]: Rest<P, "patch">): Promise<Answer<P, "patch">> {
-    return request({ method: "PATCH", path: fillPath(path, args?.params as never) + queryString(args?.query as never), body, headers: args?.headers, public: args?.public });
+    return request({ method: "PATCH", path: fillPath(path, args?.params as never) + queryString(args?.query as never), body, headers: args?.headers, public: args?.public, signal: args?.signal });
   },
   del<P extends PathsWith<"delete">>(path: P, ...[args]: Rest<P, "delete">): Promise<Answer<P, "delete">> {
-    return request({ method: "DELETE", path: fillPath(path, args?.params as never) + queryString(args?.query as never), headers: args?.headers, public: args?.public });
+    return request({ method: "DELETE", path: fillPath(path, args?.params as never) + queryString(args?.query as never), headers: args?.headers, public: args?.public, signal: args?.signal });
   },
   /** A multipart upload (a proof of payment, an assignment's file). */
   upload<P extends PathsWith<"post">>(path: P, form: FormData, ...[args]: Rest<P, "post">): Promise<Answer<P, "post">> {
-    return request({ method: "POST", path: fillPath(path, args?.params as never) + queryString(args?.query as never), form, headers: args?.headers, public: args?.public });
+    return request({ method: "POST", path: fillPath(path, args?.params as never) + queryString(args?.query as never), form, headers: args?.headers, public: args?.public, signal: args?.signal });
   },
 };
 

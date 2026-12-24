@@ -5,7 +5,7 @@
 // result says what the drawing earned, as practice marked by the AI.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 
 import { configure } from "@/api/client";
 import TheoryQuestion from "@/app/(app)/prep/theory/[subject]";
@@ -48,23 +48,21 @@ beforeEach(() => {
 const screenAndDraw = async () => {
   await render(<SafeAreaProvider initialMetrics={metrics}><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><TheoryQuestion /></QueryClientProvider></SafeAreaProvider>);
   await screen.findByText("Draw and label a plant cell.", {}, slow);
-  await act(async () => { fireEvent.press(screen.getByTestId("theory-drawing-add")); });
-  await act(async () => { fireEvent(screen.getByTestId("draw-area"), "layout", { nativeEvent: { layout: { width: 400, height: 600 } } }); });
+  await fireEvent.press(screen.getByTestId("theory-drawing-add"));
+  await fireEvent(screen.getByTestId("draw-area"), "layout", { nativeEvent: { layout: { width: 400, height: 600 } } });
   const surface = screen.getByTestId("draw-surface");
   const ev = (x: number, y: number) => ({ nativeEvent: { locationX: x, locationY: y, touches: [{}] } });
-  await act(async () => {
-    fireEvent(surface, "responderGrant", ev(10, 10));
-    fireEvent(surface, "responderMove", ev(90, 70));
-    fireEvent(surface, "responderRelease", ev(90, 70));
-  });
-  await act(async () => { fireEvent.press(screen.getByTestId("draw-done")); });
+  await fireEvent(surface, "responderGrant", ev(10, 10));
+  await fireEvent(surface, "responderMove", ev(90, 70));
+  await fireEvent(surface, "responderRelease", ev(90, 70));
+  await fireEvent.press(screen.getByTestId("draw-done"));
   expect(screen.getByTestId("theory-drawing-0")).toBeTruthy();
 };
 
 test("a drawing stays on the phone and is shown beside the model answer", async () => {
   await screenAndDraw();
-  await act(async () => { fireEvent.changeText(screen.getByTestId("theory-answer"), "A plant cell has a cell wall."); });
-  await act(async () => { fireEvent.press(screen.getByTestId("theory-mark")); });
+  await fireEvent.changeText(screen.getByTestId("theory-answer"), "A plant cell has a cell wall.");
+  await fireEvent.press(screen.getByTestId("theory-mark"));
   expect(await screen.findByTestId("theory-your-drawings", {}, slow)).toBeTruthy();
   expect(screen.getByText("Drawings are not marked here.")).toBeTruthy();
   // Only the words went to the marker; nothing about a drawing.
@@ -77,7 +75,7 @@ test("a drawing is marked with the answer when the question asks for one", async
   drawingMarked = true;
   await screenAndDraw();
   // The drawing alone is enough to be marked.
-  await act(async () => { fireEvent.press(screen.getByTestId("theory-mark")); });
+  await fireEvent.press(screen.getByTestId("theory-mark"));
   expect(await screen.findByText("You made 2 of 2 points", {}, slow)).toBeTruthy();
   expect(screen.getByText("In your drawing")).toBeTruthy();
   expect(screen.getByTestId("theory-ai-note")).toBeTruthy();

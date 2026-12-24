@@ -1,21 +1,14 @@
 // The forums in the app against the website's (the 2026-11-15 parity
 // check), part one: the thread counts' words, a board only the team posts
 // on, and a banned or new account starting a thread. Parts two and three:
-// forum-parity-posts and forum-parity-groups (one screen family per file,
-// so one family's leftover act() scopes never starve the next).
+// forum-parity-posts and forum-parity-groups, one screen family per file.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { configure } from "@/api/client";
 import Board from "@/app/(app)/forums/board/[slug]";
-import GroupScreen from "@/app/(app)/forums/group/[id]";
-import Groups from "@/app/(app)/forums/groups";
-import Forums from "@/app/(app)/forums/index";
 import NewThread from "@/app/(app)/forums/new";
-import ForumSearch from "@/app/(app)/forums/search";
-import Thread from "@/app/(app)/forums/thread/[id]";
-import { ForumComposer } from "@/features/learn/ForumComposer";
 import { pagesOf, threadCount } from "@/features/learn/ForumThreads";
 
 const mockPush = jest.fn();
@@ -94,7 +87,7 @@ test("someone banned gets no form; a new account sees the note on posting", asyn
   const banned = await show(<NewThread />);
   await screen.findByText("You cannot post for now. Spam links", {}, slow);
   expect(screen.queryByTestId("new-body")).toBeNull();
-  banned.unmount();
+  await banned.unmount();
   routes["/forums/me"] = me({ limits: { post_max_chars: 100, images_on: false, gif_search: false, image_max_upload_bytes: 0, new_account: true, max_links: 0 } });
   await show(<NewThread />);
   await screen.findByText("New accounts post a little slower for the first few days and cannot add links yet. It keeps spam out.", {}, slow);

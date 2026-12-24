@@ -39,6 +39,38 @@ export function withWaiting(given: ReadonlyMap<number, Given>, waiting: readonly
   return out;
 }
 
+/** Answers the server refused for good (outbox.ts's flush, `rejected`) are
+ * no longer shown as given, unless a newer answer to the question waits:
+ * the question can be answered again while the session is open. */
+export function withoutRefused(given: ReadonlyMap<number, Given>, refused: readonly { answer: { question_id: number; answer: string } }[]): Map<number, Given> {
+  const out = new Map(given);
+  for (const { answer: a } of refused) {
+    const g = out.get(a.question_id);
+    if (g?.waiting && g.answer === a.answer) out.delete(a.question_id);
+  }
+  return out;
+}
+
+/** What the learner is told about refused answers: each question by its
+ * number on the screen, with the server's reason ("Question 812: an answer
+ * here is at most 2000 characters" names the bank's id, not the screen's). */
+export function refusedNote(refused: readonly { answer: { question_id: number }; error: unknown }[], ids: readonly number[]): string {
+  const seen = new Set<number>();
+  const parts: string[] = [];
+  for (const { answer, error } of refused) {
+    if (seen.has(answer.question_id)) continue;
+    seen.add(answer.question_id);
+    const n = ids.indexOf(answer.question_id) + 1;
+    const message = error instanceof Error ? error.message : "";
+    const why = message.replace(/^Question \d+:?\s*/, "").trim();
+    parts.push(`${n > 0 ? `question ${n}` : "a question"}${why ? ` (${why})` : ""}`);
+  }
+  if (!parts.length) return "";
+  const shown = parts.slice(0, 3).join("; ");
+  const more = parts.length > 3 ? `; and ${parts.length - 3} more` : "";
+  return `The server did not accept your answer to ${shown}${more}. The rest were saved.`;
+}
+
 export function firstUnanswered(ids: readonly number[], given: ReadonlyMap<number, Given>): number {
   const i = ids.findIndex((id) => !given.has(id));
   return i === -1 ? Math.max(0, ids.length - 1) : i;

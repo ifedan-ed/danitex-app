@@ -40,6 +40,7 @@ import { examKeys, exams } from "./api";
 import { ExamQuestion } from "./ExamQuestion";
 import { loadFlags, saveFlags } from "./flags";
 import { addNotices, liveAction, pauseText, pollDelayMs, type AttemptPause, type ExamLive, type ExamNotice } from "./live";
+import { examSaveQueue } from "../../../../web/src/exams/delivery";
 import { answerStore, flushAnswers } from "./outbox";
 import { drawingStore, flushDrawings } from "./drawingOutbox";
 import { applyChange, type LocalDrawing } from "@/features/drawing/local";
@@ -72,10 +73,21 @@ const OFFLINE = "You're offline. Your answers are kept on this phone and will be
  * cheating, so the whole player is under NoTextSelection
  * (components/ReadingText.tsx), whatever any part of it asks for. */
 export function ExamPlayer(props: { paper: ExamPaper; deviceKey: string }) {
-  return <NoTextSelection><Paper {...props} /></NoTextSelection>;
+  // The message queue belongs to the attempt. A section or break needs
+  // its own questions and clock, but must keep only the unread messages.
+  const inbox = useAttemptNotices();
+  const clock = props.paper.section_clock;
+  const part = `${clock?.index ?? "all"}${clock?.break ? "-break" : ""}`;
+  return <NoTextSelection><Paper key={part} {...props} inbox={inbox} /></NoTextSelection>;
 }
 
-function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
+function useAttemptNotices() {
+  const [notices, setNotices] = useState<ExamNotice[]>([]);
+  const after = useRef(0);
+  return { notices, setNotices, after };
+}
+
+function Paper({ paper, deviceKey, inbox }: { paper: ExamPaper; deviceKey: string; inbox: ReturnType<typeof useAttemptNotices> }) {
   const qc = useQueryClient();
   const store = answerStore();
   const drawingsWaiting = drawingStore();
@@ -97,7 +109,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   // In sections, the section's own calculator (none in the SAT's Reading
   // and Writing, graphing in its Math).
   const [calcFor, setCalcFor] = useState<string>(paper.calculator);
-  const calcModes = useMemo(() => modesFor(calcFor as typeof paper.calculator), [calcFor]);
+  const calcModes = useMemo(() => modesFor(calcFor), [calcFor]);
   const [calc, setCalc] = useState<CalcState>(() => calcState0(calcModes));
   const [calcOpen, setCalcOpen] = useState(false);
   // The open calculator's height: the paper's scroll is padded by it.
@@ -113,7 +125,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   // closes (nothing more is taken) until the connection is back, when what
   // the phone holds is sent and the attempt handed in (docs/exams.md,
   // "Time up offline"). The server's grace decides what it still takes.
-  const [timeUpOffline, setTimeUpOffline] = useState(false);
+  const [retryHandIn, setRetryHandIn] = useState(false);
   const [grid, setGrid] = useState(false);
   const [clock, setClock] = useState<ClockAnchor>(() => anchor(paper.seconds_left, performance.now()));
   const [left, setLeft] = useState(paper.seconds_left);
@@ -128,6 +140,19 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   const [moving, setMoving] = useState(false);
   const [askMove, setAskMove] = useState(false);
   const submitted = useRef(false);
+  const expired = useRef(false);
+  // A move is a conflict, just as a closed paper is. Only a move
+  // leaves the exam in progress elsewhere. Reopen through SitExam so
+  // the old questions and clock are gone while the API checks again.
+  const moved = useRef(false);
+  const checkDevice = useCallback((err: unknown, deviceOnly = false) => {
+    if (!(err instanceof ApiError && err.status === 409 && (deviceOnly || err.reason === "exam_on_another_device"))) return false;
+    if (!moved.current) {
+      moved.current = true;
+      void qc.resetQueries({ queryKey: examKeys.paper(examId), exact: true });
+    }
+    return true;
+  }, [examId, qc]);
   // Hands on the words still in a typed answer's box (ExamQuestion).
   const typed = useRef<(() => void) | null>(null);
   const scroll = useRef<ScrollView>(null);
@@ -136,11 +161,12 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   // One save at a time: the autosave timer, a tap, the connection coming
   // back and submitting can all ask at once, and two flushes side by side
   // would send the same answers twice.
-  const saving = useRef<Promise<boolean>>(Promise.resolve(true));
+  const saveInTurn = useMemo(() => examSaveQueue(), []);
   // The invigilator's pause and messages (live.ts).
   const [paused, setPaused] = useState<AttemptPause | null>((paper.paused as AttemptPause | null) ?? null);
-  const [notices, setNotices] = useState<ExamNotice[]>([]);
-  const after = useRef(0);
+  // A poll can restore time or report a pause while a failed save returns.
+  const timeUpOffline = !paused && left === 0 && retryHandIn;
+  const { notices, setNotices, after } = inbox;
 
   useEffect(() => {
     const tick = () => {
@@ -189,17 +215,16 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
       const left = (await store.list(attemptId)).length + (await drawingsWaiting.list(attemptId)).length;
       setWaiting(left);
       const err = r.error ?? d.error;
+      if (checkDevice(err)) return false;
       // Kept but some answers refused alone: said by question, never "All saved".
       setNote(!err ? refusedNote(refused, questions, paper.sections ?? []) : err instanceof ApiError && err.status !== 0 ? err.message : OFFLINE);
       // Done when nothing waits: a refusal for good drops what it refused
       // (outbox.ts, drawingOutbox.ts), so only a lost connection or a pause
       // leaves anything behind.
-      return !err || left === 0;
+      return left === 0;
     };
-    const next = saving.current.then(run, run);
-    saving.current = next;
-    return next;
-  }, [attemptId, deviceKey, drawingsWaiting, examId, paper.sections, questions, store]);
+    return saveInTurn(run);
+  }, [attemptId, checkDevice, deviceKey, drawingsWaiting, examId, paper.sections, questions, saveInTurn, store]);
 
   // Answers kept on this phone from an earlier visit are newer than the
   // server's copy (they never reached it): shown, then sent.
@@ -234,6 +259,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   // the server's clock, or to find it closed while the phone was away.
   const comeBack = useCallback(async () => {
     await save();
+    if (moved.current) return;
     try {
       const now = await exams.paper(examId, deviceKey);
       if (now.status !== "in_progress") {
@@ -242,84 +268,97 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
         return;
       }
       setClock(anchor(now.seconds_left, performance.now()));
-    } catch {
+    } catch (err) {
+      if (checkDevice(err, true)) return;
       // Out of reach: the clock carries on from the last answer the server
       // gave, and the next save sets it again.
     }
-  }, [deviceKey, examId, leave, qc, save]);
+  }, [checkDevice, deviceKey, examId, leave, qc, save]);
 
   // Ask the invigilator's side: new messages, a pause, or the attempt over.
   // A failed ask is simply missed until the next: a weak connection loses
   // nothing, the messages wait on the server.
   const wasPaused = useRef(paused !== null);
+  const pollNow = useRef<(() => void) | null>(null);
   // Moving on to the next section's paper (nextPaper, set further down):
   // declared here because check, just below, calls it.
   const nextPaper = useRef<(from?: number, endBreak?: boolean) => Promise<void>>(async () => undefined);
-  const check = useCallback(async (): Promise<number | undefined> => {
-    try {
-      const live = (await exams.live(examId, deviceKey, after.current)) as ExamLive;
-      const action = liveAction(live);
-      if (action === "over") {
-        // Read the attempt once more so the result can say why it ended.
-        const now = await exams.paper(examId, deviceKey).catch(() => null);
-        if (now) qc.setQueryData(examKeys.paper(examId), now);
-        else qc.removeQueries({ queryKey: examKeys.paper(examId) });
-        leave("result");
-        return undefined;
-      }
-      setClock(anchor(live.seconds_left, performance.now()));
-      // Moved on by the server (the section's or the break's time ended
-      // while the app was away): the paper as it now stands.
-      if (timed && live.section_clock) {
-        if (clockMoved(timed, live.section_clock)) void nextPaper.current();
-        else setSectionClock(anchor(live.section_clock.seconds_left, performance.now()));
-      }
-      setPaused(live.paused ?? null);
-      // Back from a pause: what waited in the outbox (423 meanwhile) goes now.
-      if (wasPaused.current && action === "run") void save();
-      wasPaused.current = action === "paused";
-      setNotices((shown) => {
-        const next = addNotices(shown, after.current, live.notices);
-        after.current = next.after;
-        return next.notices;
-      });
-      return live.poll_seconds;
-    } catch {
-      return undefined;
-    }
-  }, [deviceKey, examId, leave, qc, save]);
-
-  // Asked while the app is at the front; coming back asks at once.
+  // Returning to the paper can start a new poll before an earlier one
+  // answers. Only the newest reply may set the clock or schedule another poll.
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;
-    let stopped = false;
-    const loop = async () => {
-      // Not while the phone has the app in the background: coming back asks.
-      if (stopped || AppState.currentState === "background") return;
-      const secs = await check();
-      if (!stopped) timer = setTimeout(() => void loop(), pollDelayMs(secs));
+    let latest = 0;
+    const check = async (request: number): Promise<number | undefined> => {
+      try {
+        const live = (await exams.live(examId, deviceKey, after.current)) as ExamLive;
+        if (request !== latest) return undefined;
+        const action = liveAction(live);
+        if (action === "over") {
+          // Read the attempt once more so the result can say why it ended.
+          const now = await exams.paper(examId, deviceKey).catch(() => null);
+          if (request !== latest) return undefined;
+          if (now) qc.setQueryData(examKeys.paper(examId), now);
+          else qc.removeQueries({ queryKey: examKeys.paper(examId) });
+          leave("result");
+          return undefined;
+        }
+        if (live.paused || live.seconds_left > 0) setRetryHandIn(false);
+        setClock(anchor(live.seconds_left, performance.now()));
+        // Moved on by the server (the section's or the break's time ended
+        // while the app was away): the paper as it now stands.
+        if (timed && live.section_clock) {
+          if (clockMoved(timed, live.section_clock)) void nextPaper.current();
+          else setSectionClock(anchor(live.section_clock.seconds_left, performance.now()));
+        }
+        setPaused(live.paused ?? null);
+        // Back from a pause: what waited in the outbox (423 meanwhile) goes now.
+        if (wasPaused.current && action === "run") void save();
+        wasPaused.current = action === "paused";
+        const fresh = addNotices([], after.current, live.notices);
+        after.current = fresh.after;
+        if (fresh.notices.length) setNotices((shown) => [...shown, ...fresh.notices]);
+        return live.poll_seconds;
+      } catch (err) {
+        // A 409 on the live poll only means another device took over.
+        if (request === latest) checkDevice(err, true);
+        return undefined;
+      }
     };
+
+    const loop = async () => {
+      if (timer !== null) clearTimeout(timer);
+      const request = ++latest;
+      if (AppState.currentState === "background") return;
+      const secs = await check(request);
+      if (request === latest && !moved.current) timer = setTimeout(() => void loop(), pollDelayMs(secs, wasPaused.current));
+    };
+    pollNow.current = () => void loop();
     void loop();
     const app = AppState.addEventListener("change", (next) => {
-      if (next !== "active") return;
-      if (timer) clearTimeout(timer);
-      void loop();
+      if (next === "active") void loop();
     });
     return () => {
-      stopped = true;
-      if (timer) clearTimeout(timer);
+      pollNow.current = null;
+      latest++;
+      if (timer !== null) clearTimeout(timer);
       app.remove();
     };
-  }, [check]);
+  }, [after, checkDevice, deviceKey, examId, leave, qc, save, setNotices, timed]);
 
   useEffect(() => {
     // Leaving the app: the words being typed are kept and everything is
     // sent while the phone still lets the app run.
     const stop = watchApp(events, () => void comeBack(), () => { typed.current?.(); void save(); });
     const t = setInterval(() => void events.flush(), EVENTS_MS);
+    let disconnected = false;
     const net = NetInfo.addEventListener((s) => {
       const on = s.isConnected !== false;
       setOnline(on);
+      if (s.isConnected === false) disconnected = true;
+      if (disconnected && s.isConnected === true) {
+        disconnected = false;
+        pollNow.current?.();
+      }
       if (on) void save();
     });
     return () => {
@@ -337,20 +376,51 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
     // The answer being typed first: it is put in the outbox before the save
     // below reads it.
     typed.current?.();
+    if (timeUp && !online) setRetryHandIn(true);
     const sent = await save();
-    // Submitting with answers still on the phone would leave them out; when
-    // time is up the server closes the attempt anyway, so go regardless.
-    if (!sent && !timeUp) {
+    if (moved.current) return;
+    // Answer saves can fail while hand-in still works. Closing the paper
+    // then would discard the server's grace period for the last answers.
+    if (!sent) {
       submitted.current = false;
       setSubmitting(false);
+      // A manual Submit can still be waiting here when the clock hits
+      // zero. The retry only runs at zero and while the clock is active.
+      if (timeUp || expired.current) setRetryHandIn(true);
       return;
     }
     try {
-      const done = await exams.submit(examId, deviceKey);
+      const done = await exams.submit(examId, deviceKey, timeUp);
+      if (done.status === "in_progress") {
+        // The phone counted down offline through a pause or extra time.
+        // Keep the answers and position. A fractional final second still
+        // has to elapse before the server will take an automatic hand-in.
+        const remaining = Math.max(1, done.seconds_left);
+        submitted.current = false;
+        setSubmitting(false);
+        setRetryHandIn(false);
+        setPaused((done.paused as AttemptPause | null) ?? null);
+        // A retry can learn about a pause before NetInfo reports the
+        // connection. Replace the old 20-second timer and any stale poll.
+        const change = Boolean(done.paused) !== wasPaused.current;
+        wasPaused.current = Boolean(done.paused);
+        if (change) pollNow.current?.();
+        setClock(anchor(remaining, performance.now()));
+        setLeft(remaining);
+        if (timed && done.section_clock) {
+          if (clockMoved(timed, done.section_clock)) qc.setQueryData(examKeys.paper(examId), done);
+          else {
+            setSectionClock(anchor(done.section_clock.seconds_left, performance.now()));
+            setSectionLeft(done.section_clock.seconds_left);
+          }
+        }
+        return;
+      }
       await events.flush();
       qc.setQueryData(examKeys.paper(examId), done);
       leave("result");
     } catch (err) {
+      if (checkDevice(err)) return;
       // Time is up and the server already closed it: the result says so.
       if (err instanceof ApiError && err.status === 409) {
         qc.removeQueries({ queryKey: examKeys.paper(examId) });
@@ -360,13 +430,11 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
       submitted.current = false;
       setSubmitting(false);
       const offline = !(err instanceof ApiError && err.status !== 0);
-      if (timeUp && offline) {
-        setTimeUpOffline(true);
-        return;
-      }
+      if (timeUp || expired.current) setRetryHandIn(true);
+      if (timeUp && offline) return;
       setNote(offline ? OFFLINE : (err as ApiError).message);
     }
-  }, [deviceKey, events, examId, leave, qc, save]);
+  }, [checkDevice, deviceKey, events, examId, leave, online, qc, save, timed]);
 
   // Time up offline: hand in as soon as the connection is back (finish sends
   // what waits first), when the phone says so and on a timer too.
@@ -383,7 +451,8 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
 
   // Time up: what there is goes in, as a hall's invigilator collects it.
   useEffect(() => {
-    if (left !== 0 || paused) return;
+    expired.current = left === 0 && !paused;
+    if (!expired.current) return;
     const t = setTimeout(() => void finish(true), 0);
     return () => clearTimeout(t);
   }, [finish, left, paused]);
@@ -407,6 +476,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
       qc.setQueryData(examKeys.paper(examId), fresh);
       if (fresh.status !== "in_progress") leave("result");
     } catch (err) {
+      if (checkDevice(err)) return;
       setNote(err instanceof ApiError && err.status !== 0 ? err.message : OFFLINE);
     } finally {
       setMoving(false);
@@ -482,7 +552,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
     // Set while rendering, as React allows for state derived from props: a
     // new section's calculator, from a fresh start and closed.
     setCalcFor(wantCalc);
-    setCalc(calcState0(modesFor(wantCalc as typeof paper.calculator)));
+    setCalc(calcState0(modesFor(wantCalc)));
     setCalcOpen(false);
   }
   // Timed, the running section's time, never past the attempt's.
@@ -539,6 +609,9 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
   const firstOpen = cells.findIndex((c) => !c.answered);
   const nextFlagged = nextWhere(count, index, flaggedAt);
   const nextOpen = nextWhere(count, index, (i) => !answeredAt(i));
+  // The pause covers the question. Lock controls outside that area too,
+  // including the grid and the bottom bar on a phone.
+  const blocked = Boolean(paused || left === 0);
   const saveLine = !online ? "Offline: answers kept on this phone" : waiting > 0 ? `${waiting} waiting to save` : "All saved";
 
   return (
@@ -546,7 +619,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
     // says the time keeps running (the phone's own Back does the same).
     <Screen title="Exam" back={false} scroll={false} testID="exam-player"
       right={<ClockPill label={clockLabel(shownLeft)} tone={clockTone(shownLeft)} spoken={`${Math.ceil(shownLeft / 60)} minutes left`} testID="exam-clock" />}>
-      <WhereLine name={paper.title}
+      <WhereLine name={paper.title} disabled={blocked}
         line={`${run ? `${run.title} · ${current.number} of ${run.count}` : `Question ${index + 1} of ${count}`} · ${answered} answered${flagged ? ` · ${flagged} flagged` : ""}`}
         onPress={() => setGrid(true)} />
       {timed ? (
@@ -568,7 +641,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
           {runs.map((r) => {
             const on = r === run;
             return (
-              <Pressable key={r.index} onPress={() => { tap(); go(r.start); }} accessibilityRole="tab" accessibilityState={{ selected: on }}
+              <Pressable key={r.index} onPress={() => { tap(); go(r.start); }} disabled={blocked} accessibilityRole="tab" accessibilityState={{ selected: on, disabled: blocked }}
                 accessibilityLabel={`${r.title}, ${answeredIn(r, answeredAt)} of ${r.count} answered`}
                 style={[st.section, on && { backgroundColor: brand.primary, borderColor: brand.primary }]}>
                 <Text style={[st.sectionText, on && { color: brand.onPrimary }]}>{r.title}</Text>
@@ -584,12 +657,12 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
       </View>
       <View style={{ flex: 1 }}>
       <HoldScrollView ref={scroll} contentContainerStyle={[st.body, sheetH > 0 && { paddingBottom: sheetH + 16 }]} keyboardShouldPersistTaps="handled">
-        {!online && !timeUpOffline ? <Note tone="warn" text={OFFLINE} /> : null}
-        {note && (note !== OFFLINE || online) && !timeUpOffline ? <Note tone="warn" text={note} /> : null}
+        {!online && !blocked ? <Note tone="warn" text={OFFLINE} /> : null}
+        {note && (note !== OFFLINE || online) && !blocked ? <Note tone="warn" text={note} /> : null}
         {/* A section's instructions open it, at its first question. */}
         {run?.instructions && index === run.start ? <MathText text={run.instructions} style={st.sectionNote} /> : null}
         {passage ? <PassageCard key={passage.id} title={gap ? `${passage.title || "The passage"} · ${gap}` : passage.title} content={passage.content} imageKey={passage.image_key} imageSize={passage.image_size} /> : null}
-        <ExamQuestion key={current.question_id} item={current} answer={answers.get(current.question_id) ?? ""} disabled={submitting || timeUpOffline} handOnRef={typed}
+        <ExamQuestion key={current.question_id} item={current} answer={answers.get(current.question_id) ?? ""} disabled={submitting || blocked} handOnRef={typed}
           onAnswer={(v) => answer(current.question_id, v)} drawings={drawn.get(current.question_id)}
           onDrawing={(key, d, png) => draw(current.question_id, key, d, png)} />
       </HoldScrollView>
@@ -602,7 +675,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
             style={{ alignSelf: "flex-end" }} testID="exam-notice-ok" />
         </View>
       ) : null}
-      <CalcSheet open={calcOpen && !paused} onClose={closeCalc} modes={calcModes} state={calc} onState={setCalc} onHeight={setSheetH} />
+      <CalcSheet open={calcOpen && !blocked} onClose={closeCalc} modes={calcModes} state={calc} onState={setCalc} onHeight={setSheetH} />
       {timeUpOffline ? (
         // Over the paper: nothing more is taken until it is handed in.
         <View style={st.pause} accessibilityViewIsModal accessibilityLiveRegion="assertive" testID="exam-time-up">
@@ -620,19 +693,19 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
       </View>
       <PaperBar first={index === 0} last={index === count - 1} onPrevious={() => go(index - 1)} onNext={() => go(index + 1)}
         onSubmit={timed && !lastSection ? () => { typed.current?.(); setAskMove(true); } : askToSubmit}
-        submitLabel={timed && !lastSection ? "Next part" : "Finish"} disabled={submitting || timeUpOffline} testIDPrefix="exam"
+        submitLabel={timed && !lastSection ? "Next part" : "Finish"} disabled={submitting || blocked} testIDPrefix="exam"
         middle={<>
-          <Button icon={isFlagged ? "flagFill" : "flag"} label={isFlagged ? "Flagged" : "Flag"} onPress={() => toggleFlag(current.question_id)}
+          <Button icon={isFlagged ? "flagFill" : "flag"} label={isFlagged ? "Flagged" : "Flag"} disabled={blocked} onPress={() => toggleFlag(current.question_id)}
             accessibilityLabel={isFlagged ? "Flagged for review" : "Flag for review"} style={{ flex: 1 }} testID="exam-flag" />
           {calcModes.length > 0 ? (
-            <Pressable onPress={() => { tap(); setCalcOpen(true); }} accessibilityRole="button" accessibilityLabel="Calculator"
+            <Pressable onPress={() => { tap(); setCalcOpen(true); }} disabled={blocked} accessibilityRole="button" accessibilityLabel="Calculator" accessibilityState={{ disabled: blocked }}
               style={({ pressed }) => [st.calcBtn, pressed && { opacity: 0.7 }]} testID="exam-calculator">
               <Icon name="calc" size={22} color={colors.text} />
             </Pressable>
           ) : null}
         </>} />
 
-      <QuestionGrid visible={grid} onClose={() => setGrid(false)} cells={cells} current={index} onGo={(i) => { go(i); setGrid(false); }}
+      <QuestionGrid visible={grid && !blocked} onClose={() => setGrid(false)} cells={cells} current={index} onGo={(i) => { go(i); setGrid(false); }}
         groups={runs.map((r) => ({ title: r.title, start: r.start, count: r.count, answered: answeredIn(r, answeredAt) }))}
         summary={`${answered} of ${count} answered${flagged ? ` · ${flagged} flagged` : ""}`}>
         <View style={{ flexDirection: "row", gap: 8 }}>
@@ -647,7 +720,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
       </QuestionGrid>
 
       {timed ? (
-        <ConfirmSubmit visible={askMove} title={`Move on to ${paper.sections?.[timed.index + 1]?.title ?? "the next section"}?`}
+        <ConfirmSubmit visible={askMove && !blocked} title={`Move on to ${paper.sections?.[timed.index + 1]?.title ?? "the next section"}?`}
           message={`You can't come back to ${paper.sections?.[timed.index]?.title ?? "this section"}. ${answered} of ${count} answered.`}
           busy={moving} confirmLabel="Move on" cancelLabel="Stay" onConfirm={() => { setAskMove(false); void nextPaper.current(timed.index); }}
           onCancel={() => setAskMove(false)} testID="exam-move-on" />
@@ -655,7 +728,7 @@ function Paper({ paper, deviceKey }: { paper: ExamPaper; deviceKey: string }) {
 
       {/* The counts are the tiles below; the words only add the warning
           (they repeated "6 questions are not answered…" under the tiles). */}
-      <ConfirmSubmit visible={confirming} title="Submit your exam?" message="You can't change anything after you submit."
+      <ConfirmSubmit visible={confirming && !blocked} title="Submit your exam?" message="You can't change anything after you submit."
         busy={submitting} error={confirming ? note : null} confirmLabel="Submit now" cancelLabel="Keep working"
         onConfirm={() => void finish(false)} onCancel={() => setConfirming(false)} testID="exam-confirm">
         {runs.length > 0 ? (

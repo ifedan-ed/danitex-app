@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react-native";
 
 import { configure } from "@/api/client";
+import { examKeys } from "@/features/exams/api";
 import { forgetDeviceKey } from "@/features/exams/device";
 import { ExamResultScreen } from "@/features/exams/ExamResultScreen";
 import { SitExam } from "@/features/exams/SitExam";
@@ -102,6 +103,9 @@ beforeEach(() => {
     if (u === "/exams/mine") return reply(mine);
     if (down && !(u === "/exams/7/attempt" && method === "GET")) throw new TypeError("Network request failed");
     const onOther = "This exam is running on another device. Ask the invigilator to let it continue here";
+    if (elsewhere && (u === "/exams/7/attempt/submit" || u === "/exams/7/attempt/answers" || u.startsWith("/exams/7/attempt/live"))) {
+      return reply({ status: 409, reason: "exam_on_another_device", detail: onOther }, 409);
+    }
     if (elsewhere && u === "/exams/7/attempt" && method === "GET") return problem(409, onOther);
     if (elsewhere && u === "/exams/7/start") {
       if (!moveAllowed) return problem(409, onOther);
@@ -119,12 +123,19 @@ beforeEach(() => {
     if (u === "/exams/7/attempt/events") return reply({});
     if (u.startsWith("/exams/7/attempt/live")) {
       return reply({ status: "in_progress", deadline: "2026-11-12T10:20:00Z", server_now: "2026-11-12T10:00:00Z", seconds_left: secondsLeft,
-        end_reason: "", poll_seconds: 20, ...live });
+        end_reason: "", poll_seconds: live.paused ? 5 : 20, ...live });
+    }
+    if (u === "/exams/7/attempt/submit?if_time_up=true") {
+      return reply(secondsLeft > 0 || live.paused ? { ...paper(), paused: live.paused } : paper("submitted"));
     }
     if (u === "/exams/7/attempt/submit") return reply(paper("submitted"));
+    if (u === "/exams/7/result" && elsewhere) return problem(409, "Finish your exam to see the result.");
     if (u === "/exams/7/result") return reply({ attempt_id: 31, attempt_no: 1, status: "submitted", submitted_at: "2026-11-12T10:05:00Z", score: 2, max: 2, percent: 100, answered: 2, pending: 0, pass_mark: 50, passed: true,
       ...(inSections ? { sections: [{ title: "Objective", score: 1, max: 1, percent: 100, answered: 1, pending: 0 }, { title: "Theory", score: 0.5, max: 1, percent: 50, answered: 1, pending: 0 }] } : {}) });
+    if (u === "/exams/11/result") return problem(409, "Results will be released later.");
+    if (u === "/exams/11/attempt") return reply({ ...paper("auto_submitted"), exam_id: 11, questions: [], receipt: { answered: 1, total: 4 } });
     if (u === "/exams/9/result") return problem(403, "Results are not shown for this exam.");
+    if (u === "/exams/9/attempt") return reply({ ...paper("submitted"), exam_id: 9, questions: [], end_reason: "Hall closed early." });
     // The camera exam, never started on this phone; `remoteRunning` is one
     // an older start left running on this phone's key.
     if (u === "/exams/10/attempt" && method === "GET") {
@@ -244,6 +255,31 @@ test("an exam running on another device is carried on here once the invigilator 
   c.clear();
 }, 20000);
 
+test.each(["poll", "save", "submit"])("a move in the middle of the exam closes the old phone on %s without claiming a submission", async (step) => {
+  started = true;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  await screen.findByTestId("exam-player", {}, slow);
+  await waitFor(() => expect(sent.some((s) => s.url.startsWith("/exams/7/attempt/live"))).toBe(true));
+  elsewhere = true;
+  if (step === "poll") {
+    await act(async () => { for (const fn of mockNet) fn({ isConnected: false }); });
+    await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
+  } else if (step === "save") {
+    await fireEvent.press(screen.getByTestId("exam-option-1"));
+  } else {
+    await fireEvent.press(screen.getByTestId("exam-next"));
+    await fireEvent.press(screen.getByTestId("exam-submit"));
+    await fireEvent.press(await screen.findByTestId("exam-confirm", {}, slow));
+  }
+  await screen.findByTestId("exam-other-device", {}, slow);
+  expect(screen.queryByTestId("exam-player")).toBeNull();
+  expect(mockRouter.replace).not.toHaveBeenCalled();
+  expect(sent.filter((s) => s.url === "/exams/7/attempt/submit")).toHaveLength(step === "submit" ? 1 : 0);
+  await act(async () => { await view.unmount(); });
+  c.clear();
+}, 20000);
+
 test("the invigilator's message shows over the paper, and a pause covers it", async () => {
   started = true;
   live = { paused: null, notices: [{ id: 3, body: "Fifteen minutes left.", sent_at: "2026-11-12T10:05:00Z", student_id: null }] };
@@ -261,8 +297,39 @@ test("the invigilator's message shows over the paper, and a pause covers it", as
   const again = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
   expect(await screen.findByTestId("exam-paused", {}, slow)).toBeTruthy();
   expect(screen.getByText("Reason: Power cut")).toBeTruthy();
+  for (const id of ["exam-next", "exam-flag", "exam-option-0"]) {
+    expect(screen.getByTestId(id, { includeHiddenElements: true })).toBeDisabled();
+  }
+  expect(screen.getByLabelText(/Show all the questions/)).toBeDisabled();
   expect(sent.some((s) => s.url === "/exams/7/attempt/live?after=0")).toBe(true);
   await act(async () => { await again.unmount(); });
+  c.clear();
+}, 20000);
+
+test("a break and the next part keep unread messages without replaying the dismissed ones", async () => {
+  started = true;
+  inSections = true;
+  const notice = (id: number, body: string) => ({ id, body, sent_at: "2026-11-12T10:05:00Z", student_id: null });
+  live.notices = [notice(3, "Check the units."), notice(4, "Collect the handout.")];
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  await screen.findByText("Check the units.", {}, slow);
+  await fireEvent.press(screen.getByTestId("exam-notice-ok"));
+  const clock = { index: 0, break: true, ends: "2026-11-12T10:10:00Z", seconds_left: 300 };
+  await act(async () => { c.setQueryData(examKeys.paper(7), { ...paper(), section_clock: clock, questions: [] }); });
+  await screen.findByTestId("exam-break", {}, slow);
+  expect(screen.queryByText("Check the units.")).toBeNull();
+  expect(screen.getByText("Collect the handout.")).toBeTruthy();
+  await waitFor(() => expect(sent.some((s) => s.url.endsWith("/live?after=4"))).toBe(true), slow);
+  await fireEvent.press(screen.getByTestId("exam-notice-ok"));
+  live.notices.push(notice(5, "Start the second part."));
+  await act(async () => {
+    c.setQueryData(examKeys.paper(7), { ...paper(), section_clock: { ...clock, index: 1, break: false } });
+  });
+  await screen.findByText("Start the second part.", {}, slow);
+  await fireEvent.press(screen.getByTestId("exam-notice-ok"));
+  expect(screen.queryByTestId("exam-notice")).toBeNull();
+  await act(async () => { await view.unmount(); });
   c.clear();
 }, 20000);
 
@@ -305,17 +372,154 @@ test("time up offline closes the paper until the connection is back, then sends 
   // press that still reached it takes nothing.
   expect(screen.queryByTestId("exam-option-1")).toBeNull();
   await fireEvent.press(screen.getByTestId("exam-option-1", { includeHiddenElements: true }));
-  expect(sent.slice(mark).some((x) => x.url === "/exams/7/attempt/submit" && !down)).toBe(false);
+  expect(mockRouter.replace).not.toHaveBeenCalled();
 
+  secondsLeft = 0;
   down = false;
   await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
   await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/school/exam/7/result"), slow);
-  const after = sent.slice(mark).filter((x) => x.url === "/exams/7/attempt/answers" || x.url === "/exams/7/attempt/submit");
+  const after = sent.slice(mark).filter((x) => x.url === "/exams/7/attempt/answers" || x.url === "/exams/7/attempt/submit?if_time_up=true");
   const saved = after.filter((x) => x.url.endsWith("/answers")).flatMap((x) => (x.body as { answers: { question_id: number; answer: string }[] }).answers);
   expect(saved.map((a) => [a.question_id, a.answer])).toContainEqual([101, "Oxygen"]);
   expect(saved.some((a) => a.answer === "Carbon dioxide")).toBe(false);
   const urls = sent.map((x) => x.url);
-  expect(urls.lastIndexOf("/exams/7/attempt/answers")).toBeLessThan(urls.lastIndexOf("/exams/7/attempt/submit"));
+  expect(urls.lastIndexOf("/exams/7/attempt/answers")).toBeLessThan(urls.lastIndexOf("/exams/7/attempt/submit?if_time_up=true"));
+  expect(urls).not.toContain("/exams/7/attempt/submit");
+  await act(async () => { await view.unmount(); });
+  c.clear();
+}, 20000);
+
+test("the phone waits for a failed answer at zero even if hand-in is reachable", async () => {
+  started = true;
+  secondsLeft = 2;
+  let blocked = true;
+  const normal = globalThis.fetch;
+  globalThis.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    if (blocked && String(url).endsWith("/answers")) throw new TypeError("Network request failed");
+    return normal(url, init);
+  }) as typeof fetch;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  await screen.findByText("Which gas do plants take in?", {}, slow);
+  await fireEvent.press(screen.getByTestId("exam-option-0"));
+  secondsLeft = 0;
+  await screen.findByTestId("exam-time-up", {}, { timeout: 5000 });
+  expect(sent.some((x) => x.url.includes("/submit"))).toBe(false);
+  expect(mockRouter.replace).not.toHaveBeenCalled();
+  blocked = false;
+  await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
+  await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/school/exam/7/result"), slow);
+  const handedIn = sent.filter((x) => x.url.endsWith("/answers") || x.url.includes("/submit"));
+  expect(handedIn.map((x) => x.url)).toEqual(["/exams/7/attempt/answers", "/exams/7/attempt/submit?if_time_up=true"]);
+  expect(handedIn[0]?.body).toMatchObject({ answers: [{ question_id: 101, answer: "Oxygen" }] });
+  await act(async () => { await view.unmount(); });
+  c.clear();
+}, 20000);
+
+test("the clock expires while a manual hand-in waits for the last typed answer", async () => {
+  started = true;
+  secondsLeft = 3;
+  const normal = globalThis.fetch;
+  let blocked = true;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  let saving = false;
+  globalThis.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    if (blocked && String(url).endsWith("/answers")) {
+      saving = true;
+      await held;
+      throw new TypeError("Network request failed");
+    }
+    return normal(url, init);
+  }) as typeof fetch;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  try {
+    await screen.findByTestId("exam-player", {}, slow);
+    await fireEvent.press(screen.getByTestId("exam-next"));
+    await fireEvent.changeText(screen.getByTestId("exam-typed"), "Chlorophyll");
+    await fireEvent.press(screen.getByTestId("exam-submit"));
+    await fireEvent.press(await screen.findByTestId("exam-confirm", {}, slow));
+    await waitFor(() => expect(saving).toBe(true));
+    secondsLeft = 0;
+    await waitFor(() => expect(screen.getByTestId("exam-clock", { includeHiddenElements: true }).props.children).toBe("0:00"), slow);
+    await act(async () => { release(); });
+    await screen.findByTestId("exam-time-up", {}, { timeout: 2500 });
+    expect(sent.some((x) => x.url.includes("/submit"))).toBe(false);
+    blocked = false;
+    await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/school/exam/7/result"), slow);
+    const handedIn = sent.filter((x) => x.url.endsWith("/answers") || x.url.includes("/submit"));
+    expect(handedIn.map((x) => x.url)).toEqual(["/exams/7/attempt/answers", "/exams/7/attempt/submit?if_time_up=true"]);
+    expect(handedIn[0]?.body).toMatchObject({ answers: [{ question_id: 102, answer: "Chlorophyll" }] });
+  } finally {
+    release();
+    await act(async () => { await view.unmount(); });
+    c.clear();
+  }
+}, 20000);
+
+test("the clock reached zero offline but the invigilator granted more time", async () => {
+  started = true;
+  secondsLeft = 2;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  await screen.findByText("Which gas do plants take in?", {}, slow);
+  down = true;
+  await fireEvent.press(screen.getByTestId("exam-option-0"));
+  await screen.findByTestId("exam-time-up", {}, slow);
+  secondsLeft = 180;
+  down = false;
+  await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
+  await waitFor(() => expect(screen.queryByTestId("exam-time-up")).toBeNull(), slow);
+  expect(mockRouter.replace).not.toHaveBeenCalled();
+  expect(sent.map((s) => s.url)).toContain("/exams/7/attempt/submit?if_time_up=true");
+  expect(sent.map((s) => s.url)).not.toContain("/exams/7/attempt/submit");
+  expect(screen.getByTestId("exam-next")).toBeEnabled();
+  await fireEvent.press(screen.getByTestId("exam-next"));
+  expect(await screen.findByText("Name the green pigment in leaves.", {}, slow)).toBeTruthy();
+  await act(async () => { await view.unmount(); });
+  c.clear();
+}, 20000);
+
+test("a pause discovered by automatic hand-in switches to the short poll straight away", async () => {
+  started = true;
+  secondsLeft = 2;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  await screen.findByText("Which gas do plants take in?", {}, slow);
+  down = true;
+  await screen.findByTestId("exam-time-up", {}, slow);
+  secondsLeft = 50;
+  live.paused = { since: "2026-11-12T10:06:00Z", reason: "Power cut" };
+  down = false;
+  const mark = sent.length;
+  // The phone discovers the pause through the automatic hand-in. NetInfo
+  // may only report a working connection, with no preceding offline event.
+  await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
+  expect(await screen.findByTestId("exam-paused", {}, slow)).toBeTruthy();
+  const at = sent.findIndex((s, i) => i >= mark && s.url === "/exams/7/attempt/submit?if_time_up=true");
+  expect(at).toBeGreaterThanOrEqual(mark);
+  await waitFor(() => expect(sent.slice(at + 1).some((s) => s.url.startsWith("/exams/7/attempt/live"))).toBe(true));
+  live.paused = null;
+  await waitFor(() => expect(screen.queryByTestId("exam-paused")).toBeNull(), slow);
+  expect(screen.getByTestId("exam-next")).toBeEnabled();
+  expect(mockRouter.replace).not.toHaveBeenCalled();
+  await act(async () => { await view.unmount(); });
+  c.clear();
+}, 25000);
+
+test("reconnecting while there is time requests the invigilator's latest instructions", async () => {
+  started = true;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  await screen.findByText("Which gas do plants take in?", {}, slow);
+  await act(async () => { for (const fn of mockNet) fn({ isConnected: false }); });
+  live.notices = [{ id: 8, body: "Bring your answer sheet.", sent_at: "2026-11-12T10:05:00Z", student_id: null }];
+  const mark = sent.length;
+  await act(async () => { for (const fn of mockNet) fn({ isConnected: true }); });
+  expect(await screen.findByText("Bring your answer sheet.", {}, slow)).toBeTruthy();
+  expect(sent.slice(mark).filter((s) => s.url.startsWith("/exams/7/attempt/live"))).toHaveLength(1);
   await act(async () => { await view.unmount(); });
   c.clear();
 }, 20000);
@@ -344,6 +548,29 @@ test("a camera exam left running on this phone is not carried on in the app", as
   c.clear();
 });
 
+test("the receipt says how many questions reached the school before time ran out, even with marks held", async () => {
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><ExamResultScreen id={11} /></QueryClientProvider>);
+  expect(await screen.findByText("Answers received for 1 of 4 questions.", {}, slow)).toBeTruthy();
+  expect(screen.getByText(/Time ran out/)).toBeTruthy();
+  expect(screen.getByText("Exam submitted")).toBeTruthy();
+  expect(screen.getByText("Results will be released later.")).toBeTruthy();
+  expect(screen.queryByText("Score")).toBeNull();
+  await view.unmount();
+  c.clear();
+});
+
+test("the result screen cannot confirm a submission on a running paper", async () => {
+  elsewhere = true;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><ExamResultScreen id={7} /></QueryClientProvider>);
+  expect(await screen.findByText("Finish your exam to see the result.", {}, slow)).toBeTruthy();
+  expect(screen.getByText("No result yet")).toBeTruthy();
+  expect(screen.queryByText("Exam submitted")).toBeNull();
+  await view.unmount();
+  c.clear();
+});
+
 test("the result shows as the school allows", async () => {
   const c = client();
   const shown = await render(<QueryClientProvider client={c}><ExamResultScreen id={7} /></QueryClientProvider>);
@@ -353,6 +580,9 @@ test("the result shows as the school allows", async () => {
   await shown.unmount();
   const hidden = await render(<QueryClientProvider client={c}><ExamResultScreen id={9} /></QueryClientProvider>);
   expect(await screen.findByText("Your school does not show results for this exam here.", {}, slow)).toBeTruthy();
+  expect(await screen.findByTestId("exam-ended", {}, slow)).toHaveTextContent("Ended by the invigilator. Hall closed early.");
+  expect(screen.getByText("Exam submitted")).toBeTruthy();
+  expect(screen.queryByText("100%")).toBeNull();
   await hidden.unmount();
   c.clear();
 });

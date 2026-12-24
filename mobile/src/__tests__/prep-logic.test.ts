@@ -1,10 +1,11 @@
 // Prep's rules apart from the screens: the builder's request, the player's
 // state, the review's filters, Home's figures and the offline outbox.
 import { buildRequest, countRequest, defaultChoices, facetQuery, toggle } from "@/features/prep/startForm";
-import { clockLabel, firstUnanswered, givenFrom, keptIndexes, markLocally, openingIndex, secondsLeft, shouldSend, shownAnswer, withWaiting } from "@/features/prep/player";
+import { clockLabel, firstUnanswered, givenFrom, keptIndexes, markLocally, openingIndex, refusedNote, secondsLeft, shouldSend, shownAnswer, withoutRefused, withWaiting } from "@/features/prep/player";
 import { flush, outbox, type Store } from "@/features/prep/outbox";
 import { greeting, groupWeakest, practiseRequest, sessionRoute, sessionScore, summaryOf } from "@/features/prep/progress";
 import { queryString } from "@/api/typed";
+import { ApiError } from "@/api/client";
 
 const q = (id: number, answer: string | null, correct: boolean | null = null, flagged = false) =>
   ({ id, answer, correct, flagged, bookmarked: false, group: null, reveal: null, question: {} }) as never;
@@ -119,5 +120,76 @@ describe("the outbox", () => {
     const sent = await flush(box, 1, async (a) => a.map((x) => ({ question_id: x.question_id, correct: true })));
     expect(sent.replies).toEqual([{ question_id: 5, correct: true }]);
     expect(await box.list(1)).toEqual([]);
+  });
+  test.each(["C", ""])("a CBT choice changed to %j survives a reply for the previous choice", async (answer) => {
+    const box = outbox(memory());
+    await box.put(1, { question_id: 5, answer: "A" }, true);
+    const first = await flush(box, 1, async ([sent]) => {
+      expect(sent?.answer).toBe("A");
+      await box.put(1, { question_id: 5, answer }, true);
+      return [{ question_id: 5, correct: null }];
+    });
+    expect(await box.list(1)).toEqual([{ question_id: 5, answer }]);
+    expect(first.replies).toEqual([]);
+    expect(first.left).toBe(1);
+    const next = await flush(box, 1, async ([sent]) => {
+      expect(sent?.answer).toBe(answer);
+      return [{ question_id: 5, correct: null }];
+    });
+    expect(next.left).toBe(0);
+    expect(next.replies).toHaveLength(1);
+  });
+  test("a batch refused with 422 is halved until the refused answer is alone: it is dropped, the rest go", async () => {
+    const box = outbox(memory());
+    for (const q of [5, 6, 7, 8]) await box.put(1, { question_id: q, answer: "A" });
+    const calls: number[][] = [];
+    const r = await flush(box, 1, async (a) => {
+      calls.push(a.map((x) => x.question_id));
+      if (a.some((x) => x.question_id === 7)) throw new ApiError(422, "Question 7: an answer here is at most 2000 characters");
+      return a.map((x) => ({ question_id: x.question_id, correct: null }));
+    });
+    expect(calls).toEqual([[5, 6, 7, 8], [5, 6], [7, 8], [7], [8]]);
+    expect(r.error).toBeNull();
+    expect(r.left).toBe(0);
+    expect(r.replies.map((x) => x.question_id)).toEqual([5, 6, 8]);
+    expect(r.rejected.map((x) => x.answer.question_id)).toEqual([7]);
+    expect(await box.list(1)).toEqual([]);
+  });
+  test("404 drops the batch as refused; any other failure keeps what was not sent", async () => {
+    const box = outbox(memory());
+    await box.put(1, { question_id: 5, answer: "A" });
+    await box.put(1, { question_id: 6, answer: "B" });
+    const gone = await flush(box, 1, async () => { throw new ApiError(404, "Session not found"); });
+    expect(gone.rejected.map((x) => x.answer.question_id)).toEqual([5, 6]);
+    expect(gone.left).toBe(0);
+    for (const q of [5, 6, 7]) await box.put(2, { question_id: q, answer: "A" });
+    let n = 0;
+    const part = await flush(box, 2, async (a) => {
+      if (++n === 1) throw new ApiError(422, "Question 7 is not in this session");
+      if (n === 2) return a.map((x) => ({ question_id: x.question_id, correct: null }));
+      throw new ApiError(0, "offline");
+    });
+    expect(part.replies.map((x) => x.question_id)).toEqual([5, 6]);
+    expect(part.error).toBeInstanceOf(ApiError);
+    expect(part.left).toBe(1);
+    expect(part.rejected).toEqual([]);
+  });
+  test("a refused answer is no longer shown as given, unless a newer one waits, and is named by its number", () => {
+    const given = new Map([
+      [5, { answer: "A", correct: null, reveal: null, waiting: true }],
+      [6, { answer: "C", correct: null, reveal: null, waiting: true }],
+    ]);
+    const refused = [{ answer: { question_id: 5, answer: "A" }, error: new ApiError(422, "Question 5: too long") }, { answer: { question_id: 6, answer: "B" }, error: new ApiError(422, "Question 6 is not in this session") }];
+    expect([...withoutRefused(given, refused).keys()]).toEqual([6]);
+    expect(refusedNote(refused, [9, 5, 6])).toBe("The server did not accept your answer to question 2 (too long); question 3 (is not in this session). The rest were saved.");
+  });
+  test("two simultaneous writes to the same session keep both answers", async () => {
+    const box = outbox(memory());
+    await box.put(1, { question_id: 5, answer: "A" });
+    await Promise.all([
+      box.put(1, { question_id: 6, answer: "C" }),
+      box.put(1, { question_id: 7, answer: "D" }),
+    ]);
+    expect((await box.list(1)).map((p) => p.question_id)).toEqual([5, 6, 7]);
   });
 });

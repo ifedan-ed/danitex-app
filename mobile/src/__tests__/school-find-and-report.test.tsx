@@ -51,13 +51,13 @@ test("staff find a student by typing, and pick them", async () => {
   await render(wrap(<StudentSearch onPick={(s) => picked.push(s.id)} />));
   // Nothing is asked until something is typed.
   expect(sent).toHaveLength(0);
-  fireEvent.changeText(screen.getByTestId("student-search"), "ada");
+  await fireEvent.changeText(screen.getByTestId("student-search"), "ada");
   await waitFor(() => expect(screen.getByText("Okafor Ada")).toBeTruthy(), slow);
   expect(sent[0].url).toContain("/api/v1/school/students/find?q=ada&limit=20");
   // Two Adas told apart by class; one out on leave says so.
   expect(screen.getByText("KC/777 · JSS2 B")).toBeTruthy();
   expect(screen.getByText(/On leave to/)).toBeTruthy();
-  fireEvent.press(screen.getByTestId("student-search-7"));
+  await fireEvent.press(screen.getByTestId("student-search-7"));
   expect(picked).toEqual([7]);
 });
 
@@ -78,11 +78,11 @@ test("reporting a problem sends the reason and the words, and says who sees it",
   expect(screen.getByText(/Your mentor is not told/)).toBeTruthy();
   const send = screen.getByTestId("report-send");
   expect(send.props.accessibilityState?.disabled).toBe(true);
-  fireEvent.press(screen.getByTestId("report-other"));
+  await fireEvent.press(screen.getByTestId("report-other"));
   expect(screen.getByTestId("report-send").props.accessibilityState?.disabled).toBe(true);
-  fireEvent.changeText(screen.getByTestId("report-note"), "  He asked where I live.  ");
+  await fireEvent.changeText(screen.getByTestId("report-note"), "  He asked where I live.  ");
   await waitFor(() => expect(screen.getByTestId("report-send").props.accessibilityState?.disabled).toBe(false), slow);
-  fireEvent.press(screen.getByTestId("report-send"));
+  await fireEvent.press(screen.getByTestId("report-send"));
   await waitFor(() => expect(onClose).toHaveBeenCalled(), slow);
   expect(bodies).toEqual([{ reason: "other", note: "He asked where I live." }]);
 }, 20000);

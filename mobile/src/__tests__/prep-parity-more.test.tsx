@@ -2,7 +2,7 @@
 // formulas), the search across every lesson on the Learn tab, and a CBT's
 // full papers over time. (The listening speed is learn-listen.test.tsx's.)
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react-native";
 import { TextInput } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -51,7 +51,11 @@ beforeEach(() => {
       case "/api/v1/readings/subjects": return reply({ subjects: [{ id: 1, name: "Chemistry", readings: 12, levels: [] }] });
       case "/api/v1/videos/search": return reply([]);
       case "/api/v1/library": return reply([]);
-      case "/api/v1/readings": return reply({ readings: [{ id: 44, title: "The mole", subject_id: 1, summary: "Counting particles by weighing", topic_id: 3 }], more: false });
+      case "/api/v1/readings": return reply({ readings: [
+        { id: 44, title: "The mole", subject_id: 1, summary: "Counting particles by weighing", topic_id: 3 },
+        { id: 45, title: "Moles of gas", subject_id: 1, summary: "Gas volume", topic_id: 4 },
+        { id: 46, title: "Molar mass", subject_id: 1, summary: "Mass per mole", topic_id: 5 },
+      ], topic_videos: { 3: 2, 4: 1 }, more: false });
     }
     throw new Error(`unexpected ${u}`);
   }) as typeof fetch;
@@ -80,6 +84,10 @@ test("the Learn tab searches every lesson once typing pauses", async () => {
   (mockFocus[mockFocus.length - 1]!() as () => void)();
   expect(blur).toHaveBeenCalledTimes(2);
   expect(screen.getByText("Chemistry · Counting particles by weighing")).toBeTruthy();
+  expect(within(screen.getByTestId("lesson-hit-44")).getByText("2 videos")).toBeTruthy();
+  expect(within(screen.getByTestId("lesson-hit-45")).getByText("Video")).toBeTruthy();
+  expect(within(screen.getByTestId("lesson-hit-46")).queryByText(/video/i)).toBeNull();
+  expect(screen.getByTestId("lessons-search").props.maxLength).toBe(200);
   // The subjects give way to the results while searching.
   expect(screen.queryByTestId("subject-1")).toBeNull();
   const asked = sent.filter((u) => u.includes("/api/v1/readings?"));

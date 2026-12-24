@@ -72,7 +72,18 @@ describe('the prism', () => {
     const at = drawn(1.5, tri, is, 50, s);
     expect((at.E.x - A.x) / (C.x - A.x)).toBeCloseTo((at.E.y - A.y) / (C.y - A.y), 9);
     const { p3 } = places(1.5, tri, is, s);
+    if (!at.X) throw new Error('the sighted rays must cross');
     expect((p3.y - at.X.y) / (p3.x - at.X.x)).toBeCloseTo(Math.tan(((at.e - 30) * Math.PI) / 180), 6);
+  });
+
+  it('has no point X when the two lines are parallel', () => {
+    const level = drawn(1.5, tri, is, 30, { p3: 50, p4: 50 });
+    expect(level.X).toBeNull();
+    expect(level.e).toBeCloseTo(30);
+    expect(level.D).toBeCloseTo(0);
+    expect(Number.isFinite(level.E.x) && Number.isFinite(level.E.y)).toBe(true);
+    const changed = drawn(1.5, tri, is, 30, { p3: 50, p4: 51 });
+    expect(changed.X).not.toBeNull();
   });
 
   it('takes the rows from the table', () => {

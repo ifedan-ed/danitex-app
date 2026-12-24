@@ -28,6 +28,7 @@ jest.setTimeout(60_000);
 
 const sqlAsm = resolve(__dirname, "..", "..", "..", "web", "node_modules", "sql.js", "dist", "sql-asm.js");
 let SQL: SqlJs;
+const mockClosed = jest.fn();
 // A statement whose text has this in it never answers, as a query SQLite
 // works on for ever inside one step would not.
 const mockHang = "/*hang*/";
@@ -36,7 +37,7 @@ const mockHang = "/*hang*/";
 // file has run, so it may use what the file defines).
 jest.mock("expo-sqlite", () => mockExpoSqlite());
 function mockExpoSqlite() {
-  const init = require(sqlAsm);
+  const init = jest.requireActual<() => Promise<SqlJs>>(sqlAsm);
   const ready: Promise<SqlJs> = init();
   // An error as expo-sqlite passes SQLite's on.
   const rethrow = (fn: string, e: unknown): never => {
@@ -83,7 +84,7 @@ function mockExpoSqlite() {
       const s = guard("NativeStatement.prepareAsync", () => this.db.prepare(src));
       try { return guard("NativeStatement.runAsync", () => (s.step() ? s.getAsObject() : null)); } finally { s.free(); }
     }
-    async closeAsync() { this.db.close(); }
+    async closeAsync() { this.db.close(); mockClosed(); }
   }
   return {
     openDatabaseAsync: jest.fn(async (name: string, opts: { useNewConnection?: boolean }) => {
@@ -93,7 +94,7 @@ function mockExpoSqlite() {
   };
 }
 
-beforeAll(async () => { SQL = await require(sqlAsm)(); });
+beforeAll(async () => { SQL = await jest.requireActual<() => Promise<SqlJs>>(sqlAsm)(); });
 
 // The website's test school (web/src/prep/sqlRows.test.ts).
 const school: Dataset = {
@@ -148,6 +149,15 @@ describe("the phone's runner, against the website's", () => {
   test("an UPDATE is run once, not again by the reader", async () => {
     const r = await runSql({ tables: [{ name: "t", columns: [{ name: "n", type: "integer" }], rows: [[1]] }] }, "UPDATE t SET n = n + 1", { modifies: "t", order: "any", columns: "ordered" });
     expect(r).toEqual({ ok: true, rows: { columns: ["n"], rows: [[2]] }, total: 1, table: "t", note: "1 row changed." });
+  });
+
+  test("a failed worksheet load closes its private database before the next run", async () => {
+    mockClosed.mockClear();
+    const duplicate = { tables: [school.tables![0], school.tables![0]] };
+    expect(await runSql(duplicate, "SELECT 1", select)).toMatchObject({ ok: false, error: expect.stringMatching(/^SQLite could not be started/) });
+    expect(mockClosed).toHaveBeenCalledTimes(1);
+    expect(await runSql(school, "SELECT COUNT(*) FROM students", select)).toMatchObject({ ok: true, rows: { rows: [[5]] } });
+    expect(mockClosed).toHaveBeenCalledTimes(2);
   });
 
   test("every run starts from the tables as given", async () => {

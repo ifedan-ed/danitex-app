@@ -38,7 +38,7 @@ export function optionsOf(q: Pick<Question, "type" | "options">): string[] {
   return q.options ?? [];
 }
 
-export function QuestionView({ question, label, given, correct, reveal, locked, onAnswer, onChoice, mock, changeable, chosenNow, busy, struck, striking, onStrike, gridIn, testID }: {
+export function QuestionView({ question, label, given, correct, reveal, locked, onAnswer, onChoice, mock, changeable, chosenNow, waiting, busy, struck, striking, onStrike, gridIn, testID }: {
   question: Question;
   label: string;
   /** The learner's answer, once given. */
@@ -59,6 +59,7 @@ export function QuestionView({ question, label, given, correct, reveal, locked, 
   changeable?: boolean;
   /** With changeable: the answer saved so far. */
   chosenNow?: string | null;
+  waiting?: boolean;
   busy?: boolean;
   /** The options crossed out (an SAT-style module). */
   struck?: readonly string[];
@@ -129,7 +130,7 @@ export function QuestionView({ question, label, given, correct, reveal, locked, 
             return (
               <Pressable key={`${i}-${o}`} onPress={() => pick(o)} disabled={locked || given !== null || (changeable && chosenNow === o)}
                 style={({ pressed }) => [st.option, tone, out && st.struck, pressed && { opacity: 0.85 }]}
-                accessibilityRole="radio" accessibilityState={{ checked: mine, disabled: locked }} testID={`option-${i}`}
+                accessibilityRole="radio" accessibilityState={{ checked: mine, disabled: locked }} aria-checked={mine} testID={`option-${i}`}
                 accessibilityHint={out ? "Crossed out" : undefined}>
                 <View style={[st.letter, mine && { backgroundColor: brand.primary, borderColor: brand.primary }]}>
                   <Text style={[st.letterText, mine && { color: brand.onPrimary }]} maxFontSizeMultiplier={BAR_TEXT_SCALE}>{LETTERS[i] ?? "•"}</Text>
@@ -152,7 +153,7 @@ export function QuestionView({ question, label, given, correct, reveal, locked, 
         </View>
       )}
       {mock && given !== null ? (
-        <View style={st.saved}><Icon name="check" size={16} color={colors.muted} /><Text style={st.savedText}>Saved. Your first answer counts.</Text></View>
+        <View style={st.saved}><Icon name="check" size={16} color={colors.muted} /><Text style={st.savedText}>{waiting ? "Saved on this device." : "Saved."} Your first answer counts.</Text></View>
       ) : null}
     </View>
   );

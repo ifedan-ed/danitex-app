@@ -15,7 +15,7 @@ import { Invoice } from "@/features/school/Fees";
 jest.mock("expo-router", () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => ({}) }));
 // The camera as a plain view; a press on it is a code read.
 jest.mock("expo-camera", () => {
-  const { Pressable } = require("react-native");
+  const { Pressable } = jest.requireActual<typeof import("react-native")>("react-native");
   return {
     useCameraPermissions: () => [{ granted: true, canAskAgain: true }, jest.fn()],
     CameraView: (p: { onBarcodeScanned?: (r: { data: string }) => void }) => (

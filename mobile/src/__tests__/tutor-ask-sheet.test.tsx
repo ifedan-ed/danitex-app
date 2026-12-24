@@ -7,7 +7,7 @@
 // 2026-12-04 a long press selects words instead of asking. The tutor is danitex Prep's alone (AskTutor.tsx): in
 // danitex School the same screens offer nothing and never ask about it.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { fetch as streamingFetch } from "expo/fetch";
@@ -72,7 +72,7 @@ beforeEach(() => {
 const prepTest = VARIANT === "prep" ? test : test.skip;
 
 function wrap(ui: React.ReactElement) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
   const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, left: 0, right: 0, bottom: 34 } };
   return (
     <SafeAreaProvider initialMetrics={metrics}>
@@ -120,6 +120,7 @@ prepTest("a lesson's Ask about this asks about the lesson", async () => {
   await fireEvent.press(screen.getByTestId("tutor-send"));
   await waitFor(() => expect(sent.find((s) => s.url.endsWith("/messages"))).toBeTruthy(), slow);
   expect(sent.find((s) => s.url.endsWith("/api/v1/tutor/conversations"))?.body).toEqual({ subject_id: 2, targets: [] });
+  expect(await screen.findByText("Think of the slope.", {}, slow)).toBeTruthy();
 });
 
 prepTest("nothing is offered while the tutor is off or the learner sits an exam", async () => {
@@ -127,7 +128,7 @@ prepTest("nothing is offered while the tutor is off or the learner sits an exam"
     tutor = t;
     const view = await render(wrap(<RevealPanel reveal={reveal} correct={false} given="A" about={about} />));
     await waitFor(() => expect(sent.some((s) => s.url.endsWith("/api/v1/tutor"))).toBe(true));
-    await new Promise((r) => setTimeout(r, 50));
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
     expect(screen.queryByTestId("ask-tutor")).toBeNull();
     // The explanation is still there, drawn as before.
     expect(screen.getByText("So read the slope.", { exact: false })).toBeTruthy();

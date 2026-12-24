@@ -122,7 +122,8 @@ function TriangleBench({ practical, lab, tri, table, onRecord, focus, onEvent }:
   const head = toward(O, inAngle, -4.5);
   const emergentAngle = lines.e - 30;
   const beyondP4 = toward(here.p4, emergentAngle, 0.8);
-  const producedIn = toward(lines.X, inAngle, 4.5);
+  const crossing = lines.X;
+  const parallel = "The rays are parallel. Adjust P₃ and P₄ until they hide the pin images.";
   const arc = (centre: Point, a1: number, a2: number, r: number) => {
     const p = xy(toward(centre, a1, r));
     const q = xy(toward(centre, a2, r));
@@ -130,7 +131,7 @@ function TriangleBench({ practical, lab, tri, table, onRecord, focus, onEvent }:
   };
   const described = `A drawing board seen from above. An equilateral glass prism ABC ${lifted ? "has been lifted off its outline" : "stands on its outline"}, apex A at the top. ` +
     `An incident ray meets face AB at O at ${row.shown}° to the normal, with pins P1 and P2 on it. Pins P3 and P4 are beyond face AC. ` +
-    (lifted ? "The emergent ray is drawn through P4 and P3 to E on AC, and produced back to meet the incident ray produced at X." : "");
+    (lifted && !crossing ? parallel : lifted ? "The emergent ray is drawn through P4 and P3 to E on AC, and produced back to meet the incident ray produced at X." : "");
   const poly = [A, B, C].map((p) => `${c(p.x)},${c(p.y)}`).join(" ");
 
   return (
@@ -156,17 +157,21 @@ function TriangleBench({ practical, lab, tri, table, onRecord, focus, onEvent }:
             <G>
               <Line {...seg(O, lines.E)} {...paint.ray} />
               <Line {...seg(lines.E, beyondP4)} {...paint.ray} />
-              <Line {...seg(O, producedIn)} {...paint.rayProduced} />
-              <Line {...seg(lines.E, lines.X)} {...paint.rayProduced} />
               <Line {...seg(toward(lines.E, 150, 1.4), toward(lines.E, -30, 3.4))} {...paint.normal} />
               <Path d={arc(lines.E, -30, emergentAngle, 1.8)} {...paint.arc} />
               <SvgText {...xy(toward(lines.E, (emergentAngle - 30) / 2, 2.5))} textAnchor="middle" {...part}>e</SvgText>
-              <Path d={arc(lines.X, inAngle, emergentAngle, 2.6)} {...deviationArc} />
-              <SvgText {...xy(toward(lines.X, (inAngle + emergentAngle) / 2, 3.3))} textAnchor="middle" {...part}>D</SvgText>
               <Circle cx={c(lines.E.x)} cy={c(lines.E.y)} r={2.6} {...paint.node} />
               <SvgText x={c(lines.E.x) - 6} y={c(lines.E.y) + 18} textAnchor="end" {...part}>E</SvgText>
-              <Circle cx={c(lines.X.x)} cy={c(lines.X.y)} r={2.6} {...paint.node} />
-              <SvgText x={c(lines.X.x) - 4} y={c(lines.X.y) - 8} textAnchor="end" {...part}>X</SvgText>
+              {crossing && (
+                <>
+                  <Line {...seg(O, toward(crossing, inAngle, 4.5))} {...paint.rayProduced} />
+                  <Line {...seg(lines.E, crossing)} {...paint.rayProduced} />
+                  <Path d={arc(crossing, inAngle, emergentAngle, 2.6)} {...deviationArc} />
+                  <SvgText {...xy(toward(crossing, (inAngle + emergentAngle) / 2, 3.3))} textAnchor="middle" {...part}>D</SvgText>
+                  <Circle cx={c(crossing.x)} cy={c(crossing.y)} r={2.6} {...paint.node} />
+                  <SvgText x={c(crossing.x) - 4} y={c(crossing.y) - 8} textAnchor="end" {...part}>X</SvgText>
+                </>
+              )}
             </G>
           ) : null}
           {([["P₁", pins.p1], ["P₂", pins.p2], ["P₃", here.p3], ["P₄", here.p4]] as const).map(([t, p]) => (
@@ -223,10 +228,14 @@ function TriangleBench({ practical, lab, tri, table, onRecord, focus, onEvent }:
                 <ScaleLens name="The protractor at E" what="The emergent ray" unit="°" testid="protractor-e" value={lines.e} centre={Math.min(lines.e, 78)} division={1} span={24} />
               </View>
               <BenchNote text="Protractor centred on E, zero along the normal to AC. One small division is 1°." />
-              <View style={kit.stage}>
-                <ScaleLens name="The protractor at X" what="The emergent ray produced back" unit="°" testid="protractor-x" value={lines.D} division={1} span={24} />
-              </View>
-              <BenchNote text="Protractor centred on X, zero along the incident ray produced. One small division is 1°." />
+              {crossing ? (
+                <>
+                  <View style={kit.stage}>
+                    <ScaleLens name="The protractor at X" what="The emergent ray produced back" unit="°" testid="protractor-x" value={lines.D} division={1} span={24} />
+                  </View>
+                  <BenchNote text="Protractor centred on X, zero along the incident ray produced. One small division is 1°." />
+                </>
+              ) : <BenchNote text={parallel} />}
               <ReadingEntry label={`Your angles at ${plainMath(row.shown)}°`} value="" onChange={() => {}} unit="" onRecord={record} problem={problem}
                 disabled={typed.e.trim() === "" && typed.d.trim() === ""}>
                 <View style={st.pair}>

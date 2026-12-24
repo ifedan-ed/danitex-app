@@ -19,8 +19,8 @@
 //     playback never waits on it);
 //   - when it stops (pause, the end, the native controls, the lock screen);
 //   - when the app goes to the background, and when the screen closes.
-// The phone's player says nothing about seeks; a seek is saved at the next
-// of those, which is soon enough to carry on from.
+// The phone's player says nothing about seeks. Read its place just before
+// a quality change too, as the viewer can move the slider while paused.
 //
 // A new source (a quality chosen, links renewed) is a new load from the
 // start; the player is sent back to where it was, so neither costs the
@@ -112,8 +112,13 @@ export function useVideoResume(player: VideoPlayer, v: Video) {
   }, [player, seek]);
   useEventListener(player, "statusChange", ({ status }) => { if (status === "readyToPlay") seek(); });
 
-  // While playing: the place noted every second, saved every ten.
+  // While playing: the place noted every second, saved every ten. Retire
+  // the old player's timer even if switching source gives no pause event.
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(() => () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+  }, [player]);
   useEventListener(player, "playingChange", ({ isPlaying }) => {
     if (timer.current) clearInterval(timer.current);
     timer.current = null;
@@ -136,8 +141,13 @@ export function useVideoResume(player: VideoPlayer, v: Video) {
   }, [save]);
   // Leaving the screen: the last place, once.
   useEffect(() => () => {
-    if (timer.current) clearInterval(timer.current);
     const { at, dur, lastSent, started } = s.current;
     if (shouldSave(at, lastSent, started)) send(at, dur);
   }, [send]);
+
+  // The replacement cannot tell us where the preceding player was. If it
+  // is still loading a previous change, keep its pending destination.
+  return () => {
+    if (s.current.started && !s.current.seekTo) note();
+  };
 }

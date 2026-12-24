@@ -50,10 +50,10 @@ test("asks straight away: no check, no site key, no pass", async () => {
   const box = await screen.findByLabelText("Your question", {}, { timeout: 8000 });
   expect(screen.queryByTestId("webview")).toBeNull();
   expect(screen.queryByTestId("ask-turnstile")).toBeNull();
-  fireEvent.changeText(box, "How do I enter marks?");
+  await fireEvent.changeText(box, "How do I enter marks?");
   // Send is enabled once the typed question is in the box.
   await waitFor(() => expect(screen.getByLabelText("Send")).toBeEnabled());
-  fireEvent.press(screen.getByLabelText("Send"));
+  await fireEvent.press(screen.getByLabelText("Send"));
   // The question went with nothing but itself: no pass.
   await waitFor(() => expect(sent.some((s) => s.url === "/help/ask")).toBe(true), { timeout: 8000 });
   const asked = sent.find((s) => s.url === "/help/ask");

@@ -64,6 +64,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { api, ApiError, request } from "@/api/client";
+import { examCall, examSaveQueue, prepRetryDelay } from "../../../../web/src/exams/delivery";
 import type { AnswerOut, ImageSize, Session } from "@/api/prep";
 import { Icon, type IconName } from "@/components/Icon";
 import { MathText } from "@/components/MathText";
@@ -78,7 +79,7 @@ import { flush, outbox } from "./outbox";
 import { PracticalSelfMark } from "./PracticalSelfMark";
 import { passageKinds, spanLabel } from "../../../../web/src/passage/passage";
 import { PracticalCard } from "./PracticalCard";
-import { clockLabel, firstUnanswered, gapLabel, givenFrom, isAnswered, openingIndex, passageFor, shouldSend, withWaiting, type Given } from "./player";
+import { clockLabel, firstUnanswered, gapLabel, givenFrom, isAnswered, openingIndex, passageFor, refusedNote, shouldSend, withoutRefused, withWaiting, type Given } from "./player";
 import { QuestionImage } from "./QuestionImage";
 import { QuestionView, RevealPanel } from "./QuestionView";
 import { RevealExtras } from "./RevealExtras";
@@ -118,6 +119,9 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   const [sheetH, setSheetH] = useState(0);
   const closeCalc = useCallback(() => setCalcOpen(false), []);
   const [given, setGiven] = useState<Map<number, Given>>(() => givenFrom(session));
+  // A cleared CBT choice also has to be sent, even though the question is
+  // unanswered. Count entries in the outbox, including those empty answers.
+  const [waitingCount, setWaitingCount] = useState(0);
   // Each practical's working as it stands, filled in but not yet sent
   // (PracticalCard's onWorking): finishing sends it rather than leave it out.
   const drafts = useRef(new Map<number, string>());
@@ -133,15 +137,17 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   // Practicals filled in but not yet sent, counted as Finish is pressed (askFinish).
   const [unsentAtAsk, setUnsentAtAsk] = useState(0);
   const [finishing, setFinishing] = useState(false);
+  const [exiting, setExiting] = useState(false);
+  const [retryIn, setRetryIn] = useState(0);
   const [sending, setSending] = useState(false);
   // Whether the phone is online, for a CBT's save state (NetInfo; unknown
   // counts as online, so a phone that cannot say is never called offline).
   const [online, setOnline] = useState(true);
   // The palette's subject (a CBT's grid shows one subject at a time).
   const [shownSection, setShownSection] = useState<number | null>(null);
-  // Answers kept one after another: an SAT box saves as it is typed, and two
-  // writes of the outbox at once could leave the older one standing.
-  const keeping = useRef<Promise<void>>(Promise.resolve());
+  // One request at a time, so reconnect, autosave and Finish cannot deliver
+  // two versions of an answer in the wrong order.
+  const saveInTurn = useMemo(() => examSaveQueue(), []);
   // A mock's choice not yet saved (pendingAnswer.ts); its save is handed
   // the current keep after every render, below.
   const [pending] = useState(() => new PendingAnswer(() => undefined));
@@ -160,9 +166,11 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   const timeUp = useCallback(() => { if (mock) finishRef.current?.(true); }, [mock]);
   const clock = useClock(session, index, timeUp);
   const endClock = clock.end;
+  const refreshClock = clock.refresh;
   useEffect(() => { shownAt.current = Date.now(); }, [index]);
   const secondsShown = useCallback(() => Math.min(86_400, Math.round((Date.now() - shownAt.current) / 1000)), []);
   const left = session.time_limit_seconds ? clock.left : null;
+  const due = mock && left === 0;
 
   const apply = useCallback((replies: AnswerOut[]) => {
     setGiven((prev) => {
@@ -176,20 +184,51 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   }, []);
 
   /** Send what waits; true when nothing is left waiting. */
-  const send = useCallback(async (): Promise<boolean> => {
-    const r = await flush(box, session.id, (answers) => api.post("/api/v1/prep/sessions/{id}/answers", { answers }, { params: { id: session.id } }));
-    apply(r.replies as AnswerOut[]);
-    if (!r.error) { setNote(null); return true; }
-    setNote(r.error instanceof ApiError && r.error.status !== 0 ? r.error.message : OFFLINE);
-    return false;
-  }, [apply, session.id]);
+  const send = useCallback((): Promise<boolean> => {
+    const run = async () => {
+      for (;;) {
+        const r = await flush(box, session.id, (answers) => examCall((signal) =>
+          api.post("/api/v1/prep/sessions/{id}/answers", { answers }, { params: { id: session.id }, signal })));
+        if (r.replies.length) apply(r.replies as AnswerOut[]);
+        // Answers the server can never take (an answer too long, a
+        // practical's working it cannot read, a question no longer in the
+        // session) were dropped from the outbox and the rest sent: say
+        // which, and let the question be answered again, rather than retry
+        // them for ever and hold Finish (and the time-up screen) behind them.
+        if (r.rejected.length) {
+          setGiven((prev) => withoutRefused(prev, r.rejected));
+          toast(refusedNote(r.rejected, ids), { error: true });
+        }
+        setRetryIn((ms) => prepRetryDelay(r.error, ms));
+        if (r.error) {
+          // On this endpoint 409 means the session or its delivery window
+          // already closed. Retrying cannot change the recorded result.
+          if (r.error instanceof ApiError && r.error.status === 409) {
+            await box.drop(session.id, await box.list(session.id));
+            setWaitingCount(0);
+            toast("The server could not accept the last changes. Check the recorded answers in your result.", { error: true });
+          }
+          setNote(r.error instanceof ApiError && r.error.status !== 0 ? r.error.message : OFFLINE);
+          return false;
+        }
+        setWaitingCount(r.left);
+        if (!r.left) { setNote(null); return true; }
+        // An answer changed while this batch was being marked. Send the
+        // newer choice before treating Exit or Finish as complete.
+      }
+    };
+    return saveInTurn(run);
+  }, [apply, ids, saveInTurn, session.id, toast]);
 
   // Answers left waiting from an earlier visit show as given at once, then go.
   useEffect(() => {
     let live = true;
     (async () => {
       const waiting = await box.list(session.id);
-      if (live && waiting.length) setGiven((prev) => withWaiting(prev, waiting, cbt));
+      if (live && waiting.length) {
+        setWaitingCount(waiting.length);
+        setGiven((prev) => withWaiting(prev, waiting, cbt));
+      }
       if (live) await send();
     })();
     return () => { live = false; };
@@ -202,11 +241,26 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
     const stop = NetInfo.addEventListener((n) => {
       const on = n.isConnected !== false;
       setOnline(on);
-      if (on && !was) void send();
+      // The first connected reading is not a reconnection. In particular
+      // don't retry a finish while the server is restoring a paused clock.
+      if (on && !was) {
+        if (due) void finishRef.current?.(true);
+        else void send();
+      }
       was = on;
     });
     return () => stop();
-  }, [send]);
+  }, [due, send]);
+
+  // NetInfo can stay connected through a temporary service failure.
+  // The time-up screen has its own retry. Only one should be active.
+  useEffect(() => {
+    if (!retryIn || !online || exiting || finishing || due) return;
+    const timer = setInterval(() => {
+      if (AppState.currentState !== "background" && AppState.currentState !== "inactive") void send();
+    }, retryIn);
+    return () => clearInterval(timer);
+  }, [due, exiting, finishing, online, retryIn, send]);
 
   // An SAT module's crossings-out, read back once and kept as they change
   // (a convenience: a phone that refuses to store them still crosses out).
@@ -229,10 +283,11 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       ...old,
       questions: old.questions.map((q) => {
         const g = given.get(q.id);
+        if (cbt && !g && q.answer) return { ...q, answer: null, correct: null, reveal: null };
         return g && !g.waiting ? { ...q, answer: g.answer, correct: g.correct, reveal: g.reveal } : q;
       }),
     });
-  }, [given, qc, session.id]);
+  }, [cbt, given, qc, session.id]);
   // And the question on screen, as the player is left or the app goes to
   // the background: coming back (Carry on, or the app opened again from its
   // kept cache after being closed) reads the cached session, not the
@@ -258,11 +313,12 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
     // A choice still waiting on its pause counts: kept before the send.
     await pending.flush();
     const sentAll = await send();
-    // Finishing with answers still on the phone would mark them missed.
-    // (When the time is up the mock finishes all the same, as the exam does.)
-    if (!sentAll && !timeIsUp && left !== 0) { finished.current = false; setFinishing(false); return; }
+    // Let the server receive the last answer before closing the session.
+    if (!sentAll) { finished.current = false; setFinishing(false); return; }
     try {
-      const result = await api.post("/api/v1/prep/sessions/{id}/finish", undefined, { params: { id: session.id } });
+      const result = await examCall((signal) => api.post("/api/v1/prep/sessions/{id}/finish", undefined, {
+        params: { id: session.id }, query: timeIsUp ? { if_time_up: true } : undefined, signal,
+      }));
       endClock();
       if (onDone) { onDone(); return; }
       qc.setQueryData(["prep", "result", session.id], result);
@@ -273,20 +329,49 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
     } catch (e) {
       finished.current = false;
       setFinishing(false);
+      if (timeIsUp) {
+        // The retry message belongs to the time-up screen. The next
+        // clock update can bring back the paper without a network event.
+        if (e instanceof ApiError && e.status === 409 && e.reason === "prep_time_remaining") refreshClock();
+        return;
+      }
       setNote((e as Error).message || OFFLINE);
     }
-  }, [endClock, left, onDone, pending, qc, send, session.id]);
+  }, [endClock, onDone, pending, qc, refreshClock, send, session.id]);
 
   useEffect(() => { finishRef.current = finish; }, [finish]);
 
+  // The first attempt comes from the clock's tick. Retry at zero even if
+  // the phone never noticed that the network went away.
+  useEffect(() => {
+    if (!due) return;
+    const t = setInterval(() => { void finishRef.current?.(true); }, 5000);
+    return () => clearInterval(t);
+  }, [due]);
+
   const exit = async () => {
-    await pending.flush();
-    await send();
-    await clock.leave();
-    // Only a timed session has a clock worth mentioning; leaving ordinary
-    // practice says nothing, as on the website.
-    if (clock.left !== null) toast(clock.pausable ? "Saved. Your clock is paused until you come back." : "Saved. This clock keeps running, as in the real exam.");
-    router.back();
+    if (exiting || finishing) return;
+    setExiting(true);
+    try {
+      await pending.flush();
+      const sent = await send();
+      const paused = await clock.leave();
+      if (!sent) {
+        const kept = (await box.list(session.id)).length > 0;
+        toast(kept ? "Some answers are still on this phone. Reopen this session on this phone when you’re online to send them."
+          : "Some answers could not be saved. Check the recorded answers in your result.", { error: true });
+      } else if (clock.left !== null) {
+        if (clock.pausable && !paused) toast("Answers saved. The clock may still be running. Check the time when you return.", { error: true });
+        else toast(clock.pausable ? "Saved. Your clock is paused until you come back." : "Saved. This clock keeps running, as in the real exam.");
+      }
+      // When a session opens directly, Home can have its first focus
+      // only after Exit. Its list may already contain the old count.
+      void qc.invalidateQueries({ queryKey: ["prep", "sessions"] });
+      void qc.invalidateQueries({ queryKey: ["prep", "progress"] });
+      router.back();
+    } finally {
+      setExiting(false);
+    }
   };
 
   const go = (i: number) => {
@@ -308,23 +393,39 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       return next;
     });
     // A CBT's latest answer stands until submitted; elsewhere the first counts.
-    const kept = keeping.current.then(() => box.put(session.id, { question_id: questionId, answer: value, seconds }, cbt));
-    keeping.current = kept.catch(() => {});
-    await kept;
+    const waiting = await box.put(session.id, { question_id: questionId, answer: value, seconds }, cbt);
+    setWaitingCount(waiting);
     if (!mock) await send();
-    else if (shouldSend([...given.values()].filter((g) => g.waiting).length + 1, left)) void send();
+    else if (shouldSend(waiting, left)) void send();
   };
   // A held choice is kept as any answer is, without moving on (a choice
   // saved after its pause must not turn the page under the learner).
   useEffect(() => { pending.setSave((questionId, value) => keep(questionId, value, secondsShown())); });
 
   const current = questions[index];
+  if (exiting) return (
+    <SafeAreaView style={st.safe}>
+      <View style={st.timeUp} accessibilityLiveRegion="polite">
+        <Text style={st.title}>Saving your session…</Text>
+      </View>
+    </SafeAreaView>
+  );
+  if (due) return (
+    <SafeAreaView style={st.safe} testID="prep-time-up">
+      <ScrollView contentContainerStyle={st.timeUp} accessibilityLiveRegion="polite">
+        <Icon name="clock" size={32} color={colors.muted} />
+        <Text style={st.title} accessibilityRole="header">Time is up</Text>
+        <Text style={st.delivery}>{finishing ? "Sending your answers and checking the clock…"
+          : "Keep this screen open and check your connection. We’ll retry automatically. Only answers received in time can count."}</Text>
+        {!finishing && <Button kind="primary" label="Try again" onPress={() => void finish(true)} testID="prep-retry-finish" />}
+      </ScrollView>
+    </SafeAreaView>
+  );
   if (!current) return <SafeAreaView style={st.safe}><Note tone="warn" text="This session has no questions left. Start another." style={{ margin: gutter }} /></SafeAreaView>;
   const mine = given.get(current.id);
   const passage = passageFor(session.groups, current.group);
   const gap = gapLabel(passage, current.group);
   const answered = given.size;
-  const waitingCount = [...given.values()].filter((g) => g.waiting).length;
   const rightCount = [...given.values()].filter((g) => g.correct === true).length;
   const last = index === questions.length - 1;
   // A CBT's subjects as runs of the paper (the website's sectionsOf).
@@ -478,7 +579,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
         ) : (
           <QuestionView key={current.id} question={current.question} label={label} given={cbt ? null : mine?.answer ?? null} chosenNow={cbt ? mine?.answer ?? null : undefined}
             correct={mine?.correct} reveal={!mock ? mine?.reveal : null} locked={finishing || (!cbt && !!mine)} mock={mock} changeable={cbt}
-            busy={sending} onAnswer={answer} testID="question"
+            busy={sending} waiting={mine?.waiting} onAnswer={answer} testID="question"
             onChoice={mock && !cbt ? (v, typed) => pending.choose(current.id, v, !typed) : undefined}
             struck={sat ? strikes[current.id] : undefined} striking={sat && striking}
             onStrike={sat ? (o) => setStrikes((st0) => toggleStrike(st0, current.id, o)) : undefined} gridIn={sat} />
@@ -739,6 +840,8 @@ export function PassageCard({ title, content, imageKey, imageSize, kind, span }:
 
 const useSt = makeStyles((colors) => ({
   safe: { flex: 1, backgroundColor: colors.bg },
+  timeUp: { flexGrow: 1, justifyContent: "center", alignItems: "center", gap: 16, padding: 28 },
+  delivery: { color: colors.text, fontSize: 16, lineHeight: 24, textAlign: "center", maxWidth: 420 },
   top: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 8, paddingTop: 4, paddingBottom: 8 },
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
   title: { color: colors.text, fontSize: 17, fontWeight: "800" },

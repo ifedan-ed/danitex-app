@@ -12,12 +12,11 @@ export type ExamLive = Omit<S["LiveOutBody"], "paused"> & { paused: AttemptPause
 export type ExamNotice = S["ExamNoticeOut"];
 export type AttemptPause = NonNullable<S["LiveOutBody"]["paused"]>;
 
-/** How long to wait before asking again: the server's word, held between
- * 10 seconds (a server that says 0 must not make a hall hammer it) and two
- * minutes (a message must not wait longer than that). */
-export function pollDelayMs(pollSeconds: number | undefined): number {
+/** Follow the server's shorter interval only during a pause, so a learner
+ * can carry on promptly when the invigilator starts the clock again. */
+export function pollDelayMs(pollSeconds: number | undefined, paused = false): number {
   const s = pollSeconds && Number.isFinite(pollSeconds) ? pollSeconds : 20;
-  return Math.min(120, Math.max(10, s)) * 1000;
+  return Math.min(120, Math.max(paused ? 5 : 10, s)) * 1000;
 }
 
 /** What the player does with a reply: carry on, show the pause, or leave

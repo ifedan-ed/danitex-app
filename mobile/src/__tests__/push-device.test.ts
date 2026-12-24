@@ -22,7 +22,7 @@ jest.mock("expo-notifications", () => ({
   getExpoPushTokenAsync: jest.fn(async () => ({ data: "ExponentPushToken[this-phone-0001]" })),
   getDevicePushTokenAsync: jest.fn(async () => {
     if (mockNoFirebase) throw new Error("Default FirebaseApp is not initialized in this process org.danitex.prep");
-    return require("react-native").Platform.OS === "ios" ? { type: "ios", data: mockApnsToken } : { type: "android", data: mockFcmToken };
+    return jest.requireActual<typeof import("react-native")>("react-native").Platform.OS === "ios" ? { type: "ios", data: mockApnsToken } : { type: "android", data: mockFcmToken };
   }),
   setNotificationChannelAsync: jest.fn(async () => {}),
   AndroidImportance: { DEFAULT: 3 },
@@ -82,8 +82,8 @@ test("the token registered is kept, and a sign-out after a restart still deletes
 
   // The app is closed and opened: nothing is in memory, only what was kept.
   jest.resetModules();
-  const again = require("@/lib/push") as typeof import("@/lib/push");
-  require("@/api/client").configure({ origin: "https://app.danitex.org", tokens: { access: "A", refresh: "" }, save: () => {}, signedOut: () => {} });
+  const again = jest.requireActual<typeof import("@/lib/push")>("@/lib/push");
+  jest.requireActual<typeof import("@/api/client")>("@/api/client").configure({ origin: "https://app.danitex.org", tokens: { access: "A", refresh: "" }, save: () => {}, signedOut: () => {} });
   sent = [];
   await again.forgetPushDevice();
   expect(sent).toEqual([{ method: "DELETE", url: `https://app.danitex.org/api/v1/me/push-devices?token=${encodeURIComponent(mockFcmToken)}` }]);

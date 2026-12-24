@@ -54,7 +54,7 @@ beforeEach(() => {
 const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } };
 const show = (el: React.ReactElement) => render(
   <SafeAreaProvider initialMetrics={metrics}>
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{el}</QueryClientProvider>
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { gcTime: Infinity } } })}>{el}</QueryClientProvider>
   </SafeAreaProvider>);
 
 const profile = (over: Record<string, unknown> = {}) => ({
@@ -109,6 +109,7 @@ test("an invite opened from a link shows the group, then joins it by its code", 
   expect(await screen.findByText("SS3 Science", {}, { timeout: 8000 })).toBeTruthy();
   await fireEvent.press(screen.getByTestId("invite-join"));
   await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/forums/group/3"));
+  await waitFor(() => expect(screen.getByTestId("invite-join")).toBeEnabled());
   expect(sent.find((s) => s.url === "/forums/groups/join-by-code")?.body).toEqual({ code: "ABCDEFGHJK" });
 });
 
@@ -176,7 +177,7 @@ test("an admin removes only plain members; a request to join can be withdrawn", 
   expect(screen.getByTestId("manage-2")).toBeTruthy();
   expect(screen.queryByTestId("manage-4")).toBeNull();
   expect(screen.queryByTestId("group-close")).toBeNull();
-  first.unmount();
+  await first.unmount();
 
   routes["/forums/groups/3"] = group({ manage: false, my_role: "", my_status: "requested", can_see: false, member_list: null, invite_code: undefined });
   await show(<GroupScreen />);

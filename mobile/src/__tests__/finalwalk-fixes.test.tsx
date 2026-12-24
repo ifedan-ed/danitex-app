@@ -18,7 +18,7 @@ import { rolesFrom } from "@/lib/roles";
 jest.mock("@/lib/config", () => ({ ...jest.requireActual("@/lib/config"), VARIANT: "school" }));
 // useFocusEffect as a plain effect: the screen is in front while mounted.
 jest.mock("expo-router", () => ({ router: { push: jest.fn(), navigate: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
-  useFocusEffect: (cb: () => void | (() => void)) => require("react").useEffect(cb, [cb]) }));
+  useFocusEffect: (cb: () => void | (() => void)) => jest.requireActual<typeof import("react")>("react").useEffect(cb, [cb]) }));
 jest.mock("@/lib/session", () => ({
   useSession: () => ({ school: { name: "Kings College", address: "kings.danitex.org", motto: "" }, demo: false, signOut: jest.fn(), chooseSchool: jest.fn() }),
 }));
@@ -80,6 +80,7 @@ describe("Home", () => {
     configure({ origin: "https://kings.danitex.org", tokens: { access: "A", refresh: "" }, save: () => {}, signedOut: () => {} });
     globalThis.fetch = jest.fn(async (url: RequestInfo | URL) => {
       const u = String(url);
+      if (u.endsWith("/api/v1/school")) return reply({ name: "Kings College", branding: {}, boarding: false });
       if (u.endsWith("/school/my-roles")) return reply({ roles, platform_admin: false, view: "", views: [] });
       if (u.endsWith("/auth/me")) return reply({ name: "Mr Musa Bello" });
       if (u.endsWith("/school/announcements")) return reply({ announcements: [] });

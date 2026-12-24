@@ -3,7 +3,7 @@
 // keeps its values exactly, and what sits on a paper ground (the
 // photosynthesis stage) keeps its dark ink.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen, within } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -95,7 +95,9 @@ test("Electricity: light keeps its own tint", async () => {
 });
 
 test("Photosynthesis: the page follows the scheme; the hero on the paper stage keeps its dark ink", async () => {
+  (globalThis.fetch as jest.Mock).mockResolvedValueOnce(reply([{ kind: "photosynthesis", question_id: 7 }]));
   await show("dark", <PhotosynthesisJourney />);
+  await screen.findByText("Open the bench", {}, slow);
   expect(screen.getByText(/^Follow the energy in your food back to where it starts/)).toHaveStyle({ color: d.muted });
   expect(screen.getByText("Every meal began as sunlight")).toHaveStyle({ color: ps.ink });
   expect(screen.getByText(/^6CO₂/)).toHaveStyle({ color: ps.ink });
@@ -117,9 +119,10 @@ test("the chapter reader: its listening bar and contents follow the scheme", asy
   await show("dark", <ChapterPage />);
   await screen.findByTestId("listen-speed", {}, slow);
   expect(screen.getByText("0:00")).toHaveStyle({ color: d.subtle });
-  fireEvent.press(screen.getByTestId("chapter-contents"));
-  expect(await screen.findByText("Where it came from", { exact: true }, slow)).toBeTruthy();
-  const toc = screen.getAllByText("Where it came from").at(-1)!;
+  await fireEvent.press(screen.getByTestId("chapter-contents"));
+  const row = await screen.findByTestId("toc-one", {}, slow);
+  expect(row.props.accessibilityState.selected).toBe(true);
+  const toc = within(row).getByText("Where it came from", { exact: true });
   // The chapter open now is marked in the brand's colour on its soft ground.
   expect(toc).toHaveStyle({ color: d.primary });
   expect(screen.getByText("0:00")).toBeTruthy();

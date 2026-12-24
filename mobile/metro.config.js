@@ -18,6 +18,8 @@
 // app/(app)/help/article/[slug].tsx).
 // The longest written answer and its box's counter (web/src/marking/limits.ts,
 // src/features/exams/ExamQuestion.tsx, the theory and scholarship screens).
+// Exam save ordering, request limits and submission messages (web/src/exams).
+// The first frame in browsers on Linux (web/src/videos/player/firstFrame.ts).
 // Each of those files imports nothing at run time outside its folder.
 const path = require("path");
 const { getDefaultConfig } = require("expo/metro-config");
@@ -38,6 +40,8 @@ config.watchFolders = [
   path.resolve(__dirname, "../web/src/readings"),
   path.resolve(__dirname, "../web/src/library"),
   path.resolve(__dirname, "../web/src/marking"),
+  path.resolve(__dirname, "../web/src/exams"),
+  path.resolve(__dirname, "../web/src/videos/player"),
 ];
 
 // expo-sqlite's web build (the practicals' SQL steps, src/features/prep/

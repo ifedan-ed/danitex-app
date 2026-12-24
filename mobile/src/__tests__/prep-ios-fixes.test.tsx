@@ -63,7 +63,7 @@ function every(root: El, pick: (e: El) => boolean): El[] {
 function ordinaryText() {
   let dims: jest.SpyInstance;
   beforeEach(() => {
-    dims = jest.spyOn(require("react-native/Libraries/Utilities/useWindowDimensions"), "default")
+    dims = jest.spyOn(jest.requireActual("react-native/Libraries/Utilities/useWindowDimensions"), "default")
       .mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
   });
   afterEach(() => dims.mockRestore());
@@ -321,10 +321,21 @@ describe("Android: tables with fractions, fraction options, large text", () => {
     expect(optionMaths("$\\dfrac{1}{2}$")).toBe("$\\dfrac{1}{2}$");
   });
 
+  it.each([[320, 4], [390, 2]])("gives a lesson with a video count room for its title at %i points", async (width, lines) => {
+    const dims = jest.spyOn(jest.requireActual("react-native/Libraries/Utilities/useWindowDimensions"), "default")
+      .mockReturnValue({ width, height: 844, scale: 2, fontScale: 1 });
+    try {
+      const title = "Rates of Reaction: collisions that count";
+      await render(<Row icon="doc" title={title} sub="Chemistry" right={<Badge tone="info" label="2 videos" />} onPress={() => {}} />);
+      expect(screen.getByText(title).props.numberOfLines).toBe(lines);
+      expect(screen.getByText("2 videos")).toBeTruthy();
+    } finally { dims.mockRestore(); }
+  });
+
   describe("at the phone's largest text", () => {
     let dims: jest.SpyInstance;
     beforeEach(() => {
-      dims = jest.spyOn(require("react-native/Libraries/Utilities/useWindowDimensions"), "default")
+      dims = jest.spyOn(jest.requireActual("react-native/Libraries/Utilities/useWindowDimensions"), "default")
         .mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
     });
     afterEach(() => dims.mockRestore());

@@ -54,6 +54,7 @@
     "expo-updates": "~57.0.24",
     "expo-video": "~57.0.5",
     "expo-web-browser": "~57.0.3",
+    "hls.js": "1.7.3",
     "libphonenumber-js": "^1.13.15",
     "markdown-it": "14.3.3",
     "mathjax-full": "^3.2.2",

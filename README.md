@@ -16,8 +16,11 @@ danitex website and read from there.
 ```sh
 cd mobile
 npm ci
-npm run prep      # or: npm run school
+APP_VARIANT=prep npx expo run:ios      # or school; or run:android
 ```
+
+[mobile/README.md](mobile/README.md) says more: the layout, the server the
+apps talk to, and the checks that work in this copy.
 
 ## Store builds
 
@@ -25,6 +28,7 @@ The workflow "Phone apps" (`.github/workflows/phone-apps.yml`) builds an app
 for iPhone, Android or both, signs it with the store keys kept in the
 repository's secrets and uploads it to TestFlight or a Google Play track. It
 runs only when started by hand. The steps are in `mobile/fastlane/Fastfile`.
+Each uploaded build is recorded as a release of this repository.
 
 This repository is a copy made from danitex's own repository, where the
 apps are developed. Changes are not taken here.

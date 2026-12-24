@@ -140,8 +140,9 @@ describe("the chat", () => {
     // second still sees an enabled Send.
     const send = screen.getByTestId("tutor-send");
     await act(async () => {
-      void fireEvent.press(send);
-      void fireEvent.press(send);
+      await fireEvent.press(send);
+      expect(send).toBeEnabled();
+      await fireEvent.press(send);
     });
     await waitFor(() => expect(streamingFetch).toHaveBeenCalled(), slow);
     expect(streamingFetch).toHaveBeenCalledTimes(1);

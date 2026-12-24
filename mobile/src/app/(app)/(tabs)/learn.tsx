@@ -14,7 +14,7 @@ import { router, useFocusEffect } from "expo-router";
 import { Icon } from "@/components/Icon";
 import { Screen } from "@/components/Screen";
 import { api } from "@/api/client";
-import { Card, Empty, ErrorBox, Group, Loading, Row, SectionTitle, useText } from "@/components/ui";
+import { Badge, Card, Empty, ErrorBox, Group, Loading, Row, SectionTitle, useText } from "@/components/ui";
 import { useColumns } from "@/lib/grid";
 import { useDebounced } from "@/lib/useDebounced";
 import { useBrand } from "@/lib/brand";
@@ -78,7 +78,7 @@ export default function Learn() {
       <SectionTitle title="Lessons" />
       <View style={st.search}>
         <Icon name="search" size={20} color={colors.subtle} />
-        <TextInput ref={search} value={typed} onChangeText={setTyped} placeholder="Search lessons" placeholderTextColor={colors.subtle} style={st.input}
+        <TextInput ref={search} value={typed} maxLength={200} onChangeText={setTyped} placeholder="Search lessons" placeholderTextColor={colors.subtle} style={st.input}
           returnKeyType="search" autoCorrect={false} accessibilityLabel="Search lessons" testID="lessons-search" />
         {typed ? <Pressable onPress={() => setTyped("")} hitSlop={8} accessibilityRole="button" accessibilityLabel="Clear the search"><Icon name="x" size={18} color={colors.muted} /></Pressable> : null}
       </View>
@@ -87,10 +87,14 @@ export default function Learn() {
           <Empty icon="search" title={`No lessons match “${q}”`} text="Try fewer or other words." />
         ) : (
           <Group>
-            {hits.map((r, i) => (
-              <Row key={r.id} icon="doc" title={r.title} sub={[subjectName(r.subject_id), r.summary].filter(Boolean).join(" · ") || null} last={i === hits.length - 1}
-                onPress={() => { search.current?.blur(); router.push(`/learn/lesson/${r.id}`); }} testID={`lesson-hit-${r.id}`} />
-            ))}
+            {hits.map((r, i) => {
+              const count = found.data?.topic_videos?.[String(r.topic_id)] ?? 0;
+              return (
+                <Row key={r.id} icon="doc" title={r.title} sub={[subjectName(r.subject_id), r.summary].filter(Boolean).join(" · ") || null} last={i === hits.length - 1}
+                  right={count > 0 ? <Badge tone="info" label={count === 1 ? "Video" : `${count} videos`} /> : null}
+                  onPress={() => { search.current?.blur(); router.push(`/learn/lesson/${r.id}`); }} testID={`lesson-hit-${r.id}`} />
+              );
+            })}
           </Group>
         )
       ) : subjects.isPending ? <Loading /> : subjects.error ? <ErrorBox message={subjects.error.message} onRetry={() => subjects.refetch()} /> : withLessons.length === 0 ? (

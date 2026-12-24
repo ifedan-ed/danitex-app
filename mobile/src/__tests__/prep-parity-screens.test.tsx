@@ -17,7 +17,6 @@ import { MySchools, linkWords, staffWords } from "@/features/shared/MySchools";
 import { questionCount, yearsOf } from "@/features/prep/browse";
 import { choicesFromParams, startHref } from "@/features/prep/startForm";
 import { nameProblems, notificationLine } from "@/features/learn/forum";
-import { subjectsOf } from "@/features/learn/video";
 
 let mockParams: Record<string, string> = {};
 const mockPush = jest.fn();
@@ -78,9 +77,11 @@ beforeEach(() => {
         return reply({ name: "Pat P.", handle: "patp", team: false, joined_at: "2025-03-01T00:00:00Z", me: false, my_block: "",
           reputation: { score: 31, upvotes: 21, accepted: 1, posts: 9 }, threads: [{ ...thread, created_at: thread.last_post_at, in_group: false }], replies: [], groups: [] });
       case "/api/v1/forums/people/patp/block": return reply({ ok: true });
+      case "/api/v1/videos/subjects": return reply([{ id: 1, name: "Chemistry" }, { id: 3, name: "Physics" }]);
       case "/api/v1/videos/search":
         if (u.includes("subject_id=1")) return reply([{ id: 2, title: "Moles", subject_id: 1, subject_name: "Chemistry", topic_name: "Moles" }]);
-        return reply([{ id: 1, title: "Forces", subject_id: 3, subject_name: "Physics" }, { id: 2, title: "Moles", subject_id: 1, subject_name: "Chemistry", topic_name: "Moles" }]);
+        // No Chemistry at all among the newest videos.
+        return reply([{ id: 1, title: "Forces", subject_id: 3, subject_name: "Physics" }]);
     }
     throw new Error(`unexpected ${method} ${u}`);
   }) as typeof fetch;
@@ -104,8 +105,6 @@ test("the pure pieces: counts, years, links into the builder, words", () => {
   expect(nameProblems("A", "x")).toHaveLength(2);
   expect(nameProblems("Ada O.", "ada_o")).toEqual([]);
   expect(notificationLine({ kind: "group_joined", group_id: 3, group_name: "Chem crew" } as never)).toEqual({ text: "You are in: Chem crew", route: "/forums/group/3" });
-  expect(subjectsOf([{ subject_id: 3, subject_name: "Physics" }, { subject_id: 1, subject_name: "Chemistry" }, { subject_id: null, subject_name: null }]))
-    .toEqual([[1, "Chemistry"], [3, "Physics"]]);
 });
 
 test("Browse lists only subjects with questions, and opens one", async () => {
@@ -154,6 +153,8 @@ test("forum search asks once typing pauses, and lists the threads", async () => 
 
 test("videos are filtered by a subject that has one", async () => {
   await render(wrap(<Videos />));
+  expect(await screen.findByTestId("video-1", {}, slow)).toBeTruthy();
+  expect(screen.queryByTestId("video-2")).toBeNull();
   await fireEvent.press(await screen.findByTestId("videos-subject-1", {}, slow));
   expect(await screen.findByText("Chemistry videos", {}, slow)).toBeTruthy();
   await waitFor(() => expect(screen.queryByTestId("video-1")).toBeNull(), slow);

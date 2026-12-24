@@ -4,7 +4,7 @@
 // mastery check (a ring of five built by taps, the access point switched
 // on, five networks named) passed through the screen, and one handed in
 // untouched that says what was missed.
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { useState } from "react";
 
 import { labOf } from "@/features/labs/computer/catalogue";
@@ -21,7 +21,14 @@ jest.setTimeout(60_000);
 const mockRecord = jest.fn();
 jest.mock("@/features/labs/stores", () => ({ computerProgress: { use: () => ({ progress: {}, record: mockRecord }) } }));
 jest.mock("expo-router", () => ({ router: { push: jest.fn(), back: jest.fn(), canGoBack: () => true } }));
-beforeEach(() => mockRecord.mockClear());
+beforeEach(() => {
+  mockRecord.mockClear();
+  jest.useFakeTimers();
+});
+afterEach(() => { jest.useRealTimers(); });
+
+// Let each successful packet finish its animated trip before leaving the desk.
+const finishTrip = () => act(async () => { jest.advanceTimersByTime(3000); });
 
 // The desk is drawn 340 points wide until it is laid out.
 const s = 340 / W;
@@ -71,6 +78,7 @@ it("refuses fibre on a computer, joins by a drag, moves a device, and sends a pa
   await press("from-Computer 1");
   await press("to-Computer 2");
   await press("net-send");
+  await finishTrip();
   expect(said()).toBe("Delivered: Computer 1 → Switch → Computer 2. The switch sent it out of one port only, the addressed device's.");
 });
 
@@ -121,6 +129,7 @@ it("the mastery check: a ring built, the fault found, five networks named, is ma
   await touch(420, 200);
   await press("dev-power");
   await press("net-send");
+  await finishTrip();
   expect(said()).toMatch(/^Delivered/);
   await press("task-finished");
   await press("check-next");

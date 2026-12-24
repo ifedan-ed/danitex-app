@@ -87,7 +87,7 @@ test("lists who to look around as and signs in as one, as the app", async () => 
   await mount(<><Probe /><DemoSignIn demo={demo} /></>);
   for (const label of ["School admin", "Form teacher", "Subject teacher", "Student", "Parent"]) expect(screen.getByText(label)).toBeTruthy();
   expect(screen.getByText(/A visit lasts 60 minutes, and every change is reset each night/)).toBeTruthy();
-  fireEvent.press(screen.getByTestId("demo-subject_teacher"));
+  await fireEvent.press(screen.getByTestId("demo-subject_teacher"));
   await waitFor(() => expect(screen.getByTestId("probe")).toHaveTextContent("ready in demo"));
   expect(sent.filter((s) => s.method === "POST")).toEqual([
     { url: "https://demo.danitex.org/api/v1/auth/demo", method: "POST", body: { persona: "subject_teacher", app: true } },
@@ -101,7 +101,7 @@ test("lists who to look around as and signs in as one, as the app", async () => 
 test("says why a demo sign-in was refused", async () => {
   answer = () => ({ status: 429, body: { detail: "Too many demo sign-ins from here. Try again later." } });
   await mount(<><Probe /><DemoSignIn demo={demo} /></>);
-  fireEvent.press(screen.getByTestId("demo-student"));
+  await fireEvent.press(screen.getByTestId("demo-student"));
   expect(await screen.findByTestId("demo-error")).toHaveTextContent(/Too many demo sign-ins/);
   expect(screen.getByTestId("probe")).toHaveTextContent("ready out person");
 });
@@ -113,7 +113,7 @@ test("the banner's Exit demo forgets the session and tells the server nothing", 
   expect(mockRegister).not.toHaveBeenCalled();
   expect(screen.getByText("You’re exploring the demo school. Changes are reset every night.")).toBeTruthy();
   sent = [];
-  fireEvent.press(screen.getByTestId("demo-exit"));
+  await fireEvent.press(screen.getByTestId("demo-exit"));
   await waitFor(() => expect(screen.getByTestId("probe")).toHaveTextContent("ready out person"));
   expect(sent).toEqual([]);
   expect(mockForget).not.toHaveBeenCalled();

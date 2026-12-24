@@ -2318,7 +2318,7 @@ export interface paths {
         put?: never;
         /**
          * Submit my exam
-         * @description Ends the signed-in student's running attempt. Submitting again, or after it was closed at its deadline, returns the attempt as it is and changes nothing. 409 before starting or from another device.
+         * @description Ends the signed-in student's running attempt. With if_time_up=true a pause or time remaining returns the running paper and its current clock. Submitting again, or after it was closed at its deadline, returns the attempt as it is and changes nothing. 409 before starting or from another device.
          */
         post: operations["post-api-v1-exams-by-id-attempt-submit"];
         delete?: never;
@@ -3754,7 +3754,7 @@ export interface paths {
         put?: never;
         /**
          * Join a group by its invite code
-         * @description Joins the group the code belongs to at once, private or not (a request made before becomes membership). Unknown code 404; already in or full 409. 20 tries an hour per person (429).
+         * @description Joins the group the code belongs to at once, private or not (a request made before becomes membership). Someone removed from the group, or declined, asks instead (status requested). Unknown code 404; already in or full 409. 20 tries an hour per person (429).
          */
         post: operations["post-api-v1-forums-groups-join-by-code"];
         delete?: never;
@@ -3777,7 +3777,7 @@ export interface paths {
         get: operations["get-api-v1-forums-groups-by-id"];
         /**
          * Change a group
-         * @description Replaces the group's details and its goal and schedule note. Its owner and admins (or a moderator) only (403). A cap below today's members 422. Audited.
+         * @description Replaces the group's details and its goal and schedule note. Its owner and admins (or a moderator) only (403). A cap below today's members 422. A private group with a thread, or anyone in it besides its owner, cannot be made public (409). Audited.
          */
         put: operations["put-api-v1-forums-groups-by-id"];
         post?: never;
@@ -3822,7 +3822,7 @@ export interface paths {
         put?: never;
         /**
          * Join a group, or ask to
-         * @description A public group lets the asker in at once; a private one records a request for its owner and admins, who are notified. Already in, already asked, or a full group 409.
+         * @description A public group lets the asker in at once, unless they were removed from it; that, or a private one, records a request for its owner and admins, who are notified. Already in, already asked, or a full group 409.
          */
         post: operations["post-api-v1-forums-groups-by-id-join"];
         delete?: never;
@@ -3863,7 +3863,7 @@ export interface paths {
         post?: never;
         /**
          * Remove a member, or decline a request
-         * @description The owner removes anyone else; an admin only plain members (403). Audited.
+         * @description The owner removes anyone else; an admin only plain members (403). Someone removed or declined can only ask to join again, whatever code they have, until they are let in; removing a member also changes the invite code. Audited.
          */
         delete: operations["delete-api-v1-forums-groups-by-id-members-by-user-id"];
         options?: never;
@@ -3966,7 +3966,7 @@ export interface paths {
         put?: never;
         /**
          * Upload a picture for a post
-         * @description Uploads a picture (multipart field file) and answers its key, to write in a post as ![what it shows](key). Checked as every upload is: PNG, JPEG or WebP by content (never SVG), at most IMAGES_MAX_UPLOAD_MB and 4096 pixels a side (413, 422). The same bytes again answer the first upload's key (200). FORUM_IMAGES_PER_HOUR per person (429). 503 without image storage; 502 when it fails. Banned people 403.
+         * @description Uploads a picture (multipart field file) and answers its key, to write in a post as ![what it shows](key). Checked as every upload is: PNG, JPEG or WebP by content (never SVG), at most IMAGES_MAX_UPLOAD_MB and 4096 pixels a side (413, 422), then written again without its metadata (where and with what it was taken). The same bytes again answer the first upload's key (200). FORUM_IMAGES_PER_HOUR per person (429). 503 without image storage; 502 when it fails. Banned people 403.
          */
         post: operations["upload-forum-image"];
         delete?: never;
@@ -8753,7 +8753,7 @@ export interface paths {
         put?: never;
         /**
          * Finish a session
-         * @description Closes the session and returns its result. Unanswered questions count as missed. Finishing twice returns the same result.
+         * @description Closes the session and returns its result. Unanswered questions count as missed. Finishing twice returns the same result. With if_time_up=true a clock with time remaining returns 409 and reason prep_time_remaining.
          */
         post: operations["post-api-v1-prep-sessions-by-id-finish"];
         delete?: never;
@@ -10984,7 +10984,7 @@ export interface paths {
         };
         /**
          * List readings
-         * @description Lists the readings this person may see on this address, without their text: by subject, topic (and the topics under it), exam or level, or words in the title or text (best match first). Drafts and retired readings appear only to their bank's editors. Up to 200; more says there were others. topic_videos says how many danitex videos each listed lesson's topic has. Anyone signed in (401); a filter this person may not use answers 403.
+         * @description Lists the readings this person may see on this address, without their text. Filter by subject, topic (and the topics under it), exam or level. Search the lesson, subject, topic or a ready topic video's title, best match first. Drafts and retired readings appear only to their bank's editors. Up to 200 results. The more field says there were others. topic_videos says how many danitex videos each listed lesson's topic has. Anyone signed in (401). A filter this person may not use answers 403.
          */
         get: operations["get-api-v1-readings"];
         put?: never;
@@ -12763,7 +12763,7 @@ export interface paths {
         put?: never;
         /**
          * Add a photograph to an event
-         * @description Adds one photograph, as the multipart field file, with a caption if wanted. PNG, JPEG or WebP by content, at most the deployment's size (413 over it, 422 otherwise). Kept in Cloudflare Images as the branding is. School admins only; 503 when this server has no image storage.
+         * @description Adds one photograph, as the multipart field file, with a caption if wanted. PNG, JPEG or WebP by content, at most the deployment's size (413 over it, 422 otherwise), written again without its metadata. Kept in Cloudflare Images as the branding is. School admins only; 503 when this server has no image storage.
          */
         post: {
             parameters: {
@@ -17336,6 +17336,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/videos/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Subjects with videos
+         * @description All subjects with at least one ready video visible to this learner, in name order. Anyone signed in.
+         */
+        get: operations["list-api-v1-videos-subjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/videos/uploads": {
         parameters: {
             query?: never;
@@ -21124,8 +21144,12 @@ export interface components {
             reference?: string;
             /** @description the permission to sit remotely, and how it is supervised; null in the hall */
             remote: components["schemas"]["RemoteView"];
+            /** @description the next start from another device may take over this running attempt */
+            resume_approved?: boolean;
             /** Format: int64 */
             seconds_left: number | null;
+            /** @description the current timed section or break and its own time left, while the attempt is in progress */
+            section_clock?: components["schemas"]["PaperSectionClock"];
             /** Format: date-time */
             started_at: string | null;
             /** @description not_started, in_progress, submitted or auto_submitted (the latest attempt) */
@@ -21309,6 +21333,8 @@ export interface components {
             proctoring: components["schemas"]["PaperProctoring"];
             /** @description empty once the attempt is over */
             questions: components["schemas"]["ExamPaperQuestion"][] | null;
+            /** @description how many answers reached the school, only once the attempt is closed */
+            receipt?: components["schemas"]["ExamReceipt"];
             result_policy: string;
             /** @description this call moved the attempt to this device */
             resumed_on_new_device: boolean;
@@ -21418,6 +21444,18 @@ export interface components {
              * @description its section (an index into sections); null on an exam without sections
              */
             section: number | null;
+        };
+        ExamReceipt: {
+            /**
+             * Format: int64
+             * @description questions with an answer or drawing received for this attempt
+             */
+            answered: number;
+            /**
+             * Format: int64
+             * @description questions on this attempt
+             */
+            total: number;
         };
         ExamRelease: {
             /**
@@ -36577,6 +36615,11 @@ export interface components {
              */
             position_seconds: number;
         };
+        VideoSubject: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+        };
         VideoUploadIn: {
             /**
              * Format: uri
@@ -40240,9 +40283,12 @@ export interface operations {
     };
     "post-api-v1-exams-by-id-attempt-submit": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Automatic hand-in. Return the running paper if the candidate is paused or has time left. */
+                if_time_up?: boolean;
+            };
             header: {
-                /** @description a random key the client makes once per device and keeps; the attempt is bound to it */
+                /** @description the device key the attempt is bound to */
                 "X-Exam-Device": string;
             };
             path: {
@@ -49633,7 +49679,10 @@ export interface operations {
     };
     "post-api-v1-prep-sessions-by-id-finish": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Automatic finish only. Leave the session running if its clock still has time. */
+                if_time_up?: boolean;
+            };
             header?: never;
             path: {
                 id: number;
@@ -52930,7 +52979,7 @@ export interface operations {
                 topic_id?: number;
                 /** @description An exam or class level */
                 target_id?: number;
-                /** @description Words in the title or text; best match first */
+                /** @description Words in the lesson, subject, topic or a ready topic video's title. Best match first. */
                 q?: string;
                 /** @description At most 200; absent = 200 */
                 limit?: number;
@@ -60696,6 +60745,8 @@ export interface operations {
                 /** @description Only this subject's videos */
                 subject_id?: number;
                 limit?: number;
+                /** @description Skip this many matches in the same search */
+                offset?: number;
             };
             header?: never;
             path?: never;
@@ -60710,6 +60761,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VideoHit"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "list-api-v1-videos-subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoSubject"][] | null;
                 };
             };
             /** @description Error */

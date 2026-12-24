@@ -42,6 +42,9 @@ export type Args<P extends keyof paths, M extends Method> =
   ([PathParams<P, M>] extends [never] ? { params?: undefined } : { params: PathParams<P, M> }) &
   ([QueryOf<P, M>] extends [never] | [undefined] ? { query?: undefined } : { query?: QueryOf<P, M> }) & {
     headers?: Record<string, string>;
+    signal?: AbortSignal;
+    /** Let a small POST finish while a browser page closes. */
+    keepalive?: M extends "post" ? boolean : never;
     /** Proven by something else than the account (a reference and PIN): the
      * call goes without the sign-in, and its 401 is that proof refused,
      * never the account's sign-in ending. */

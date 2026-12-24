@@ -5,7 +5,7 @@
 // videos, a science lab's Lesson, and the computer labs' topics and the
 // way to the SQL and spreadsheet practicals.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react-native";
 import { router } from "expo-router";
 import type { ReactElement } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -46,9 +46,11 @@ beforeEach(() => {
   for (const f of ["push", "replace", "navigate"] as const) (router[f] as jest.Mock).mockClear();
   configure({ origin: "https://app.danitex.org", tokens: { access: "A", refresh: "" }, save: () => {}, signedOut: () => {} });
   routes = {
+    "/api/v1/auth/me": () => ({ id: 1, name: "Ada Obi" }),
     "/api/v1/readings/subjects": () => subjects,
     "/api/v1/qbank/topics": () => [{ id: 1, name: "Motion", parent_id: null }, { id: 2, name: "Kinematics", parent_id: 1 }, { id: 5, name: "Waves", parent_id: null }],
     "/api/v1/qbank/targets": () => [],
+    "/api/v1/videos/subjects": () => [{ id: 3, name: "Physics" }],
     "/api/v1/videos/search": () => [],
     "/api/v1/library": () => [],
     "/api/v1/prep/sessions/available": () => ({ available: 0 }),
@@ -87,7 +89,7 @@ describe("a lesson's worked problems", () => {
     for (const o of ["1/2", "3/4", "2/3", "6/8"]) expect(within(first).getByText(o)).toBeTruthy();
     expect(within(first).queryByText("Divide top and bottom by 2.")).toBeNull();
     expect(within(first).queryByTestId("worked-right")).toBeNull();
-    await act(async () => { fireEvent.press(within(first).getByTestId("worked-toggle")); });
+    await fireEvent.press(within(first).getByTestId("worked-toggle"));
     expect(within(first).getByText("B. 3/4")).toBeTruthy();
     expect(within(first).getByText("Divide top and bottom by 2.")).toBeTruthy();
     expect(within(first).getByText("Cancel common factors")).toBeTruthy();
@@ -100,7 +102,7 @@ describe("a lesson's worked problems", () => {
   test("an essay's working is its model answer, with no answer line", async () => {
     const close = await show(<Lesson />);
     const essay = await screen.findByTestId("worked-42", {}, slow);
-    await act(async () => { fireEvent.press(within(essay).getByTestId("worked-toggle")); });
+    await fireEvent.press(within(essay).getByTestId("worked-toggle"));
     expect(within(essay).getByText("Model answer")).toBeTruthy();
     expect(within(essay).getByText("A long essay answer.")).toBeTruthy();
     expect(within(essay).queryByText("The answer:")).toBeNull();
@@ -127,7 +129,7 @@ describe("a subject's lessons", () => {
     expect(within(speed).getByText("Your school")).toBeTruthy();
     expect(within(speed).getByText("2 videos")).toBeTruthy();
     expect(within(screen.getByTestId("lesson-11")).queryByText(/video/i)).toBeNull();
-    await act(async () => { fireEvent.press(screen.getByTestId("subject-menu-open")); });
+    await fireEvent.press(screen.getByTestId("subject-menu-open"));
     const menu = await screen.findByTestId("subject-menu", {}, slow);
     expect(within(menu).getByText("Motion")).toBeTruthy();
     expect(within(menu).getByText("Waves")).toBeTruthy();
@@ -137,7 +139,7 @@ describe("a subject's lessons", () => {
   test("with no lessons, offers Practise, which opens the builder on the subject", async () => {
     routes["/api/v1/readings"] = () => ({ readings: [], more: false, topic_videos: {}, can_edit: noEdit });
     const close = await show(<SubjectLessons />);
-    await act(async () => { fireEvent.press(await screen.findByTestId("subject-practise", {}, slow)); });
+    await fireEvent.press(await screen.findByTestId("subject-practise", {}, slow));
     expect(router.push).toHaveBeenCalledWith({ pathname: "/prep/start", params: { subject: "3" } });
     // One section or none needs no menu.
     expect(screen.queryByTestId("subject-menu-open")).toBeNull();
@@ -148,14 +150,14 @@ describe("a subject's lessons", () => {
 test("the Learn tab: a level's chip opens the subject at it; the website's three tiles", async () => {
   const close = await show(<Learn />);
   // Only a level with a scheme of work gets a chip, as on the website.
-  await act(async () => { fireEvent.press(await screen.findByTestId("subject-3-level-jss1", {}, slow)); });
+  await fireEvent.press(await screen.findByTestId("subject-3-level-jss1", {}, slow));
   expect(screen.queryByTestId("subject-3-level-ss1")).toBeNull();
   expect(router.push).toHaveBeenCalledWith({ pathname: "/learn/subject/[id]", params: { id: "3", level: "jss1" } });
-  await act(async () => { fireEvent.press(screen.getByTestId("learn-practical")); });
+  await fireEvent.press(screen.getByTestId("learn-practical"));
   expect(router.push).toHaveBeenCalledWith("/prep/practicals");
-  await act(async () => { fireEvent.press(screen.getByTestId("learn-practise")); });
+  await fireEvent.press(screen.getByTestId("learn-practise"));
   expect(router.push).toHaveBeenCalledWith("/prep/start");
-  await act(async () => { fireEvent.press(screen.getByTestId("learn-tutor")); });
+  await fireEvent.press(screen.getByTestId("learn-tutor"));
   expect(router.navigate).toHaveBeenCalledWith("/tutor");
   await close();
 });
@@ -166,15 +168,36 @@ test("videos: clear the search, and Show all videos when nothing matches", async
   const close = await show(<Videos />);
   // The card says which languages its captions are in.
   expect(await screen.findByText("Captions: English, Yoruba", {}, slow)).toBeTruthy();
-  await act(async () => { fireEvent.changeText(screen.getByTestId("videos-search"), "zzz"); });
+  await fireEvent.changeText(screen.getByTestId("videos-search"), "zzz");
   const all = await screen.findByTestId("videos-show-all", {}, slow);
   expect(screen.getByText("No videos match “zzz”")).toBeTruthy();
-  await act(async () => { fireEvent.press(all); });
+  await fireEvent.press(all);
   expect(screen.getByTestId("videos-search").props.value).toBe("");
   await screen.findByTestId("video-1", {}, slow);
-  await act(async () => { fireEvent.changeText(screen.getByTestId("videos-search"), "wav"); });
-  await act(async () => { fireEvent.press(screen.getByTestId("videos-clear")); });
+  await fireEvent.changeText(screen.getByTestId("videos-search"), "wav");
+  await fireEvent.press(screen.getByTestId("videos-clear"));
   expect(screen.getByTestId("videos-search").props.value).toBe("");
+  await close();
+});
+
+test("videos keep the subject and search when requesting the next page", async () => {
+  const calls: URL[] = [];
+  const rows = Array.from({ length: 41 }, (_, index) => ({ id: index + 1, title: `Wave ${index + 1}`,
+    subject_id: 3, subject_name: "Physics", topic_name: "Waves", duration_seconds: 90 }));
+  routes["/api/v1/videos/search"] = (u) => {
+    calls.push(u);
+    if (u.searchParams.get("q") !== "wave" || u.searchParams.get("subject_id") !== "3") return [];
+    const start = Number(u.searchParams.get("offset"));
+    return rows.slice(start, start + Number(u.searchParams.get("limit")));
+  };
+  const close = await show(<Videos />);
+  await fireEvent.press(await screen.findByTestId("videos-subject-3", {}, slow));
+  await fireEvent.changeText(screen.getByTestId("videos-search"), "wave");
+  await fireEvent.press(await screen.findByTestId("videos-more", {}, slow));
+  await waitFor(() => expect(screen.queryByTestId("videos-more")).toBeNull(), slow);
+  const last = calls[calls.length - 1].searchParams;
+  expect([last.get("offset"), last.get("subject_id"), last.get("q")]).toEqual(["40", "3", "wave"]);
+  expect(screen.getByTestId("video-1")).toBeTruthy();
   await close();
 });
 
@@ -183,9 +206,9 @@ test("a science lab's Lesson opens its reading at Practical work, or says there 
   routes["/api/v1/prep/labs"] = () => [lab(1, 2), lab(2, 6), lab(3, null)];
   routes["/api/v1/readings/for-topic"] = (u) => ({ reading: u.searchParams.get("topic_id") === "2" ? summary(5, "Pendulums") : null });
   const close = await show(<ScienceLabs />);
-  await act(async () => { fireEvent.press(await screen.findByTestId("lab-lesson-1", {}, slow)); });
+  await fireEvent.press(await screen.findByTestId("lab-lesson-1", {}, slow));
   await waitFor(() => expect(router.push).toHaveBeenCalledWith({ pathname: "/learn/lesson/[id]", params: { id: "5", at: "practical-work" } }), slow);
-  await act(async () => { fireEvent.press(screen.getByTestId("lab-lesson-2")); });
+  await fireEvent.press(screen.getByTestId("lab-lesson-2"));
   expect(await screen.findByText("No lesson yet", {}, slow)).toBeTruthy();
   // A practical with no topic has no lesson to look for.
   expect(screen.queryByTestId("lab-lesson-3")).toBeNull();
@@ -195,7 +218,7 @@ test("a science lab's Lesson opens its reading at Practical work, or says there 
 test("the computer labs name their topics and lead to the SQL and spreadsheet practicals", async () => {
   const close = await show(<ComputerLabs />);
   expect(await screen.findByText("Computer hardware · The system unit · Memory and storage · Booting", {}, slow)).toBeTruthy();
-  await act(async () => { fireEvent.press(screen.getByTestId("complab-practicals")); });
+  await fireEvent.press(screen.getByTestId("complab-practicals"));
   expect(router.push).toHaveBeenCalledWith("/learn/labs/computer/practicals");
   await close();
 });
@@ -207,7 +230,7 @@ test("the SQL and spreadsheet practicals list only the computing subjects", asyn
     { subject_id: 13, name: "Computer Studies", slug: "computer-studies", practicals: 1 },
   ];
   const close = await show(<ComputerPracticals />);
-  await act(async () => { fireEvent.press(await screen.findByTestId("practicals-data-processing", {}, slow)); });
+  await fireEvent.press(await screen.findByTestId("practicals-data-processing", {}, slow));
   expect(router.push).toHaveBeenCalledWith({ pathname: "/prep/practicals/[subject]", params: { subject: "14", name: "Data Processing", count: "7" } });
   expect(screen.getByTestId("practicals-computer-studies")).toBeTruthy();
   expect(screen.queryByTestId("practicals-physics")).toBeNull();

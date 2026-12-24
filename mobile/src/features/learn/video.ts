@@ -72,12 +72,3 @@ export function duration(seconds: number): string {
 export function linksExpired(v: Pick<Video, "links_expire_at">, now = Date.now()): boolean {
   return !!v.links_expire_at && Date.parse(v.links_expire_at) <= now;
 }
-
-/** The subjects that have a video, by name, from the newest videos: the
- * Videos screen's chips, so a chip never leads to nothing (the website's
- * WatchPage reads them the same way). */
-export function subjectsOf(list: readonly { subject_id?: number | null; subject_name?: string | null }[]): [number, string][] {
-  const m = new Map<number, string>();
-  for (const v of list) if (v.subject_id && v.subject_name) m.set(v.subject_id, v.subject_name);
-  return [...m].sort((a, b) => a[1].localeCompare(b[1]));
-}

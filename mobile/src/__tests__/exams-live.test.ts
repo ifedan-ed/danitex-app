@@ -8,6 +8,9 @@ test("asks again as the server says, within sensible bounds", () => {
   expect(pollDelayMs(0)).toBe(20_000);
   expect(pollDelayMs(undefined)).toBe(20_000);
   expect(pollDelayMs(2)).toBe(10_000);
+  expect(pollDelayMs(5, true)).toBe(5_000);
+  expect(pollDelayMs(1, true)).toBe(5_000);
+  expect(pollDelayMs(5, false)).toBe(10_000);
   expect(pollDelayMs(9999)).toBe(120_000);
 });
 

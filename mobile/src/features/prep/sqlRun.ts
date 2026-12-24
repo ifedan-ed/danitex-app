@@ -182,15 +182,19 @@ export async function runSql(d: Dataset, query: string, rules: SqlRules, limits:
   const q = query.trim();
   if (!q) return { ok: false, error: TYPE_FIRST };
   const deadline = Date.now() + limits.ms;
-  let db: SQLiteDatabase;
+  let db: SQLiteDatabase | undefined;
   try {
     // Loaded the first time an SQL step is run, as sql.js is on the website.
+    // Metro loads this native module lazily. The runner also runs in Jest without VM modules.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const SQLite = require("expo-sqlite") as typeof import("expo-sqlite");
     // A connection of its own: an in-memory database is otherwise shared
     // by every opening of ":memory:", and the last run's tables would be there.
     db = await SQLite.openDatabaseAsync(":memory:", { useNewConnection: true });
     await db.execAsync(seedSql(d));
   } catch (e) {
+    // Opening can succeed even when a worksheet fails to load.
+    await db?.closeAsync().catch(() => {});
     return { ok: false, error: "SQLite could not be started on this phone. Close the app, open it again and run it again.", detail: sqliteMessage(e) };
   }
   let stuck = false;

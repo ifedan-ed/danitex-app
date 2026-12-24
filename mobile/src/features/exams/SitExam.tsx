@@ -55,9 +55,7 @@ export function SitExam({ id }: { id: number }) {
     // exam's paper is never opened here, whatever started it.
     const running = notInApp({ seb_required: false, proctoring: paper.data.proctoring.mode });
     if (running) return <NotHere title={paper.data.title} not={running} />;
-    // Keyed by section and break too: a section, the break after it and the
-    // next section each open a fresh player, with its own clock.
-    return <ExamPlayer key={`${paper.data.attempt_id}-${paper.data.section_clock?.index ?? "all"}${paper.data.section_clock?.break ? "-break" : ""}`} paper={paper.data} deviceKey={key.data!} />;
+    return <ExamPlayer key={paper.data.attempt_id} paper={paper.data} deviceKey={key.data!} />;
   }
   if (mine.isPending) return <Screen title="Exam"><Loading label="Opening the exam…" /></Screen>;
   if (mine.error) return <Screen title="Exam"><ErrorBox message={mine.error.message} onRetry={() => mine.refetch()} /></Screen>;
@@ -161,7 +159,8 @@ function OtherDevice({ id, deviceKey: key, message }: { id: number; deviceKey: s
     <Screen title="Exam" testID="exam-other-device">
       <Card style={[st.card, { gap: 12 }]}>
         <Text style={tx.h2}>This exam is running on another device</Text>
-        <Text style={tx.muted}>Ask the invigilator to let it continue here. When they have, press Continue here: your answers so far come with it.</Text>
+        <Text style={tx.muted}>Only answers saved to the server move with you. If the other device still works, reconnect it and wait for All saved before switching.</Text>
+        <Text style={tx.muted}>Ask the invigilator to let it continue here. When they have, press Continue here.</Text>
         {/* Not allowed yet is the same refusal: said as what to do. */}
         {take.error ? (take.error.message === message
           ? <Note tone="warn" text="The move has not been allowed yet. Ask the invigilator, then press Continue here again." />

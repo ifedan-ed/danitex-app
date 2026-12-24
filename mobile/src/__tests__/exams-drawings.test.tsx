@@ -5,7 +5,7 @@
 // over the server's refusal drops it rather than retrying for ever.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
 import { configure } from "@/api/client";
 import { drawingStore } from "@/features/exams/drawingOutbox";
@@ -67,16 +67,14 @@ beforeEach(async () => {
 const client = () => new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { gcTime: 0 } } });
 
 async function drawOne() {
-  await act(async () => { fireEvent.press(screen.getByTestId("exam-drawing-add")); });
-  await act(async () => { fireEvent(screen.getByTestId("draw-area"), "layout", { nativeEvent: { layout: { width: 512, height: 800 } } }); });
+  await fireEvent.press(screen.getByTestId("exam-drawing-add"));
+  await fireEvent(screen.getByTestId("draw-area"), "layout", { nativeEvent: { layout: { width: 512, height: 800 } } });
   const surface = screen.getByTestId("draw-surface");
   const ev = (x: number, y: number) => ({ nativeEvent: { locationX: x, locationY: y, touches: [{}] } });
-  await act(async () => {
-    fireEvent(surface, "responderGrant", ev(20, 20));
-    fireEvent(surface, "responderMove", ev(120, 90));
-    fireEvent(surface, "responderRelease", ev(120, 90));
-  });
-  await act(async () => { fireEvent.press(screen.getByTestId("draw-done")); });
+  await fireEvent(surface, "responderGrant", ev(20, 20));
+  await fireEvent(surface, "responderMove", ev(120, 90));
+  await fireEvent(surface, "responderRelease", ev(120, 90));
+  await fireEvent.press(screen.getByTestId("draw-done"));
 }
 
 test("a drawing under an essay is shown, counts as answered, and is sent on this phone's key", async () => {
@@ -103,8 +101,8 @@ test("offline, the drawing waits on the phone, and goes when the player saves ag
   expect(sent).toEqual([]);
   offline = false;
   // The next question: its kept drawing shows, and Remove queues a removal.
-  await act(async () => { fireEvent.press(screen.getByTestId("exam-next")); });
-  await act(async () => { fireEvent.press(screen.getByTestId("exam-drawing-remove-0")); });
+  await fireEvent.press(screen.getByTestId("exam-next"));
+  await fireEvent.press(screen.getByTestId("exam-drawing-remove-0"));
   await waitFor(() => expect(sent.map((s) => s.method)).toEqual(["PUT", "DELETE"]), slow);
   expect(sent[1].url).toBe("/exams/7/attempt/questions/202/drawings/dKEPT0001");
   expect(await drawingStore().list(77)).toEqual([]);

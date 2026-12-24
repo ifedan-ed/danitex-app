@@ -4,7 +4,7 @@
 // keeps its drawings and offers no way to change them.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
 import { configure } from "@/api/client";
 import { ToastHost } from "@/components/ui";
@@ -56,21 +56,19 @@ test("a student draws in their work, and takes a drawing off again", async () =>
   mine = [assignment("draft", true)];
   await show();
   expect(await screen.findByTestId("work-drawing-0", {}, slow)).toBeTruthy();
-  await act(async () => { fireEvent.press(screen.getByTestId("work-drawing-add")); });
-  await act(async () => { fireEvent(screen.getByTestId("draw-area"), "layout", { nativeEvent: { layout: { width: 400, height: 600 } } }); });
+  await fireEvent.press(screen.getByTestId("work-drawing-add"));
+  await fireEvent(screen.getByTestId("draw-area"), "layout", { nativeEvent: { layout: { width: 400, height: 600 } } });
   const surface = screen.getByTestId("draw-surface");
   const ev = (x: number, y: number) => ({ nativeEvent: { locationX: x, locationY: y, touches: [{}] } });
-  await act(async () => {
-    fireEvent(surface, "responderGrant", ev(10, 10));
-    fireEvent(surface, "responderMove", ev(80, 60));
-    fireEvent(surface, "responderRelease", ev(80, 60));
-  });
-  await act(async () => { fireEvent.press(screen.getByTestId("draw-done")); });
+  await fireEvent(surface, "responderGrant", ev(10, 10));
+  await fireEvent(surface, "responderMove", ev(80, 60));
+  await fireEvent(surface, "responderRelease", ev(80, 60));
+  await fireEvent.press(screen.getByTestId("draw-done"));
   await waitFor(() => expect(sent).toHaveLength(1), slow);
   expect(sent[0].method).toBe("PUT");
   expect(sent[0].url).toMatch(/^\/school\/assignments\/40\/submission\/drawings\/d[A-Za-z0-9_-]+$/);
   expect(sent[0].body).toMatchObject({ image: "iVBORw0KGgo=", strokes: { v: 1 } });
-  await act(async () => { fireEvent.press(screen.getByTestId("work-drawing-remove-0")); });
+  await fireEvent.press(screen.getByTestId("work-drawing-remove-0"));
   await waitFor(() => expect(sent[1]).toMatchObject({ method: "DELETE", url: "/school/assignments/40/submission/drawings/dWORK0001" }), slow);
 });
 

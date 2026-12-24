@@ -13,7 +13,7 @@ import { LABEL_MARGIN, PAGE_W, labelWidth } from "../../../web/src/drawing/model
 jest.mock("react-native-svg", () => {
   const React = require("react"); // eslint-disable-line @typescript-eslint/no-require-imports
   const mk = (name: string) => function Part(p: { children?: unknown }) { return React.createElement(name, p, p.children); };
-  const Svg = React.forwardRef(function Svg(p: { children?: unknown }) { return React.createElement("Svg", p, p.children); });
+  const Svg = React.forwardRef(function Svg(p: { children?: unknown }, ref: unknown) { return React.createElement("Svg", { ...p, ref }, p.children); });
   return { __esModule: true, default: Svg, G: mk("G"), Path: mk("Path"), Rect: mk("Rect"),
     // Words kept as a prop: the test renderer takes bare strings only in
     // React Native's own Text.

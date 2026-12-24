@@ -52,6 +52,68 @@ afterEach(() => {
 const seconds = async (n: number) => { await act(async () => { await jest.advanceTimersByTimeAsync(n * 1000); }); };
 const app = async (state: string) => { await act(async () => { for (const f of [...appListeners]) f(state); }); };
 
+test("a missing pause reply releases Exit and cancels the request", async () => {
+  server = { left_seconds: 60, pausable: true, running: true, used_seconds: 0 };
+  const mock = session(server);
+  const { result } = await renderHook(() => useClock(mock, 0));
+  const abort = jest.fn();
+  (globalThis.fetch as jest.Mock).mockImplementationOnce((_url: string, init?: RequestInit) => {
+    init?.signal?.addEventListener("abort", abort);
+    return new Promise<Response>(() => {});
+  });
+  const left = result.current.leave();
+  await seconds(3);
+  expect(abort).not.toHaveBeenCalled();
+  await seconds(1);
+  expect(abort).toHaveBeenCalledTimes(1);
+  expect(await left).toBe(false);
+});
+
+test("one update opens a Prep clock and one moves to the next question", async () => {
+  server = { left_seconds: 60, pausable: true, running: true, used_seconds: 0 };
+  const mock = session(server);
+  const view = await renderHook((position: number) => useClock(mock, position), { initialProps: 0 });
+  await view.rerender(1);
+  const calls = (globalThis.fetch as jest.Mock).mock.calls;
+  expect(calls.map((args) => JSON.parse(args[1].body))).toEqual([
+    { state: "running", position: 0 }, { state: "running", position: 1 },
+  ]);
+  await view.unmount();
+});
+
+test("the clock's effect running again neither pauses the clock nor races a pause against running; leaving still pauses", async () => {
+  server = { left_seconds: 60, pausable: true, running: true, used_seconds: 0 };
+  const first = session(server);
+  const view = await renderHook((s: Session) => useClock(s, 0), { initialProps: first });
+  // The session's reading comes back with another heartbeat: the effect runs again.
+  await view.rerender({ ...first, clock: { ...first.clock, heartbeat_seconds: 20 } });
+  await seconds(1);
+  const states = () => (globalThis.fetch as jest.Mock).mock.calls.map((args) => JSON.parse(args[1].body).state);
+  expect(states()).toEqual(["running"]);
+  expect(view.result.current.left).toBe(59);
+  await view.unmount();
+  await seconds(0);
+  expect(states()).toEqual(["running", "paused"]);
+});
+
+test("a late pause cannot stop the countdown after returning to Prep", async () => {
+  server = { left_seconds: 60, pausable: true, running: true, used_seconds: 0 };
+  const mock = session(server);
+  const view = await renderHook(() => useClock(mock, 0));
+  let release!: () => void;
+  const paused = new Promise<void>((resolve) => { release = resolve; });
+  (globalThis.fetch as jest.Mock).mockImplementationOnce(async () => {
+    await paused;
+    return reply({ ...mock.clock, running: false });
+  });
+  await app("background");
+  await app("active");
+  await act(async () => { release(); });
+  await seconds(3);
+  expect(view.result.current.left).toBe(57);
+  await view.unmount();
+});
+
 test("a clock that runs on (the real exam's) keeps counting when the app goes to the background offline", async () => {
   const runOn = { left_seconds: 300, pausable: false, running: true, used_seconds: 300 };
   const { result } = await renderHook(() => useClock(session(runOn), 0));

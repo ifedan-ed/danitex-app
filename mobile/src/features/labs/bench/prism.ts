@@ -166,14 +166,19 @@ export const inLine = (a: number) => Math.abs(a) < 0.025;
 // emergent ray and the normal to AC; D is the angle at X between the
 // incident ray produced and the emergent ray. D = i + e − A for any line,
 // so the two readings agree as the geometry demands.
-export interface Drawn { E: Point; X: Point; e: number; D: number }
+export interface Drawn { E: Point; X: Point | null; e: number; D: number }
 
 export function drawn(n: number, lab: TriangleLab, incidences: readonly number[], incidence: number, s: Sighting): Drawn {
   const { A, C, O } = prismShape(lab);
   const { p3, p4 } = places(n, lab, incidences, s);
   const d = { x: p4.x - p3.x, y: p4.y - p3.y };
   const E = cross(p3, d, A, { x: C.x - A.x, y: C.y - A.y });
-  const X = cross(O, incidentDir(incidence), p3, d);
+  // At 30° on a fresh sheet both lines are horizontal. Parallel lines
+  // have no unique X, so neither the drawing nor the second protractor
+  // can be centred there. A single pin step is far above this tolerance.
+  const incident = incidentDir(incidence);
+  const parallel = Math.abs(incident.x * d.y - incident.y * d.x) < 1e-10;
+  const X = parallel ? null : cross(O, incident, p3, d);
   const a = deg(Math.atan2(d.y, d.x));
   return { E, X, e: a + 30, D: a - 30 + incidence };
 }

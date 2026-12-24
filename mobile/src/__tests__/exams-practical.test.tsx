@@ -107,6 +107,7 @@ beforeEach(async () => {
     const body = typeof init?.body === "string" ? JSON.parse(init.body) : undefined;
     const method = init?.method ?? "GET";
     sent.push({ url: u, method, body });
+    if (u === "/exams/mine" && method === "GET") return reply([]);
     if (u === "/exams/7/attempt" && method === "GET") return reply(paperNow());
     if (u === "/exams/7/attempt/answers") {
       const answers = body.answers as { question_id: number }[];
@@ -210,6 +211,36 @@ test("a refused practical is said by its number, and the answers beside it are k
   expect(lastSaved(101)).toBe("Newton");
   await act(async () => { await view.unmount(); });
   c.clear();
+}, 20000);
+
+test("an older reply cannot undo an invigilator's pause after the app comes back", async () => {
+  const ordinary = globalThis.fetch;
+  let release!: () => void;
+  const delayed = new Promise<void>((resolve) => { release = resolve; });
+  let calls = 0;
+  globalThis.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(url).includes("/attempt/live")) return ordinary(url, init);
+    const first = ++calls === 1;
+    if (first) await delayed;
+    return reply({ status: "in_progress", deadline: base.deadline, server_now: base.server_now,
+      seconds_left: 3500, end_reason: "", poll_seconds: 20, notices: [],
+      paused: first ? null : { since: base.server_now, reason: "Power cut" } });
+  }) as typeof fetch;
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  try {
+    await waitFor(() => expect(calls).toBe(1), slow);
+    await act(async () => { for (const f of [...appListeners]) f("active"); });
+    expect(await screen.findByTestId("exam-paused", {}, slow)).toBeTruthy();
+    await act(async () => { release(); await delayed; });
+    expect(screen.getByText("Reason: Power cut")).toBeTruthy();
+    expect(calls).toBe(2);
+  } finally {
+    release();
+    await view.unmount();
+    c.clear();
+    globalThis.fetch = ordinary;
+  }
 }, 20000);
 
 test("a practical in a timed section reaches the server before the break, and the next section follows it", async () => {

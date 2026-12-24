@@ -119,11 +119,32 @@ async function show(page: ReactElement, client = new QueryClient({ defaultOption
   return async () => { await view.unmount(); client.clear(); };
 }
 
+test.each([true, false])("a failed native stream can be reopened in place (inline %s)", async (inline) => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { VideoPlayer } = require("@/features/learn/VideoPlayer");
+  const close = await show(<VideoPlayer id={3} inline={inline} />);
+  await screen.findByTestId("video-mark-paused", {}, slow);
+  const reads = () => sent.filter((s) => s.url.endsWith("/api/v1/videos/3")).length;
+  expect(reads()).toBe(1);
+  await act(async () => { send("statusChange", { status: "error", error: { message: "private media address" } }); });
+  expect(screen.getByText(/The video could not be loaded/)).toBeTruthy();
+  expect(screen.queryByText(/private media address/)).toBeNull();
+  expect(screen.queryByTestId("video-mark-paused")).toBeNull();
+  await fireEvent.press(screen.getByText("Try again"));
+  await screen.findByTestId("video-mark-paused", {}, slow);
+  expect(reads()).toBe(2);
+  expect(screen.queryByText(/The video could not be loaded/)).toBeNull();
+  await close();
+});
+
 test("a ladder's captions are the stream's own tracks: English on at the start, the chips and the player's CC in step", async () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const VideoPage = require("@/app/(app)/learn/video/[id]").default;
   const close = await show(<VideoPage />);
   await fireEvent.press(await screen.findByTestId("speed-1.5", {}, slow));
+  expect(mockPlayer.playbackRate).toBe(1.5);
+  mockPlayer.playbackRate = 1;
+  await act(async () => { send("sourceChange", {}); });
   expect(mockPlayer.playbackRate).toBe(1.5);
   expect(screen.getByTestId("captions-en").props.accessibilityState).toMatchObject({ selected: true });
   // The system's own pick as the source opens, before ours is on, is not
@@ -167,9 +188,12 @@ test("a video still original only has its caption line drawn, in English from th
   expect(sent.some((x) => x.url.endsWith("/original/captions/en.vtt"))).toBe(true);
   await act(async () => { send("timeUpdate", { currentTime: 2 }); });
   expect(screen.getByTestId("caption-line").props.children).toBe("Speed is distance over time.");
+  expect(screen.getByTestId("caption-strip")).toBeTruthy();
   await act(async () => { send("timeUpdate", { currentTime: 3.8 }); });
   expect(screen.queryByTestId("caption-line")).toBeNull();
+  expect(screen.getByTestId("caption-strip")).toBeTruthy();
   await fireEvent.press(screen.getByTestId("captions-off"));
+  expect(screen.queryByTestId("caption-strip")).toBeNull();
   await waitFor(() => expect(mockPlayer.timeUpdateEventInterval).toBe(0), slow);
   expect(mockPlayer.subtitleTrack).toBeNull();
   await close();
@@ -182,16 +206,22 @@ test("a play or pause mark follows the player: shown while paused, for a moment 
   // Paused at the start: the play mark, which lets every touch through.
   const paused = await screen.findByTestId("video-mark-paused", {}, slow);
   expect(paused.props.pointerEvents).toBe("none");
-  // Playing, whatever started it: the mark for a moment, then gone.
-  await act(async () => { send("playingChange", { isPlaying: true }); });
-  expect(screen.getByTestId("video-mark-playing")).toBeTruthy();
-  await waitFor(() => expect(screen.queryByTestId("video-mark-playing")).toBeNull(), { timeout: 3000 });
-  // Paused again: the mark comes back and stays.
-  await act(async () => { send("playingChange", { isPlaying: false }); });
-  expect(screen.getByTestId("video-mark-paused")).toBeTruthy();
-  await new Promise((r) => setTimeout(r, 1300));
-  expect(screen.getByTestId("video-mark-paused")).toBeTruthy();
-  await close();
+  jest.useFakeTimers();
+  try {
+    // Playing, whatever started it: the mark for a moment, then gone.
+    await act(async () => { send("playingChange", { isPlaying: true }); });
+    expect(screen.getByTestId("video-mark-playing")).toBeTruthy();
+    await act(async () => { jest.advanceTimersByTime(1300); });
+    expect(screen.queryByTestId("video-mark-playing")).toBeNull();
+    // Paused again: the mark comes back and stays.
+    await act(async () => { send("playingChange", { isPlaying: false }); });
+    expect(screen.getByTestId("video-mark-paused")).toBeTruthy();
+    await act(async () => { jest.advanceTimersByTime(1300); });
+    expect(screen.getByTestId("video-mark-paused")).toBeTruthy();
+  } finally {
+    jest.useRealTimers();
+    await close();
+  }
 });
 
 test("a video with a kept place says nothing about it", async () => {

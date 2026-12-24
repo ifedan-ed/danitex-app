@@ -35,12 +35,13 @@ export function ClockPill({ label, tone = "calm", spoken, testID }: { label: str
 
 /** Under the head: the paper's name and "Question 3 of 40 · 12 answered".
  * A tap opens the grid of every question. */
-export function WhereLine({ name, line, onPress }: { name: string; line: string; onPress: () => void }) {
+export function WhereLine({ name, line, onPress, disabled }: { name: string; line: string; onPress: () => void; disabled?: boolean }) {
   const colors = useColors();
   const text = useText();
   const st = useSt();
   return (
-    <Pressable onPress={onPress} style={st.where} accessibilityRole="button" accessibilityLabel={`${line}. Show all the questions`}>
+    <Pressable onPress={onPress} disabled={disabled} accessibilityState={{ disabled: !!disabled }}
+      style={st.where} accessibilityRole="button" accessibilityLabel={`${line}. Show all the questions`}>
       <View style={{ flex: 1 }}>
         <Text style={st.paperName} numberOfLines={1}>{plainTitle(name)}</Text>
         <Text style={text.muted}>{line}</Text>
@@ -63,7 +64,7 @@ export function ChoiceList({ options, value, onPick, disabled, letters, testIDPr
         const on = value === o;
         return (
           <Pressable key={`${i}-${o}`} onPress={() => { tap(); onPick(o); }} disabled={disabled} style={[st.option, on && { borderColor: b.primary, backgroundColor: b.soft }]}
-            accessibilityRole="radio" accessibilityState={{ checked: on, disabled: !!disabled }} testID={`${testIDPrefix}-${i}`}>
+            accessibilityRole="radio" accessibilityState={{ checked: on, disabled: !!disabled }} aria-checked={on} testID={`${testIDPrefix}-${i}`}>
             {letters ? (
               <View style={[st.letter, on && { backgroundColor: b.primary, borderColor: b.primary }]}>
                 <Text style={[st.letterText, on && { color: b.onPrimary }]}>{LETTERS[i] ?? "•"}</Text>

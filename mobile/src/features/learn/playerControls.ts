@@ -9,7 +9,19 @@
 // value React owns. The writes are made here instead, one named function
 // per setting. Call them only from effects and event handlers, never while
 // drawing, as with any instruction to the player.
-import type { SubtitleTrack, VideoPlayer } from "expo-video";
+import type { Ref } from "react";
+import type { SubtitleTrack, VideoPlayer, VideoView } from "expo-video";
+
+/** Both players use Expo controls. Only a browser needs a launch button
+ * while its streaming library and the first playlist are on the way. */
+export interface LessonPlayer {
+  player: VideoPlayer;
+  viewRef?: Ref<VideoView>;
+  embeddedCaptions: boolean;
+  streamFailed: boolean;
+  browserStart?: () => void;
+  preparing?: boolean;
+}
 
 /** Moves the player to `seconds` from the start. */
 export function seekTo(player: VideoPlayer, seconds: number) {

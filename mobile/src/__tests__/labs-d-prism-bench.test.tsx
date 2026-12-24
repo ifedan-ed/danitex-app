@@ -14,6 +14,15 @@ const said = (id: string) => String(screen.getByTestId(id).props.accessibilityLa
 const press = async (name: string | RegExp, times = 1) => { for (let i = 0; i < times; i += 1) await fireEvent.press(screen.getByRole("button", { name })); };
 
 describe("the prism bench", () => {
+  it("explains parallel rays on a fresh sheet without showing an imaginary crossing", async () => {
+    const task = prismTask();
+    await render(<PrismBench practical={task} lab={task.lab!.prism!} table={blank(task)} onRecord={() => undefined} />);
+    await press("Lift the prism and draw the rays");
+    expect(said("protractor-e")).toMatch(/on the 30 mark/);
+    expect(screen.queryByTestId("protractor-x")).toBeNull();
+    expect(screen.getByText(/The rays are parallel/)).toBeTruthy();
+  });
+
   it("sights P₃ and P₄ into line, lifts the prism, and records e and D", async () => {
     const task = prismTask();
     const lab = task.lab!.prism!;

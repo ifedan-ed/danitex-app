@@ -157,3 +157,22 @@ test("nothing kept: starts at the beginning; another quality carries on where it
   expect(player.currentTime).toBe(95);
   await hook.unmount();
 });
+
+test("a quality change keeps a paused seek even without a playing tick or another pause", async () => {
+  let player: FakePlayer = { currentTime: 0, duration: 130, status: "readyToPlay" };
+  const hook = await renderHook(() => useVideoResume(player as never, video(0)));
+  await act(async () => { emit("playingChange", { isPlaying: true }); });
+  player.currentTime = 1;
+  await act(async () => { emit("playingChange", { isPlaying: false }); });
+  player.currentTime = 56;
+  hook.result.current();
+  player = { currentTime: 0, duration: 0, status: "loading" };
+  await hook.rerender({});
+  // Another quality selected before this one finished loading.
+  hook.result.current();
+  player = { currentTime: 0, duration: 130, status: "readyToPlay" };
+  await hook.rerender({});
+  expect(player.currentTime).toBe(56);
+  expect(saved()).toEqual([]);
+  await hook.unmount();
+});

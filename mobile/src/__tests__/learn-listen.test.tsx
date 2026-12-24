@@ -49,6 +49,8 @@ beforeEach(async () => {
   configure({ origin: "https://app.danitex.org", tokens: { access: "A", refresh: "" }, save: () => {}, signedOut: () => {} });
   globalThis.fetch = jest.fn(async (url: RequestInfo | URL) => {
     const u = String(url);
+    if (u.endsWith("/library/the-mole")) return reply({ slug: "the-mole", title: "The mole", may_read: true });
+    if (u.endsWith("/library/the-mole/contents")) return reply([{ index: 0, slug: "one", heading: "Where", words: 30 }]);
     if (u.endsWith("/library/the-mole/read/one")) return reply({ index: 0, slug: "one", heading: "Where", words: 30, body: "Nobody invented the mole.", blocks: ["Nobody invented the mole."], audio_ms: 14000 });
     if (u.endsWith("/library/the-mole/listen/one")) return reply({ duration_ms: 14000, voice: "nova", src: "/api/v1/library-audio/t0k3n", sentences: [{ plain: "Nobody invented the mole.", start_ms: 0, end_ms: 3000 }] });
     if (u.endsWith("/library/the-mole/highlights")) return reply([]);

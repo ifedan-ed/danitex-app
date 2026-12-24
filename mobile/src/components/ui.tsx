@@ -4,15 +4,15 @@
 // states, and the toast that confirms a tap. Colours come from lib/theme and
 // the brand (lib/brand), never written into a screen, and follow the phone's
 // light or dark setting (useColors, makeStyles).
-import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
-import { ActivityIndicator, Animated, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
+import { ActivityIndicator, Animated, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 import * as Haptics from "expo-haptics";
 
 import { useBrand, type Brand } from "@/lib/brand";
 import { contrast, gutter, makeStyles, radius, useColors, type Palette } from "@/lib/theme";
 import { Icon, type IconName } from "./Icon";
 import { plainTitle } from "@/features/shared/plainMath";
-import { useLargeText } from "@/lib/largeText";
+import { isLargeText } from "@/lib/largeText";
 
 /** A light tick under the finger on a tap (phones only). */
 export function tap() {
@@ -119,18 +119,20 @@ export function Row({ icon, title, sub, right, onPress, testID, last }: {
   const b = useBrand();
   const st = useSt();
   const colors = useColors();
-  // Large text: what is at the right goes under the words, which then have
-  // the row's width ("How scientists …" beside a Video badge at 200%).
-  const large = useLargeText();
+  // Put the badge below the words on narrow phones too. At 320 points
+  // the icon and a video count left only "Rates of Reaction: …" visible.
+  const { width, fontScale } = useWindowDimensions();
+  const stack = isLargeText(fontScale) ||
+    (!!icon && isValidElement(right) && right.type === Badge && width < 380 * Math.max(1, fontScale));
   const body = (
     <>
       {icon ? <View style={[st.rowIcon, { backgroundColor: b.soft }]}><Icon name={icon} size={20} color={b.primary} /></View> : null}
-      <View style={{ flex: 1, minWidth: 0, gap: large && right ? 6 : 0 }}>
-        <Text style={st.rowTitle} numberOfLines={large ? 4 : 2}>{plainTitle(title)}</Text>
-        {sub ? <Text style={st.rowSub} numberOfLines={large ? 4 : 2}>{plainTitle(sub)}</Text> : null}
-        {large && right ? <View style={{ alignItems: "flex-start" }}>{right}</View> : null}
+      <View style={{ flex: 1, minWidth: 0, gap: stack && right ? 6 : 0 }}>
+        <Text style={st.rowTitle} numberOfLines={stack ? 4 : 2}>{plainTitle(title)}</Text>
+        {sub ? <Text style={st.rowSub} numberOfLines={stack ? 4 : 2}>{plainTitle(sub)}</Text> : null}
+        {stack && right ? <View style={{ alignItems: "flex-start" }}>{right}</View> : null}
       </View>
-      {large ? null : centred(right)}
+      {stack ? null : centred(right)}
       {onPress ? <Icon name="right" size={18} color={colors.subtle} /> : null}
     </>
   );
@@ -286,35 +288,41 @@ export function ToastHost({ children }: { children: ReactNode }) {
   const st = useSt();
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
   const [opacity] = useState(() => new Animated.Value(0));
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const alive = useRef(true);
+  useLayoutEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; };
+  }, []);
   const show = useCallback<ToastFn>((t, opts) => {
-    // A request that finishes after the host has gone (signing out, a test
-    // that has ended) still calls this; its fade would then run against
-    // nothing, and its timer would outlive the host. learn-listen's suite
-    // failed on exactly that timer, left by an earlier suite's late answer.
+    // A request can still finish after sign-out.
     if (!alive.current) return;
     setMsg({ text: t, error: opts?.error });
-    if (timer.current) clearTimeout(timer.current);
-    Animated.timing(opacity, { toValue: 1, duration: 160, useNativeDriver: Platform.OS !== "web" }).start();
-    timer.current = setTimeout(() => {
-      if (!alive.current) return;
-      try {
-        Animated.timing(opacity, { toValue: 0, duration: 200, useNativeDriver: Platform.OS !== "web" }).start(() => setMsg(null));
-      } catch {
-        // The JavaScript runtime the host lived in has been torn down (a
-        // test file that ended with a toast still showing): nothing is left
-        // to fade, and throwing here failed whichever suite ran next.
-      }
-    }, 2800);
     if (opts?.error && Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
-  }, [opacity]);
-  // A toast still showing when the host goes (signing out) has nothing
-  // left to fade: its timer is dropped with it.
-  useEffect(() => {
-    alive.current = true;
-    return () => { alive.current = false; if (timer.current) clearTimeout(timer.current); };
   }, []);
+
+  // The committed message owns both fades and its timer. Replacing it
+  // cancels them just like unmounting. A cancelled animation may still
+  // call its completion handler, even after the next message has arrived.
+  useLayoutEffect(() => {
+    if (!msg) return;
+    let active = true;
+    const fade = (toValue: number, duration: number) =>
+      Animated.timing(opacity, { toValue, duration, useNativeDriver: Platform.OS !== "web" });
+    let animation = fade(1, 160);
+    animation.start();
+    const timer = setTimeout(() => {
+      if (!active) return;
+      animation = fade(0, 200);
+      animation.start(({ finished }) => {
+        if (active && finished) setMsg(current => current === msg ? null : current);
+      });
+    }, 2800);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      animation.stop();
+    };
+  }, [msg, opacity]);
   return (
     <ToastContext.Provider value={show}>
       {children}

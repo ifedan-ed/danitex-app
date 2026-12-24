@@ -44,6 +44,8 @@ beforeEach(() => {
     const u = String(url);
     const method = init?.method ?? "GET";
     sent.push({ url: u, method, body: init?.body ? JSON.parse(String(init.body)) : undefined });
+    if (u.endsWith("/library/the-mole")) return reply({ slug: "the-mole", title: "The mole", may_read: true });
+    if (u.endsWith("/library/the-mole/contents")) return reply([{ slug: "one", index: 0, heading: "Where it came from", words: 30 }]);
     if (u.endsWith("/library/the-mole/read/one")) return reply({ index: 0, slug: "one", heading: "Where it came from", words: 30, body, blocks, next_slug: "two", ...(listening ? { audio_ms: 14000 } : {}) });
     if (u.endsWith("/library/the-mole/listen/one")) {
       return reply({ duration_ms: 14000, voice: "nova", src: "/api/v1/library-audio/t0k3n", sentences: [

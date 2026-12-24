@@ -2,7 +2,7 @@
 // drawn under a fixed scheme and its main surfaces and text take the dark
 // palette's colours, while the same screen in light keeps the light ones.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, within } from "@testing-library/react-native";
+import { fireEvent, render, screen, within } from "@testing-library/react-native";
 import type { ReactElement } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -109,8 +109,8 @@ for (const scheme of ["light", "dark"] as const) {
   test(`${scheme}: a typed answer on the paper sits on the text field's ground`, async () => {
     mockParams.reference = "SCH-ABCD2345";
     const close = await show(<Sit />, scheme);
-    await act(async () => { fireEvent.changeText(screen.getByTestId("sit-pin"), "123456"); });
-    await act(async () => { fireEvent.press(screen.getByTestId("sit-start")); });
+    await fireEvent.changeText(screen.getByTestId("sit-pin"), "123456");
+    await fireEvent.press(screen.getByTestId("sit-start"));
     const box = await screen.findByTestId("sit-typed", {}, slow);
     expect(box).toHaveStyle({ backgroundColor: c.input, color: c.text, borderColor: c.borderStrong });
     expect(box.props.placeholderTextColor).toBe(c.subtle);
@@ -120,7 +120,7 @@ for (const scheme of ["light", "dark"] as const) {
   test(`${scheme}: a tutor conversation's contents list the questions in the text colour`, async () => {
     mockParams.id = "9";
     const close = await show(<TutorThread />, scheme);
-    await act(async () => { fireEvent.press(await screen.findByTestId("tutor-contents", {}, slow)); });
+    await fireEvent.press(await screen.findByTestId("tutor-contents", {}, slow));
     const sheet = await screen.findByTestId("tutor-contents-sheet", {}, slow);
     expect(within(sheet).getByText("And its speed?")).toHaveStyle({ color: c.text });
     expect(within(sheet).getByTestId("tutor-turn-3")).toHaveStyle({ borderBottomColor: c.border });

@@ -46,7 +46,7 @@ const tidy = (v: number) => String(Number(v.toFixed(6))).replace("-", "−");
 // Each graph of a sheet in its own colour, as pencils of two colours.
 const inks = [pen.info, pen.danger, "#7b3fa0", "#1f6b4f"];
 // The one graph of a sheet that names none: every point, one smooth curve.
-const plain: PaperGraph = { label: "", column: 1, join: "curve" };
+const plain: PaperGraph[] = [{ label: "", column: 1, join: "curve" }];
 const none: readonly (readonly string[])[] = [];
 const MAX_PINS = 12;
 // The tangent turns a quarter of a degree a step, up to 85° either way.
@@ -84,24 +84,24 @@ export function GraphPaperBench({ graph, lab, points, onTap, given = none, table
   const M = marginsOf(graph);
   const px = (x: number) => M.left + ((x - graph.x.min) / lab.small_x) * U;
   const py = (y: number) => M.top + h - ((y - graph.y.min) / lab.small_y) * U;
-  const inside = (p: Point) => p.x >= graph.x.min && p.x <= graph.x.max && p.y >= graph.y.min && p.y <= graph.y.max;
   const x0 = px(Math.min(graph.x.max, Math.max(graph.x.min, 0)));
   const y0 = py(Math.min(graph.y.max, Math.max(graph.y.min, 0)));
   const named = (lab.graphs?.length ?? 0) > 0;
-  const graphs = named ? lab.graphs! : [plain];
+  const graphs = named ? lab.graphs! : plain;
   const several = graphs.length > 1;
   const degrees = inDegrees(graph.x.unit);
   const unit = degrees ? "°" : "";
   // Sorting and the splines run again only when the points or the table
   // change, not as a tool moves.
   const drawn = useMemo(() => {
+    const inside = (p: Point) => p.x >= graph.x.min && p.x <= graph.x.max && p.y >= graph.y.min && p.y <= graph.y.max;
     const plotted = points.filter(inside);
     const sets = named ? sortInto(graphs, given, table, plotted) : [plotted];
     return graphs.map((g, k) => {
       const own = ordered(sets[k] ?? []);
       return { graph: g, points: own, line: g.join === "line" ? fit(own) : null, curve: g.join === "curve" ? curve(own) : [] };
     });
-  }, [points, graph, lab, given, table]);
+  }, [points, graph, graphs, named, given, table]);
 
   // The tools, each laid on or taken off from the row. The y-ruler is on
   // from the start, along the x-axis where there is one, as the first

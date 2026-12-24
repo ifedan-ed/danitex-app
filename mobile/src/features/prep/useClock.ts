@@ -13,6 +13,7 @@ import { AppState } from "react-native";
 
 import { api } from "@/api/client";
 import type { Session } from "@/api/prep";
+import { prepClockCall } from "../../../../web/src/exams/delivery";
 
 type Reading = { used: number; left: number | null; running: boolean; at: number };
 
@@ -51,15 +52,18 @@ export function useClock(session: Session, position: number, onTimeUp?: () => vo
   const timeUp = useRef(onTimeUp);
   useEffect(() => { timeUp.current = onTimeUp; }, [onTimeUp]);
   const timeUpSaid = useRef(false);
-  // The session finished: its clock is the server's to close, and a last
-  // "away" as the player goes would only be refused (409, finished).
-  const ended = useRef(false);
-  const end = useCallback(() => { ended.current = true; gone.current = true; }, []);
+  const latest = useRef(0);
+  // The server closes a finished session's clock. Skip a last pause.
+  const end = useCallback(() => { gone.current = true; }, []);
 
   const say = useCallback(async (state: "running" | "paused") => {
+    const request = ++latest.current;
     try {
-      const c = await api.post("/api/v1/prep/sessions/{id}/clock", { state, position: pos.current }, { params: { id } });
-      if (state === "running" && gone.current) return;
+      const c = await prepClockCall(state, (signal) =>
+        api.post("/api/v1/prep/sessions/{id}/clock", { state, position: pos.current },
+          { params: { id }, keepalive: state === "paused", signal }));
+      // A pause sent on leaving can arrive after the next running clock.
+      if (request !== latest.current || gone.current) return c.running === false;
       const r = readingOf(c, offset);
       // Time given back (the phone counted a paused clock out while
       // offline, and its finish failed): the next zero is time up again.
@@ -70,14 +74,28 @@ export function useClock(session: Session, position: number, onTimeUp?: () => vo
         timeUpSaid.current = false;
       }
       setBase(r);
+      return c.running === false;
     } catch {
-      // Offline or finished: the server stops charging soon after the last word anyway.
+      return false;
     }
   }, [id, offset]);
 
+  // The pause said as the effect below is cleaned up, held until after the
+  // commit: when the effect only runs again (the session's reading came
+  // back with other figures, a development double run) the player is still
+  // on screen, and the pause is dropped. Sent at once, it raced the next
+  // "running" to the server and could leave a pausable clock stopped until
+  // the next heartbeat (review, 2026-12-21). A real leave still pauses, a
+  // moment later; Exit's own pause (leave) is unchanged.
+  const leaving = useRef<{ id: number; timer: ReturnType<typeof setTimeout> } | null>(null);
+
   useEffect(() => {
+    if (leaving.current?.id === id) {
+      clearTimeout(leaving.current.timer);
+      leaving.current = null;
+    }
     gone.current = false;
-    say("running");
+    // The position effect below sends the first reading on opening.
     const beat = setInterval(() => { if (!gone.current && AppState.currentState === "active") say("running"); }, Math.max(5, session.clock.heartbeat_seconds) * 1000);
     const tick = setInterval(() => {
       const n = Date.now() + offset;
@@ -90,6 +108,7 @@ export function useClock(session: Session, position: number, onTimeUp?: () => vo
       }
     }, 1000);
     const sub = AppState.addEventListener("change", (s) => {
+      if (gone.current) return;
       if (s === "active") say("running");
       else {
         // A pausable clock stands still here, at what it showed; one that
@@ -103,20 +122,30 @@ export function useClock(session: Session, position: number, onTimeUp?: () => vo
       clearInterval(beat);
       clearInterval(tick);
       sub.remove();
-      gone.current = true;
-      if (!ended.current) api.post("/api/v1/prep/sessions/{id}/clock", { state: "paused", position: pos.current }, { params: { id } }).catch(() => {});
+      if (!gone.current) {
+        gone.current = true;
+        const timer = setTimeout(() => {
+          if (leaving.current?.timer === timer) leaving.current = null;
+          void say("paused");
+        }, 0);
+        leaving.current = { id, timer };
+      }
     };
   }, [id, offset, say, session.clock.heartbeat_seconds, session.clock.pausable]);
 
   useEffect(() => { if (!gone.current) say("running"); }, [position, say]);
 
+  const refresh = useCallback(() => {
+    if (!gone.current && AppState.currentState !== "background") void say("running");
+  }, [say]);
   const ran = base.running ? Math.max(0, Math.floor((now - base.at) / 1000)) : 0;
   return {
     used: base.used + ran,
     left: base.left === null ? null : Math.max(0, base.left - ran),
     pausable: session.clock.pausable,
-    /** Exit: the clock stops, and the server has it before the player goes. */
-    leave: async () => { gone.current = true; await say("paused"); },
+    refresh,
+    /** True only when the server confirms the pause. */
+    leave: () => { gone.current = true; return say("paused"); },
     /** Finished: no more words to the server about this clock. */
     end,
   };

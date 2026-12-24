@@ -25,9 +25,12 @@ beforeEach(async () => {
 });
 
 const open = async (scheme: Scheme) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
+  client.setQueryData(["me"], { id: 7 });
+  await electricityProgress.read(7);
   await render(
     <SchemeProvider scheme={scheme}>
-      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } })}>
+      <QueryClientProvider client={client}>
         <Lesson lesson={lessonOf("basics")!} seed={7} />
       </QueryClientProvider>
     </SchemeProvider>,

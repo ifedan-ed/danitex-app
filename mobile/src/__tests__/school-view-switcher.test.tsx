@@ -20,7 +20,7 @@ import { chosenView, inView, ROLES_KEY, schoolRolesFrom, viewLabel, viewsFor } f
 jest.mock("@/lib/config", () => ({ ...jest.requireActual("@/lib/config"), VARIANT: "school" }));
 // useFocusEffect as a plain effect: the screen is in front while mounted.
 jest.mock("expo-router", () => ({ router: { push: jest.fn(), navigate: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
-  useFocusEffect: (cb: () => void | (() => void)) => require("react").useEffect(cb, [cb]) }));
+  useFocusEffect: (cb: () => void | (() => void)) => jest.requireActual<typeof import("react")>("react").useEffect(cb, [cb]) }));
 jest.mock("@/lib/session", () => ({
   useSession: () => ({ school: { name: "Kings College", address: "kings.danitex.org", motto: "" }, demo: false, signOut: jest.fn(), chooseSchool: jest.fn() }),
 }));
@@ -49,6 +49,9 @@ beforeEach(() => {
       return reply({ view: body.view });
     }
     if (u.endsWith("/auth/me")) return reply({ name: "Mrs Ada Obi" });
+    if (u.endsWith("/school")) return reply({ name: "Kings College", slug: "kings" });
+    if (u.endsWith("/webmail")) return reply({ enabled: false });
+    if (u.endsWith("/schools/sessions")) return reply([]);
     if (u.endsWith("/school/announcements")) return reply({ announcements: [] });
     throw new Error(`unexpected ${method} ${u}`);
   }) as typeof fetch;
@@ -116,11 +119,11 @@ test("Home: the switcher lists the views, and switching to Parent shows Parent's
   await waitFor(() => expect(screen.getByTestId("tile-post")).toBeTruthy(), slow);
   expect(screen.getByLabelText("Viewing as: Principal. Change view")).toBeTruthy();
   expect(screen.queryByTestId("tile-fees")).toBeNull();
-  fireEvent.press(screen.getByTestId("view-switch"));
+  await fireEvent.press(screen.getByTestId("view-switch"));
   await waitFor(() => expect(screen.getByTestId("view-parent")).toBeTruthy(), slow);
   expect(screen.getByTestId("view-office")).toBeTruthy();
   expect(screen.getByText("Your children")).toBeTruthy();
-  fireEvent.press(screen.getByTestId("view-parent"));
+  await fireEvent.press(screen.getByTestId("view-parent"));
   await waitFor(() => expect(screen.getByTestId("tile-fees")).toBeTruthy(), slow);
   expect(screen.queryByTestId("tile-post")).toBeNull();
   expect(router.navigate).toHaveBeenCalledWith("/");
@@ -143,9 +146,9 @@ test("a switch the API refuses goes back, and says why", async () => {
   const { qc, ui } = wrap(<SchoolHome />);
   await render(ui);
   await waitFor(() => expect(screen.getByTestId("view-switch")).toBeTruthy(), slow);
-  fireEvent.press(screen.getByTestId("view-switch"));
+  await fireEvent.press(screen.getByTestId("view-switch"));
   await waitFor(() => expect(screen.getByTestId("view-parent")).toBeTruthy(), slow);
-  fireEvent.press(screen.getByTestId("view-parent"));
+  await fireEvent.press(screen.getByTestId("view-parent"));
   await waitFor(() => expect(screen.getByText(/The view was not changed/)).toBeTruthy(), slow);
   expect(screen.getByTestId("tile-post")).toBeTruthy();
   expect((qc.getQueryData(ROLES_KEY) as { view: string }).view).toBe("");
@@ -156,7 +159,7 @@ test("More: Viewing as at the top, and its rows follow the view", async () => {
   await waitFor(() => expect(screen.getByTestId("view-rows")).toBeTruthy(), slow);
   expect(screen.getByTestId("more-post")).toBeTruthy();
   expect(screen.queryByTestId("more-fees")).toBeNull();
-  fireEvent.press(screen.getByTestId("view-parent"));
+  await fireEvent.press(screen.getByTestId("view-parent"));
   await waitFor(() => expect(screen.getByTestId("more-fees")).toBeTruthy(), slow);
   expect(screen.queryByTestId("more-post")).toBeNull();
   expect(router.navigate).toHaveBeenCalledWith("/");

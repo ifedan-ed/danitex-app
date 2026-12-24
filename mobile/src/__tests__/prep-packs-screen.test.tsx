@@ -14,7 +14,7 @@ import { ToastHost } from "@/components/ui";
 import { packQuery, packYears } from "@/features/prep/packs";
 
 jest.mock("expo-router", () => {
-  const { useEffect } = require("react");
+  const { useEffect } = jest.requireActual<typeof import("react")>("react");
   return {
     router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
     useFocusEffect: (cb: () => void) => useEffect(cb, [cb]),

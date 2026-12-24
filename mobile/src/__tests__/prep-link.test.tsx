@@ -16,7 +16,7 @@ test("on an iPhone with Prep installed it opens Prep", async () => {
   const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
   await render(<PrepLink />);
   expect(screen.getByText("Practising for WAEC, NECO or JAMB on your own?")).toBeTruthy();
-  fireEvent.press(screen.getByText("Download danitex Prep"));
+  await fireEvent.press(screen.getByText("Download danitex Prep"));
   await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
   expect(open).toHaveBeenCalledWith("danitex-prep://");
 });
@@ -28,7 +28,7 @@ test("on an iPhone without it, its App Store page", async () => {
     return true;
   });
   await render(<PrepLink />);
-  fireEvent.press(screen.getByTestId("download-prep"));
+  await fireEvent.press(screen.getByTestId("download-prep"));
   await waitFor(() => expect(open).toHaveBeenLastCalledWith("https://apps.apple.com/app/id6833773891"));
 });
 
@@ -36,7 +36,7 @@ test("on Android, its Play Store page", async () => {
   Platform.OS = "android";
   const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
   await render(<PrepLink />);
-  fireEvent.press(screen.getByTestId("download-prep"));
+  await fireEvent.press(screen.getByTestId("download-prep"));
   await waitFor(() => expect(open).toHaveBeenCalledWith("https://play.google.com/store/apps/details?id=org.danitex.prep"));
   expect(open).toHaveBeenCalledTimes(1);
 });

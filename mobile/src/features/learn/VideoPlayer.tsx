@@ -28,9 +28,9 @@
 // own player draws them, in its own full screen too, in the viewer's caption
 // style; the chips here and the player's CC button choose the same track,
 // each following the other. A video still original only (a plain MP4, no
-// tracks) has its WebVTT read and the line being said drawn over the picture
-// (features/learn/captions.ts); in the phone's own full screen that one
-// shows none, until its ladder is made.
+// tracks) uses a WebVTT line below the picture (features/learn/captions.ts),
+// outside the phone's native full screen. The browser build uses this
+// layout for streams as well.
 //
 // Inline (in a lesson) it is the picture, its captions and its title alone:
 // the Quality, Speed and Captions rows belong to the video screen, and a
@@ -41,11 +41,12 @@
 // (videoResume.ts): the player starts at the kept place, with nothing said,
 // and the place is saved as they watch.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useQuery } from "@tanstack/react-query";
 import { useEventListener } from "expo";
-import { useVideoPlayer, VideoView, type SubtitleTrack, type VideoPlayer as Player_ } from "expo-video";
+import { VideoView, type SubtitleTrack, type VideoPlayer as Player_ } from "expo-video";
+import { useLessonPlayer } from "./useLessonPlayer";
 import * as WebBrowser from "expo-web-browser";
 
 import type { Video } from "@/api/learn";
@@ -66,6 +67,7 @@ import { loadPlaces } from "./videoPlaces";
  * not jump. */
 export function VideoPlayer({ id, inline = false }: { id: number; inline?: boolean }) {
   const st = useSt();
+  const [attempt, setAttempt] = useState(0);
   const video = useQuery({
     queryKey: ["videos", "one", id],
     queryFn: () => api.get("/api/v1/videos/{id}", { params: { id } }),
@@ -88,10 +90,17 @@ export function VideoPlayer({ id, inline = false }: { id: number; inline?: boole
   }, []);
   if (video.isPending || !video.isFetchedAfterMount || !placesRead) return inline ? <View style={[st.frame, st.round]} testID="video-loading" /> : <Loading />;
   if (video.error || !video.data) return <ErrorBox message={video.error?.message ?? "This video could not be opened."} onRetry={() => video.refetch()} />;
-  return <Player v={video.data} onExpired={() => video.refetch()} inline={inline} />;
+  // A new server answer may have the same URL. Recreate a failed native
+  // player even then. Normal link renewal keeps the existing settings.
+  const retry = async () => {
+    const result = await video.refetch({ cancelRefetch: false });
+    if (result.isSuccess) setAttempt((n) => n + 1);
+  };
+  return <Player key={`${id}:${attempt}`} v={video.data} onExpired={() => video.refetch()}
+    onRetry={video.isFetching ? undefined : retry} inline={inline} />;
 }
 
-function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inline: boolean }) {
+function Player({ v, onExpired, onRetry, inline }: { v: Video; onExpired: () => void; onRetry?: () => void; inline: boolean }) {
   const st = useSt();
   const text = useText();
   const [cellular, setCellular] = useState<boolean | null>(null);
@@ -107,20 +116,28 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
   }, [v, onExpired]);
   const source = sourceFor(v, !!cellular, chosen);
   const url = source.kind === "hls" || source.kind === "original" ? source.url : null;
-  const player = useVideoPlayer(url, (p) => { p.staysActiveInBackground = false; });
-  useVideoResume(player, v);
+  const { player, viewRef, embeddedCaptions: inStream, streamFailed, browserStart, preparing } = useLessonPlayer(url, source.kind === "hls");
+  const rememberPlace = useVideoResume(player, v);
+  // Metadata may have loaded successfully while the actual stream failed.
+  // Keep the failure tied to this player, so another quality can still work.
+  const [failedPlayer, setFailedPlayer] = useState<Player_ | null>(null);
+  useEventListener(player, "statusChange", ({ status }) => {
+    if (status === "error") setFailedPlayer(player);
+    if (status === "readyToPlay") setFailedPlayer(null);
+  });
   const sizes = qualities(v);
   // Inline the lesson already names the topic, so only the length is shown.
   const topic = v.topic_name ?? "";
 
   const [speed, setSpeed] = useState(1);
-  // A new quality is a new source; the speed chosen carries over to it.
+  // A browser can reset playbackRate after the new source is attached.
+  // Reapply the choice on load as well as when the viewer changes it.
   useEffect(() => { applySpeed(player, speed); }, [player, speed, url]);
+  useEventListener(player, "sourceChange", () => applySpeed(player, speed));
 
   const tracks = useMemo(() => v.caption_tracks ?? [], [v.caption_tracks]);
   const languages = useMemo(() => tracks.map((c) => c.language), [tracks]);
   const [lang, setLang] = useState(() => startLanguage(languages));
-  const inStream = source.kind === "hls";
 
   // The stream's subtitle tracks, as the player found them in this source
   // (a change of quality is a new one, its tracks found afresh). The chosen
@@ -146,7 +163,7 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
     }
   });
 
-  // Original only: the line drawn here.
+  // Originals and streams in the browser build use the signed WebVTT.
   const track = inStream ? undefined : tracks.find((c) => c.language === lang);
   const vtt = useQuery({
     // By video and language: the signed address changes, the words do not.
@@ -186,13 +203,22 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
         </View>
       ) : source.kind === "none" ? (
         <View style={[frame, st.center]}><Text style={st.none}>This video cannot be played yet. Try again later.</Text></View>
+      ) : streamFailed || failedPlayer === player || player.status === "error" ? (
+        <ErrorBox message={onRetry ? "The video could not be loaded. Check your connection." : "Trying the video again…"} onRetry={onRetry} />
       ) : cellular === null ? <View style={frame} /> : (
         <View style={inline ? st.round : undefined}>
-          <VideoView player={player} style={st.frame} nativeControls fullscreenOptions={FULLSCREEN} allowsPictureInPicture contentFit="contain" />
-          <PlayMark player={player} />
-          {line ? (
-            <View style={st.cueWrap} pointerEvents="none">
-              <Text style={st.cue} testID="caption-line">{line}</Text>
+          <View>
+            <VideoView ref={viewRef} player={player} style={st.frame} nativeControls playsInline fullscreenOptions={FULLSCREEN} allowsPictureInPicture contentFit="contain" />
+            {Platform.OS !== "web" && <PlayMark player={player} />}
+            {browserStart && (
+              <View style={st.markWrap} pointerEvents="box-none">
+                <Button kind="primary" icon="play" label={preparing ? "Starting…" : "Play video"} busy={preparing} onPress={browserStart} testID="start-video" />
+              </View>
+            )}
+          </View>
+          {cues.length > 0 ? (
+            <View style={st.cueWrap} testID="caption-strip">
+              {line ? <Text style={st.cue} testID="caption-line">{line}</Text> : null}
             </View>
           ) : null}
         </View>
@@ -206,7 +232,8 @@ function Player({ v, onExpired, inline }: { v: Video; onExpired: () => void; inl
           <View style={{ paddingHorizontal: gutter, gap: 8 }}>
             <Text style={text.label}>Quality</Text>
             <View style={st.chips}>
-              {sizes.map((q) => <Chip key={String(q)} label={q === "auto" ? "Auto" : `${q}p`} on={source.quality === q} onPress={() => setChosen(q)} />)}
+              {sizes.map((q) => <Chip key={String(q)} label={q === "auto" ? "Auto" : `${q}p`} on={source.quality === q}
+                onPress={() => { rememberPlace(); setChosen(q); }} />)}
             </View>
             {cellular ? <Note tone="info" text="On mobile data, videos start at the smallest size to save your data. Choose a larger one if you like." /> : null}
           </View>
@@ -286,7 +313,8 @@ const useSt = makeStyles((colors) => ({
   center: { alignItems: "center", justifyContent: "center", backgroundColor: colors.primaryDeep },
   none: { color: "#e6ece9", textAlign: "center", padding: 20 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  // Above the player's own control bar, so neither hides the other.
-  cueWrap: { position: "absolute", left: 12, right: 12, bottom: 52, alignItems: "center" },
-  cue: { color: "#fff", backgroundColor: "rgba(0,0,0,0.72)", fontSize: 16, lineHeight: 22, textAlign: "center", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 4, overflow: "hidden" },
+  // Keep the diagram clear and reserve two lines between cues. Long
+  // translations and larger text can use as much space as they need.
+  cueWrap: { minHeight: 60, paddingHorizontal: 10, paddingVertical: 8, justifyContent: "center", backgroundColor: "#111b1b" },
+  cue: { color: "#fff", fontSize: 16, lineHeight: 22, textAlign: "center" },
 }));

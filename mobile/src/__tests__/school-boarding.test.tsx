@@ -43,6 +43,7 @@ beforeEach(() => {
     const method = init?.method ?? "GET";
     sent.push({ url: u, method, body: init?.body ? JSON.parse(String(init.body)) : null });
     if (u.endsWith("/api/v1/school")) return reply({ name: "Kings College", branding: {}, boarding });
+    if (u.endsWith("/school/messages")) return reply({ can_write_about: [], threads: [] });
     if (u.endsWith("/school/my-roles")) return reply({ roles, platform_admin: false, view: "", views: [] });
     if (method === "POST" && u.endsWith("/school/exeats/5/out")) {
       leave = { ...leave, status: "out", left_at: "2026-11-21T15:05:00Z", can: ["back"] };
@@ -128,7 +129,7 @@ test("a day school's leave and roll call screens say boarding is off", async () 
   boarding = false;
   await render(wrap(<Leave />));
   await waitFor(() => expect(screen.getByText("Boarding is off")).toBeTruthy(), slow);
-  screen.unmount();
+  await screen.unmount();
   await render(wrap(<RollCall />));
   await waitFor(() => expect(screen.getByText("Boarding is off")).toBeTruthy(), slow);
   expect(sent.some((s) => s.url.includes("/school/houses") || s.url.includes("/school/exeats"))).toBe(false);

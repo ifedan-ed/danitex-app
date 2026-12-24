@@ -4,19 +4,13 @@
 // takes a code; the forums' home has My profile, a ban's line and your
 // groups.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { configure } from "@/api/client";
-import Board from "@/app/(app)/forums/board/[slug]";
 import GroupScreen from "@/app/(app)/forums/group/[id]";
 import Groups from "@/app/(app)/forums/groups";
 import Forums from "@/app/(app)/forums/index";
-import NewThread from "@/app/(app)/forums/new";
-import ForumSearch from "@/app/(app)/forums/search";
-import Thread from "@/app/(app)/forums/thread/[id]";
-import { ForumComposer } from "@/features/learn/ForumComposer";
-import { pagesOf, threadCount } from "@/features/learn/ForumThreads";
 
 const mockPush = jest.fn();
 let mockParams: Record<string, string> = {};
@@ -83,9 +77,9 @@ test("a group's threads sort and page as a board's", async () => {
   };
   await show(<GroupScreen />);
   await screen.findByText("active page 1", {}, slow);
-  await act(async () => { fireEvent.press(screen.getByTestId("threads-older")); });
+  await fireEvent.press(screen.getByTestId("threads-older"));
   await screen.findByText("active page 2", {}, slow);
-  await act(async () => { fireEvent.press(screen.getByTestId("sort-top")); });
+  await fireEvent.press(screen.getByTestId("sort-top"));
   // A new order starts again at the first page.
   await screen.findByText("top page 1", {}, slow);
   expect(sent.some((s) => s.url === "/forums/groups/3/threads?sort=top&page=1")).toBe(true);
@@ -102,10 +96,10 @@ test("a private group someone is not in takes the invite code, showing the group
   await screen.findByText("This group's threads are for its members.", {}, slow);
   // Join appears only once the group is looked up.
   expect(screen.queryByTestId("join-code-go")).toBeNull();
-  await act(async () => { fireEvent.changeText(screen.getByTestId("join-code"), "abcde-fghjk"); });
+  await fireEvent.changeText(screen.getByTestId("join-code"), "abcde-fghjk");
   await screen.findByTestId("join-code-preview", {}, slow);
   expect(screen.getByText("5 of 10 members")).toBeTruthy();
-  await act(async () => { fireEvent.press(screen.getByTestId("join-code-go")); });
+  await fireEvent.press(screen.getByTestId("join-code-go"));
   await waitFor(() => expect(sent.find((s) => s.url === "/forums/groups/join-by-code")?.body).toEqual({ code: "ABCDEFGHJK" }), slow);
   expect(mockPush).toHaveBeenCalledWith("/forums/group/4");
 });
@@ -119,9 +113,9 @@ test("Study groups pages, and a bad code says why and joins nothing", async () =
   routes["/forums/invites/ZZZZZZZZZZ"] = { __status: 404, title: "Not Found", detail: "No group has that code." };
   await show(<Groups />);
   await screen.findByText("Group page 1", {}, slow);
-  await act(async () => { fireEvent.press(screen.getByTestId("groups-more")); });
+  await fireEvent.press(screen.getByTestId("groups-more"));
   await screen.findByText("Group page 2", {}, slow);
-  await act(async () => { fireEvent.changeText(screen.getByTestId("join-code"), "ZZZZZ-ZZZZZ"); });
+  await fireEvent.changeText(screen.getByTestId("join-code"), "ZZZZZ-ZZZZZ");
   await screen.findByText("No group has that code.", {}, slow);
   expect(screen.getByTestId("join-code-go").props.accessibilityState.disabled).toBe(true);
   expect(sent.some((s) => s.url === "/forums/groups/join-by-code")).toBe(false);
@@ -138,7 +132,7 @@ test("the forums' home: My profile, a ban's line and your study groups", async (
   await screen.findByTestId("home-group-5", {}, slow);
   expect(screen.queryByTestId("home-group-6")).toBeNull();
   expect(screen.getByText("Asked to join")).toBeTruthy();
-  await act(async () => { fireEvent.press(screen.getByTestId("forum-profile")); });
+  await fireEvent.press(screen.getByTestId("forum-profile"));
   expect(mockPush).toHaveBeenCalledWith("/forums/person/ada");
 });
 
@@ -149,7 +143,7 @@ test("Find a group opens Study groups on Find a group, not My groups", async () 
     ? { groups: [], page: 1, page_size: 20, total: 0 }
     : { groups: [{ id: 8, name: "Open physics group", description: "", visibility: "public", members: 3, max_members: 20, threads: 0, my_status: null, my_role: null, subjects: [] }], page: 1, page_size: 20, total: 1 });
   const home = await show(<Forums />);
-  await act(async () => { fireEvent.press(await screen.findByTestId("forum-find-group", {}, slow)); });
+  await fireEvent.press(await screen.findByTestId("forum-find-group", {}, slow));
   expect(mockPush).toHaveBeenCalledWith("/forums/groups?show=all");
   await home.unmount();
   sent = [];

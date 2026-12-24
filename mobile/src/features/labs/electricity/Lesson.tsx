@@ -109,9 +109,7 @@ function TaskBench({ task, aided, onChecked }: { task: Task; aided: boolean; onC
   const [hinted, setHinted] = useState(false);
   const [taken, setTaken] = useState(false);
   const result = check(task, board);
-  // Told once, after the render that shows it done. (The website tells the
-  // page while rendering this part, which React warns against: the page's
-  // own state changed in the middle of drawing the bench.)
+  // Tell the page once, after the render that shows the job is done.
   const told = useRef(false);
   useEffect(() => {
     if (aided && result.done && !told.current) {

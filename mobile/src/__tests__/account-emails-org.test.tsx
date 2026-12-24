@@ -50,6 +50,7 @@ beforeEach(() => {
     const method = init?.method ?? "GET";
     sent.push({ url: u, method });
     if (u.endsWith("/auth/me")) return reply({ id: 1, name: "Ada Obi", email: "ada@example.com", danitex_id: "DX-7K3M-9QPA" });
+    if (u.endsWith("/auth/me/teacher-offer")) return reply({ offer: null });
     if (u.endsWith("/auth/me/signin")) return reply(overview);
     if (u.endsWith("/auth/me/schools")) return reply(mine(waiting));
     if (u.endsWith("/auth/me/link-requests/7/accept") && method === "POST") { waiting = []; return reply(mine([])); }

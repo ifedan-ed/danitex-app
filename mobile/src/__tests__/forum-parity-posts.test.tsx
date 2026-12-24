@@ -4,19 +4,13 @@
 // question or links a lesson; the reply bar counts once a reply nears its
 // limit.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { configure } from "@/api/client";
-import Board from "@/app/(app)/forums/board/[slug]";
-import GroupScreen from "@/app/(app)/forums/group/[id]";
-import Groups from "@/app/(app)/forums/groups";
-import Forums from "@/app/(app)/forums/index";
-import NewThread from "@/app/(app)/forums/new";
 import ForumSearch from "@/app/(app)/forums/search";
 import Thread from "@/app/(app)/forums/thread/[id]";
 import { ForumComposer } from "@/features/learn/ForumComposer";
-import { pagesOf, threadCount } from "@/features/learn/ForumThreads";
 
 const mockPush = jest.fn();
 let mockParams: Record<string, string> = {};
@@ -90,7 +84,7 @@ test("a thread says it is pinned and hidden, and who started it", async () => {
 test("search results say which board or group each is in", async () => {
   routes["/forums/search"] = { threads: [summary(1, { board_id: 7 }), summary(2, { group_id: 3 })], boards: { 7: "Physics" }, groups: { 3: "SS3 Science" }, page: 1, page_size: 20, total: 2 };
   await show(<ForumSearch />);
-  await act(async () => { fireEvent.changeText(screen.getByTestId("forum-search-box"), "moles"); });
+  await fireEvent.changeText(screen.getByTestId("forum-search-box"), "moles");
   await screen.findByText(/^Ben in Physics · /, {}, slow);
   expect(screen.getByText(/^Ben in SS3 Science · /)).toBeTruthy();
 });
@@ -106,28 +100,26 @@ test("the reply bar counts only once a reply nears its limit", async () => {
   const view = await render(<Bar v="short" />);
   await screen.findByTestId("reply", {}, slow);
   expect(screen.queryByTestId("compose-count")).toBeNull();
-  view.rerender(<Bar v={"x".repeat(95)} />);
+  await view.rerender(<Bar v={"x".repeat(95)} />);
   await screen.findByTestId("compose-count", {}, slow);
   expect(screen.getByTestId("compose-count").props.children).toBe("95 / 100");
 });
 
-// Last: the pickers' sheets (Modals) leave act() scopes open, which would
-// starve a screen tested after them.
 test("the writing box shows a bank question or links a lesson", async () => {
   routes["/readings"] = { readings: [{ id: 42, title: "Fractions", summary: "", subject_id: 1 }] };
   let text = "";
   const Box = () => <ForumComposer value={text} onChange={(v) => { text = v; }} testID="box" />;
   const view = await show(<Box />);
-  await act(async () => { fireEvent.press(screen.getByTestId("media-question")); });
-  await act(async () => { fireEvent.changeText(screen.getByTestId("link-id"), "#1234"); });
-  await act(async () => { fireEvent.press(screen.getByTestId("link-add")); });
+  await fireEvent.press(screen.getByTestId("media-question"));
+  await fireEvent.changeText(screen.getByTestId("link-id"), "#1234");
+  await fireEvent.press(screen.getByTestId("link-add"));
   expect(text).toContain("{{question 1234}}");
-  view.rerender(
+  await view.rerender(
     <SafeAreaProvider initialMetrics={metrics}>
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><Box /></QueryClientProvider>
     </SafeAreaProvider>);
-  await act(async () => { fireEvent.press(screen.getByTestId("media-reading")); });
-  await act(async () => { fireEvent.changeText(screen.getByTestId("link-search"), "fractions"); });
-  await act(async () => { fireEvent.press(await screen.findByTestId("pick-reading-42", {}, slow)); });
+  await fireEvent.press(screen.getByTestId("media-reading"));
+  await fireEvent.changeText(screen.getByTestId("link-search"), "fractions");
+  await fireEvent.press(await screen.findByTestId("pick-reading-42", {}, slow));
   expect(text).toContain("{{reading 42}}");
 });

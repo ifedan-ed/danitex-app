@@ -98,6 +98,7 @@ describe("a CBT paper", () => {
     await fireEvent.press(await screen.findByTestId("clear-answer"));
     await waitFor(() => expect(screen.queryByTestId("clear-answer")).toBeNull());
     expect(within(screen.getByTestId("section-0")).getByText("0/3")).toBeTruthy();
+    expect(await within(screen.getByTestId("save-state")).findByText("On this phone")).toBeTruthy();
     // On submitting, the empty answer is what goes: the server clears it.
     await fireEvent.press(screen.getByTestId("open-grid"));
     await fireEvent.press(screen.getByTestId("grid-finish"));

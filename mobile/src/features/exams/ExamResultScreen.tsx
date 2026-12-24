@@ -2,15 +2,17 @@
 // the school chose to show it: never, once the exam closes, or straight
 // away. Until then the screen says the exam was received.
 import { StyleSheet, Text, View } from "react-native";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 
 import { ApiError } from "@/api/client";
 import { Screen } from "@/components/Screen";
 import { Badge, Bar, Button, Card, Empty, ErrorBox, Loading, Note, Stat } from "@/components/ui";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
+import { deadlineNote, receiptText } from "../../../../web/src/exams/receipt";
 import { examKeys, exams } from "./api";
-import type { ExamPaper, ExamResult } from "./sitting";
+import { deviceKey } from "./device";
+import type { ExamResult } from "./sitting";
 
 /** Why there is no score to show, for the two refusals that are answers. */
 export function noResultText(status: number, message: string): string | null {
@@ -31,10 +33,17 @@ export function ExamResultScreen({ id }: { id: number }) {
   const st = useSt();
   const colors = useColors();
   const q = useQuery({ queryKey: examKeys.result(id), queryFn: () => exams.result(id), enabled: id > 0, retry: false, meta: { noPersist: true } });
-  // An attempt the invigilator ended says why, from the paper the player
-  // read on its way out; opened later from the list, there is none to say.
-  const ended = useQueryClient().getQueryData<ExamPaper>(examKeys.paper(id))?.end_reason;
-  const endedNote = ended ? <Note tone="warn" text={`Ended by the invigilator: ${ended}`} testID="exam-ended" /> : null;
+  // The player can unmount before this screen opens. Its private paper
+  // expires at once, so subscribe here and fetch the receipt when needed.
+  const receipt = useQuery({
+    queryKey: examKeys.paper(id), queryFn: async () => exams.paper(id, await deviceKey()),
+    enabled: id > 0, retry: false, staleTime: Infinity, gcTime: 0, meta: { noPersist: true },
+  });
+  const closed = receipt.data?.status === "in_progress" ? undefined : receipt.data;
+  const received = receiptText(closed?.receipt);
+  const timedOut = closed?.status === "auto_submitted";
+  const ended = closed?.end_reason;
+  const endedNote = ended ? <Note tone="warn" text={`Ended by the invigilator. ${ended}`} testID="exam-ended" /> : null;
   // The result took the paper's place on the way here, so Back is the
   // list; opened from a notice there is nothing behind it.
   const back = <Button icon="left" label="Back to my exams" onPress={() => (router.canGoBack() ? router.back() : router.replace("/school/exams" as never))} testID="exam-result-back" />;
@@ -44,7 +53,9 @@ export function ExamResultScreen({ id }: { id: number }) {
     return (
       <Screen title="Your result" testID="exam-result">
         {endedNote ? <View style={{ marginHorizontal: gutter }}>{endedNote}</View> : null}
-        {none ? <Empty icon="tick" title="Exam submitted" text={none} action={back} /> : <ErrorBox message={q.error.message} onRetry={() => q.refetch()} />}
+        {none && timedOut ? <Note tone="warn" style={st.receipt} text={deadlineNote} /> : null}
+        {none && received ? <Note style={st.receipt} text={received} /> : null}
+        {none ? <Empty icon={closed && !timedOut ? "tick" : "clock"} title={closed ? "Exam submitted" : "No result yet"} text={none} action={back} /> : <ErrorBox message={q.error.message} onRetry={() => q.refetch()} />}
       </Screen>
     );
   }
@@ -55,7 +66,7 @@ export function ExamResultScreen({ id }: { id: number }) {
   return (
     <Screen title="Your result" testID="exam-result">
       <Card style={st.card}>
-        <Text style={st.sub}>{r.status === "auto_submitted" ? "Submitted when time ran out." : "Your exam was received."}</Text>
+        <Text style={st.sub}>{r.status === "auto_submitted" ? deadlineNote : "Your exam was received."}</Text>
         {endedNote}
         <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 12 }}>
           <Text style={[st.percent, colour ? { color: colour } : null]} accessibilityLabel={`Score ${r.percent} percent`}>{`${r.percent}%`}</Text>
@@ -88,6 +99,7 @@ export function ExamResultScreen({ id }: { id: number }) {
 
 const useSt = makeStyles((colors) => ({
   card: { marginHorizontal: gutter, gap: 14 },
+  receipt: { marginHorizontal: gutter, marginBottom: 8 },
   sub: { color: colors.muted, fontSize: 15 },
   percent: { color: colors.text, fontSize: 52, fontWeight: "800", letterSpacing: -1.5 },
   sectionRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
