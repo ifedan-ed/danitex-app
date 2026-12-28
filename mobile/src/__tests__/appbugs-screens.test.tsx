@@ -86,7 +86,8 @@ test("someone else's post offers Block, which asks first and then tells the serv
   expect(screen.getByText("Report this post")).toBeTruthy();
   await fireEvent.press(screen.getByText("Block Pat P."));
   expect(screen.getByText("Block Pat P.?")).toBeTruthy();
-  expect(sent).toHaveLength(0);
+  // Nothing asked of the forum yet (the player's clock, from the test before, may still come in).
+  expect(sent.filter((s) => s.url.includes("/forums/"))).toHaveLength(0);
   await fireEvent.press(screen.getByTestId("block-confirm"));
   await waitFor(() => expect(sent.find((s) => s.method === "PUT")).toMatchObject({ url: "https://app.danitex.org/api/v1/forums/people/patp/block", body: { kind: "block" } }), slow);
 });

@@ -18,7 +18,7 @@ export function useTiles(roles: SchoolRoles): Tile[] {
   const cal = useCalendar(asTeacher);
   const mine = useMyClasses(asTeacher ? cal.session?.id : undefined, cal.term?.id);
   const boarding = useBoarding();
-  return tilesFor(roles, { ...(asTeacher && mine.data ? { formArms: mine.data.form_arms ?? [], sessionId: cal.session?.id } : {}), boarding });
+  return tilesFor(roles, { ...(asTeacher && mine.data ? { formArms: mine.data.form_arms ?? [], sessionId: cal.session?.id } : {}), boarding, schoolBooks: roles.schoolBooks });
 }
 
 /** A tile's screen, or its page on the school's website (Tile.web). */

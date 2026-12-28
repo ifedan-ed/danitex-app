@@ -7,7 +7,7 @@
 // Views (docs/web.md, "The view switcher"; docs/mobile-apps.md, "Several
 // roles: the view switcher"): a person's roles group into four views, the
 // office (admin, bursar), staff (teacher, house master, gateman, bus
-// driver), parent and student, as the website and the API group them
+// driver, librarian), parent and student, as the website and the API group them
 // (web/src/layout/roles.ts, internal/api/school_views.go). The app shows one
 // view at a time: the one last chosen at this school (kept by the API, so
 // the website and the phone agree), else the first the person holds. A
@@ -34,6 +34,8 @@ export type RoleFlags = {
   /** The bus driver: records the bus's drop and pick-up at the gate. */
   driver: boolean;
   bursar: boolean;
+  /** Keeps the school's own library (docs/school-library.md). */
+  librarian: boolean;
 };
 
 export type SchoolRoles = RoleFlags & {
@@ -48,6 +50,8 @@ export type SchoolRoles = RoleFlags & {
   names: Partial<Record<SchoolView, string>>;
   /** Every role held, whatever the view: for what the person may do. */
   held: RoleFlags;
+  /** The school's own library has books: everyone is offered the ones they have. */
+  schoolBooks?: boolean;
 };
 
 // The order the website and the API list them in, and the default: the
@@ -56,7 +60,7 @@ export const viewOrder: readonly SchoolView[] = ["office", "staff", "parent", "s
 
 const viewOfRole: Record<string, SchoolView> = {
   admin: "office", bursar: "office",
-  teacher: "staff", house_master: "staff", gateman: "staff", driver: "staff",
+  teacher: "staff", house_master: "staff", gateman: "staff", driver: "staff", librarian: "staff",
   parent: "parent", student: "student",
 };
 
@@ -75,6 +79,7 @@ export function rolesFrom(list: readonly string[] | null | undefined, platformAd
     houseMaster: has("house_master"),
     driver: has("driver"),
     bursar: has("bursar"),
+    librarian: has("librarian"),
   };
 }
 
@@ -105,7 +110,7 @@ export function inView(list: readonly string[] | null | undefined, platformAdmin
 }
 
 /** Everything a screen needs from my-roles, for the view shown. Pure. */
-export function schoolRolesFrom(data: Partial<Pick<MyRoles, "roles" | "platform_admin" | "view" | "keeps_house">> | undefined, ready: boolean): SchoolRoles {
+export function schoolRolesFrom(data: Partial<Pick<MyRoles, "roles" | "platform_admin" | "view" | "keeps_house" | "school_books">> | undefined, ready: boolean): SchoolRoles {
   // A teacher who looks after a house (keeps_house: its master or head,
   // without the house_master role) is that house's master on every screen,
   // in the staff view, as the website shows them.
@@ -115,7 +120,7 @@ export function schoolRolesFrom(data: Partial<Pick<MyRoles, "roles" | "platform_
   const views = viewsFor(list, pa);
   const view = chosenView(views, data?.view);
   const names = Object.fromEntries(views.map((v) => [v, viewLabel(v, list, pa)])) as Partial<Record<SchoolView, string>>;
-  return { ready, views, view, viewName: view ? names[view]! : "", names, held: rolesFrom(list, pa), ...inView(list, pa, view) };
+  return { ready, views, view, viewName: view ? names[view]! : "", names, held: rolesFrom(list, pa), schoolBooks: data?.school_books ?? false, ...inView(list, pa, view) };
 }
 
 export const ROLES_KEY = ["school", "my-roles"] as const;

@@ -6,8 +6,9 @@
 // An exam that needs Safe Exam Browser, or the camera, is never started or
 // carried on here: its page says why (sitting.ts notInApp), with no PIN box
 // to try. A camera exam is sat in a web browser on a computer.
-import { useRef, useState, type Ref } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { Platform, Text, TextInput, View } from "react-native";
+import NetInfo from "@react-native-community/netinfo";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Redirect } from "expo-router";
 
@@ -23,6 +24,7 @@ import { ExamPlayer } from "./ExamPlayer";
 import { mayStart, notInApp, pinFields, pinsProblem, whenText, type MyExam } from "./sitting";
 
 export function SitExam({ id }: { id: number }) {
+  const qc = useQueryClient();
   const key = useQuery({ queryKey: ["school", "exams", "device"], queryFn: deviceKey, staleTime: Infinity, gcTime: Infinity, meta: { noPersist: true } });
   const paper = useQuery({
     queryKey: examKeys.paper(id), queryFn: () => exams.paper(id, key.data!), enabled: id > 0 && !!key.data, retry: false, staleTime: Infinity,
@@ -31,6 +33,25 @@ export function SitExam({ id }: { id: number }) {
     gcTime: 0, meta: { noPersist: true },
   });
   const mine = useQuery({ queryKey: examKeys.mine, queryFn: exams.mine });
+
+  // After a cold launch offline there is no ExamPlayer listening yet.
+  // Retry only failed reads when a connection returns, and once more when
+  // the phone has checked that it reaches the internet: the first try can
+  // go out before the new connection carries anything. The server still
+  // decides whether this phone may reopen the paper. Never replay a PIN,
+  // a device transfer or a hand-in, or replace a paper already on screen.
+  useEffect(() => {
+    if (!(id > 0)) return;
+    return NetInfo.addEventListener((net) => {
+      if (net.isConnected !== true || net.isInternetReachable === false) return;
+      for (const queryKey of [examKeys.paper(id), examKeys.mine]) {
+        const state = qc.getQueryState(queryKey);
+        const error = state?.error;
+        if (state?.fetchStatus !== "idle" || !(error instanceof ApiError) || error.status !== 0 || error.reason === "not-sent") continue;
+        void qc.refetchQueries({ queryKey, type: "active", exact: true }, { cancelRefetch: false });
+      }
+    });
+  }, [id, qc]);
 
   if (!(id > 0)) return <Redirect href={"/school/exams" as never} />;
   if (key.isPending || paper.isPending) return <Screen title="Exam"><Loading label="Opening the exam…" /></Screen>;

@@ -169,6 +169,27 @@ describe("starting and changing", () => {
     expect(seen.at(-1)).toBe(true);
   });
 
+  test("a stalled tint read releases the splash and a late setting can still take effect", async () => {
+    jest.useFakeTimers();
+    try {
+      let release!: (v: string | null) => void;
+      jest.spyOn(AsyncStorage, "getItem").mockImplementationOnce(() => new Promise((resolve) => { release = resolve; }));
+      function Probe() {
+        const [night] = useNight();
+        return <Text>{useNightLoaded() ? night.mode : "waiting"}</Text>;
+      }
+      const view = await render(<NightProvider><Probe /></NightProvider>);
+      expect(screen.getByText("waiting")).toBeTruthy();
+      await act(async () => { await jest.advanceTimersByTimeAsync(2500); });
+      expect(screen.getByText("off")).toBeTruthy();
+      await act(async () => { release(JSON.stringify(on("on", "strong"))); });
+      expect(screen.getByText("on")).toBeTruthy();
+      await view.unmount();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   test("a choice made while the stored one is still being read wins", async () => {
     await AsyncStorage.setItem(NIGHT_KEY, JSON.stringify(on("on", "strong")));
     let release: (v: string | null) => void = () => {};

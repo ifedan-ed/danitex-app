@@ -23,9 +23,9 @@ jest.mock("expo-router", () => ({
   useLocalSearchParams: () => ({}),
 }));
 // The phone's network: a test tells the listeners when it comes back.
-const mockNet = new Set<(s: { isConnected: boolean }) => void>();
+const mockNet = new Set<(s: { isConnected: boolean; isInternetReachable?: boolean | null }) => void>();
 jest.mock("@react-native-community/netinfo", () => ({ __esModule: true, default: {
-  addEventListener: (fn: (s: { isConnected: boolean }) => void) => { mockNet.add(fn); return () => { mockNet.delete(fn); }; },
+  addEventListener: (fn: (s: { isConnected: boolean; isInternetReachable?: boolean | null }) => void) => { mockNet.add(fn); return () => { mockNet.delete(fn); }; },
   fetch: async () => ({ isConnected: true }) } }));
 
 const mine = [
@@ -167,6 +167,82 @@ test("the list groups a student's exams and offers what each allows", async () =
   // A sat exam offers its result.
   await fireEvent.press(screen.getByTestId("exam-9-open"));
   expect(mockRouter.push).toHaveBeenLastCalledWith("/school/exam/9/result");
+  await view.unmount();
+  c.clear();
+});
+
+test("reopening offline reads the same paper once on reconnect and never restarts it", async () => {
+  const c = client();
+  started = true;
+  const get = globalThis.fetch;
+  let lost = true;
+  let reads = 0;
+  globalThis.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    if (String(url).endsWith("/exams/7/attempt") && (init?.method ?? "GET") === "GET") {
+      reads++;
+      if (lost) throw new TypeError("Network request failed");
+    }
+    return get(url, init);
+  }) as typeof fetch;
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  try {
+    expect(await screen.findByText("Try again", {}, slow)).toBeTruthy();
+    await act(async () => { for (const fn of mockNet) fn({ isConnected: false }); });
+    expect(reads).toBe(1);
+    lost = false;
+    await act(async () => {
+      for (const fn of mockNet) { fn({ isConnected: true }); fn({ isConnected: true }); }
+    });
+    expect(await screen.findByTestId("exam-player", {}, slow)).toBeTruthy();
+    expect(reads).toBe(2);
+    expect(sent.some((s) => /\/(start|submit)$/.test(s.url))).toBe(false);
+  } finally {
+    await view.unmount();
+    c.clear();
+    globalThis.fetch = get;
+  }
+}, 20000);
+
+test("a read that fails as the connection comes up is tried again once the internet is reached", async () => {
+  const c = client();
+  started = true;
+  const get = globalThis.fetch;
+  let lost = true;
+  let reads = 0;
+  globalThis.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    if (String(url).endsWith("/exams/7/attempt") && (init?.method ?? "GET") === "GET") {
+      reads++;
+      if (lost) throw new TypeError("Network request failed");
+    }
+    return get(url, init);
+  }) as typeof fetch;
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  try {
+    expect(await screen.findByText("Try again", {}, slow)).toBeTruthy();
+    await act(async () => { for (const fn of mockNet) { fn({ isConnected: false, isInternetReachable: false }); fn({ isConnected: true, isInternetReachable: null }); } });
+    await waitFor(() => expect(reads).toBe(2), slow);
+    expect(await screen.findByText("Try again", {}, slow)).toBeTruthy();
+    lost = false;
+    await act(async () => { for (const fn of mockNet) fn({ isConnected: true, isInternetReachable: true }); });
+    expect(await screen.findByTestId("exam-player", {}, slow)).toBeTruthy();
+    expect(reads).toBe(3);
+  } finally {
+    await view.unmount();
+    c.clear();
+    globalThis.fetch = get;
+  }
+}, 20000);
+
+test("reconnection leaves a paper awaiting its PIN alone", async () => {
+  const c = client();
+  const view = await render(<QueryClientProvider client={c}><SitExam id={7} /></QueryClientProvider>);
+  expect(await screen.findByTestId("exam-pin", {}, slow)).toBeTruthy();
+  await act(async () => {
+    for (const fn of mockNet) { fn({ isConnected: false }); fn({ isConnected: true }); }
+  });
+  expect(screen.getByTestId("exam-pin")).toBeTruthy();
+  expect(sent.filter((s) => s.url === "/exams/7/attempt")).toHaveLength(1);
+  expect(sent.some((s) => s.url === "/exams/7/start")).toBe(false);
   await view.unmount();
   c.clear();
 });

@@ -190,7 +190,8 @@ function pieceStyle(p: MdInline, ctx: Ctx): TextStyle | undefined {
   if (p.italic) s.fontStyle = "italic";
   // A link in the brand's colour, underlined, so it reads as tappable.
   if (p.href) s.color = link;
-  if (p.href || p.strike) s.textDecorationLine = p.href && p.strike ? "underline line-through" : p.href ? "underline" : "line-through";
+  const underline = p.href || p.underline;
+  if (underline || p.strike) s.textDecorationLine = underline && p.strike ? "underline line-through" : underline ? "underline" : "line-through";
   return s;
 }
 

@@ -211,6 +211,7 @@ export type RatingDomain = S['RatingDomain'];
 export type RatingLevel = S['RatingLevel'];
 export type ArmRemarks = S['ArmRemarksOutBody'];
 export type StudentRemarks = S['StudentRemarks'];
+export type ReadyComments = S['ReadyCommentsOutBody'];
 export type Settings = S['Settings'];
 export type SettingsBilling = S['BillingView'];
 export type SchoolBranding = S['Branding'];
@@ -223,7 +224,7 @@ export type ReturnNote = S['ReturnNote'];
 // Setting a school up (docs/schools-and-results.md, "Setting up a school").
 export type StaffMember = S['StaffOut'];
 export type StaffList = S['StaffListBody'];
-export type StaffRole = 'admin' | 'teacher' | 'house_master' | 'gateman' | 'driver' | 'bursar';
+export type StaffRole = 'admin' | 'teacher' | 'house_master' | 'gateman' | 'driver' | 'bursar' | 'librarian';
 export type InviteOutcome = S['InviteOutcome'];
 export type InviteResult = S['InviteOutBody'];
 // Somebody with an account already, asked to join the staff and not yet
@@ -479,6 +480,37 @@ export type MessageThread = S['ThreadView'];
 export type MessageStudent = S['MessageStudent'];
 export type StudentThread = S['ThreadOutBody'];
 export type StudentMessage = S['StudentMessageView'];
+
+// The weekly timetable (docs/timetable.md).
+export type TimetableOther = S['TimetableOther'];
+export type TimetablePeriod = Omit<S['TimetablePeriod'], 'other'> & { other: TimetableOther[] };
+export type TimetableWeek = { days: number[]; periods: TimetablePeriod[] };
+export type TimetableLesson = S['TimetableLesson'];
+export type TimetableChoice = S['TimetableChoice'];
+export type Timetable = Omit<S['TimetableOutBody'], '$schema' | 'week' | 'choices' | 'lessons'> &
+  { week: TimetableWeek; choices: TimetableChoice[]; lessons: TimetableLesson[] };
+export type TimetableSubject = S['TimetableSubject'];
+export type ArmTimetable = Omit<S['ArmTimetableOutBody'], '$schema' | 'week' | 'lessons' | 'subjects' | 'copy_from'> &
+  { week: TimetableWeek; lessons: TimetableLesson[]; subjects: TimetableSubject[]; copy_from: S['TimetableCopyFrom'] | null };
+export type TimetableTaken = S['TimetableTaken'];
+export type TimetableClash = Omit<S['TimetableClash'], 'lessons'> & { lessons: TimetableTaken[] };
+export type TimetableBusy = S['TimetableBusy'];
+export type LessonIn = S['LessonIn'];
+// Live lessons (docs/live-lessons.md).
+export type LiveLessonsNow = S['LessonsNowOutBody'];
+export type LiveClass = S['LiveClass'];
+export type LiveLesson = S['LiveLessonView'];
+export type LiveLessonRecord = S['LiveLessonRecord'];
+
+// The school's own library (docs/school-library.md): its books and copies,
+// who has them, and the school's rules for lending.
+export type SchoolBook = S['SchoolBookView'];
+export type SchoolBookDetail = S['SchoolBookDetail'];
+export type SchoolBookCopy = S['SchoolBookCopyView'];
+export type SchoolBookFields = S['SchoolBookFields'];
+export type SchoolBookLoan = S['SchoolBookLoanView'];
+export type SchoolBookBorrower = S['SchoolBookBorrower'];
+export type SchoolBookSettings = Omit<S['SchoolBookSettingsView'], '$schema'>;
 
 // Assignments (docs/schools-and-results.md, "Assignments"): work a
 // teacher posts to a class, found by its students and their parents.

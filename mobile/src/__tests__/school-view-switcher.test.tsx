@@ -91,10 +91,10 @@ test("what a view shows: tiles, tabs and messages, while held keeps every role",
   expect(office.view).toBe("office");
   expect(office.viewName).toBe("Principal");
   expect(office.names).toEqual({ office: "Principal", parent: "Parent" });
-  expect(tilesFor(office).map((t) => t.key)).toEqual(["scores", "register", "post", "messages", "leave"]);
+  expect(tilesFor(office).map((t) => t.key)).toEqual(["scores", "register", "post", "messages", "school-library", "leave"]);
   expect(tabsFor(office).map((t) => t.name)).toEqual(["index", "scores", "notices", "more"]);
   const parent = schoolRolesFrom({ roles: ["admin", "parent"], platform_admin: false, view: "parent" }, true);
-  expect(tilesFor(parent).map((t) => t.key)).toEqual(["fees", "results", "messages", "assignments", "leave"]);
+  expect(tilesFor(parent).map((t) => t.key)).toEqual(["fees", "results", "timetable", "messages", "assignments", "leave"]);
   expect(tabsFor(parent).map((t) => t.name)).toEqual(["index", "results", "notices", "more"]);
   // What the person may do is every role's, in any view.
   expect(parent.held.office).toBe(true);

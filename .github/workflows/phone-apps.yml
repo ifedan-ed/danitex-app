@@ -3,20 +3,17 @@
 # and, when asked, uploaded (TestFlight; a Google Play track). Started by
 # hand only (Actions, "Phone apps", Run workflow); nothing runs on a push.
 #
-# The steps are the ones an EAS build took: install, compute the runtime
-# version (the Expo fingerprint, which over-the-air updates are matched
-# on), expo prebuild, then mobile/fastlane/Fastfile's lane for the
-# platform, which picks the build number from the store, writes the
-# update channel, signs, builds and uploads.
+# The steps: install, expo prebuild, then mobile/fastlane/Fastfile's lane
+# for the platform, which picks the build number from the store, signs,
+# builds and uploads. The apps update through the stores only, so every
+# change to them reaches phones by a build made here.
 #
 # Every uploaded build is recorded as a release of this repository, named
-# <app>-<platform>-<build number>: its runtime version, channel, build
-# number, store version and the commit of danitex's own repository it was
-# made from (SOURCE_COMMIT) in the release's text, and the whole
-# fingerprint as the asset fingerprint.json. That record is how the
-# over-the-air update script (mobile/scripts/safe-update.mjs, which runs
-# where the apps are developed) knows of the builds made here: it targets
-# them as it targets EAS's.
+# <app>-<platform>-<build number>: its build number, store version and the
+# commit of danitex's own repository it was made from (SOURCE_COMMIT) in
+# the release's text. That record is how the release script (which runs
+# where the apps are developed) knows whether an app changed since its last
+# store build, and so whether it needs a new one.
 #
 # Secrets: in the Actions environment "release", which only main may use
 # (its deployment branch policy), so a run of any other branch never sees a
@@ -189,30 +186,13 @@ jobs:
           else
             printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keys/upload.jks"
             printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$keys/play.json"
-            # Where EAS Build puts a file variable (eas-environment-secrets/),
-            # which mobile/fingerprint.config.js leaves out of the runtime
-            # version, so this build's matches the one updates are made for.
-            mkdir -p "$RUNNER_TEMP/eas-environment-secrets"
-            printf '%s' "$GOOGLE_SERVICES" > "$RUNNER_TEMP/eas-environment-secrets/google-services.json"
+            printf '%s' "$GOOGLE_SERVICES" > "$keys/google-services.json"
             {
               echo "ANDROID_KEYSTORE_PATH=$keys/upload.jks"
               echo "PLAY_JSON_KEY_PATH=$keys/play.json"
-              echo "GOOGLE_SERVICES_JSON=$RUNNER_TEMP/eas-environment-secrets/google-services.json"
+              echo "GOOGLE_SERVICES_JSON=$keys/google-services.json"
             } >> "$GITHUB_ENV"
           fi
-
-      # The runtime version, computed before prebuild makes the native
-      # folder (which would otherwise count), and handed to expo-updates'
-      # build step the way EAS Build hands it. The whole fingerprint is kept
-      # for the build's record.
-      - name: Runtime version
-        id: fingerprint
-        run: |
-          npx expo-updates fingerprint:generate --platform "${{ matrix.platform }}" > "$RUNNER_TEMP/fingerprint.json"
-          hash=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).hash)' "$RUNNER_TEMP/fingerprint.json")
-          echo "EXPO_UPDATES_FINGERPRINT_OVERRIDE=$hash" >> "$GITHUB_ENV"
-          echo "runtime=$hash" >> "$GITHUB_OUTPUT"
-          echo "Runtime version: $hash"
 
       - run: npx expo prebuild --platform "${{ matrix.platform }}" --clean
 
@@ -244,7 +224,6 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
           NUMBER: ${{ steps.lane.outputs.build_number }}
           STORE_VERSION_BUILT: ${{ steps.lane.outputs.version }}
-          RUNTIME: ${{ steps.fingerprint.outputs.runtime }}
           TRACK: ${{ matrix.platform == 'android' && format('{0} ({1})', inputs.android_track, inputs.android_release_status) || 'TestFlight' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -257,10 +236,8 @@ jobs:
               "app": app,
               "platform": os.environ["PLATFORM"],
               "profile": f"{app}-production",
-              "channel": f"{app}-production",
               "number": os.environ["NUMBER"],
               "version": os.environ["STORE_VERSION_BUILT"],
-              "runtime": os.environ["RUNTIME"],
               "commit": open(os.path.join(os.environ["GITHUB_WORKSPACE"], "SOURCE_COMMIT")).read().strip(),
               "mirrorCommit": os.environ["GITHUB_SHA"],
               "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
@@ -268,12 +245,11 @@ jobs:
               "run": os.environ["RUN_URL"],
           }
           with open(sys.argv[1], "w") as f:
-              f.write(f"{app} {record['platform']} build {record['number']} ({record['version']}), runtime {record['runtime']}, uploaded to {record['store']}.\n\n")
+              f.write(f"{app} {record['platform']} build {record['number']} ({record['version']}), uploaded to {record['store']}.\n\n")
               f.write("```json\n" + json.dumps(record, indent=2) + "\n```\n")
           PY
           gh release create "$tag" --target main --title "$APP $PLATFORM build $NUMBER" \
-            --notes-file "$RUNNER_TEMP/record.md" --latest=false \
-            "$RUNNER_TEMP/fingerprint.json"
+            --notes-file "$RUNNER_TEMP/record.md" --latest=false
 
       - name: Summary
         if: always()
@@ -282,7 +258,6 @@ jobs:
             echo "### ${{ matrix.app }} ${{ matrix.platform }}"
             echo "- build number: ${{ steps.lane.outputs.build_number || 'none' }}"
             echo "- store version: ${{ steps.lane.outputs.version || 'none' }}"
-            echo "- runtime version: ${{ steps.fingerprint.outputs.runtime || 'none' }}"
             echo "- uploaded: ${{ inputs.upload && steps.lane.outcome == 'success' }}"
           } >> "$GITHUB_STEP_SUMMARY"
 

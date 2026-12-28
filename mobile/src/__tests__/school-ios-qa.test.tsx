@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { Alert, Dimensions, Text } from "react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { configure } from "@/api/client";
 import { ToastHost } from "@/components/ui";
@@ -38,11 +39,12 @@ jest.mock("@/lib/roles", () => ({
 
 const reply = (body: unknown, status = 200) => ({ status, ok: status < 300, json: async () => body, text: async () => JSON.stringify(body), headers: { get: () => null } }) as unknown as Response;
 
+const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, bottom: 34, left: 0, right: 0 } };
 let clients: QueryClient[] = [];
 const wrap = (el: React.ReactElement) => {
   const c = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   clients.push(c);
-  return <QueryClientProvider client={c}><ToastHost>{el}</ToastHost></QueryClientProvider>;
+  return <SafeAreaProvider initialMetrics={metrics}><QueryClientProvider client={c}><ToastHost>{el}</ToastHost></QueryClientProvider></SafeAreaProvider>;
 };
 
 beforeEach(() => {
@@ -62,8 +64,9 @@ beforeEach(() => {
       const subjects = Array.from({ length: 15 }, (_, i) => ({ id: 100 + i, arm_id: 1, level_name: "JSS2", arm_name: "A", subject_name: `Subject ${i}`, progress: null }));
       return reply({ subjects, sheets: [], form_arms: [{ id: 1, name: "A", level_name: "JSS2" }, { id: 2, name: "B", level_name: "JSS2" }] });
     }
-    if (u.startsWith("/results/remarks")) return reply({ status: "draft", students: [{ student_id: 1, name: "Okafor Ada", teacher_remark: "", principal_remark: "" }, { student_id: 2, name: "Bello Musa", teacher_remark: "", principal_remark: "" }] });
+    if (u.startsWith("/results/remarks")) return reply({ status: "draft", students: [{ student_id: 1, name: "Okafor Ada", first_name: "Ada", teacher_remark: "", principal_remark: "" }, { student_id: 2, name: "Bello Musa", teacher_remark: "", principal_remark: "" }] });
     if (u.startsWith("/results/ratings")) return reply({ domains: [], scale: [], students: [] });
+    if (u.startsWith("/results/comments")) return reply({ teacher: ["{name} did well.", "Work harder."], principal: [], starter_teacher: [], starter_principal: [] });
     throw new Error(`unexpected ${u}`);
   }) as typeof fetch;
 });
@@ -121,6 +124,16 @@ describe("leaving with words typed", () => {
     expect(ask).toHaveBeenCalled();
     expect(screen.getByText("Okafor Ada")).toBeTruthy();
     ask.mockRestore();
+  });
+
+  test("a ready-made comment goes into the box with the child's name, and may be edited", async () => {
+    await render(wrap(<RemarksScreen armId={1} termId={5} name="JSS2 A" />));
+    await fireEvent.press(await screen.findByLabelText("Ready-made comments for the form teacher's remark"));
+    await fireEvent.press(await screen.findByText("Ada did well."));
+    expect(screen.getByLabelText("Form teacher's remark")).toHaveProp("value", "Ada did well.");
+    expect(mockHold.on).toBe(true);
+    await fireEvent.press(screen.getByLabelText("Ready-made comments for the principal's remark"));
+    expect(await screen.findByText(/Your school has none yet/)).toBeTruthy();
   });
 
   test("a remark changes only when a save would send something", () => {

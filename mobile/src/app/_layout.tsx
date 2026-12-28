@@ -5,7 +5,7 @@
 // school (find-school), then signs in at that school's address. Signed in,
 // both show their tabs ((app)/(tabs)), each app its own set.
 import { useEffect, useMemo } from "react";
-import { AppState, Platform } from "react-native";
+import { AppState, Platform, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { QueryClient } from "@tanstack/react-query";
@@ -18,7 +18,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { NightTint } from "@/components/NightTint";
-import { ToastHost } from "@/components/ui";
+import { ErrorBox, ToastHost } from "@/components/ui";
 import { BrandProvider } from "@/lib/brand";
 import { takeLink, useHeldLink } from "@/lib/incoming";
 import { openLink } from "@/lib/links";
@@ -110,15 +110,14 @@ export function NavTheme({ children }: { children: React.ReactNode }) {
 }
 
 // The splash stays up until the stored sign-in is read, so no screen asks
-// the server anything before it has this phone's token, and until night
-// reading's setting is read, so a phone opened at night never shows a
-// bright untinted screen first (lib/night.tsx).
+// the server anything before it has this phone's token. Give the night
+// reading setting up to 2.5 seconds to tint the first frame (lib/night.tsx).
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const E2E = process.env.EXPO_PUBLIC_E2E === "1";
 
 function RootNavigator() {
-  const { ready, signedIn, school } = useSession();
+  const { ready, signedIn, school, restoreProblem } = useSession();
   const nightLoaded = useNightLoaded();
   useEffect(() => { if (ready && nightLoaded) SplashScreen.hide(); }, [ready, nightLoaded]);
   // A tap on a notice opens what it is about (docs/push.md: its `link`).
@@ -140,6 +139,13 @@ function RootNavigator() {
     if (url) openLink(url);
   }, [ready, signedIn, held]);
   const c = useColors();
+  if (restoreProblem) return (
+    <View style={{ flex: 1, justifyContent: "center", padding: 24, backgroundColor: c.bg }} onLayout={() => SplashScreen.hide()}>
+      <ErrorBox message={restoreProblem.retry
+        ? "We couldn’t read your saved sign-in. Unlock your device and try again."
+        : "Checking your saved sign-in…"} onRetry={restoreProblem.retry} />
+    </View>
+  );
   if (!ready) return null;
   const needSchool = VARIANT === "school" && !school;
   return (

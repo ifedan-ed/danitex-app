@@ -21,6 +21,34 @@ const text = (parts: MdInline[]) => runsText(parts);
 
 beforeEach(() => configure({ origin: "https://app.danitex.org", tokens: { access: "", refresh: "" }, save: () => {}, signedOut: () => {} }));
 
+describe("underlined words in exam questions", () => {
+  test("the JAMB stem shows just the target phrase underlined", async () => {
+    const stem = "I <u>would rather not attend</u> the meeting.";
+    expect(isPlain(stem)).toBe(false);
+    await render(<MathText text={stem} selectable={false} />);
+    expect(screen.getByText("would rather not attend")).toHaveStyle({ textDecorationLine: "underline" });
+    expect(screen.queryByText(/<\/?u>/)).toBeNull();
+  });
+
+  test("a SAT sentence keeps its emphasis and maths without leaking the underline", () => {
+    const parts = find(blocks("A <u>**ring** of $10^6$ pieces</u> or <u>two</u>."), "para")[0].parts;
+    expect(parts).toEqual([
+      { t: "text", s: "A " }, { t: "text", s: "ring", bold: true, underline: true },
+      { t: "text", s: " of ", underline: true }, { t: "math", tex: "10^6" },
+      { t: "text", s: " pieces", underline: true }, { t: "text", s: " or " },
+      { t: "text", s: "two", underline: true }, { t: "text", s: "." },
+    ]);
+  });
+
+  test("code, escapes, attributes and unmatched markers stay literal", () => {
+    for (const s of ['<u class="x">words</u>', "<u>unclosed", "extra</u>"]) {
+      expect(find(blocks(s), "para")[0].parts).toEqual([{ t: "text", s }]);
+    }
+    expect(find(blocks("\\<u>literal</u>"), "para")[0].parts).toEqual([{ t: "text", s: "<u>literal</u>" }]);
+    expect(find(blocks("<u>word `</u>`"), "para")[0].parts).toEqual([{ t: "text", s: "<u>word " }, { t: "code", s: "</u>" }]);
+  });
+});
+
 describe("reading real tutor answers", () => {
   test("the 'Why the other three fail' table is a table, its cells bold and plain", () => {
     const bs = blocks(RESERVED);

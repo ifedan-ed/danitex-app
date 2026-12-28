@@ -18,7 +18,9 @@ export type Tile = { key: string; title: string; sub: string; icon: IconName; hr
  * year's; undefined while they are not known. */
 export type TileFacts = { formArms?: { id: number; name: string; level_name: string }[]; sessionId?: number;
   /** The school boards (lib/boarding.ts); false hides roll call and leave. */
-  boarding?: boolean };
+  boarding?: boolean;
+  /** The school's own library has books (my-roles school_books). */
+  schoolBooks?: boolean };
 
 /** Where a teacher's "Take the register" goes: their one form class's
  * register itself; with several (or before they are known), the form
@@ -53,11 +55,13 @@ export function tilesFor(r: RoleFlags, facts: TileFacts = {}): Tile[] {
     if (r.office) add({ key: "register", title: "Attendance", sub: "Every class's register today", icon: "check", href: "/school/registers" });
     else if (facts.formArms?.length !== 0) add({ key: "register", title: "Take the register", sub: "Your form class's attendance", icon: "check", href: registerHref(facts) });
   }
+  if (r.teaches && !r.office) add({ key: "timetable", title: "Timetable", sub: "Your week, and your classes'", icon: "calendar", href: "/school/timetable" });
   if (r.office) add({ key: "post", title: "Post a notice", sub: "To students, parents or staff", icon: "bell", href: "/school/notice-new" });
   if (r.office || r.teaches) add({ key: "messages", title: "Messages", sub: "From parents", icon: "chat", href: "/school/messages" });
   if (r.gate) add({ key: "gate", title: "The gate", sub: "Tick students in and out", icon: "exit", href: "/school/gate" });
   // The driver records the bus on the gate's screen (Gate.tsx, gateWays).
   if (r.driver) add({ key: "gate", title: "The bus", sub: "Tick students on and off", icon: "bus", href: "/school/gate" });
+  if (r.librarian || r.office) add({ key: "school-library", title: "School library", sub: "Lend and take back books", icon: "book", href: "/school/library-desk" });
   // The bursary's invoices and payments are on the website alone.
   if (r.bursar && !r.office) add({ key: "fees-office", title: "School fees", sub: "On the website", icon: "money", href: "/staff/fees", web: true });
   if (boarding && r.houseMaster) add({ key: "rollcall", title: "Roll call", sub: "Who is in the house", icon: "users", href: "/school/roll-call" });
@@ -65,18 +69,21 @@ export function tilesFor(r: RoleFlags, facts: TileFacts = {}): Tile[] {
   if (r.parent) {
     add({ key: "fees", title: "School fees", sub: "Invoices, paying, receipts", icon: "money", href: "/school/fees" });
     add({ key: "results", title: "Results", sub: "Report cards", icon: "award", href: "/results" });
+    add({ key: "timetable", title: "Timetable", sub: "Your children's lessons", icon: "calendar", href: "/school/timetable" });
     add({ key: "messages", title: "Message the form teacher", sub: "About your child", icon: "chat", href: "/school/messages" });
     add({ key: "assignments", title: "Assignments", sub: "What your children were set", icon: "clipboard", href: "/school/assignments" });
   }
   if (r.student) {
     add({ key: "results", title: "My results", sub: "Report cards", icon: "award", href: "/results" });
+    add({ key: "timetable", title: "Timetable", sub: "Your class's lessons", icon: "calendar", href: "/school/timetable" });
     add({ key: "assignments", title: "Assignments", sub: "Classwork and projects", icon: "clipboard", href: "/school/assignments" });
     add({ key: "exams", title: "My exams", sub: "Sit them here, and see your results", icon: "timer", href: "/school/exams" });
   }
   if (boarding && (r.student || r.parent)) add({ key: "leave", title: "Leave", sub: "Exeat from the hostel", icon: "calendar", href: "/school/leave" });
-  // A driver's or bursar's day has one tile of its own; the school's
+  if (facts.schoolBooks && r.roles.length) add({ key: "my-library-books", title: "My library books", sub: r.parent ? "What your children have, and when it is due" : "What you have, and when it is due", icon: "bookmark", href: "/school/my-library-books" });
+  // A driver's, librarian's or bursar's day has one tile of its own; the school's
   // notices sit beside it so Home is not a single lonely card.
-  if (r.driver || r.bursar) add({ key: "notices", title: "Notices", sub: "From the school office", icon: "bell", href: "/notices" });
+  if (r.driver || r.bursar || r.librarian) add({ key: "notices", title: "Notices", sub: "From the school office", icon: "bell", href: "/notices" });
   return t;
 }
 
@@ -111,6 +118,7 @@ export function websiteSub(r: RoleFlags, boarding = true): string {
   // A day school keeps its houses (for sports), with no leave.
   if (r.gate || r.houseMaster) return boarding ? "Houses, leave and the gate" : "Houses and the gate";
   if (r.driver) return "The gate and the bus";
+  if (r.librarian) return "The school library's books and settings";
   if (r.parent) return "Results, fees and more";
   if (r.student) return "Results, exams and more";
   return "The school's own pages";

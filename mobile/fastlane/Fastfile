@@ -14,16 +14,10 @@
 #      reused whichever machine made the last build. EAS's own counter
 #      (eas.json, appVersionSource "remote") is not read or raised: an EAS
 #      build after these would start from its old number and be refused.
-#   2. writes the over-the-air update channel into the native config
-#      (<app>-production, as the EAS store profiles set), since only EAS
-#      Build does that by itself. The runtime version is not written here:
-#      the workflow computes the fingerprint before prebuild and hands it in
-#      as EXPO_UPDATES_FINGERPRINT_OVERRIDE, exactly as EAS Build does.
-#      With STORE_VERSION set, the store version (CFBundleShortVersionString,
-#      versionName) becomes that instead of the app config's: a new
-#      TestFlight build of the same native layer once the config's version
-#      is out in the App Store, whose train is closed to new builds. The
-#      runtime is untouched by it, since it was computed before.
+#   2. with STORE_VERSION set, writes that store version
+#      (CFBundleShortVersionString, versionName) instead of the app
+#      config's: for a new TestFlight build once the config's version is out
+#      in the App Store, whose train is closed to new builds.
 #   3. signs with the keys EAS made and kept (the App Store distribution
 #      certificate and profile; the Play upload key), so these builds are
 #      the same apps to the stores and to phones.
@@ -63,12 +57,6 @@ def upload?
   when "false" then false
   else UI.user_error!("UPLOAD must be true or false")
   end
-end
-
-# The channel the store builds ask for their updates (eas.json's
-# <app>-production profiles; scripts/safe-update.mjs publishes to it).
-def channel(app)
-  "#{app}-production"
 end
 
 # The store version to write, or nil to keep the app config's.
@@ -111,17 +99,13 @@ platform :ios do
     scheme = File.basename(workspace, ".xcworkspace")
     project = File.join(ios_dir, "#{scheme}.xcodeproj")
     info_plist = File.join(ios_dir, scheme, "Info.plist")
-    expo_plist = File.join(ios_dir, scheme, "Supporting", "Expo.plist")
 
+    # 2. The build number and the store version.
     set_info_plist_value(path: info_plist, key: "CFBundleVersion", value: build_number.to_s)
     if (v = store_version)
       set_info_plist_value(path: info_plist, key: "CFBundleShortVersionString", value: v)
     end
     report("version", get_info_plist_value(path: info_plist, key: "CFBundleShortVersionString"))
-    # 2. The update channel, as EAS Build writes it (EXUpdatesRequestHeaders).
-    plist = Xcodeproj::Plist.read_from_path(expo_plist)
-    plist["EXUpdatesRequestHeaders"] = { "expo-channel-name" => channel(app) }
-    Xcodeproj::Plist.write_to_path(plist, expo_plist)
 
     # 3. Signing: a keychain of the run's own (setup_ci) with the
     # distribution certificate, the App Store profile installed, and the
@@ -202,6 +186,7 @@ platform :android do
     version_code = (codes.map(&:to_i).max || 0) + 1
     report("build_number", version_code)
 
+    # 2. The version code and the store version.
     android_dir = File.join(MOBILE, "android")
     gradle_file = File.join(android_dir, "app", "build.gradle")
     text = File.read(gradle_file)
@@ -213,17 +198,6 @@ platform :android do
     end
     File.write(gradle_file, text)
     report("version", text[/^\s*versionName "([^"]*)"$/, 1])
-
-    # 2. The update channel, as EAS Build writes it (the request-headers
-    # meta-data of the application element).
-    manifest = File.join(android_dir, "app", "src", "main", "AndroidManifest.xml")
-    xml = File.read(manifest)
-    key = "expo.modules.updates.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY"
-    headers = { "expo-channel-name" => channel(app) }.to_json.gsub('"', "&quot;")
-    UI.user_error!("AndroidManifest.xml already has #{key}") if xml.include?(key)
-    xml = xml.sub(/(<application\b[^>]*>)/) { "#{$1}\n    <meta-data android:name=\"#{key}\" android:value=\"#{headers}\"/>" }
-    UI.user_error!("AndroidManifest.xml: no <application> element") unless xml.include?(key)
-    File.write(manifest, xml)
 
     # Gradle's own memory: the template's 2 GB is short for a release
     # bundle of four architectures on a 16 GB runner.

@@ -80,9 +80,33 @@ const wrap = (node: React.ReactNode) => {
 };
 
 describe("a CBT paper", () => {
+  test.each(["exit", "submit"])("%s refreshes the counts and result in Papers you sat", async (action) => {
+    const root = wrap(<Player session={cbt()} />);
+    const client = clients[clients.length - 1];
+    const attempts = ["prep", "cbt", "attempts"] as const;
+    client.setQueryData(attempts, [{ id: 41, answered: 0 }]);
+    const view = await render(root);
+    try {
+      await fireEvent.press(screen.getByTestId("option-0"));
+      if (action === "exit") {
+        await fireEvent.press(screen.getByLabelText("Exit and carry on later"));
+      } else {
+        await fireEvent.press(screen.getByTestId("open-grid"));
+        await fireEvent.press(screen.getByTestId("grid-finish"));
+        await fireEvent.press(await screen.findByTestId("confirm-finish"));
+      }
+      await waitFor(() => expect(client.getQueryState(attempts)?.isInvalidated).toBe(true));
+      expect(posted.flatMap((p) => p.answers)).toContainEqual(expect.objectContaining({ question_id: 1, answer: "4" }));
+    } finally {
+      await view.unmount();
+    }
+  });
+
   test("numbers within the subject and counts each subject's answers on its tab", async () => {
     await render(wrap(<Player session={cbt()} />));
     expect(screen.getByText("Use of English · Question 1 of 3")).toBeTruthy();
+    // The subject strip must not take half the phone's height from the question.
+    expect(screen.getByTestId("subject-tabs")).toHaveStyle({ flexGrow: 0, flexShrink: 0 });
     expect(within(screen.getByTestId("section-0")).getByText("0/3")).toBeTruthy();
     await fireEvent.press(screen.getByTestId("option-0"));
     await waitFor(() => expect(within(screen.getByTestId("section-0")).getByText("1/3")).toBeTruthy());

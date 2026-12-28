@@ -5,7 +5,8 @@
 // next one here), and the pathway read with the scholar's steps ticked.
 // Writing the pathway is the mentor's desk work and stays on the website,
 // as the app's rule is for bigger things. Those who run the organisation's
-// mentoring (can.end) may end it here, with its reason, in one step.
+// mentoring (can.end) may end it here, with its reason, in one step; the
+// scholar (can.leave) ends their own, with none asked.
 import { useRef, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -50,7 +51,7 @@ export default function MentorshipScreen() {
               : m.side === "mentor" ? `Your scholar · ${m.organisation.name} · ${m.programme}` : `${m.organisation.name} · ${m.programme}`}</Text>
             {!m.active ? <Badge label={`Ended${m.end_reason ? `: ${m.end_reason}` : ""}`} />
               : answer ? <Badge tone={answer.tone} label={answer.label} /> : null}
-            {m.can.end ? <EndMentoring m={m} /> : null}
+            {m.can.end ? <EndMentoring m={m} /> : m.can.leave ? <LeaveMentoring m={m} /> : null}
             {invited ? null : <Segmented<Tab> value={tab} onChange={setTab} options={[["conversation", "Conversation"], ["meetings", upcoming ? `Meetings · ${upcoming}` : "Meetings"], ["pathway", "Pathway"]]} />}
           </View>
           {/* An invitation still to answer: nothing happens in it until the
@@ -91,6 +92,36 @@ function EndMentoring({ m }: { m: Mentorship }) {
         <View style={{ padding: gutter, gap: 12 }}>
           <Text style={text.body}>{`${m.scholar} with ${m.mentor.name}`}</Text>
           <Field label="Reason" value={reason} onChangeText={setReason} maxLength={500} testID="mentoring-end-reason" />
+        </View>
+      </Sheet>
+    </>
+  );
+}
+
+// The scholar's own End mentoring (the website's LeaveMentoring): one sheet
+// to be sure, no reason asked.
+function LeaveMentoring({ m }: { m: Mentorship }) {
+  const text = useText();
+  const toast = useToast();
+  const qc = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const leave = useMutation({
+    mutationFn: () => api.post("/api/v1/mentoring/{id}/leave", undefined, { params: { id: m.id } }),
+    onSuccess: (v) => {
+      setOpen(false);
+      qc.setQueryData(["mentoring", "one", m.id], v);
+      void qc.invalidateQueries({ queryKey: ["mentoring", "mine"] });
+      toast("Mentoring ended");
+    },
+    onError: (e) => toast((e as Error).message, { error: true }),
+  });
+  return (
+    <>
+      <Button small icon="x" label="End mentoring" onPress={() => setOpen(true)} testID="mentoring-leave" />
+      <Sheet open={open} title="End mentoring" onClose={() => setOpen(false)} testID="mentoring-leave-sheet"
+        footer={<Button kind="danger" icon="x" label="End mentoring" busy={leave.isPending} onPress={() => leave.mutate()} testID="mentoring-leave-sure" />}>
+        <View style={{ padding: gutter }}>
+          <Text style={text.body}>{`${m.mentor.name} can no longer write to you or book meetings. ${m.mentor.name} and ${m.organisation.name} are told. Your conversation stays here to read.`}</Text>
         </View>
       </Sheet>
     </>

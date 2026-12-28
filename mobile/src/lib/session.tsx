@@ -27,10 +27,12 @@ import { api, configure, currentRefreshToken, isDemoToken, secondsLeft, type Tok
 import { originOf, PLATFORM_HOST, VARIANT } from "./config";
 import { dropKeptPushToken, forgetPushDevice, registerPushDevice } from "./push";
 import type { School } from "./school";
+import { readAtStartup } from "./readAtStartup";
 import { load, remove, save } from "./storage";
 
 type Session = {
   ready: boolean;
+  restoreProblem?: { retry?: () => void };
   signedIn: boolean;
   /** Signed in as one of the demo school's made-up people ("Try the demo"). */
   demo: boolean;
@@ -54,7 +56,12 @@ function originFor(school: School | null): string {
 }
 
 export function SessionProvider({ children, onSignOut }: { children: ReactNode; onSignOut?: () => Promise<void> }) {
-  const [ready, setReady] = useState(false);
+  const [phase, setPhase] = useState<"opening" | "failed" | "retrying" | "ready">("opening");
+  const ready = phase === "ready";
+  const restoreProblem = useMemo(() => {
+    if (phase === "failed") return { retry: () => setPhase("retrying") };
+    if (phase === "retrying") return {};
+  }, [phase]);
   const [signedIn, setSigned] = useState(false);
   const [demo, setDemo] = useState(false);
   const [school, setSchoolState] = useState<School | null>(null);
@@ -81,8 +88,11 @@ export function SessionProvider({ children, onSignOut }: { children: ReactNode; 
   }, [onSignOut]);
 
   useEffect(() => {
+    if (phase !== "opening" && phase !== "retrying") return;
+    let live = true;
     (async () => {
-      const [kept, refresh, schoolJson] = await Promise.all([load(KEYS.access), load(KEYS.refresh), load(KEYS.school)]);
+      const [kept, refresh, schoolJson] = await readAtStartup(Promise.all([load(KEYS.access), load(KEYS.refresh), load(KEYS.school)]));
+      if (!live) return;
       // A demo session that ran out while the app was closed is over, and
       // has nothing to renew it: the app opens signed out.
       const demoKept = !!kept && isDemoToken(kept);
@@ -99,13 +109,16 @@ export function SessionProvider({ children, onSignOut }: { children: ReactNode; 
       configure({ origin: o, tokens: { access: access || "", refresh: refresh || "" }, save: keep, signedOut: () => { forget(o); } });
       setSigned(has);
       setDemo(has && demoKept);
-      setReady(true);
+      setPhase("ready");
       // Signed in from before: the phone registers for notices again (its
       // token may have changed), without asking for leave a second time.
       // Never for a demo session: its account is every visitor's.
       if (has && !demoKept) registerPushDevice(false).catch(() => {});
-    })();
-  }, [forget, keep, setSchool]);
+    })().catch(() => {
+      if (live) setPhase("failed");
+    });
+    return () => { live = false; };
+  }, [forget, keep, setSchool, phase]);
 
   const chooseSchool = useCallback(async (s: School | null) => {
     if (VARIANT !== "school") return;
@@ -143,8 +156,8 @@ export function SessionProvider({ children, onSignOut }: { children: ReactNode; 
     await forget(origin);
   }, [demo, forget, origin]);
 
-  const value = useMemo(() => ({ ready, signedIn, demo, origin, school, chooseSchool, setSignedIn, signOut }),
-    [ready, signedIn, demo, origin, school, chooseSchool, setSignedIn, signOut]);
+  const value = useMemo(() => ({ ready, restoreProblem, signedIn, demo, origin, school, chooseSchool, setSignedIn, signOut }),
+    [ready, restoreProblem, signedIn, demo, origin, school, chooseSchool, setSignedIn, signOut]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

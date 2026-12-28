@@ -24,7 +24,7 @@ export const VIEW_ICON: Record<SchoolView, IconName> = { office: "landmark", sta
 
 const ROLE_NAME: Record<string, [SchoolView, string]> = {
   admin: ["office", "School admin"], bursar: ["office", "Bursar"],
-  teacher: ["staff", "Teacher"], house_master: ["staff", "House master"], gateman: ["staff", "Gateman"], driver: ["staff", "Bus driver"],
+  teacher: ["staff", "Teacher"], house_master: ["staff", "House master"], gateman: ["staff", "Gateman"], driver: ["staff", "Bus driver"], librarian: ["staff", "Librarian"],
   parent: ["parent", "Your children"], student: ["student", "Your schoolwork"],
 };
 

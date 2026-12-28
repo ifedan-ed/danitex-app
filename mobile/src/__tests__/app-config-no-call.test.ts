@@ -7,7 +7,7 @@
 // Both variants are built here from app.config.ts, whatever APP_VARIANT the
 // run names; the generated projects (`expo config --type introspect`) say
 // the same.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import appConfig from "../../app.config";
@@ -35,6 +35,13 @@ describe.each(["prep", "school"] as const)("danitex %s", (variant) => {
   const config = configFor(variant);
   const names = (config.plugins ?? []).map((p) => (Array.isArray(p) ? p[0] : p));
   const plist = config.ios?.infoPlist ?? {};
+
+  test("updates come through the App Store and Google Play only: nothing in the build asks for one", () => {
+    expect(config.updates).toBeUndefined();
+    expect(config.runtimeVersion).toBeUndefined();
+    const { dependencies } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+    expect(dependencies).not.toHaveProperty("expo-updates");
+  });
 
   test("no call plugins", () => {
     for (const p of callPlugins) expect(names).not.toContain(p);
@@ -81,7 +88,7 @@ describe.each(["prep", "school"] as const)("danitex %s", (variant) => {
 
 test("Prep's camera names each use; School's is as it was", () => {
   expect(configFor("prep").ios?.infoPlist?.NSCameraUsageDescription).toBe("To scan the sign-in code on a computer's screen, and to photograph a question for the tutor, a forum post or a document for a scholarship.");
-  expect(configFor("school").ios?.infoPlist?.NSCameraUsageDescription).toBe("To scan the sign-in code on a computer's screen, and to photograph proof of a fee payment.");
+  expect(configFor("school").ios?.infoPlist?.NSCameraUsageDescription).toBe("To scan the sign-in code on a computer's screen or the barcode on a school library book, and to photograph proof of a fee payment.");
 });
 
 test("Prep's microphone is the tutor's, in every plugin that writes it", () => {

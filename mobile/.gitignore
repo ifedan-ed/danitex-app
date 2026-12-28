@@ -29,9 +29,6 @@ yarn-error.*
 # macOS
 .DS_Store
 *.pem
-# The update-signing certificate is public and every build needs it
-# (docs/mobile-apps.md, "Update signing"); its private key never comes here.
-!certs/certificate.pem
 
 # local env files
 .env*.local

@@ -26,7 +26,7 @@ import { tidyBlankLines } from "../../../../web/src/text/blankLines";
 /** A run of a paragraph: words in their style, code, maths, a picture, a
  * line break. `href` is set on the words and code of a link. */
 export type MdInline =
-  | { t: "text"; s: string; bold?: boolean; italic?: boolean; strike?: boolean; href?: string }
+  | { t: "text"; s: string; bold?: boolean; italic?: boolean; strike?: boolean; underline?: boolean; href?: string }
   | { t: "code"; s: string; href?: string }
   | { t: "math"; tex: string }
   // Display maths written mid-paragraph ("so $$x = 2$$ and…"): drawn on a
@@ -153,6 +153,19 @@ function mathBlock(state: StateBlock, startLine: number, endLine: number, silent
   return true;
 }
 
+// JAMB and SAT mark the words the question asks about with <u>…</u>.
+// Recognise only the two literal markers outside code, escapes and maths.
+// The pair is checked after tokenisation so a closing marker in code cannot
+// end the underline. HTML stays off.
+function questionUnderline(state: StateInline, silent: boolean): boolean {
+  const { src, pos } = state;
+  const marker = src.startsWith("<u>", pos) ? "<u>" : src.startsWith("</u>", pos) ? "</u>" : "";
+  if (!marker || pos + marker.length > state.posMax) return false;
+  if (!silent) state.push("question_underline", "", 0).content = marker;
+  state.pos += marker.length;
+  return true;
+}
+
 /** The parser, configured once: GFM's tables and strikethrough are
  * markdown-it's own; bare https:// addresses become links (GFM's
  * autolinks), "www." and e-mail shapes do not. Indented code is off: a
@@ -163,6 +176,7 @@ function makeParser(): MarkdownIt {
   md.linkify.set({ fuzzyLink: false, fuzzyEmail: false, fuzzyIP: false });
   md.disable("code");
   md.inline.ruler.before("escape", "math_inline", mathInline);
+  md.inline.ruler.before("escape", "question_underline", questionUnderline);
   md.block.ruler.before("fence", "math_block", mathBlock, { alt: ["paragraph", "reference", "blockquote", "list"] });
   return md;
 }
@@ -178,22 +192,37 @@ type Style = { bold: boolean; italic: boolean; strike: boolean; href?: string };
  * chat message); without, it is a space (a lesson). */
 export function inlineRuns(children: readonly Token[] | null, breaks = true): MdInline[] {
   const out: MdInline[] = [];
+  const pending: Token[] = [];
+  const paired = new Set<Token>();
+  for (const tk of children ?? []) {
+    if (tk.type !== "question_underline") continue;
+    if (tk.content === "<u>") pending.push(tk);
+    else {
+      const start = pending.pop();
+      if (start) paired.add(start).add(tk);
+    }
+  }
+  let underline = 0;
   const stack: Style[] = [{ bold: false, italic: false, strike: false }];
   const top = () => stack[stack.length - 1];
   const words = (s: string) => {
     if (!s) return;
     const st = top();
     const last = out[out.length - 1];
-    if (last?.t === "text" && !!last.bold === st.bold && !!last.italic === st.italic && !!last.strike === st.strike && last.href === st.href) {
+    if (last?.t === "text" && !!last.bold === st.bold && !!last.italic === st.italic && !!last.strike === st.strike && !!last.underline === (underline > 0) && last.href === st.href) {
       last.s += s;
       return;
     }
     out.push({ t: "text", s, ...(st.bold ? { bold: true } : {}), ...(st.italic ? { italic: true } : {}),
-      ...(st.strike ? { strike: true } : {}), ...(st.href ? { href: st.href } : {}) });
+      ...(st.strike ? { strike: true } : {}), ...(underline ? { underline: true } : {}), ...(st.href ? { href: st.href } : {}) });
   };
   for (const tk of children ?? []) {
     switch (tk.type) {
       case "text": words(tk.content); break;
+      case "question_underline":
+        if (paired.has(tk)) underline += tk.content === "<u>" ? 1 : -1;
+        else words(tk.content);
+        break;
       case "softbreak": if (breaks) out.push({ t: "break" }); else words(" "); break;
       case "hardbreak": out.push({ t: "break" }); break;
       case "code_inline": out.push({ t: "code", s: tk.content, ...(top().href ? { href: top().href } : {}) }); break;

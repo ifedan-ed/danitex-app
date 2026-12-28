@@ -1,6 +1,7 @@
 // The School app's other rules: the register, remarks, fees and the Home
 // dashboard by role.
 import { changed, counts, cycle, markRest, marksFrom } from "@/features/school/register";
+import { filled, picked } from "@/features/school/comments";
 import { draftOf, isDone, toSave } from "@/features/school/remarks";
 import { isOverdue, koboFrom, naira, proofProblem, totalOwed } from "@/features/school/fees";
 import { tilesFor } from "@/features/school/dashboard";
@@ -20,9 +21,18 @@ test("the register: everyone else present keeps the marks already made", () => {
   expect(cycle("excused")).toBe("present");
 });
 
+test("ready-made comments: the name goes in, typed words stay, and a remark never runs over", () => {
+  const list = ["{name} did well.", "Work harder, {Name}."];
+  expect(filled(list[1], " Ada ")).toBe("Work harder, Ada.");
+  expect(picked("", list[0], list, "Ada")).toBe("Ada did well.");
+  expect(picked("Ada did well.", list[1], list, "Ada")).toBe("Work harder, Ada.");
+  expect(picked("Bravo!", list[0], list, "Ada")).toBe("Bravo! Ada did well.");
+  expect(picked("x".repeat(490), list[0], list, "Ada")).toBeNull();
+});
+
 test("remarks: a teacher's save never blanks the principal's", () => {
   const domains = [{ name: "Affective", traits: ["Punctuality"] }];
-  const before = draftOf({ student_id: 1, name: "", admission_no: "", teacher_remark: "", principal_remark: "Good" }, undefined, domains);
+  const before = draftOf({ student_id: 1, name: "", first_name: "", admission_no: "", teacher_remark: "", principal_remark: "Good" }, undefined, domains);
   const now = { ...before, teacher: " Hard-working ", ratings: { Affective: { Punctuality: 4 } } };
   expect(toSave(before, now, false)).toEqual({ remarks: { teacher_remark: "Hard-working" }, ratings: { Affective: { Punctuality: 4 } } });
   expect(isDone(now, domains)).toBe(true);
@@ -47,9 +57,9 @@ test("Home's tiles follow the view's roles, the teacher's first", () => {
   const teacherHouse = tilesFor(rolesFrom(["teacher", "house_master"])).map((t) => t.key);
   expect(teacherHouse[0]).toBe("scores");
   expect(teacherHouse).toEqual(expect.arrayContaining(["rollcall", "leave", "messages"]));
-  expect(tilesFor(rolesFrom(["student"])).map((t) => t.key)).toEqual(["results", "assignments", "exams", "leave"]);
+  expect(tilesFor(rolesFrom(["student"])).map((t) => t.key)).toEqual(["results", "timetable", "assignments", "exams", "leave"]);
   expect(tilesFor(rolesFrom(["gateman"])).map((t) => t.key)).toEqual(["gate", "leave"]);
-  expect(tilesFor(rolesFrom(["parent"])).map((t) => t.key)).toEqual(["fees", "results", "messages", "assignments", "leave"]);
+  expect(tilesFor(rolesFrom(["parent"])).map((t) => t.key)).toEqual(["fees", "results", "timetable", "messages", "assignments", "leave"]);
   // A teacher's register is their form class's (while those are not known,
   // the form classes on Scores); the office's any class's.
   expect(tilesFor(rolesFrom(["teacher"])).find((t) => t.key === "register")?.href).toBe("/scores?show=forms");

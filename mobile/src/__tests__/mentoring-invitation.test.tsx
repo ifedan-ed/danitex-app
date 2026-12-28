@@ -47,6 +47,8 @@ beforeEach(() => {
       can: { answer: false, message: true, book: false, edit_pathway: false, tick_steps: true } }));
     if (u.endsWith("/mentoring/3/decline") && method === "POST") return reply(mentorship({ scholar_answer: "declined", active: false,
       end_reason: "The scholar declined mentoring", can: { answer: false, message: false, book: false, edit_pathway: false, tick_steps: false } }));
+    if (u.endsWith("/mentoring/3/leave") && method === "POST") return reply(mentorship({ scholar_answer: "accepted", active: false,
+      end_reason: "The scholar ended the mentoring", can: { answer: false, message: false, book: false, edit_pathway: false, tick_steps: false, end: false, leave: false } }));
     if (u.endsWith("/mentoring/3/messages")) return reply({ read_only: false, messages: [] });
     if (u.endsWith("/orgs/delta/mentoring/assignments/3/end") && method === "POST") { ended = JSON.parse(String(init?.body)); return reply(null, 204); }
     throw new Error(`unexpected ${method} ${u}`);
@@ -100,6 +102,7 @@ test("the mentor sees that it waits for the scholar, and nothing to do", async (
   const done = await show();
   expect(await screen.findByText("Waiting for Chidi Okafor to accept.", {}, slow)).toBeTruthy();
   expect(screen.getByText("Invited")).toBeTruthy();
+  expect(screen.queryByTestId("mentoring-leave")).toBeNull();
   expect(screen.queryByTestId("mentoring-accept")).toBeNull();
   expect(screen.queryByText("Conversation")).toBeNull();
   await done();
@@ -128,7 +131,25 @@ test("a manager ends the mentoring with a reason, in one step", async () => {
   await done();
 });
 
-test("the mentor and the scholar have no End mentoring", async () => {
+test("the scholar ends their own mentoring, after one more tap", async () => {
+  const base = globalThis.fetch;
+  globalThis.fetch = jest.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    if (String(url).endsWith("/mentoring/3") && (init?.method ?? "GET") === "GET") return reply(mentorship({ scholar_answer: "accepted",
+      can: { answer: false, message: true, book: false, edit_pathway: false, tick_steps: true, end: false, leave: true } }));
+    return base(url, init);
+  }) as typeof fetch;
+  const done = await show();
+  await fireEvent.press(await screen.findByTestId("mentoring-leave", {}, slow));
+  expect(sent.some((s) => s.method === "POST")).toBe(false);
+  expect(screen.queryByTestId("mentoring-end-reason")).toBeNull();
+  await fireEvent.press(screen.getByTestId("mentoring-leave-sure"));
+  await waitFor(() => expect(sent.filter((s) => s.method === "POST").map((s) => s.url)).toEqual([expect.stringMatching(/\/mentoring\/3\/leave$/)]), slow);
+  expect(await screen.findByText("Ended: The scholar ended the mentoring", {}, slow)).toBeTruthy();
+  expect(screen.queryByTestId("mentoring-leave")).toBeNull();
+  await done();
+});
+
+test("the mentor has no End mentoring", async () => {
   side = "mentor";
   const done = await show();
   expect(await screen.findByText("Waiting for Chidi Okafor to accept.", {}, slow)).toBeTruthy();

@@ -3171,7 +3171,7 @@ export interface paths {
         put?: never;
         /**
          * Print PIN slips
-         * @description The candidates' PINs as an A4 PDF in the school's colours, 24 slips to a page with cut lines: name, admission number, arm, the exam, its window and the PIN. Post back the slips POST .../pins just returned; each PIN is checked against its candidate first (422 for one that is not their current, unspent PIN, or a student who is not a candidate), because PINs are never stored. Its own teacher or a school admin. 503 when this server does not print; 502 when the slips could not be typeset; 409 for a hall-PIN exam.
+         * @description The candidates' PINs as an A4 PDF in the school's colours, 24 slips to a page with cut lines: name, admission number, arm, the exam, its window, the PIN and the seat number when the exam uses them. Post back the slips POST .../pins just returned; each PIN is checked against its candidate first (422 for one that is not their current, unspent PIN, or a student who is not a candidate), because PINs are never stored. Its own teacher or a school admin. 503 when this server does not print; 502 when the slips could not be typeset; 409 for a hall-PIN exam.
          */
         post: operations["post-api-v1-exams-by-id-pins-slips-pdf"];
         delete?: never;
@@ -3275,6 +3275,34 @@ export interface paths {
          */
         post: operations["post-api-v1-exams-by-id-results-withdraw"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exams/{id}/seats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set seat numbers by hand
+         * @description Sets the seat number (1 to 9999) of the candidates named, all at once, so two may swap, and returns the candidates. The rest keep theirs; on an exam that had none, the rest get the numbers after the highest. Its own teacher or a school admin. 422 for a number given twice, naming both, or a student who is not a candidate; 409 on an admission test or once the exam is closed.
+         */
+        put: operations["put-api-v1-exams-by-id-seats"];
+        /**
+         * Give seat numbers in order
+         * @description Numbers every candidate from 1, by class then name, replacing any numbers they had, and returns the candidates. A candidate added later gets the next number without moving anyone. Its own teacher or a school admin. 409 with no candidates, on an admission test, or once the exam is closed.
+         */
+        post: operations["post-api-v1-exams-by-id-seats"];
+        /**
+         * Remove the seat numbers
+         * @description Takes every seat number off the exam, so its slips print without them, and returns the candidates. Its own teacher or a school admin. 409 on an admission test or once the exam is closed.
+         */
+        delete: operations["delete-api-v1-exams-by-id-seats"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6137,6 +6165,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mentoring/{id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End my mentoring
+         * @description The scholar ends their own mentoring, at any time after accepting it, with no reason asked: the mentor can write and book no more at once, its meetings still to come are cancelled with notices, the mentor and the manager who assigned it are told, and it is kept to read. The scholar only (403 for the mentor and managers; 404 for anyone else); 409 for an invitation not answered yet or a mentoring that has ended. Audited mentoring.ended with by_scholar.
+         */
+        post: operations["post-api-v1-mentoring-by-id-leave"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mentoring/{id}/meetings": {
         parameters: {
             query?: never;
@@ -7741,6 +7789,26 @@ export interface paths {
          * @description Shows or hides the school in the public school finder (its listed setting), changing only that setting, audited before and after. The school's admin can change it too, in the school settings. Platform admins only; an unknown school answers 404.
          */
         put: operations["put-api-v1-platform-schools-by-id-listed"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/schools/{id}/live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Switch a school's live lessons on or off
+         * @description Whether the school's teachers can teach a class online (docs/live-lessons.md). Takes effect at once and is audited before and after. Never on for the demo school (422). Platform admins only; an unknown school answers 404.
+         */
+        put: operations["put-api-v1-platform-schools-by-id-live-lessons"];
         post?: never;
         delete?: never;
         options?: never;
@@ -11323,6 +11391,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/results/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the ready-made comments
+         * @description The school's own comments to pick from when writing report card remarks, one list for the form teacher's and one for the principal's, with danitex's starter suggestions. Where a comment says {name}, the child's first name goes in when it is picked. Staff of the school.
+         */
+        get: operations["get-api-v1-results-comments"];
+        /**
+         * Save the ready-made comments
+         * @description Replaces the school's list of ready-made comments for the form teacher's remark, the principal's, or both; a list left out is unchanged and an empty one empties it. Up to 50 a list, each 1 to 400 characters and none twice (422). Remarks already written do not change. School admins only.
+         */
+        put: operations["put-api-v1-results-comments"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/results/levels/{id}/sessions/{session_id}/annual": {
         parameters: {
             query?: never;
@@ -11954,6 +12046,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/school/arms/{id}/live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A class's live lessons
+         * @description The last 30, newest first, with who was let in and when. The class's teachers and the office.
+         */
+        get: operations["list-api-v1-school-arms-by-id-live-lessons"];
+        put?: never;
+        /**
+         * Start a live lesson
+         * @description Opens a lesson for a class on the BigBlueButton server. The form teacher, a teacher of the class this session or the office; 403 for anyone else. One at a time for a class (409). Nothing is recorded. Audited.
+         */
+        post: operations["post-school-arms-id-live-lessons"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/school/assignment-files/{id}": {
         parameters: {
             query?: never;
@@ -12409,6 +12525,286 @@ export interface paths {
         get: operations["get-api-v1-school-audit"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-copies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a copy
+         * @description Its number, and whether it is in use, lost or withdrawn. Marking a copy somebody has lost ends their loan, with its fine for the days late; withdrawing one somebody has answers 409. Audited. The librarian and school admins.
+         */
+        put: operations["put-api-v1-school-book-copies-by-id"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-desk/borrower": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What somebody has borrowed
+         * @description A student's (student_id) or a member of staff's (user_id) books: the ones they have now first, then what they have brought back, 25 a page, and the fines they owe. 404 for somebody not of this school. The librarian and school admins.
+         */
+        get: operations["get-api-v1-school-book-desk-borrower"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-desk/borrowers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find who is borrowing
+         * @description The school's students (by name or admission number) and staff (by name) a search finds, at most 20 of each. The librarian and school admins.
+         */
+        get: operations["list-api-v1-school-book-desk-borrowers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-desk/find": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find a book by its barcode
+         * @description The book a code is on, with its copies: a copy by its own number, or a book by its ISBN (copy_id is then null). 404 when the school has neither. The librarian and school admins.
+         */
+        get: operations["get-api-v1-school-book-desk-find"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-loans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Books lent, overdue and fined
+         * @description The school's loans, 25 a page, the longest due first: every book out, only those overdue by the school's own day, or the fines still owed; narrowed to a class or by a search. The librarian and school admins.
+         */
+        get: operations["get-api-v1-school-book-loans"];
+        put?: never;
+        /**
+         * Lend a book
+         * @description Lends a copy (copy_id), or any copy on the shelf of a book (book_id), to a student (student_id) or a member of staff (user_id) of the school. Due back on due_on, or after the school's loan days. 409 when somebody has the copy, when no copy is on the shelf, or when they have as many books as the school allows; 422 for a copy marked lost or withdrawn, a student who has left, or a day before today. Audited. The librarian and school admins.
+         */
+        post: operations["post-school-book-loans"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-loans/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My library books
+         * @description The school's books the reader has and has had: a student's own, a parent's children's, a member of staff's own; the ones out now first, the soonest due first, 25 a page. fines_owed_kobo is what is still to pay. 403 for anyone with no place at the school.
+         */
+        get: operations["get-api-v1-school-book-loans-mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-loans/{id}/fine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Settle a library fine
+         * @description Marks a fine paid or waived, or owed again. No money passes through danitex. 409 for a loan with no fine, or one still out. Audited. The librarian and school admins.
+         */
+        post: operations["post-api-v1-school-book-loans-by-id-fine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-loans/{id}/renew": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Renew a loan
+         * @description Moves the day a book is due back. A fine already run up stays, and is added to on the new day. 409 when the book is back; 422 for a day before today. Audited. The librarian and school admins.
+         */
+        post: operations["post-api-v1-school-book-loans-by-id-renew"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-loans/{id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take a book back
+         * @description Records the book back today, by the school's own day, and fixes its fine for the days late when the school has fines. 409 when it is back already. Audited. The librarian and school admins.
+         */
+        post: operations["post-api-v1-school-book-loans-by-id-return"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * School library settings
+         * @description How long a book is lent for, how many one person may have at once, and the fine for each day late. The librarian and school admins.
+         */
+        get: operations["get-api-v1-school-book-settings"];
+        /**
+         * Set the school library's settings
+         * @description Sets the days a book is lent for, the books one person may have at once (0: no limit) and the fine for each day late in kobo (0: no fines). Loans already made keep their day; fines already fixed stay. Audited. The librarian and school admins.
+         */
+        put: operations["put-api-v1-school-book-settings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/books": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The school's books
+         * @description The school library's books by title, 25 a page, with how many copies each has and how many are lent. The librarian and school admins.
+         */
+        get: operations["get-api-v1-school-books"];
+        put?: never;
+        /**
+         * Add a book
+         * @description Adds a book to the school's library with its copies: codes are the numbers on the school's own labels, number is how many more danitex numbers itself. The ISBN is checked (422) and kept as 13 digits; 409 for an ISBN the library has already, or a number another copy has. Audited. The librarian and school admins.
+         */
+        post: operations["post-school-books"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/books/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One book
+         * @description A book with each of its copies, where it stands and who has it. The librarian and school admins.
+         */
+        get: operations["get-api-v1-school-books-by-id"];
+        /**
+         * Change a book
+         * @description Its title, author, ISBN and shelf. 409 for an ISBN another of the school's books has. Audited. The librarian and school admins.
+         */
+        put: operations["put-api-v1-school-books-by-id"];
+        post?: never;
+        /**
+         * Remove a book
+         * @description Takes out a book added by mistake, with its copies. 409 once any copy has been lent. Audited. The librarian and school admins.
+         */
+        delete: operations["delete-api-v1-school-books-by-id"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/books/{id}/copies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add copies of a book
+         * @description More copies: codes are the numbers on the school's own labels, number is how many more danitex numbers itself. 409 for a number another copy has. Audited. The librarian and school admins.
+         */
+        post: operations["post-school-books-id-copies"];
         delete?: never;
         options?: never;
         head?: never;
@@ -13761,6 +14157,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/school/live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Live lessons now
+         * @description Whether this school has live lessons, the classes the reader may start one for (the office: every class; a teacher: the classes they teach or are form teacher of) or a student's own class, each with the lesson open now. A parent gets no classes; 403 for anyone with no place at the school.
+         */
+        get: operations["get-api-v1-school-live-lessons"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/live-lessons/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End a live lesson
+         * @description Closes it for everybody. The class's teachers and the office. Audited.
+         */
+        post: operations["end-live-lesson"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/live-lessons/{id}/join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Join a live lesson
+         * @description The reader's own way in. The class's teachers and the office lead; a student of the class joins once a teacher is in it (409 before). 404 for anyone else, a parent included. Audited, and kept on the lesson's list of who joined.
+         */
+        post: operations["post-api-v1-school-live-lessons-by-id-join"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/school/messages": {
         parameters: {
             query?: never;
@@ -13834,7 +14290,7 @@ export interface paths {
         };
         /**
          * My roles in this school
-         * @description The signed-in person's roles in the school on this address (admin, teacher, house_master, gateman, driver, bursar, student, parent), in that order; an empty list for someone with none. platform_admin says whether they also run the platform, which makes them this school's admin too. views are the views those roles give (office, staff, parent, student, in that order) and view the one the person last chose (PUT /school/my-view), or empty when they never chose or no longer hold it. For the school's admins, billing has its billing status, fees and access level. mailbox says whether GET /webmail would answer for them (the school's mailbox is on and they are its admin or let in). keeps_house says they look after a boarding house (a teacher made its master or head, too). 401 signed out; 404 off a school's address.
+         * @description The signed-in person's roles in the school on this address (admin, teacher, house_master, gateman, driver, bursar, librarian, student, parent), in that order; an empty list for someone with none. platform_admin says whether they also run the platform, which makes them this school's admin too. views are the views those roles give (office, staff, parent, student, in that order) and view the one the person last chose (PUT /school/my-view), or empty when they never chose or no longer hold it. For the school's admins, billing has its billing status, fees and access level. mailbox says whether GET /webmail would answer for them (the school's mailbox is on and they are its admin or let in). keeps_house says they look after a boarding house (a teacher made its master or head, too). school_books says the school has books in its own library. 401 signed out; 404 off a school's address.
          */
         get: operations["get-api-v1-school-my-roles"];
         put?: never;
@@ -14090,6 +14546,150 @@ export interface paths {
          */
         get: operations["list-api-v1-school-students-by-id-whereabouts"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a weekly timetable
+         * @description The current session's week, for the reader: a teacher's own and the classes they teach or are form teacher of, a student's class, each of a parent's children, every class for the office. choices lists them; show picks one (404 for any other). Other staff get no choices; 403 for anyone with no place at the school.
+         */
+        get: operations["get-api-v1-school-timetable"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable/arms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a class's timetable to edit it
+         * @description One class's lessons in a session, with the school's periods and the subjects the class takes. An unknown class or session answers 404. School admins only.
+         */
+        get: operations["get-api-v1-school-timetable-arms-by-id"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable/arms/{id}/lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set what a class has in one period
+         * @description Replaces the lessons of one class at one period of one weekday: none clears it, several are subjects taken side by side. Each is one of the class's own subjects that session (404, 422), taught by whoever has that subject. A break, or a period not held that day, answers 422. A teacher who is booked elsewhere then does not stop it: see /school/timetable/busy and /clashes. Audited. School admins only.
+         */
+        put: operations["put-api-v1-school-timetable-arms-by-id-lessons"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable/busy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Who is teaching elsewhere at a time
+         * @description Every teacher with a lesson in another class at a time that runs into this period on this day, and which: what the editor warns with before saving. School admins only.
+         */
+        get: operations["list-api-v1-school-timetable-busy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable/clashes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List teachers booked twice
+         * @description Every time in the session's week when one teacher has two or more lessons whose times run into each other, by day. School admins only.
+         */
+        get: operations["list-api-v1-school-timetable-clashes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Copy the last session's timetable
+         * @description Fills a session's timetable from the latest earlier session that has one (409 when none has): every class with no lessons yet gets the lessons it had, for the subjects it takes in the new session, with their new teachers. Classes that have lessons already are left alone. Terms need no copying: a timetable runs through its session. Audited. School admins only.
+         */
+        post: operations["post-api-v1-school-timetable-copy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/timetable/periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the school's periods
+         * @description The school days (Monday to Friday until changed) and the periods of the day, in time order. School admins only.
+         */
+        get: operations["get-api-v1-school-timetable-periods"];
+        /**
+         * Set the school's periods
+         * @description Replaces the school days and the periods of the day; a period keeps its lessons by its id. A period may be at other times on some days, or not held then. Periods that overlap on any school day answer 422. When lessons are in a period or on a day that goes, 409 naming them, unless drop_lessons takes them off the timetable. Audited. School admins only.
+         */
+        put: operations["put-api-v1-school-timetable-periods"];
         post?: never;
         delete?: never;
         options?: never;
@@ -14949,7 +15549,7 @@ export interface paths {
         post?: never;
         /**
          * Remove a subject from an arm
-         * @description Stops an arm taking a subject that session. A subject with marks cannot be removed (409), and approved or released results need a reason (422). School admins only; answers 204.
+         * @description Stops an arm taking a subject that session, and takes its lessons off the timetable. A subject with marks cannot be removed (409), and approved or released results need a reason (422). School admins only; answers 204.
          */
         delete: operations["delete-class-subject"];
         options?: never;
@@ -16024,13 +16624,13 @@ export interface paths {
         };
         /**
          * List staff
-         * @description Lists the school's staff: everyone holding a staff role here (admin, teacher, house master, gateman, bus driver, bursar), and everyone deactivated, with where each stands (active, invited, deactivated), their invitation, the houses they look after, and how many arms they are form teacher of and class subjects they teach in session_id. requests are people with a danitex account already whom the school asked to join and who have not accepted yet, by the name and address the school typed. provisioning says whether this server emails invitations through Zitadel. School admins only (401, 403).
+         * @description Lists the school's staff: everyone holding a staff role here (admin, teacher, house master, gateman, bus driver, bursar, librarian), and everyone deactivated, with where each stands (active, invited, deactivated), their invitation, the houses they look after, and how many arms they are form teacher of and class subjects they teach in session_id. requests are people with a danitex account already whom the school asked to join and who have not accepted yet, by the name and address the school typed. provisioning says whether this server emails invitations through Zitadel. School admins only (401, 403).
          */
         get: operations["get-api-v1-schools-staff"];
         put?: never;
         /**
          * Invite a member of staff
-         * @description Adds a member of staff by name and email, with one or more roles (admin, teacher, house_master, gateman, driver, bursar) and, for a house master, the houses they look after (422 for houses without the house_master role): makes their danitex account when there is none (their first Zitadel sign-in with that verified address links to it) and gives them the roles here. An address whose danitex account the school does not already know (it holds no place at the school) is not added: its owner is asked, by email and on Your account, and joins when they accept; the answer says requested, staff carries only the name and address typed, and the person is listed under the staff list's requests until then. Then, after the change is saved, it emails them: with danitex's own sign-in (SIGNIN_MODE=own), danitex's invitation, a link to make their sign-in on the school's address with their email filled in (a short note instead to somebody who has signed in to danitex before); with the hosted login and provisioning on, Zitadel's invitation as before. invite says what happened. Someone already on the staff answers 409, a deactivated member of staff 409 (reactivate them instead). School admins only; a demo session may invite too, up to ten between the demo's nightly resets (429 after that); answers 201.
+         * @description Adds a member of staff by name and email, with one or more roles (admin, teacher, house_master, gateman, driver, bursar, librarian) and, for a house master, the houses they look after (422 for houses without the house_master role): makes their danitex account when there is none (their first Zitadel sign-in with that verified address links to it) and gives them the roles here. An address whose danitex account the school does not already know (it holds no place at the school) is not added: its owner is asked, by email and on Your account, and joins when they accept; the answer says requested, staff carries only the name and address typed, and the person is listed under the staff list's requests until then. Then, after the change is saved, it emails them: with danitex's own sign-in (SIGNIN_MODE=own), danitex's invitation, a link to make their sign-in on the school's address with their email filled in (a short note instead to somebody who has signed in to danitex before); with the hosted login and provisioning on, Zitadel's invitation as before. invite says what happened. Someone already on the staff answers 409, a deactivated member of staff 409 (reactivate them instead). School admins only; a demo session may invite too, up to ten between the demo's nightly resets (429 after that); answers 201.
          */
         post: operations["post-schools-staff"];
         delete?: never;
@@ -16157,7 +16757,7 @@ export interface paths {
         get?: never;
         /**
          * Change a member of staff's roles
-         * @description Sets which staff roles (admin, teacher, house_master, gateman, driver, bursar) a person holds here and, with houses, exactly which houses they look after as a house master (head or not); audited before and after. Houses left out stay as they are, and go when the house_master role is taken away; a house never loses its only head this way (409). Houses without the house_master role answer 422. Nobody takes away their own admin role, and the school always keeps an admin (409). A deactivated member of staff answers 409, someone not on the staff 404. School admins only.
+         * @description Sets which staff roles (admin, teacher, house_master, gateman, driver, bursar, librarian) a person holds here and, with houses, exactly which houses they look after as a house master (head or not); audited before and after. Houses left out stay as they are, and go when the house_master role is taken away; a house never loses its only head this way (409). Houses without the house_master role answer 422. Nobody takes away their own admin role, and the school always keeps an admin (409). A deactivated member of staff answers 409, someone not on the staff 404. School admins only.
          */
         put: operations["put-api-v1-schools-staff-by-id-roles"];
         post?: never;
@@ -16508,7 +17108,7 @@ export interface paths {
         put?: never;
         /**
          * Merge a duplicate into this student
-         * @description This student (id) takes every record of the duplicate (from_id): classes, marks, results, attendance, exams, guardians, hostel, messages and assignments. Where both have a record of the same thing, this student's stands and the duplicate's is dropped (counted in dropped). This student's blank details are filled from the duplicate, then the duplicate is deleted. Exams move whole: every attempt, answer, mark, log entry and proctoring photo of the duplicate's goes to this student, and none is dropped. School admins only (403); 404 for a student not of this school; 422 for the same student twice; 422 without a reason when either record is in a class whose results are approved or released (the merge is then audited as an amendment, results.amended, and released report cards get a new version); 409 when both have their own sign-in (two accounts: unlink one first), or when both sat the same exam (neither attempt can be dropped). Audited students.merged.
+         * @description This student (id) takes every record of the duplicate (from_id): classes, marks, results, attendance, exams, guardians, hostel, messages, library books and assignments. Where both have a record of the same thing, this student's stands and the duplicate's is dropped (counted in dropped). This student's blank details are filled from the duplicate, then the duplicate is deleted. Exams move whole: every attempt, answer, mark, log entry and proctoring photo of the duplicate's goes to this student, and none is dropped. School admins only (403); 404 for a student not of this school; 422 for the same student twice; 422 without a reason when either record is in a class whose results are approved or released (the merge is then audited as an amendment, results.amended, and released report cards get a new version); 409 when both have their own sign-in (two accounts: unlink one first), or when both sat the same exam (neither attempt can be dropped). Audited students.merged.
          */
         post: {
             parameters: {
@@ -18306,6 +18906,21 @@ export interface components {
             status: string;
             students: components["schemas"]["StudentRemarks"][] | null;
         };
+        ArmTimetableOutBody: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/ArmTimetableOutBody.json
+             */
+            readonly $schema?: string;
+            class: string;
+            /** @description when this class has no lessons yet: the last session with a timetable, which can be copied */
+            copy_from: components["schemas"]["TimetableCopyFrom"];
+            lessons: components["schemas"]["TimetableLesson"][] | null;
+            /** @description what the class takes that session, to put in a period */
+            subjects: components["schemas"]["TimetableSubject"][] | null;
+            week: components["schemas"]["TimetableWeek"];
+        };
         Assignment: {
             /** Format: int64 */
             class_subject_id: number;
@@ -19387,6 +20002,7 @@ export interface components {
             /** Format: double */
             class_average: number;
             components: components["schemas"]["ScoreComponent"][] | null;
+            design?: string;
             grading: components["schemas"]["GradeBand"][] | null;
             layout?: components["schemas"]["ReportLayout"];
             /** Format: int64 */
@@ -20937,6 +21553,11 @@ export interface components {
             pin_issued_at: string | null;
             pin_used: boolean;
             resume_approved: boolean;
+            /**
+             * Format: int32
+             * @description the seat number; null when the exam uses none
+             */
+            seat: number | null;
             /** Format: int64 */
             student_id: number;
         };
@@ -21146,6 +21767,11 @@ export interface components {
             remote: components["schemas"]["RemoteView"];
             /** @description the next start from another device may take over this running attempt */
             resume_approved?: boolean;
+            /**
+             * Format: int32
+             * @description the seat number; null when the exam uses none
+             */
+            seat: number | null;
             /** Format: int64 */
             seconds_left: number | null;
             /** @description the current timed section or break and its own time left, while the attempt is in progress */
@@ -21280,6 +21906,11 @@ export interface components {
             arm: string;
             name: string;
             pin: string;
+            /**
+             * Format: int32
+             * @description the seat number; null when the exam uses none
+             */
+            seat: number | null;
             /** Format: int64 */
             student_id: number;
         };
@@ -21898,7 +22529,7 @@ export interface components {
              * @description the role they asked in; student for the student's own request, parent for a parent's, empty for staff leave from before roles were kept
              * @enum {string}
              */
-            asked_as: "student" | "parent" | "admin" | "house_master" | "gateman" | "teacher" | "driver" | "";
+            asked_as: "student" | "parent" | "admin" | "house_master" | "gateman" | "teacher" | "driver" | "librarian" | "";
             /** Format: date-time */
             asked_at: string;
             /** @description the name of whoever asked; for the student's own request, the student */
@@ -23480,6 +24111,70 @@ export interface components {
             /** @description the school's score components, by name, which a subject's work may count towards */
             components: string[] | null;
         };
+        "Get-api-v1-school-book-desk-borrowerResponse": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Get-api-v1-school-book-desk-borrowerResponse.json
+             */
+            readonly $schema?: string;
+            borrower: components["schemas"]["SchoolBookBorrower"];
+            /** Format: int64 */
+            fines_owed_kobo: number;
+            loans: components["schemas"]["SchoolBookLoanView"][] | null;
+            /**
+             * Format: int64
+             * @description books they have now
+             */
+            out: number;
+            /** Format: int64 */
+            page_size: number;
+            /** Format: int64 */
+            total: number;
+        };
+        "Get-api-v1-school-book-desk-findResponse": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Get-api-v1-school-book-desk-findResponse.json
+             */
+            readonly $schema?: string;
+            book: components["schemas"]["SchoolBookView"];
+            copies: components["schemas"]["SchoolBookCopyView"][] | null;
+            /**
+             * Format: int64
+             * @description the copy whose number it is; null when it was the book's ISBN
+             */
+            copy_id: number | null;
+        };
+        "Get-api-v1-school-book-loans-mineResponse": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Get-api-v1-school-book-loans-mineResponse.json
+             */
+            readonly $schema?: string;
+            /** Format: int64 */
+            fines_owed_kobo: number;
+            loans: components["schemas"]["SchoolBookLoanView"][] | null;
+            /** Format: int64 */
+            page_size: number;
+            /** Format: int64 */
+            total: number;
+        };
+        "Get-api-v1-school-booksResponse": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Get-api-v1-school-booksResponse.json
+             */
+            readonly $schema?: string;
+            books: components["schemas"]["SchoolBookView"][] | null;
+            /** Format: int64 */
+            page_size: number;
+            /** Format: int64 */
+            total: number;
+        };
         "Get-api-v1-schools-fees-classesResponse": {
             /**
              * Format: uri
@@ -24397,7 +25092,7 @@ export interface components {
             /** @description for a house master, the houses they look after and whether they are each one's head */
             houses?: components["schemas"]["HouseDuty"][] | null;
             name: string;
-            /** @description admin, teacher, house_master, gateman, driver, bursar: one or more */
+            /** @description admin, teacher, house_master, gateman, driver, bursar, librarian: one or more */
             roles: string[] | null;
         };
         InviteOutBody: {
@@ -24587,6 +25282,25 @@ export interface components {
              * @description the table column (from 0) the image distance is recorded in, in cm
              */
             v_column: number;
+        };
+        LessonIn: {
+            /** Format: int64 */
+            class_subject_id: number;
+            room?: string;
+        };
+        LessonsNowOutBody: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/LessonsNowOutBody.json
+             */
+            readonly $schema?: string;
+            /** @description the classes the reader may start a lesson for, or a student's own class */
+            classes: components["schemas"]["LiveClass"][] | null;
+            /** Format: int64 */
+            max_minutes: number;
+            /** @description this school has live lessons */
+            on: boolean;
         };
         LetterPreviewBody: {
             /**
@@ -24959,6 +25673,56 @@ export interface components {
             status: "waiting" | "active";
             subject: string;
             unanswered: boolean;
+        };
+        LiveClass: {
+            /** Format: int64 */
+            arm_id: number;
+            /** @description the reader may start, lead and end this class's lessons */
+            can_host: boolean;
+            class: string;
+            /** @description the lesson open now, or null */
+            lesson: components["schemas"]["LiveLessonView"];
+        };
+        LiveLessonPerson: {
+            /**
+             * Format: date-time
+             * @description the first time they were let in
+             */
+            joined_at: string;
+            name: string;
+            staff: boolean;
+        };
+        LiveLessonRecord: {
+            /**
+             * Format: date-time
+             * @description null while it is open
+             */
+            ended_at: string | null;
+            /** Format: int64 */
+            id: number;
+            people: components["schemas"]["LiveLessonPerson"][] | null;
+            /** Format: date-time */
+            started_at: string;
+            started_by: string;
+            title: string;
+        };
+        LiveLessonView: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/LiveLessonView.json
+             */
+            readonly $schema?: string;
+            /**
+             * Format: date-time
+             * @description when it ends by itself
+             */
+            ends_at: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: date-time */
+            started_at: string;
+            title: string;
         };
         LiveOutBody: {
             /**
@@ -25544,6 +26308,7 @@ export interface components {
             book: boolean;
             edit_pathway: boolean;
             end: boolean;
+            leave: boolean;
             message: boolean;
             tick_steps: boolean;
         };
@@ -26349,7 +27114,9 @@ export interface components {
             keeps_house: boolean;
             mailbox: boolean;
             platform_admin: boolean;
-            roles: ("admin" | "teacher" | "house_master" | "gateman" | "driver" | "bursar" | "student" | "parent")[] | null;
+            roles: ("admin" | "teacher" | "house_master" | "gateman" | "driver" | "bursar" | "librarian" | "student" | "parent")[] | null;
+            /** @description the school has books in its own library, so there may be loans to see */
+            school_books: boolean;
             two_factor_needed: boolean;
             /** @enum {string} */
             view: "office" | "staff" | "parent" | "student" | "";
@@ -26507,7 +27274,7 @@ export interface components {
              */
             readonly $schema?: string;
             /**
-             * @description The view to show: office (admin, bursar), staff (teacher, house master, gateman, bus driver), parent or student.
+             * @description The view to show: office (admin, bursar), staff (teacher, house master, gateman, bus driver, librarian), parent or student.
              * @enum {string}
              */
             view: "office" | "staff" | "parent" | "student";
@@ -26520,6 +27287,21 @@ export interface components {
              */
             readonly $schema?: string;
             view: string;
+        };
+        NewCopies: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/NewCopies.json
+             */
+            readonly $schema?: string;
+            /** @description copies with the school's own numbers, as their labels read */
+            codes?: string[] | null;
+            /**
+             * Format: int64
+             * @description more copies, numbered by danitex
+             */
+            number?: number;
         };
         NewHighlightBody: {
             /**
@@ -27966,7 +28748,7 @@ export interface components {
         PlatformMembership: {
             name: string;
             /** @enum {string} */
-            role: "admin" | "teacher" | "house_master" | "gateman" | "driver" | "bursar" | "student" | "parent";
+            role: "admin" | "teacher" | "house_master" | "gateman" | "driver" | "bursar" | "librarian" | "student" | "parent";
             /** Format: int64 */
             school_id: number;
             slug: string;
@@ -28688,6 +29470,29 @@ export interface components {
             /** Format: int64 */
             returned: number;
         };
+        "Post-api-v1-school-book-loans-by-id-fineRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-api-v1-school-book-loans-by-id-fineRequest.json
+             */
+            readonly $schema?: string;
+            /**
+             * @description owed puts back a fine settled by mistake
+             * @enum {string}
+             */
+            status: "paid" | "waived" | "owed";
+        };
+        "Post-api-v1-school-book-loans-by-id-renewRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-api-v1-school-book-loans-by-id-renewRequest.json
+             */
+            readonly $schema?: string;
+            /** @description YYYY-MM-DD; left out, the school's loan days from today */
+            due_on?: string;
+        };
         "Post-api-v1-school-helpdesk-notice-addressesRequest": {
             /**
              * Format: uri
@@ -28717,6 +29522,45 @@ export interface components {
             readonly $schema?: string;
             /** Format: int64 */
             moved: number;
+        };
+        "Post-api-v1-school-live-lessons-by-id-joinResponse": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-api-v1-school-live-lessons-by-id-joinResponse.json
+             */
+            readonly $schema?: string;
+            /** @description the reader's own session; open it at once, never share or keep it */
+            url: string;
+        };
+        "Post-api-v1-school-timetable-copyRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-api-v1-school-timetable-copyRequest.json
+             */
+            readonly $schema?: string;
+            /**
+             * Format: int64
+             * @description the session to fill
+             */
+            session_id: number;
+        };
+        "Post-api-v1-school-timetable-copyResponse": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-api-v1-school-timetable-copyResponse.json
+             */
+            readonly $schema?: string;
+            /** Format: int64 */
+            copied: number;
+            from: string;
+            /**
+             * Format: int64
+             * @description lessons of a subject the class does not take in the new session
+             */
+            left_out: number;
         };
         "Post-api-v1-schools-applicants-by-id-pin-emailRequest": {
             /**
@@ -29072,6 +29916,58 @@ export interface components {
              */
             readonly $schema?: string;
             submitted: boolean;
+        };
+        "Post-school-arms-id-live-lessonsRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-school-arms-id-live-lessonsRequest.json
+             */
+            readonly $schema?: string;
+            /**
+             * Format: int64
+             * @description when it ends by itself
+             */
+            minutes: number;
+            title: string;
+        };
+        "Post-school-book-loansRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-school-book-loansRequest.json
+             */
+            readonly $schema?: string;
+            /** Format: int64 */
+            book_id?: number;
+            /** Format: int64 */
+            copy_id?: number;
+            /** @description YYYY-MM-DD */
+            due_on?: string;
+            /** Format: int64 */
+            student_id?: number;
+            /** Format: int64 */
+            user_id?: number;
+        };
+        "Post-school-booksRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-school-booksRequest.json
+             */
+            readonly $schema?: string;
+            author?: string;
+            /** @description copies with the school's own numbers, as their labels read */
+            codes?: string[] | null;
+            /** @description 10 or 13 digits; empty for a book with none */
+            isbn?: string;
+            /**
+             * Format: int64
+             * @description more copies, numbered by danitex
+             */
+            number?: number;
+            shelf?: string;
+            title: string;
         };
         "Post-schools-admissions-id-batchRequest": {
             /**
@@ -30395,6 +31291,16 @@ export interface components {
              */
             user_id: number;
         };
+        "Put-api-v1-exams-by-id-seatsRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Put-api-v1-exams-by-id-seatsRequest.json
+             */
+            readonly $schema?: string;
+            /** @description the candidates whose number changes; the rest keep theirs */
+            seats: components["schemas"]["SeatIn"][] | null;
+        };
         "Put-api-v1-exams-by-id-sebRequest": {
             /**
              * Format: uri
@@ -30596,6 +31502,15 @@ export interface components {
             readonly $schema?: string;
             listed: boolean;
         };
+        "Put-api-v1-platform-schools-by-id-live-lessonsRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Put-api-v1-platform-schools-by-id-live-lessonsRequest.json
+             */
+            readonly $schema?: string;
+            on: boolean;
+        };
         "Put-api-v1-platform-settings-aiRequest": {
             /**
              * Format: uri
@@ -30757,6 +31672,18 @@ export interface components {
             /** Format: int64 */
             term_id: number;
         };
+        "Put-api-v1-results-commentsRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Put-api-v1-results-commentsRequest.json
+             */
+            readonly $schema?: string;
+            /** @description the whole list, in order; left out (or null), unchanged */
+            principal?: string[] | null;
+            /** @description the whole list, in order; left out (or null), unchanged */
+            teacher?: string[] | null;
+        };
         "Put-api-v1-results-remarksResponse": {
             /**
              * Format: uri
@@ -30820,6 +31747,44 @@ export interface components {
              * @description the mark, from 0 to the assignment's out_of; null for none
              */
             score?: number | null;
+        };
+        "Put-api-v1-school-book-copies-by-idRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Put-api-v1-school-book-copies-by-idRequest.json
+             */
+            readonly $schema?: string;
+            code: string;
+            /** @enum {string} */
+            status: "in_use" | "lost" | "withdrawn";
+        };
+        "Put-api-v1-school-timetable-arms-by-id-lessonsRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Put-api-v1-school-timetable-arms-by-id-lessonsRequest.json
+             */
+            readonly $schema?: string;
+            /** Format: int64 */
+            day: number;
+            /** @description what the class has then: none clears it, several are taken side by side */
+            lessons: components["schemas"]["LessonIn"][] | null;
+            /** Format: int64 */
+            period_id: number;
+            /** Format: int64 */
+            session_id: number;
+        };
+        "Put-api-v1-school-timetable-periodsRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Put-api-v1-school-timetable-periodsRequest.json
+             */
+            readonly $schema?: string;
+            /** @description take off the timetable the lessons whose period or day goes */
+            drop_lessons?: boolean;
+            week: components["schemas"]["TimetableWeek"];
         };
         "Put-api-v1-schools-admissions-by-id-paperRequest": {
             /**
@@ -30966,7 +31931,7 @@ export interface components {
             readonly $schema?: string;
             /** @description the houses a house master looks after, exactly; left out, unchanged (and none once house_master is taken away) */
             houses?: components["schemas"]["HouseDuty"][];
-            /** @description admin, teacher, house_master, gateman, driver, bursar: one or more */
+            /** @description admin, teacher, house_master, gateman, driver, bursar, librarian: one or more */
             roles: string[] | null;
         };
         "Put-api-v1-schools-students-by-idRequest": {
@@ -31954,6 +32919,21 @@ export interface components {
              * @description Its week of that term; 0 = in no scheme
              */
             week: number;
+        };
+        ReadyCommentsOutBody: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/ReadyCommentsOutBody.json
+             */
+            readonly $schema?: string;
+            /** @description for the principal's remark */
+            principal: string[] | null;
+            starter_principal: string[] | null;
+            /** @description danitex's suggestions, for an admin to add; not in use until saved in a list */
+            starter_teacher: string[] | null;
+            /** @description for the form teacher's remark, in the school's order; {name} is where the child's first name goes */
+            teacher: string[] | null;
         };
         RecheckFinishInBody: {
             /**
@@ -33412,6 +34392,160 @@ export interface components {
             name: string;
             signed_in: boolean;
         };
+        SchoolBookBorrower: {
+            /** @description at the school now: only they may borrow */
+            active: boolean;
+            admission_no: string;
+            /** @description a student's class, or what a member of staff is at the school */
+            class: string;
+            name: string;
+            /** Format: int64 */
+            student_id: number | null;
+            /** Format: int64 */
+            user_id: number | null;
+        };
+        SchoolBookCopyView: {
+            code: string;
+            /** Format: int64 */
+            id: number;
+            /** @description who has it now, when it is out */
+            loan?: components["schemas"]["SchoolBookLoanView"];
+            /** @enum {string} */
+            status: "in_use" | "lost" | "withdrawn";
+        };
+        SchoolBookDetail: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/SchoolBookDetail.json
+             */
+            readonly $schema?: string;
+            book: components["schemas"]["SchoolBookView"];
+            copies: components["schemas"]["SchoolBookCopyView"][] | null;
+        };
+        SchoolBookFields: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/SchoolBookFields.json
+             */
+            readonly $schema?: string;
+            author?: string;
+            /** @description 10 or 13 digits; empty for a book with none */
+            isbn?: string;
+            shelf?: string;
+            title: string;
+        };
+        SchoolBookLoanView: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/SchoolBookLoanView.json
+             */
+            readonly $schema?: string;
+            admission_no: string;
+            author: string;
+            /** Format: int64 */
+            book_id: number;
+            borrower: string;
+            /** @description a student's class this session */
+            class: string;
+            /** @description the copy's number */
+            code: string;
+            /** Format: int64 */
+            copy_id: number;
+            /** Format: int64 */
+            days_late: number;
+            due_on: string;
+            /** @description the day it came back or was marked lost; empty while it is out */
+            ended_on: string;
+            /**
+             * Format: int64
+             * @description while it is out, what it would be today; fixed once it is back
+             */
+            fine_kobo: number;
+            fine_settled_on: string;
+            /**
+             * @description empty: no fine; running: still out
+             * @enum {string}
+             */
+            fine_status: "" | "running" | "owed" | "paid" | "waived";
+            /** Format: int64 */
+            id: number;
+            lent_on: string;
+            /** Format: int64 */
+            renewals: number;
+            /** @enum {string} */
+            status: "out" | "returned" | "lost";
+            /**
+             * Format: int64
+             * @description the student who has it, or null for a member of staff
+             */
+            student_id: number | null;
+            title: string;
+            /**
+             * Format: int64
+             * @description the member of staff who has it, or null
+             */
+            user_id: number | null;
+            /** @description the reader's own loan (only in my loans) */
+            yours: boolean;
+        };
+        SchoolBookLoansOutBody: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/SchoolBookLoansOutBody.json
+             */
+            readonly $schema?: string;
+            loans: components["schemas"]["SchoolBookLoanView"][] | null;
+            /** Format: int64 */
+            page_size: number;
+            /** Format: int64 */
+            total: number;
+        };
+        SchoolBookSettingsView: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/SchoolBookSettingsView.json
+             */
+            readonly $schema?: string;
+            /**
+             * Format: int64
+             * @description for each day late, in kobo; 0: no fines
+             */
+            fine_kobo_per_day: number;
+            /**
+             * Format: int64
+             * @description how long a book is lent for, unless changed at the desk
+             */
+            loan_days: number;
+            /**
+             * Format: int64
+             * @description books one person may have at once; 0: no limit
+             */
+            max_loans: number;
+        };
+        SchoolBookView: {
+            author: string;
+            /**
+             * Format: int64
+             * @description in use: lost and withdrawn ones are not counted
+             */
+            copies: number;
+            /** Format: int64 */
+            id: number;
+            /** @description 13 digits, or empty */
+            isbn: string;
+            /**
+             * Format: int64
+             * @description copies somebody has now
+             */
+            lent: number;
+            shelf: string;
+            title: string;
+        };
         SchoolChatLine: {
             /** Format: date-time */
             at: string;
@@ -33523,6 +34657,7 @@ export interface components {
             /** Format: int64 */
             id: number;
             listed: boolean;
+            live_lessons: boolean;
             /** Format: int64 */
             monthly_fee_kobo: number;
             name: string;
@@ -33826,6 +34961,12 @@ export interface components {
             to_mark: number;
             /** Format: int64 */
             total: number;
+        };
+        SeatIn: {
+            /** Format: int32 */
+            seat: number;
+            /** Format: int64 */
+            student_id: number;
         };
         SebSettingsOut: {
             /**
@@ -35055,6 +36196,7 @@ export interface components {
         };
         StudentRemarks: {
             admission_no: string;
+            first_name: string;
             name: string;
             principal_remark: string;
             /** Format: int64 */
@@ -35903,6 +37045,128 @@ export interface components {
             tickets: components["schemas"]["TicketRow"][] | null;
             /** Format: int64 */
             waiting: number;
+        };
+        TimetableBusy: {
+            lesson: components["schemas"]["TimetableTaken"];
+            teacher: string;
+            /** Format: int64 */
+            teacher_id: number;
+        };
+        TimetableChoice: {
+            /** @description what show takes */
+            key: string;
+            /** @enum {string} */
+            kind: "mine" | "class" | "child";
+            name: string;
+        };
+        TimetableClash: {
+            /** Format: int64 */
+            day: number;
+            /** @description two or more, at times that run into each other */
+            lessons: components["schemas"]["TimetableTaken"][] | null;
+            teacher: string;
+            /** Format: int64 */
+            teacher_id: number;
+        };
+        TimetableCopyFrom: {
+            /** Format: int64 */
+            id: number;
+            name: string;
+        };
+        TimetableLesson: {
+            /** Format: int64 */
+            arm_id: number;
+            class: string;
+            /** Format: int64 */
+            class_subject_id: number;
+            code: string;
+            /** Format: int64 */
+            day: number;
+            /** Format: int64 */
+            period_id: number;
+            room: string;
+            subject: string;
+            /** @description empty while the subject has no teacher */
+            teacher: string;
+        };
+        TimetableOther: {
+            /**
+             * Format: int64
+             * @description 1 Monday to 7 Sunday
+             */
+            day: number;
+            ends: string;
+            /** @description false: there is no such period that day */
+            held: boolean;
+            /** @description HH:MM; empty when not held */
+            starts: string;
+        };
+        TimetableOutBody: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/TimetableOutBody.json
+             */
+            readonly $schema?: string;
+            /** @description the timetables the reader may see */
+            choices: components["schemas"]["TimetableChoice"][] | null;
+            lessons: components["schemas"]["TimetableLesson"][] | null;
+            /** @description the current session; empty when none is */
+            session: string;
+            /** @description the key of the one answered; empty when there is none */
+            show: string;
+            /**
+             * Format: int64
+             * @description the weekday it is at the school, or 0 when there are no lessons today: not a school day, or outside the session's terms
+             */
+            today: number;
+            week: components["schemas"]["TimetableWeek"];
+        };
+        TimetablePeriod: {
+            /** @description a break: no lessons in it */
+            break: boolean;
+            ends: string;
+            /**
+             * Format: int64
+             * @description 0 for a new one
+             */
+            id: number;
+            name: string;
+            /** @description the days it is at other times on, or not held */
+            other: components["schemas"]["TimetableOther"][] | null;
+            /** @description HH:MM, by the school's clock */
+            starts: string;
+        };
+        TimetableSubject: {
+            /** Format: int64 */
+            class_subject_id: number;
+            subject: string;
+            teacher: string;
+            /** Format: int64 */
+            teacher_id: number | null;
+        };
+        TimetableTaken: {
+            /** Format: int64 */
+            arm_id: number;
+            class: string;
+            ends: string;
+            period: string;
+            /** Format: int64 */
+            period_id: number;
+            room: string;
+            starts: string;
+            subject: string;
+        };
+        TimetableWeek: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/TimetableWeek.json
+             */
+            readonly $schema?: string;
+            /** @description the school days, 1 Monday to 7 Sunday */
+            days: number[] | null;
+            periods: components["schemas"]["TimetablePeriod"][] | null;
         };
         TitrationLab: {
             /**
@@ -41940,6 +43204,103 @@ export interface operations {
             };
         };
     };
+    "put-api-v1-exams-by-id-seats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Put-api-v1-exams-by-id-seatsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamCandidateOut"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-exams-by-id-seats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamCandidateOut"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "delete-api-v1-exams-by-id-seats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamCandidateOut"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "get-api-v1-exams-by-id-seb": {
         parameters: {
             query?: never;
@@ -45877,6 +47238,37 @@ export interface operations {
             };
         };
     };
+    "post-api-v1-mentoring-by-id-leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MentorshipView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "post-mentoring-id-meetings": {
         parameters: {
             query?: never;
@@ -48415,6 +49807,41 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Put-api-v1-platform-schools-by-id-listedRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolOut"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-platform-schools-by-id-live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Put-api-v1-platform-schools-by-id-live-lessonsRequest"];
             };
         };
         responses: {
@@ -53473,6 +54900,68 @@ export interface operations {
             };
         };
     };
+    "get-api-v1-results-comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadyCommentsOutBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-results-comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Put-api-v1-results-commentsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadyCommentsOutBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "get-api-v1-results-levels-by-id-sessions-by-session-id-annual": {
         parameters: {
             query?: never;
@@ -54433,6 +55922,72 @@ export interface operations {
             };
         };
     };
+    "list-api-v1-school-arms-by-id-live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveLessonRecord"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-school-arms-id-live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-school-arms-id-live-lessonsRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveLessonView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "list-api-v1-school-assignment-files-by-id": {
         parameters: {
             query?: never;
@@ -54752,6 +56307,598 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditPageBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-school-book-copies-by-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Put-api-v1-school-book-copies-by-idRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookDetail"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-book-desk-borrower": {
+        parameters: {
+            query?: {
+                student_id?: number;
+                user_id?: number;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Get-api-v1-school-book-desk-borrowerResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "list-api-v1-school-book-desk-borrowers": {
+        parameters: {
+            query: {
+                /** @description part of a name, or of an admission number */
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookBorrower"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-book-desk-find": {
+        parameters: {
+            query: {
+                /** @description what the scanner read or was typed: a copy's number, or an ISBN */
+                code: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Get-api-v1-school-book-desk-findResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-book-loans": {
+        parameters: {
+            query?: {
+                /** @description out: every book lent now; overdue: past its day; fines: fines still owed */
+                state?: "out" | "overdue" | "fines";
+                /** @description only a class's students */
+                arm_id?: number;
+                /** @description part of a title, a name, a copy's number or an admission number */
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookLoansOutBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-school-book-loans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-school-book-loansRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookLoanView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-book-loans-mine": {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Get-api-v1-school-book-loans-mineResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-school-book-loans-by-id-fine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-api-v1-school-book-loans-by-id-fineRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookLoanView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-school-book-loans-by-id-renew": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-api-v1-school-book-loans-by-id-renewRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookLoanView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-school-book-loans-by-id-return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookLoanView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-book-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookSettingsView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-school-book-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchoolBookSettingsView"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookSettingsView"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-books": {
+        parameters: {
+            query?: {
+                /** @description part of a title, an author or a shelf; or a whole ISBN or copy number */
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Get-api-v1-school-booksResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-school-books": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-school-booksRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookDetail"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-books-by-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookDetail"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-school-books-by-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchoolBookFields"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookDetail"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "delete-api-v1-school-books-by-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-school-books-id-copies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewCopies"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookDetail"];
                 };
             };
             /** @description Error */
@@ -55709,6 +57856,96 @@ export interface operations {
             };
         };
     };
+    "get-api-v1-school-live-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonsNowOutBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "end-live-lesson": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-school-live-lessons-by-id-join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Post-api-v1-school-live-lessons-by-id-joinResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "get-api-v1-school-messages": {
         parameters: {
             query?: never;
@@ -56183,6 +58420,271 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Item"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-timetable": {
+        parameters: {
+            query?: {
+                /** @description one of choices' keys; the first when left out */
+                show?: string;
+                /** @description only what this view of the school gives the reader, for someone with several roles */
+                view?: "office" | "staff" | "parent" | "student";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimetableOutBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-timetable-arms-by-id": {
+        parameters: {
+            query?: {
+                /** @description the current session when left out */
+                session_id?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArmTimetableOutBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-school-timetable-arms-by-id-lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Put-api-v1-school-timetable-arms-by-id-lessonsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkBodyBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "list-api-v1-school-timetable-busy": {
+        parameters: {
+            query: {
+                /** @description the current session when left out */
+                session_id?: number;
+                arm_id: number;
+                day: number;
+                period_id: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimetableBusy"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "list-api-v1-school-timetable-clashes": {
+        parameters: {
+            query?: {
+                /** @description the current session when left out */
+                session_id?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimetableClash"][] | null;
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-school-timetable-copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-api-v1-school-timetable-copyRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Post-api-v1-school-timetable-copyResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-api-v1-school-timetable-periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimetableWeek"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "put-api-v1-school-timetable-periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Put-api-v1-school-timetable-periodsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimetableWeek"];
                 };
             };
             /** @description Error */

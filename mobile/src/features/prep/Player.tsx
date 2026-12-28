@@ -305,6 +305,15 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
     return () => { sub.remove(); leave(); };
   }, [pending, qc, session.id]);
 
+  // The CBT setup has its own history alongside Home's recent sessions.
+  // Refresh both after sending the last answer so Carry on and the final
+  // score agree with the paper the learner just left.
+  const refreshHistory = useCallback(() => {
+    void qc.invalidateQueries({ queryKey: ["prep", "sessions"] });
+    void qc.invalidateQueries({ queryKey: ["prep", "progress"] });
+    if (session.kind === "cbt") void qc.invalidateQueries({ queryKey: ["prep", "cbt", "attempts"] });
+  }, [qc, session.kind]);
+
   const finish = useCallback(async (timeIsUp = false) => {
     if (finished.current) return;
     finished.current = true;
@@ -323,8 +332,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       if (onDone) { onDone(); return; }
       qc.setQueryData(["prep", "result", session.id], result);
       qc.invalidateQueries({ queryKey: ["prep", "session", session.id] });
-      qc.invalidateQueries({ queryKey: ["prep", "progress"] });
-      qc.invalidateQueries({ queryKey: ["prep", "sessions"] });
+      refreshHistory();
       router.replace(`/prep/result/${session.id}`);
     } catch (e) {
       finished.current = false;
@@ -337,7 +345,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       }
       setNote((e as Error).message || OFFLINE);
     }
-  }, [endClock, onDone, pending, qc, refreshClock, send, session.id]);
+  }, [endClock, onDone, pending, qc, refreshClock, refreshHistory, send, session.id]);
 
   useEffect(() => { finishRef.current = finish; }, [finish]);
 
@@ -366,8 +374,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       }
       // When a session opens directly, Home can have its first focus
       // only after Exit. Its list may already contain the old count.
-      void qc.invalidateQueries({ queryKey: ["prep", "sessions"] });
-      void qc.invalidateQueries({ queryKey: ["prep", "progress"] });
+      refreshHistory();
       router.back();
     } finally {
       setExiting(false);
@@ -550,7 +557,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       ) : null}
 
       {jamb && sections.length > 1 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.sections}>
+        <ScrollView testID="subject-tabs" horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0 }} contentContainerStyle={st.sections}>
           {sections.map((s, i) => {
             const done = answeredIn(s, questions, answers);
             return (

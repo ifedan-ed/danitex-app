@@ -54,8 +54,8 @@ NODE_PATH=$PWD/node_modules npm test
 The type check reports one error here, the missing `sql.js` types, which
 belong to the website. `NODE_PATH` lets the tests load the shared modules in
 `../web`. Tests that read the server's or the website's files fail, as those
-files are not in this copy. The scripts `gen`, `gen:golab`, `gen:mathlive`,
-`test:scripts` and `update:safe` do not work here either.
+files are not in this copy. The scripts `gen`, `gen:golab`, `gen:mathlive`
+and `test:scripts` do not work here either.
 
 ## Store builds
 

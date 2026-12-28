@@ -18,6 +18,7 @@ import { gutter, makeStyles, useColors } from "@/lib/theme";
 import { useBottomRoom } from "@/lib/bottomRoom";
 import { askDiscard, useConfirmLeave } from "@/lib/confirmLeave";
 import { errText } from "./hooks";
+import { CommentPicker } from "./CommentPicker";
 import { draftOf, isChanged, isDone, toSave, type Draft } from "./remarks";
 
 export function RemarksScreen({ armId, termId, name }: { armId: number; termId: number; name: string }) {
@@ -98,10 +99,12 @@ export function RemarksScreen({ armId, termId, name }: { armId: number; termId: 
               <Text style={st.label}>Form teacher’s remark</Text>
               <TextInput value={draft.teacher} onChangeText={(t) => setDraft({ ...draft, teacher: t })} multiline editable={!locked}
                 placeholder="A sentence about the term" placeholderTextColor={colors.subtle} style={st.input} accessibilityLabel="Form teacher's remark" />
+              {locked ? null : <CommentPicker kind="teacher" office={roles.held.office} firstName={s.first_name} value={draft.teacher} onChange={(teacher) => setDraft({ ...draft, teacher })} />}
               {roles.held.office ? (
                 <>
                   <Text style={st.label}>Principal’s remark</Text>
                   <TextInput value={draft.principal} onChangeText={(t) => setDraft({ ...draft, principal: t })} multiline style={st.input} accessibilityLabel="Principal's remark" />
+                  <CommentPicker kind="principal" office firstName={s.first_name} value={draft.principal} onChange={(principal) => setDraft({ ...draft, principal })} />
                 </>
               ) : draft.principal ? <Text style={st.muted}>{`Principal: ${draft.principal}`}</Text> : null}
             </Card>

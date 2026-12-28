@@ -17,10 +17,6 @@ type Variant = "prep" | "school";
 // platform's own address, where danitex Prep signs in.
 const BASE_DOMAIN = "danitex.org";
 const PLATFORM_HOST = "app.danitex.org";
-// The store version of the last builds that ask Expo for updates (Prep and
-// School 1.1.0); every build from 1.1.1 on asks danitex's own server.
-const EXPO_LINE_VERSION = "1.1.0";
-
 
 const VARIANTS: Record<Variant, { name: string; slug: string; id: string; scheme: string; colour: string; tagline: string; projectId: string }> = {
   prep: {
@@ -59,7 +55,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   // tutor out loud (useVoice.ts).
   const camera = variant === "prep"
     ? "To scan the sign-in code on a computer's screen, and to photograph a question for the tutor, a forum post or a document for a scholarship."
-    : "To scan the sign-in code on a computer's screen, and to photograph proof of a fee payment.";
+    : "To scan the sign-in code on a computer's screen or the barcode on a school library book, and to photograph proof of a fee payment.";
   // The photo library, for the same pictures chosen from the phone's photos
   // instead of taken: Prep's tutor, forum and scholarship pictures; School's
   // proof of a fee payment (features/school/files.ts).
@@ -80,12 +76,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ...config,
     name: v.name,
     slug: v.slug,
-    // The store version (App Store and Google Play). The build numbers are
-    // not here: eas.json's appVersionSource "remote" keeps them on EAS, and
-    // each production build raises them (autoIncrement).
-    // The old builds' store version under EXPO_UPDATES_LINE (below): the
-    // version counts in the fingerprint, so their runtime needs theirs.
-    version: process.env.EXPO_UPDATES_LINE === "1" ? EXPO_LINE_VERSION : "1.1.1",
+    // The store version (App Store and Google Play), raised by hand for each
+    // store release: scripts/release-apps.sh refuses to build one that is
+    // not above the last build's. The build numbers are not here: a store
+    // build takes the next one from the store (fastlane/Fastfile).
+    version: "1.1.4",
     orientation: "portrait",
     icon: `./assets/${variant}/icon.png`,
     // Light or dark as the phone is set (lib/theme.ts); expo-system-ui
@@ -209,27 +204,5 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       origin: process.env.DANITEX_ORIGIN || "https://{host}",
       eas: { projectId: v.projectId },
     },
-    // Over-the-air updates from danitex's own server (the API's
-    // internal/appupdates, since 2026-12-01; no longer Expo's), for builds
-    // whose fingerprint matches, on the channel the build carries (the
-    // fastlane lane writes it: <app>-production, <app>-preview). Every
-    // update is signed with danitex's key, and the app refuses one whose
-    // signature does not check against this certificate
-    // (docs/mobile-apps.md, "Over-the-air updates"). Both apps share the
-    // one server, key and certificate; channels keep them apart.
-    //
-    // EXPO_UPDATES_LINE=1 gives back the config the store builds up to
-    // 1.1.0 were made with (Expo's server, no certificate), and with it
-    // their fingerprint: only for publishing to those builds through
-    // `eas update` (scripts/safe-update.mjs, release-apps.sh step 1b)
-    // until they are replaced. Never set for a build.
-    updates: process.env.EXPO_UPDATES_LINE === "1"
-      ? { url: `https://u.expo.dev/${v.projectId}` }
-      : {
-          url: `https://${PLATFORM_HOST}/api/v1/app-updates/manifest`,
-          codeSigningCertificate: "./certs/certificate.pem",
-          codeSigningMetadata: { keyid: "main", alg: "rsa-v1_5-sha256" },
-        },
-    runtimeVersion: { policy: "fingerprint" },
   };
 };

@@ -106,27 +106,35 @@ const clock = () => new Date();
 // changed while the app is open.
 const MAX_WAIT_MS = 10 * 60_000;
 
+// Keep the first frame tinted when storage responds normally. An optional
+// preference must not keep the app on its splash if storage stops replying.
+const TINT_WAIT_MS = 2500;
+
 /** Holds the setting for the whole app and works out, on Automatic's hours
  * and on coming back to the front, whether the tint shows. `now` fixes the
  * clock (tests). */
 export function NightProvider({ children, now = clock }: { children: ReactNode; now?: () => Date }) {
   const [night, setState] = useState<Night>(NIGHT_DEFAULT);
-  // Whether the stored setting has been read: the splash screen stays up
-  // until it has (app/_layout.tsx), or a phone opened at night would show a
-  // bright untinted screen for a moment first. Read or not (storage that
-  // fails), the app then starts.
+  // The splash can go once the read succeeds, fails or takes too long.
   const [loaded, setLoaded] = useState(false);
   const [tick, setTick] = useState(0);
   useEffect(() => {
     let live = true;
-    AsyncStorage.getItem(NIGHT_KEY).then(
-      // A choice made before the stored one arrives wins over it: the state
-      // is still the very default object only if nothing was chosen (a
-      // choice is always a new object).
-      (raw) => { if (live) setState((cur) => (cur === NIGHT_DEFAULT ? parseNight(raw) : cur)); },
-      () => {},
-    ).finally(() => { if (live) setLoaded(true); });
-    return () => { live = false; };
+    const timer = setTimeout(() => { if (live) setLoaded(true); }, TINT_WAIT_MS);
+    (async () => {
+      try {
+        const raw = await AsyncStorage.getItem(NIGHT_KEY);
+        // A late read still applies unless the reader has chosen a new
+        // setting. Only the initial state is the default object itself.
+        if (live) setState((cur) => (cur === NIGHT_DEFAULT ? parseNight(raw) : cur));
+      } catch {
+        // Leave the stored value alone and keep the current tint.
+      } finally {
+        clearTimeout(timer);
+        if (live) setLoaded(true);
+      }
+    })();
+    return () => { live = false; clearTimeout(timer); };
   }, []);
   // Automatic only: wake at the next change and on coming back to the front.
   // On and Off never change by themselves, so they set no timer at all.
@@ -158,7 +166,7 @@ export function useNight(): [Night, (n: Night) => void] {
   return [c.night, c.setNight];
 }
 
-/** Whether the stored setting has been read (the splash waits for it). */
+/** Whether the splash can stop waiting for the stored tint. */
 export function useNightLoaded(): boolean {
   return useContext(NightCtx).loaded;
 }
