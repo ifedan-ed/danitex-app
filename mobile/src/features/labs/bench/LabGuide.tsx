@@ -17,6 +17,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { MathText } from "@/components/MathText";
 import { plainMath } from "@/features/shared/plainMath";
 import { Button, tap } from "@/components/ui";
+import { useRoomWidth } from "@/lib/page";
 import { makeStyles, palettes, useColors } from "@/lib/theme";
 import { pieces, stepAfter, type BenchEvent, type Place, type GuideCard, type GuideNote, type GuideStep, type GuideTerm, type LabGuide } from "./guide";
 import { Drawing } from "./kit";
@@ -124,7 +125,7 @@ function TermPicture({ picture }: { picture: NonNullable<GuideTerm["picture"]> }
 export function IdeaCards({ cards, terms }: { cards: readonly GuideCard[]; terms: readonly GuideTerm[] }) {
   const g = useG();
   const colors = useColors();
-  const { width } = useWindowDimensions();
+  const width = useRoomWidth();
   // A card a little narrower than the card it sits in, so the next one
   // peeks in and says there is more to swipe to.
   const w = Math.min(420, Math.max(240, width - 92));

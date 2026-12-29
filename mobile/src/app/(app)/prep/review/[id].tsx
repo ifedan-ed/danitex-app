@@ -17,7 +17,7 @@
 // what Previous and Next step through (review.ts's step, the website's own
 // rules), and a question outside them stays open until the learner moves.
 import { useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
@@ -38,6 +38,7 @@ import { QuestionView, RevealPanel } from "@/features/prep/QuestionView";
 import { RevealExtras } from "@/features/prep/RevealExtras";
 import { aboutQuestion } from "@/features/learn/ask";
 import { useBrand } from "@/lib/brand";
+import { useRoomWidth } from "@/lib/page";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 import { sectionsOf } from "../../../../../../web/src/prep/cbt/cbt";
 import { filterOf, keptIndexes, openAt, step } from "../../../../../../web/src/prep/review";
@@ -75,7 +76,7 @@ function Review({ session, asked, show }: { session: Session; asked: number; sho
   const [filter, setFilter] = useState<ReviewFilter>(() => filterOf(show));
   const [subject, setSubject] = useState(-1);
   const [grid, setGrid] = useState(false);
-  const { width } = useWindowDimensions();
+  const width = useRoomWidth();
   const insets = useSafeAreaInsets();
   const sec = subject >= 0 ? sections[subject] : undefined;
   const from = sec?.start ?? 0;

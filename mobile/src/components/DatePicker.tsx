@@ -62,7 +62,7 @@ export function DatePicker({ label, value, onChange, placeholder = "Choose a day
       {Platform.OS === "ios" ? (
         <Modal visible={sheet} transparent animationType="slide" onRequestClose={() => setSheet(false)}>
           <Pressable style={st.scrim} onPress={() => setSheet(false)} accessibilityLabel="Close" />
-          <SafeAreaView edges={["bottom"]} style={st.sheet}>
+          <SafeAreaView edges={["bottom", "left", "right"]} style={st.sheet}>
             <View style={st.sheetHead}>
               <Pressable onPress={() => setSheet(false)} hitSlop={8} accessibilityRole="button"><Text style={st.cancel}>Cancel</Text></Pressable>
               <Text style={st.sheetTitle}>{label}</Text>

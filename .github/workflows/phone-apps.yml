@@ -92,7 +92,7 @@ jobs:
           import json, os
           apps = ["prep", "school"] if os.environ["APP"] == "both" else [os.environ["APP"]]
           platforms = ["ios", "android"] if os.environ["PLATFORM"] == "both" else [os.environ["PLATFORM"]]
-          runner = {"ios": "macos-26", "android": "ubuntu-24.04"}
+          runner = {"ios": "xcode-27", "android": "ubuntu-24.04"}
           include = [{"app": a, "key": a.upper(), "platform": p, "runner": runner[p]} for a in apps for p in platforms]
           print("matrix=" + json.dumps({"include": include}))
           PY

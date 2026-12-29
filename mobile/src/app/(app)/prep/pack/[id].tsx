@@ -17,12 +17,14 @@ import { packStore, type KeptPack } from "@/features/prep/packs";
 import { markLocally } from "@/features/prep/player";
 import { QuestionView, RevealPanel } from "@/features/prep/QuestionView";
 import { aboutQuestion } from "@/features/learn/ask";
+import { usePageRoom } from "@/lib/page";
 import { gutter, makeStyles } from "@/lib/theme";
 
 const kept = packStore();
 const box = outbox();
 
 export default function PackPlayer() {
+  const { side } = usePageRoom();
   const id = Number(useLocalSearchParams<{ id: string }>().id);
   const toast = useToast();
   const st = useSt();
@@ -78,7 +80,7 @@ export default function PackPlayer() {
   };
 
   return (
-    <SafeAreaView style={st.safe}>
+    <SafeAreaView style={[st.safe, side > 0 && { paddingHorizontal: side }]}>
       <ScreenHead title={k.pack.title} />
       <View style={{ paddingHorizontal: gutter, gap: 6 }}>
         <Text style={st.count}>{`Question ${index + 1} of ${qs.length} · ${answers.size} answered${!online ? " · offline" : ""}${waiting ? ` · ${waiting} to send` : ""}`}</Text>

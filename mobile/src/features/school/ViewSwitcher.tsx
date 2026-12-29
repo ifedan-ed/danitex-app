@@ -76,7 +76,7 @@ function ViewSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={st.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" testID="view-sheet-backdrop" />
-      <SafeAreaView edges={["bottom"]} style={st.sheet} testID="view-sheet">
+      <SafeAreaView edges={["bottom", "left", "right"]} style={st.sheet} testID="view-sheet">
         <View style={st.grab} />
         <View style={st.head}>
           <Text style={st.title} accessibilityRole="header">Viewing as</Text>

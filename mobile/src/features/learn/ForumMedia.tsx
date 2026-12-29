@@ -102,7 +102,7 @@ export function MediaButtons({ onLine, gifSearch, compact }: { onLine: (line: st
       <Modal visible={!!open} transparent animationType="slide" onRequestClose={() => setOpen(null)}>
         <KeyboardRoom style={{ justifyContent: "flex-end" }}>
           <Pressable style={[StyleSheet.absoluteFill, st.scrim]} onPress={() => setOpen(null)} accessibilityLabel="Close" />
-          <SafeAreaView edges={["bottom"]} style={st.sheet}>
+          <SafeAreaView edges={["bottom", "left", "right"]} style={st.sheet}>
             {open === "video" ? <VideoPicker onPick={pick} /> : null}
             {open === "gif" ? <GifPicker onPick={pick} search={gifSearch} /> : null}
             {open === "question" || open === "reading" ? <LinkPicker kind={open} onPick={pick} /> : null}

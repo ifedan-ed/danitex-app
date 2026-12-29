@@ -71,6 +71,7 @@ import { MathText } from "@/components/MathText";
 import { NoTextSelection } from "@/components/ReadingText";
 import { Badge, Bar, Button, Note, tap, useToast } from "@/components/ui";
 import { useBrand } from "@/lib/brand";
+import { usePageRoom, useSidePadding } from "@/lib/page";
 import { contrast, gutter, makeStyles, useColors } from "@/lib/theme";
 import { CalcSheet } from "@/features/calc/lazy";
 import { calcState0, type CalcMode, type CalcState } from "@/features/calc/state";
@@ -99,6 +100,8 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   const brand = useBrand();
   const colors = useColors();
   const st = useSt();
+  const sheetSides = useSidePadding(gutter);
+  const dialogSides = useSidePadding(24);
   const qc = useQueryClient();
   const toast = useToast();
   const questions = useMemo(() => session.questions ?? [], [session.questions]);
@@ -156,6 +159,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   const shownAt = useRef(0);
   const finished = useRef(false);
   const scroll = useRef<ScrollView>(null);
+  const { side } = usePageRoom();
   // The page gives way to the keyboard and scrolls the box being typed in
   // into view: a lab's results table ("Mass before") sat under the number
   // pad (iPhone test, 2026-11-21).
@@ -531,7 +535,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
   // copied (components/ReadingText.tsx). Practice is read and selectable.
   return (
     <NoTextSelection on={mock}>
-    <SafeAreaView style={st.safe} edges={["top", "left", "right", "bottom"]}>
+    <SafeAreaView style={[st.safe, side > 0 && { paddingHorizontal: side }]} edges={["top", "left", "right", "bottom"]}>
       <View style={st.top}>
         <Pressable onPress={exit} style={st.iconBtn} accessibilityRole="button" accessibilityLabel="Exit and carry on later" hitSlop={6}>
           <Icon name="x" />
@@ -656,7 +660,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
 
       <Modal visible={grid} animationType="slide" transparent onRequestClose={() => setGrid(false)}>
         <Pressable style={st.scrim} onPress={() => setGrid(false)} accessibilityLabel="Close" />
-        <View style={st.sheet}>
+        <View style={[st.sheet, sheetSides]}>
           <View style={st.sheetHead}>
             <Text style={st.sheetTitle}>{`${answered} of ${questions.length} answered`}</Text>
             <Pressable onPress={() => setGrid(false)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Close"><Icon name="x" /></Pressable>
@@ -690,7 +694,7 @@ export function Player({ session, onDone }: { session: Session; onDone?: () => v
       </Modal>
 
       <Modal visible={confirming} animationType="fade" transparent onRequestClose={() => setConfirming(false)}>
-        <View style={st.center}>
+        <View style={[st.center, dialogSides]}>
           <View style={st.dialog} accessibilityRole="alert" testID="confirm">
             {jamb ? (
               <>

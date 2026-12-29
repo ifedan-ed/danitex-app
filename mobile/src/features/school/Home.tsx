@@ -21,6 +21,7 @@ import { greetingName } from "@/lib/names";
 import { useSchoolRoles } from "@/lib/roles";
 import { useSession } from "@/lib/session";
 import { useLightStatusBar } from "@/lib/statusBar";
+import { usePageRoom } from "@/lib/page";
 import { gutter, makeStyles, radius, useColors } from "@/lib/theme";
 import { shortDate } from "./calendar";
 import { greeting, latestNotice } from "./dashboard";
@@ -46,6 +47,7 @@ export function SchoolHome() {
   // The newest for the view shown, not for every role held (dashboard.ts).
   const latest = latestNotice(notices.data?.announcements, roles.view);
   const top = useSafeAreaInsets().top;
+  const { side } = usePageRoom();
   // The hero is dark in both schemes: the clock and the battery in white.
   useLightStatusBar();
 
@@ -53,12 +55,13 @@ export function SchoolHome() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={["left", "right"]}>
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}
         refreshControl={<RefreshControl refreshing={wheel.refreshing} onRefresh={wheel.onRefresh} tintColor={b.onPrimary} />}>
-        <SafeAreaView edges={["top"]} style={[st.hero, { backgroundColor: b.deep }]}>
+        <SafeAreaView edges={["top"]} style={[st.hero, { backgroundColor: b.deep }, side > 0 && { paddingHorizontal: gutter + 4 + side }]}>
           <Text style={st.school} numberOfLines={1}>{school?.name ?? ""}</Text>
           <Text style={st.hello} testID="home-greeting">{`${greeting()}${first ? `, ${first}` : ""}`}</Text>
           {school?.motto ? <Text style={st.motto} numberOfLines={2}>{school.motto}</Text> : null}
           <ViewPill />
         </SafeAreaView>
+        <View style={side > 0 && { marginHorizontal: side }}>
         {!roles.ready ? <Loading /> : (
           <View style={st.grid} onLayout={cols.onLayout} testID={`home-${roles.view ?? "none"}`}>
             {tiles.map((t) => (
@@ -86,6 +89,7 @@ export function SchoolHome() {
             </Card>
           </>
         ) : null}
+        </View>
       </ScrollView>
       {/* The strip under the phone's clock, in the hero's colour and above
           the page: the hero scrolls away under it, where the school's name

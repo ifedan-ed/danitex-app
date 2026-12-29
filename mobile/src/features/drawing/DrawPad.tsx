@@ -29,6 +29,7 @@ import { Icon } from "@/components/Icon";
 import { KeyboardRoom } from "@/components/KeyboardRoom";
 import { Button, tap } from "@/components/ui";
 import { useBrand } from "@/lib/brand";
+import { useSidePadding } from "@/lib/page";
 import { makeStyles, useColors } from "@/lib/theme";
 import { DrawingSvg } from "./DrawingSvg";
 import {
@@ -126,6 +127,7 @@ export function DrawPad({ open, initial, picture, onDone, onCancel }: {
   onCancel: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const sides = useSidePadding();
   const b = useBrand();
   const colors = useColors();
   const st = useSt();
@@ -366,7 +368,7 @@ export function DrawPad({ open, initial, picture, onDone, onCancel }: {
   return (
     <Modal visible={open} animationType="slide" onRequestClose={askCancel} supportedOrientations={["portrait", "landscape"]} statusBarTranslucent>
       <KeyboardRoom style={{ flex: 1 }}>
-        <View style={[st.screen, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 8) }]} testID="draw-pad">
+        <View style={[st.screen, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 8) }, sides]} testID="draw-pad">
           <View style={st.head}>
             <Pressable onPress={askCancel} style={st.headBtn} accessibilityRole="button" accessibilityLabel="Cancel" hitSlop={6} testID="draw-cancel">
               <Icon name="x" size={22} />

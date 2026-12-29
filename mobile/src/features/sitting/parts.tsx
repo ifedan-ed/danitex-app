@@ -13,6 +13,7 @@ import { Icon } from "@/components/Icon";
 import { MathText } from "@/components/MathText";
 import { Button, ErrorBox, tap, useText } from "@/components/ui";
 import { useBrand } from "@/lib/brand";
+import { useSidePadding } from "@/lib/page";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 import { plainTitle } from "@/features/shared/plainMath";
 import { useBottomRoom } from "@/lib/bottomRoom";
@@ -122,6 +123,7 @@ export function QuestionGrid({ visible, onClose, cells, current, onGo, summary, 
   const colors = useColors();
   const text = useText();
   const st = useSt();
+  const sides = useSidePadding(20);
   // One square, the same in a sectioned paper and a plain one. A flag is
   // drawn in the corner as well as the gold ring: the dark ring of the
   // question in hand replaced the gold one, so a flagged question you were
@@ -136,7 +138,7 @@ export function QuestionGrid({ visible, onClose, cells, current, onGo, summary, 
   if (groups?.length) {
     return (
       <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-        <Pressable style={st.scrim} onPress={onClose}>
+        <Pressable style={[st.scrim, sides]} onPress={onClose}>
           <Pressable style={st.dialog} onPress={() => {}}>
             <Text style={text.h2}>The questions</Text>
             <Text style={text.small}>{summary}</Text>
@@ -160,7 +162,7 @@ export function QuestionGrid({ visible, onClose, cells, current, onGo, summary, 
   }
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={st.scrim} onPress={onClose}>
+      <Pressable style={[st.scrim, sides]} onPress={onClose}>
         <Pressable style={st.dialog} onPress={() => {}}>
           <Text style={text.h2}>The questions</Text>
           <Text style={text.small}>{summary}</Text>
@@ -182,9 +184,10 @@ export function ConfirmSubmit({ visible, title, message, busy, error, onConfirm,
 }) {
   const text = useText();
   const st = useSt();
+  const sides = useSidePadding(20);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <View style={st.scrim}>
+      <View style={[st.scrim, sides]}>
         <View style={st.dialog}>
           <Text style={text.h2}>{title}</Text>
           {children}

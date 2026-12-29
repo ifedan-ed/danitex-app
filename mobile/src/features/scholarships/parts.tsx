@@ -15,6 +15,7 @@ import { urlOf } from "@/api/client";
 import { Icon } from "@/components/Icon";
 import { Badge, tap, useText } from "@/components/ui";
 import { useBrand } from "@/lib/brand";
+import { useSidePadding } from "@/lib/page";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 import { BASE_DOMAIN, originOf } from "@/lib/config";
 import { announcementLabel, announcementTone, helpURL, initials, postedOn } from "./rules";
@@ -97,6 +98,7 @@ export function ChoiceField({ label, value, options, onChange, placeholder = "Ch
   const tx = useText();
   const [open, setOpen] = useState(false);
   const insets = useSafeAreaInsets();
+  const sides = useSidePadding(8);
   const shown = options.find((o) => o.value === value)?.label;
   return (
     <View style={st.field}>
@@ -109,7 +111,7 @@ export function ChoiceField({ label, value, options, onChange, placeholder = "Ch
       {hint ? <Text style={tx.small}>{hint}</Text> : null}
       <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
         <Pressable style={st.scrim} onPress={() => setOpen(false)} accessibilityLabel="Close" />
-        <View style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+        <View style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 12) }, sides]}>
           <View style={st.sheetHead}>
             <Text style={tx.h2}>{label}</Text>
             <Pressable onPress={() => setOpen(false)} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close"><Icon name="x" size={22} /></Pressable>

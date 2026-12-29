@@ -9,6 +9,7 @@ import { ActivityIndicator, Animated, Platform, Pressable, StyleSheet, Text, Vie
 import * as Haptics from "expo-haptics";
 
 import { useBrand, type Brand } from "@/lib/brand";
+import { useRoomWidth } from "@/lib/page";
 import { contrast, gutter, makeStyles, radius, useColors, type Palette } from "@/lib/theme";
 import { Icon, type IconName } from "./Icon";
 import { plainTitle } from "@/features/shared/plainMath";
@@ -121,7 +122,8 @@ export function Row({ icon, title, sub, right, onPress, testID, last }: {
   const colors = useColors();
   // Put the badge below the words on narrow phones too. At 320 points
   // the icon and a video count left only "Rates of Reaction: …" visible.
-  const { width, fontScale } = useWindowDimensions();
+  const { fontScale } = useWindowDimensions();
+  const width = useRoomWidth();
   const stack = isLargeText(fontScale) ||
     (!!icon && isValidElement(right) && right.type === Badge && width < 380 * Math.max(1, fontScale));
   const body = (

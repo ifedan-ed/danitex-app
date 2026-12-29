@@ -9,6 +9,7 @@ import { Modal } from "@/components/Modal";
 
 import { Icon } from "@/components/Icon";
 import { Button, Chip, tap } from "@/components/ui";
+import { useSidePadding } from "@/lib/page";
 import { makeStyles, palettes, useColors, useScheme } from "@/lib/theme";
 import { Label } from "./kit";
 import { Pointed } from "./Pointed";
@@ -90,6 +91,7 @@ export function ChoiceSheet({ label, value, options, onChange, testID }: {
   label: string; value: string; options: readonly string[]; onChange: (v: string) => void; testID?: string;
 }) {
   const en = useEn();
+  const sides = useSidePadding(16);
   const colors = useColors();
   const [open, setOpen] = useState(false);
   return (
@@ -102,7 +104,7 @@ export function ChoiceSheet({ label, value, options, onChange, testID }: {
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable style={en.scrim} onPress={() => setOpen(false)} accessibilityLabel="Close">
-          <Pressable style={en.sheet} onPress={() => {}}>
+          <Pressable style={[en.sheet, sides]} onPress={() => {}}>
             <Text style={en.sheetTitle}>{label}</Text>
             <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ paddingBottom: 8 }}>
               {options.map((o) => (

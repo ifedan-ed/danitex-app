@@ -510,6 +510,7 @@ export type SchoolBookCopy = S['SchoolBookCopyView'];
 export type SchoolBookFields = S['SchoolBookFields'];
 export type SchoolBookLoan = S['SchoolBookLoanView'];
 export type SchoolBookBorrower = S['SchoolBookBorrower'];
+export type SchoolBookScanned = S['SchoolBookScanned'];
 export type SchoolBookSettings = Omit<S['SchoolBookSettingsView'], '$schema'>;
 
 // Assignments (docs/schools-and-results.md, "Assignments"): work a

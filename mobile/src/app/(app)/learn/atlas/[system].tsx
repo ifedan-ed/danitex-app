@@ -4,7 +4,7 @@
 // does not have (an old link, content newer than this build) says so.
 import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { Screen } from "@/components/Screen";
 import { Button, Empty, Segmented, useText } from "@/components/ui";
@@ -17,6 +17,7 @@ import { useAtlasLook } from "@/features/labs/atlas/look";
 import { Quiz } from "@/features/labs/atlas/Quiz";
 import { systemOf } from "@/features/labs/atlas/systems";
 import { ThemePicker } from "@/features/labs/atlas/ThemePicker";
+import { useRoomWidth } from "@/lib/page";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 
 type Mode = "explore" | "quiz" | "cards";
@@ -35,7 +36,7 @@ export default function AtlasSystemScreen() {
   const text = useText();
   const st = useSt();
   // The screen's own width, capped as a tablet's would make a drawing too big to take in.
-  const width = Math.min(useWindowDimensions().width, 640);
+  const width = Math.min(useRoomWidth(), 640);
   if (!system) {
     return (
       <Screen title="Body atlas">

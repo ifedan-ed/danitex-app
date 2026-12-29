@@ -42,7 +42,9 @@ export default function TabsLayout() {
   const colors = useColors();
   const roles = useSchoolRoles();
   // Setting a height replaces the library's own sum with the inset, so the
-  // inset is added back here.
+  // inset is added back here. The library also takes the larger side inset
+  // off both ends of the bar, which cuts the names short beside the closed
+  // iPhone Duo's clock; that strip ends far above the bar, so: no padding.
   const insets = useSafeAreaInsets();
   const tabs: Tab[] = VARIANT === "prep" ? PREP : tabsFor(roles);
   const shown = new Map(tabs.map((t) => [t.name, t]));
@@ -52,7 +54,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: b.primary,
         tabBarInactiveTintColor: colors.subtle,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border, height: TAB_BAR_HEIGHT + insets.bottom },
+        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border, height: TAB_BAR_HEIGHT + insets.bottom, paddingHorizontal: 0 },
         // The labels grow a little with the phone's text size, never past
         // the fifth of the bar each has: at 200% they were cut ("Pract…").
         tabBarLabel: ({ color, children }) => (

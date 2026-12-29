@@ -19,12 +19,13 @@
 // --paper: a scan or a drawing with a transparent ground has dark ink that
 // would vanish on a dark card.
 import { useState } from "react";
-import { Pressable, useWindowDimensions, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 
 import type { ImageSize } from "@/api/prep";
 import { headersFor, urlOf } from "@/api/client";
 import { ZoomView } from "@/features/learn/ZoomView";
+import { usePageRoom } from "@/lib/page";
 import { gutter, useColors } from "@/lib/theme";
 
 export function questionImageUrl(key: string): string {
@@ -41,7 +42,7 @@ export function pictureBox(size: ImageSize | null | undefined, room: number, max
 }
 
 export function QuestionImage({ imageKey, size, alt, inset = gutter * 2 + 28 }: { imageKey: string | null | undefined; size?: ImageSize | null; alt: string; inset?: number }) {
-  const { width } = useWindowDimensions();
+  const { width } = usePageRoom();
   const colors = useColors();
   const [failed, setFailed] = useState(false);
   const [zoomed, setZoomed] = useState(false);

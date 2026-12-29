@@ -9,6 +9,7 @@
 // Everything that differs between the two lives in VARIANTS below; the
 // code reads `extra.variant` (src/lib/config.ts) and never the bundle id.
 import type { ConfigContext, ExpoConfig } from "expo/config";
+import { AndroidConfig, withAndroidManifest } from "expo/config-plugins";
 
 type Variant = "prep" | "school";
 
@@ -38,6 +39,17 @@ const VARIANTS: Record<Variant, { name: string; slug: string; id: string; scheme
     projectId: "0f1149f4-f152-4b62-a6cc-6ed0086a8abf",
   },
 };
+
+// Android 14 and later watch a few starts of every app with GWP-ASan, which
+// stops the app when it reads the stack of Hermes, React Native's engine:
+// about 1 start in 300 on an emulator, none in 300 without it (2026-12-28).
+function withoutGwpAsan(config: ExpoConfig): ExpoConfig {
+  return withAndroidManifest(config, (c) => {
+    const app = AndroidConfig.Manifest.getMainApplicationOrThrow(c.modResults);
+    (app.$ as Record<string, string>)["android:gwpAsanMode"] = "never";
+    return c;
+  });
+}
 
 export default ({ config }: ConfigContext): ExpoConfig => {
   const variant = process.env.APP_VARIANT as Variant | undefined;
@@ -72,7 +84,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ? "To ask the tutor a question out loud; it is written into the box for you to send."
     : false;
   const noMicrophone = { microphonePermission: false, recordAudioAndroid: false } as const;
-  return {
+  return withoutGwpAsan({
     ...config,
     name: v.name,
     slug: v.slug,
@@ -80,7 +92,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     // store release: scripts/release-apps.sh refuses to build one that is
     // not above the last build's. The build numbers are not here: a store
     // build takes the next one from the store (fastlane/Fastfile).
-    version: "1.1.4",
+    version: "1.1.5",
     orientation: "portrait",
     icon: `./assets/${variant}/icon.png`,
     // Light or dark as the phone is set (lib/theme.ts); expo-system-ui
@@ -160,6 +172,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     web: { favicon: `./assets/${variant}/favicon.png`, bundler: "metro", output: "single" },
     plugins: [
       "expo-router",
+      // iOS's scenes: an app built with Xcode 27 does not open on iOS 27
+      // without them, and a folding phone resizes the app through them.
+      ["expo-build-properties", { ios: { enableSceneSupport: true } }],
       // No Face ID: the sign-in is kept in the keychain without a biometric
       // lock (nothing calls requireAuthentication), so false leaves out the
       // plugin's default NSFaceIDUsageDescription. Passkeys ask through the
@@ -204,5 +219,5 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       origin: process.env.DANITEX_ORIGIN || "https://{host}",
       eas: { projectId: v.projectId },
     },
-  };
+  });
 };

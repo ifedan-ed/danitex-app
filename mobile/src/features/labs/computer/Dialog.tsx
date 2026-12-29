@@ -8,18 +8,20 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput,
 import { Modal } from "@/components/Modal";
 
 import { Button, Chip } from "@/components/ui";
+import { useSidePadding } from "@/lib/page";
 import { makeStyles, useColors } from "@/lib/theme";
 
 export function LabDialog({ title, description, confirmLabel, onConfirm, onCancel, children, testID }: {
   title: string; description?: string; confirmLabel: string; onConfirm: () => void; onCancel: () => void; children: ReactNode; testID?: string;
 }) {
   const st = useSt();
+  const sides = useSidePadding(16);
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onCancel}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <Pressable style={st.scrim} onPress={onCancel} accessibilityLabel="Close">
           {/* A press inside the sheet is not a press on the scrim behind it. */}
-          <Pressable style={st.sheet} onPress={() => {}} testID={testID} accessibilityViewIsModal>
+          <Pressable style={[st.sheet, sides]} onPress={() => {}} testID={testID} accessibilityViewIsModal>
             <Text style={st.title} accessibilityRole="header">{title}</Text>
             {description ? <Text style={st.description}>{description}</Text> : null}
             <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12, paddingBottom: 4 }}>{children}</ScrollView>

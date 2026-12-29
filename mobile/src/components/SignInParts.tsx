@@ -197,7 +197,7 @@ export const useSignInSt = makeStyles((c) => {
     wrap: { flexGrow: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: gutter + 8, paddingVertical: 30 },
     h1: { color: c.text, fontSize: 32, fontWeight: "800", letterSpacing: -0.6, marginTop: 16, textAlign: "center" },
     tagline: { color: c.muted, fontSize: 15.5, lineHeight: 21, marginTop: 6, textAlign: "center", maxWidth: 300 },
-    panel: { alignSelf: "stretch", marginTop: 26, backgroundColor: c.card, borderRadius: 20, padding: 20,
+    panel: { width: "100%", maxWidth: 480, marginTop: 26, backgroundColor: c.card, borderRadius: 20, padding: 20,
       borderWidth: 1, borderColor: own.panelEdge, ...own.lift },
     title: { color: c.text, fontSize: 21, fontWeight: "800", letterSpacing: -0.3, textAlign: "center", marginBottom: 14 },
     label: { color: c.muted, fontSize: 12.5, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 6, marginTop: 4 },

@@ -7,6 +7,7 @@ import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useBrand } from "@/lib/brand";
+import { usePageRoom } from "@/lib/page";
 import { gutter, makeStyles } from "@/lib/theme";
 import { Icon } from "./Icon";
 import { KeyboardRoom, useFieldInView } from "./KeyboardRoom";
@@ -64,6 +65,8 @@ export function Screen({ title, back = true, right, children, refreshing, onRefr
   const b = useBrand();
   const st = useSt();
   const wheel = usePullRefresh(refreshing, onRefresh);
+  const { side } = usePageRoom();
+  const column = side > 0 && { marginHorizontal: side };
   // Every scrolling screen gives way to the keyboard and keeps the field
   // being typed in, and the button just under it, in view: a form's button
   // (Delete my account, under its DELETE box) sat behind the keyboard, found
@@ -79,18 +82,18 @@ export function Screen({ title, back = true, right, children, refreshing, onRefr
   const field = useFieldInView(own, { below: 72 });
   return (
     <SafeAreaView style={st.safe} edges={["top", "left", "right"]} testID={testID}>
-      {title ? <ScreenHead title={title} back={back} right={right} /> : null}
+      {title ? <View style={column}><ScreenHead title={title} back={back} right={right} /></View> : null}
       {scroll ? (
         <KeyboardRoom>
-          <HoldScrollView ref={own} contentContainerStyle={[st.body, contentStyle]} keyboardShouldPersistTaps="handled"
+          <HoldScrollView ref={own} contentContainerStyle={[st.body, contentStyle, column]} keyboardShouldPersistTaps="handled"
             {...field}
             onScroll={(e) => { field.onScroll(e); onScrollY?.(e.nativeEvent.contentOffset.y); }} scrollEventThrottle={16}
             refreshControl={onRefresh ? <RefreshControl refreshing={wheel.refreshing} onRefresh={wheel.onRefresh} tintColor={b.primary} /> : undefined}>
             {children}
           </HoldScrollView>
         </KeyboardRoom>
-      ) : <View style={[{ flex: 1 }, contentStyle]}>{children}</View>}
-      {footer}
+      ) : <View style={[{ flex: 1 }, contentStyle, column]}>{children}</View>}
+      {footer ? <View style={column}>{footer}</View> : null}
     </SafeAreaView>
   );
 }

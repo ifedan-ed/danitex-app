@@ -12,6 +12,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { api, headersFor, urlOf } from "@/api/client";
 import { Screen } from "@/components/Screen";
 import { Button, ErrorBox, Loading } from "@/components/ui";
+import { usePageRoom } from "@/lib/page";
 import { gutter } from "@/lib/theme";
 import { BookCover } from "@/features/learn/BookCover";
 import { ZoomView, type Zoomed } from "@/features/learn/ZoomView";
@@ -21,7 +22,8 @@ export default function BookCoverPage() {
   const title = useQuery({ queryKey: ["library", "title", slug], queryFn: () => api.get("/api/v1/library/{slug}", { params: { slug } }) });
   const contents = useQuery({ queryKey: ["library", "contents", slug], queryFn: () => api.get("/api/v1/library/{slug}/contents", { params: { slug } }),
     enabled: !!title.data?.may_read });
-  const { width, height } = useWindowDimensions();
+  const { height } = useWindowDimensions();
+  const { width } = usePageRoom();
   const [zoom, setZoom] = useState<Zoomed | null>(null);
   const t = title.data;
   const first = contents.data?.[0];

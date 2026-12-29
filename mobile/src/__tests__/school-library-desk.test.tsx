@@ -53,7 +53,19 @@ beforeEach(() => {
       return reply({ book: { id: 1, title: "Things Fall Apart", author: "Chinua Achebe", isbn: "", shelf: "A2", copies: 1, lent: out ? 1 : 0 },
         copies: [{ id: 21, code: "KC-7", status: "in_use", ...(out ? { loan } : {}) }], copy_id: 21 });
     }
-    if (u.includes("/book-desk/borrowers")) return reply([{ student_id: 11, user_id: null, name: "Okafor Ada", admission_no: "KC/001", class: "JSS1 A", active: true }]);
+    if (u.includes("/book-desk/borrowers")) {
+      return reply([[11, "Okafor Ada", "KC/001"], [12, "Eze Chidi", "KC/002"]].map(([student_id, name, admission_no]) => ({ student_id, user_id: null, name, admission_no, class: "JSS1 A", active: true })));
+    }
+    if (u.endsWith("/book-desk/scan-in")) {
+      const { isbn, title } = JSON.parse(String(init?.body)) as { isbn: string; title?: string };
+      if (isbn !== "9780435905255" && !title) return reply({ result: "unknown", isbn, added: [] });
+      return reply({ result: "new", isbn, added: ["1"], detail: { book: { id: title ? 2 : 1, title: title ?? "Things Fall Apart", author: title ? "" : "Chinua Achebe", isbn, shelf: "", copies: 1, lent: 0 }, copies: [{ id: title ? 90 : 31, code: "1", status: "in_use" }] } });
+    }
+    if (method === "POST" && u.endsWith("/school/books/1/copies")) {
+      return reply({ book: { id: 1, title: "Things Fall Apart", author: "Chinua Achebe", isbn: "9780435905255", shelf: "", copies: 40, lent: 0 },
+        copies: Array.from({ length: 40 }, (_, i) => ({ id: 31 + i, code: String(i + 1), status: "in_use" })) }, 201);
+    }
+    if (method === "DELETE") return reply(null, 204);
     if (method === "POST" && u.endsWith("/school/book-loans")) return reply({ ...loan, days_late: 0 }, 201);
     if (method === "POST" && u.endsWith("/book-loans/5/return")) return reply({ ...loan, status: "returned", fine_status: "owed" });
     if (u.includes("/book-loans/mine")) return reply({ loans: [loan], total: 30, page_size: 25, fines_owed_kobo: 5000 });
@@ -66,27 +78,65 @@ function wrap(ui: React.ReactElement) {
   return <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><ToastHost>{ui}</ToastHost></QueryClientProvider>;
 }
 
-test("the desk scans a book and lends it to a student", async () => {
+const enter = async (code: string) => {
+  await fireEvent.changeText(await screen.findByTestId("desk-code", {}, slow), code);
+  await fireEvent.press(screen.getByTestId("desk-find"));
+};
+const posts = () => sent.filter((s) => s.method === "POST");
+
+test("the person once, then every scan lends them a book", async () => {
   await render(wrap(<LibraryDesk />));
+  await fireEvent.changeText(await screen.findByTestId("borrower-search", {}, slow), "oka");
+  await fireEvent.press(await screen.findByTestId("borrower-s11", {}, slow));
   await fireEvent.press(await screen.findByTestId("desk-scan", {}, slow));
   await fireEvent.press(await screen.findByTestId("camera", {}, slow));
-  await fireEvent.changeText(await screen.findByTestId("borrower-search", {}, slow), "oka");
-  // One barcode, read twice by the camera, is looked up once.
-  expect(sent.filter((s) => s.url.includes("/book-desk/find?code=KC-7"))).toHaveLength(1);
-  await fireEvent.press(await screen.findByTestId("borrower-s11", {}, slow));
-  await fireEvent.press(await screen.findByTestId("desk-lend", {}, slow));
-  await waitFor(() => expect(sent.find((s) => s.method === "POST")?.body).toMatchObject({ student_id: 11, copy_id: 21 }), slow);
-  expect(await screen.findByText("Lending to Okafor Ada. Scan the next book.", {}, slow)).toBeTruthy();
+  expect(await screen.findByTestId("desk-undo-5", {}, slow)).toBeTruthy();
+  // One barcode, read twice by the camera, is one book; the camera stays open.
+  expect(posts().map((s) => s.body)).toEqual([{ student_id: 11, copy_id: 21 }]);
+  expect(screen.getByTestId("camera")).toBeTruthy();
+  await fireEvent.press(screen.getByTestId("desk-undo-5"));
+  await waitFor(() => expect(screen.queryByTestId("desk-undo-5")).toBeNull(), slow);
 });
 
-test("a book typed in that is out is taken back, with its fine", async () => {
+test("a card and the next person's card", async () => {
+  await render(wrap(<LibraryDesk />));
+  await enter("kc/001");
+  expect(await screen.findByText("Okafor Ada", {}, slow)).toBeTruthy();
+  await enter("KC/002");
+  expect(await screen.findByText("Eze Chidi", {}, slow)).toBeTruthy();
+  await enter("KC-7");
+  await waitFor(() => expect(posts().at(-1)?.body).toEqual({ student_id: 12, copy_id: 21 }), slow);
+});
+
+test("every book scanned is taken back, with its fine", async () => {
   out = true;
   await render(wrap(<LibraryDesk />));
-  await fireEvent.changeText(await screen.findByTestId("desk-code", {}, slow), "KC-7");
-  await fireEvent.press(screen.getByTestId("desk-find"));
-  expect(await screen.findByText("3 days late", {}, slow)).toBeTruthy();
-  await fireEvent.press(screen.getByTestId("desk-return-5"));
-  expect(await screen.findByText("Back. Fine to pay: ₦150", {}, slow)).toBeTruthy();
+  await fireEvent.press(await screen.findByText("Take back", {}, slow));
+  await enter("KC-7");
+  expect(await screen.findByText("Fine ₦150 to pay", {}, slow)).toBeTruthy();
+  expect(posts()[0]?.url).toMatch(/book-loans\/5\/return$/);
+  out = false;
+  await enter("KC-7");
+  expect(await screen.findByText("Things Fall Apart is not lent out.", {}, slow)).toBeTruthy();
+});
+
+test("books are scanned in, counted, and named when nobody knows them", async () => {
+  await render(wrap(<LibraryDesk />));
+  await fireEvent.press(await screen.findByText("Add", {}, slow));
+  await enter("9780435905255");
+  expect(await screen.findByText("Chinua Achebe · 1 added now · 1 in the library", {}, slow)).toBeTruthy();
+  await fireEvent.changeText(screen.getByTestId("more-9780435905255"), "39");
+  await fireEvent.press(screen.getByTestId("more-add-9780435905255"));
+  expect(await screen.findByText("40 copies added now", {}, slow)).toBeTruthy();
+  await enter("9789780237776");
+  await enter("9789780237776");
+  expect(await screen.findByText("9789780237776 · 2 scanned", {}, slow)).toBeTruthy();
+  await fireEvent.changeText(screen.getByTestId("title-9789780237776"), "New Maths");
+  await fireEvent.press(screen.getByTestId("add-9789780237776"));
+  await waitFor(() => expect(posts().at(-1)?.body).toMatchObject({ isbn: "9789780237776", title: "New Maths", number: 2 }), slow);
+  await fireEvent.press(await screen.findByTestId("undo-9780435905255", {}, slow));
+  await waitFor(() => expect(screen.queryByTestId("undo-9780435905255")).toBeNull(), slow);
+  expect(sent.some((s) => s.method === "DELETE" && s.url.endsWith("/school/books/1"))).toBe(true);
 });
 
 test("the desk is closed to a teacher", async () => {

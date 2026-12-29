@@ -4,7 +4,7 @@
 // says of a step. Kept out of PracticalCard.tsx so the card stays the
 // layout and these stay small enough to test one at a time.
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 
 import type { Practical, Told } from "@/api/prep";
@@ -12,6 +12,7 @@ import { headersFor } from "@/api/client";
 import { MathText } from "@/components/MathText";
 import { tap } from "@/components/ui";
 import { plainMath } from "@/features/shared/plainMath";
+import { useRoomWidth } from "@/lib/page";
 import { makeStyles, palettes, useColors } from "@/lib/theme";
 import { ZoomFrame } from "@/features/learn/ZoomView";
 import { questionImageUrl } from "./QuestionImage";
@@ -43,7 +44,7 @@ export function Apparatus({ items, bench = false }: { items: readonly Item[] | n
  * the full width of the screen, labels and all. */
 export function ApparatusPicture({ item }: { item: Item }) {
   const st = useSt();
-  const { width: screen } = useWindowDimensions();
+  const screen = useRoomWidth();
   const [failed, setFailed] = useState(false);
   // Width over height, once the picture has loaded; 4:3 holds its room
   // until then so the card does not jump.

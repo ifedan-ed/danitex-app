@@ -70,7 +70,7 @@ export function PostActions({ p, threadId, title, history = false }: { p: ForumP
             the keyboard pushes the whole sheet up while typing. */}
         <KeyboardRoom style={{ justifyContent: "flex-end" }}>
           <Pressable style={[StyleSheet.absoluteFill, st.scrim]} onPress={() => setStep(null)} accessibilityLabel="Close" />
-          <SafeAreaView edges={["bottom"]} style={st.sheet}>
+          <SafeAreaView edges={["bottom", "left", "right"]} style={st.sheet}>
             {step === "menu" ? <Menu can={can} onPick={setStep} onDelete={() => setStep(null)} p={p} threadId={threadId} /> : null}
             {step === "edit" ? <EditPost p={p} threadId={threadId} title={title} onDone={() => setStep(null)} /> : null}
             {step === "history" ? <History p={p} /> : null}
@@ -223,7 +223,7 @@ export function BottomSheet({ open, onClose, children }: { open: boolean; onClos
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardRoom style={{ justifyContent: "flex-end" }}>
         <Pressable style={[StyleSheet.absoluteFill, st.scrim]} onPress={onClose} accessibilityLabel="Close" />
-        <SafeAreaView edges={["bottom"]} style={st.sheet}>{children}</SafeAreaView>
+        <SafeAreaView edges={["bottom", "left", "right"]} style={st.sheet}>{children}</SafeAreaView>
       </KeyboardRoom>
     </Modal>
   );

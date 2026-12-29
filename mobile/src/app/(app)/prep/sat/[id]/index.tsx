@@ -80,7 +80,7 @@ function SatBreak({ mock, onGo }: { mock: SatMock; onGo: (m: SatMock) => void })
   const section = sectionName(mock.next_section ?? "math");
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg, justifyContent: "center", padding: gutter }}>
-      <View style={{ backgroundColor: colors.card, borderRadius: 22, padding: 24, alignItems: "center", gap: 12, borderWidth: 1, borderColor: colors.line }}>
+      <View style={{ width: "100%", maxWidth: 480, alignSelf: "center", backgroundColor: colors.card, borderRadius: 22, padding: 24, alignItems: "center", gap: 12, borderWidth: 1, borderColor: colors.line }}>
         <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: brand.soft, alignItems: "center", justifyContent: "center" }}>
           <Icon name="clock" size={30} color={brand.primary} />
         </View>

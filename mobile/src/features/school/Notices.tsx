@@ -4,7 +4,7 @@
 // /school/events). The office posts a notice from here (NoticeNew).
 import { useEffect, useRef, useState } from "react";
 import { router } from "expo-router";
-import { Text, TextInput, View, useWindowDimensions } from "react-native";
+import { Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -15,6 +15,7 @@ import { Screen } from "@/components/Screen";
 import { Button, Card, Chip, Empty, ErrorBox, Group, Loading, Note, Row, SectionTitle, Segmented, useToast } from "@/components/ui";
 import { useConfirmLeave } from "@/lib/confirmLeave";
 import { useSchoolRoles } from "@/lib/roles";
+import { usePageRoom } from "@/lib/page";
 import { gutter, makeStyles, useColors } from "@/lib/theme";
 import { shortDate, today } from "./calendar";
 import { errText } from "./hooks";
@@ -86,7 +87,7 @@ export function Notices() {
 export function EventDetail({ id }: { id: number }) {
   const colors = useColors();
   const st = useSt();
-  const { width } = useWindowDimensions();
+  const { width } = usePageRoom();
   const q = useQuery({ queryKey: ["school", "event", id], queryFn: () => api.get("/api/v1/school/events/{id}", { params: { id } }) });
   const e = q.data;
   const photos = (e?.files ?? []).filter((f) => f.kind === "photo");

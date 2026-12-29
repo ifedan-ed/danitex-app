@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Modal } from "@/components/Modal";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { PAGE_MAX, useSidePadding } from "@/lib/page";
 import { makeStyles, palettes, radius } from "@/lib/theme";
 import { Icon } from "./Icon";
 import { KeyboardRoom } from "./KeyboardRoom";
@@ -19,11 +20,12 @@ export function Sheet({ open, title, onClose, children, footer, tall, testID }: 
 }) {
   const st = useSt();
   const insets = useSafeAreaInsets();
+  const sides = useSidePadding();
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
       <KeyboardRoom>
         <Pressable style={st.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel={`Close ${title}`} />
-        <View style={[st.panel, tall && st.tall, { paddingBottom: footer ? 0 : Math.max(insets.bottom, 12) }]} testID={testID}>
+        <View style={[st.panel, tall && st.tall, { paddingBottom: footer ? 0 : Math.max(insets.bottom, 12) }, sides]} testID={testID}>
           <View style={st.head}>
             <Text style={st.title} numberOfLines={1} accessibilityRole="header">{title}</Text>
             <Pressable onPress={onClose} style={st.close} accessibilityRole="button" accessibilityLabel={`Close ${title}`} hitSlop={6}>
@@ -44,7 +46,7 @@ const useSt = makeStyles((colors) => ({
   // It gives way when the keyboard leaves less room than its height (the
   // tutor's sheet, whose box is at its foot), rather than running off the
   // top of the screen with its head and close button.
-  panel: { backgroundColor: colors.card, borderTopLeftRadius: radius + 8, borderTopRightRadius: radius + 8, maxHeight: "90%", flexShrink: 1 },
+  panel: { width: "100%", maxWidth: PAGE_MAX, alignSelf: "center", backgroundColor: colors.card, borderTopLeftRadius: radius + 8, borderTopRightRadius: radius + 8, maxHeight: "90%", flexShrink: 1 },
   tall: { height: "86%" },
   head: { flexDirection: "row", alignItems: "center", paddingLeft: 18, paddingRight: 8, paddingTop: 10, paddingBottom: 6, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   title: { flex: 1, color: colors.text, fontSize: 18, fontWeight: "800" },

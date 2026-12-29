@@ -10,7 +10,7 @@
 // copied; only the drawing is the phone's. The API hands a run in only in
 // practice, and in a mock once it is finished; never in an exam.
 import { useEffect, useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Modal } from "@/components/Modal";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Image } from "expo-image";
@@ -21,6 +21,7 @@ import { Icon } from "@/components/Icon";
 import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui";
 import { plainMath } from "@/features/shared/plainMath";
+import { usePageRoom } from "@/lib/page";
 import { makeStyles, palettes, useColors } from "@/lib/theme";
 import { axisName } from "../../../../web/src/prep/practical";
 import { autoplayNext, frameMillis, isResults, move, onPicture, readingText, results, runLength } from "../../../../web/src/prep/practicalRun";
@@ -73,11 +74,12 @@ export function RunPlayer({ run, columns, given, mine, onClose }: {
     return () => clearTimeout(t);
   }, [playing, at, run]);
 
+  const { side } = usePageRoom();
   // A tap on Previous or Next takes over from playing.
   const go = (by: 1 | -1) => { setPlaying(false); setAt((i) => move(run, i, by)); };
 
   return (
-    <SafeAreaView style={st.screen} edges={["top", "bottom"]}>
+    <SafeAreaView style={[st.screen, side > 0 && { paddingHorizontal: side }]} edges={["top", "left", "right", "bottom"]}>
       <View style={st.head}>
         <Text style={st.title} accessibilityRole="header">A real run</Text>
         <Text style={st.count} accessibilityLiveRegion="polite" testID="run-count">{atResults ? "The results" : `${at + 1} of ${frames.length}`}</Text>
@@ -112,7 +114,7 @@ export function RunPlayer({ run, columns, given, mine, onClose }: {
  * so it reads without the picture or when the picture cannot be had. */
 function FrameView({ frame }: { frame: Frame }) {
   const st = useSt();
-  const { width } = useWindowDimensions();
+  const { width } = usePageRoom();
   const [failed, setFailed] = useState(false);
   // Width over height once loaded; 4:3 holds the room until then.
   const [ratio, setRatio] = useState(4 / 3);
@@ -121,7 +123,7 @@ function FrameView({ frame }: { frame: Frame }) {
   const beside = readings.filter((r) => !frame.image_key || !onPicture(r));
   const alt = plainMath(frame.image_alt ?? "");
   const uri = frame.image_key ? questionImageUrl(frame.image_key) : "";
-  const w = Math.min(width - 32, 720);
+  const w = width - 32;
   return (
     <View style={{ gap: 12 }} testID="run-frame">
       {frame.image_key ? (failed ? (

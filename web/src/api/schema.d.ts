@@ -12545,7 +12545,11 @@ export interface paths {
          */
         put: operations["put-api-v1-school-book-copies-by-id"];
         post?: never;
-        delete?: never;
+        /**
+         * Remove a copy
+         * @description Takes out a copy added by mistake. 409 once it has been lent. Audited. The librarian and school admins.
+         */
+        delete: operations["delete-api-v1-school-book-copies-by-id"];
         options?: never;
         head?: never;
         patch?: never;
@@ -12605,6 +12609,26 @@ export interface paths {
         get: operations["get-api-v1-school-book-desk-find"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/book-desk/scan-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan a book into the library
+         * @description One scan of the barcode on a book's cover adds one copy of it, numbered by danitex. A book the library has not had is added too, its title and author found by the ISBN in Open Library's catalogue; when it is not there the result is unknown and nothing is added: send the title with it. 422 for a code that is no ISBN, 409 for the number of a copy already in the library. Audited. The librarian and school admins.
+         */
+        post: operations["post-api-v1-school-book-desk-scan-in"];
         delete?: never;
         options?: never;
         head?: never;
@@ -29470,6 +29494,27 @@ export interface components {
             /** Format: int64 */
             returned: number;
         };
+        "Post-api-v1-school-book-desk-scan-inRequest": {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/Post-api-v1-school-book-desk-scan-inRequest.json
+             */
+            readonly $schema?: string;
+            author?: string;
+            /** @description what the scanner read off the cover */
+            isbn: string;
+            /**
+             * Format: int64
+             * @description how many copies
+             * @default 1
+             */
+            number: number;
+            /** @description where a new book goes; one the library has stays where it is */
+            shelf?: string;
+            /** @description for a book nobody knew */
+            title?: string;
+        };
         "Post-api-v1-school-book-loans-by-id-fineRequest": {
             /**
              * Format: uri
@@ -34503,6 +34548,25 @@ export interface components {
             page_size: number;
             /** Format: int64 */
             total: number;
+        };
+        SchoolBookScanned: {
+            /**
+             * Format: uri
+             * @description A URL to the JSON Schema for this object.
+             * @example https://example.com/api/v1/schemas/SchoolBookScanned.json
+             */
+            readonly $schema?: string;
+            /** @description the new copies' numbers */
+            added: string[] | null;
+            /** @description the book as it is now; left out when unknown */
+            detail?: components["schemas"]["SchoolBookDetail"];
+            /** @description the 13 digits */
+            isbn: string;
+            /**
+             * @description new: the book was added, with its copies; copy: the library had it, and has more copies now; unknown: nobody knows the title, so nothing was added: scan it again with one
+             * @enum {string}
+             */
+            result: "new" | "copy" | "unknown";
         };
         SchoolBookSettingsView: {
             /**
@@ -56355,6 +56419,35 @@ export interface operations {
             };
         };
     };
+    "delete-api-v1-school-book-copies-by-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "get-api-v1-school-book-desk-borrower": {
         parameters: {
             query?: {
@@ -56439,6 +56532,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Get-api-v1-school-book-desk-findResponse"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "post-api-v1-school-book-desk-scan-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Post-api-v1-school-book-desk-scan-inRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolBookScanned"];
                 };
             };
             /** @description Error */

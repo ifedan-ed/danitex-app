@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon } from "@/components/Icon";
 import { useText } from "@/components/ui";
+import { useSidePadding } from "@/lib/page";
 import { gutter, makeStyles, palettes, useColors, useScheme } from "@/lib/theme";
 import { HighlightItem } from "./HighlightList";
 import { COLOURS, colourName, edge, swatches, type Colour, type Highlight } from "./highlights";
@@ -55,13 +56,14 @@ export function MarkBar({ quote, busy, lifted, onColour, onCancel }: {
 
 export function HighlightSheet({ mark, slug, onClose }: { mark: Highlight | null; slug: string; onClose: () => void }) {
   const insets = useSafeAreaInsets();
+  const sides = useSidePadding(gutter);
   const colors = useColors();
   const st = useSt();
   const text = useText();
   return (
     <Modal visible={!!mark} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={st.shade} onPress={onClose} accessibilityLabel="Close" />
-      <View style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 16) }]} testID="highlight-sheet">
+      <View style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 16) }, sides]} testID="highlight-sheet">
         <View style={st.sheetHead}>
           <Text style={[text.h2, { fontSize: 17, flex: 1 }]}>Your highlight</Text>
           <Pressable onPress={onClose} hitSlop={8} style={st.close} accessibilityRole="button" accessibilityLabel="Close">
