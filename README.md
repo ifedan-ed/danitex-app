@@ -31,4 +31,5 @@ runs only when started by hand. The steps are in `mobile/fastlane/Fastfile`.
 Each uploaded build is recorded as a release of this repository.
 
 This repository is a copy made from danitex's own repository, where the
-apps are developed. Changes are not taken here.
+apps are developed. Changes are not taken here. All rights reserved:
+[LICENSE](LICENSE).
